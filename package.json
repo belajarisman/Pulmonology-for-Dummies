@@ -1,0 +1,16 @@
+{
+  "name": "pulmonology-for-dummies",
+  "private": true,
+  "version": "2026.12.15",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "test": "node tests/run-tests.js",
+    "build:single": "node tools/build-single.js",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0",
+    "wrangler": "^4.173.1"
+  }
+}

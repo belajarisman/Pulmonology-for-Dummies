@@ -1,0 +1,683 @@
+{
+  "T_OPTIONS": [
+    "TX",
+    "T0",
+    "T1a",
+    "T1b",
+    "T1c",
+    "T2a",
+    "T2b",
+    "T3",
+    "T4"
+  ],
+  "N_OPTIONS": [
+    "N0",
+    "N1",
+    "N2a",
+    "N2b",
+    "N3"
+  ],
+  "M_OPTIONS": [
+    "M0",
+    "M1a",
+    "M1b",
+    "M1c1",
+    "M1c2"
+  ],
+  "TNM_INFO": {
+    "TX": "Tumor primer tidak dapat dinilai, atau tumor terbukti dari sel ganas pada dahak/bilasan bronkus tetapi tidak tampak pada pencitraan maupun bronkoskopi.",
+    "T0": "Tidak ada bukti tumor primer.",
+    "T1a": "Tumor ≤1 cm. Pada lesi campuran opasitas alas gelas (<i>ground-glass opacity</i>, GGO) dan komponen padat, ukuran T diambil dari komponen padat (klinis) atau komponen invasif (patologis).",
+    "T1b": "Tumor >1–2 cm.",
+    "T1c": "Tumor >2–3 cm.",
+    "T2a": "Tumor >3–4 cm, atau invasi pleura viseral, atau invasi lobus berdekatan melalui fisura, keterlibatan bronkus utama tanpa karina, atau atelektasis/pneumonitis obstruktif yang melibatkan sebagian atau seluruh paru sesuai definisi T2.",
+    "T2b": "Tumor >4–5 cm; descriptor T2 lain tetap berlaku bila sesuai.",
+    "T3": "Tumor >5–7 cm; nodul tumor terpisah pada lobus yang sama; atau invasi pleura parietal/dinding dada, perikardium parietal, saraf frenikus, vena azigos, radiks saraf torakal, atau ganglion stelata.",
+    "T4": "Tumor >7 cm; nodul tumor terpisah pada lobus ipsilateral berbeda; atau invasi mediastinum, timus, trakea, karina, saraf vagus, esofagus, vertebra, diafragma, jantung, pembuluh besar, saraf laringeus rekuren (suara serak), atau struktur mayor lain sesuai definisi T4.",
+    "N0": "Tidak ada metastasis KGB regional.",
+    "N1": "KGB peribronkial/hilus ipsilateral dan/atau intrapulmoner (stasiun 10–14), termasuk keterlibatan melalui ekstensi langsung.",
+    "N2a": "Satu stasiun KGB mediastinal ipsilateral/subkarina (stasiun 2–9). Konfirmasi dengan EBUS-TBNA/TBNA konvensional.",
+    "N2b": "≥2 stasiun KGB mediastinal ipsilateral/subkarina (stasiun 2–9). Pada IIIA (T1N2b) arah terapi berubah ke sistemik ± radioterapi.",
+    "N3": "KGB mediastinal/hilus kontralateral atau skalenus/supraklavikula ipsilateral maupun kontralateral.",
+    "M0": "Tidak ada metastasis jauh.",
+    "M1a": "Nodul tumor pada lobus kontralateral, nodul pleura/perikardium, atau efusi pleura/perikardium maligna (sitologi/biopsi pleura positif). Efusi paramaligna (sitologi negatif berulang) tetap M0.",
+    "M1b": "Satu metastasis ekstratoraks dalam satu sistem organ.",
+    "M1c1": "Beberapa metastasis ekstratoraks dalam satu sistem organ.",
+    "M1c2": "Beberapa metastasis ekstratoraks dalam beberapa sistem organ."
+  },
+  "TX_TEXT": {
+    "0": {
+      "desc": "Karsinoma in situ, belum invasif, tanpa keterlibatan kelenjar getah bening maupun metastasis.",
+      "tx": [
+        "Reseksi lokal (umumnya reseksi sublobar) bersifat kuratif.",
+        "Pemantauan ketat pasca-tindakan, tanpa terapi sistemik tambahan secara rutin."
+      ]
+    },
+    "IA1": {
+      "desc": "Tumor ≤1 cm (T1a), N0, M0.",
+      "tx": [
+        "Reseksi bedah (lobektomi atau reseksi sublobar pada kasus terpilih) adalah tatalaksana utama.",
+        "Tidak ada indikasi kemoterapi maupun radioterapi adjuvan."
+      ]
+    },
+    "IA2": {
+      "desc": "Tumor >1–2 cm, N0, M0.",
+      "tx": [
+        "Reseksi bedah kuratif (lobektomi; segmentektomi anatomis pada tumor perifer ≤2 cm terpilih — CALGB 140503/JCOG0802).",
+        "Kemoterapi adjuvan tidak direkomendasikan pada stage IA (NCCN, ASCO); observasi dengan CT surveilans."
+      ]
+    },
+    "IA3": {
+      "desc": "Tumor >2–3 cm, N0, M0.",
+      "tx": [
+        "Reseksi bedah kuratif (lobektomi + evaluasi KGB sistematis).",
+        "Kemoterapi adjuvan tidak direkomendasikan pada stage IA, termasuk bila ada faktor risiko histologis (NCCN, ASCO); observasi dengan CT surveilans."
+      ]
+    },
+    "IB": {
+      "desc": "Tumor >3–4 cm atau deskriptor T2a lain (invasi pleura viseral, bronkus utama, atelektasis), N0, M0.",
+      "tx": [
+        "Reseksi bedah (lobektomi) sebagai terapi utama.",
+        "Kemoterapi adjuvan tidak rutin; dipertimbangkan pada faktor risiko tinggi (tumor berdiferensiasi buruk, invasi vaskular, reseksi baji, invasi pleura viseral, Nx).",
+        "EGFR ex19del/L858R: osimertinib adjuvan 3 tahun (ADAURA). ALK+: alektinib adjuvan 2 tahun (ALINA)."
+      ]
+    },
+    "IIA": {
+      "desc": "Tumor >4–5 cm (T2b) N0, atau T1 (≤3 cm) dengan N1, M0 — edisi 9.",
+      "tx": [
+        "Kandidat operabel: pertimbangkan kemoimunoterapi neoadjuvan/perioperatif (nivolumab, pembrolizumab, durvalumab) setelah EGFR/ALK negatif, atau reseksi langsung.",
+        "Setelah reseksi: kemoterapi adjuvan berbasis cisplatin; lalu atezolizumab (PD-L1 ≥1%) atau pembrolizumab sesuai kriteria; osimertinib bila EGFR ex19del/L858R; alektinib bila ALK+."
+      ]
+    },
+    "IIB": {
+      "desc": "T2 dengan N1, T3 (>5–7 cm/invasi lokal/nodul terpisah lobus sama) dengan N0, atau T1 dengan N2a (satu stasiun N2) — edisi 9.",
+      "tx": [
+        "Resektabel & operabel: kemoimunoterapi neoadjuvan/perioperatif (setelah EGFR/ALK negatif) atau reseksi langsung diikuti kemoterapi adjuvan berbasis platinum (reseksi langsung tidak berlaku untuk T1N2a).",
+        "T1N2a tetap penyakit N2: konfirmasi N2a secara patologis (EBUS-TBNA/TBNA, mediastinoskopi bila perlu), lalu utamakan terapi sistemik neoadjuvan/perioperatif sebelum reseksi; keputusan melalui tim multidisiplin.",
+        "Adjuvan sesuai penanda hayati: osimertinib (EGFR), alektinib (ALK), atezolizumab/pembrolizumab (tanpa mutasi/alterasi driver).",
+        "Tidak operabel: kemoradiasi/radioterapi definitif sesuai kondisi."
+      ]
+    },
+    "IIIA": {
+      "desc": "TNM 9: T4N0, T3N1, T4N1, T1N2b, T2N2a, T3N2a. Bedakan IIIA tanpa N2b (umumnya berpotensi resektabel) dan IIIA dengan N2b (umumnya sistemik ± radioterapi).",
+      "tx": [
+        "IIIA resektabel tanpa N2b (T4N0, T3N1, T4N1 terpilih, T2–3N2a terpilih): terapi sistemik neoadjuvan ± imunoterapi, atau kemoradiasi → reseksi → terapi adjuvan (osimertinib bila EGFR ex19del/L858R; alektinib bila ALK+).",
+        "IIIA dengan N2b (T1N2b) atau unresektabel: terapi sistemik ± radioterapi, yaitu kemoradiasi konkuren (sekuensial bila tidak toleran), lalu imunoterapi konsolidasi (durvalumab) atau osimertinib bila EGFR+ (LAURA).",
+        "Konfirmasi N2a vs N2b dengan EBUS-TBNA/TBNA konvensional (atau mediastinoskopi). Keputusan resektabilitas wajib melalui tumor board multidisiplin."
+      ]
+    },
+    "IIIB": {
+      "desc": "T1 dengan N3, T2 dengan N2b/N3, T3 dengan N2b, atau T4 dengan N2a/N2b — umumnya unresektabel.",
+      "tx": [
+        "Kemoradiasi konkuren definitif sebagai standar utama.",
+        "Durvalumab konsolidasi 12 bulan pasca-kemoradiasi bila tidak progresi (PACIFIC); bila EGFR ex19del/L858R: osimertinib sampai progresi (LAURA).",
+        "Reseksi bedah jarang menjadi pilihan; pertimbangkan hanya pada kasus terseleksi via tumor board."
+      ]
+    },
+    "IIIC": {
+      "desc": "Penyakit lokoregional paling luas (T3–T4 dengan N3), unresektabel.",
+      "tx": [
+        "Kemoradiasi konkuren definitif diikuti durvalumab konsolidasi (tanpa EGFR/ALK); osimertinib pasca-CRT bila EGFR ex19del/L858R (LAURA).",
+        "Bila kondisi umum tidak memungkinkan kemoradiasi, pertimbangkan radioterapi paliatif dan/atau kemoterapi sekuensial."
+      ]
+    },
+    "IVA": {
+      "desc": "Metastasis jauh terbatas (M1a: nodul kontralateral/efusi pleura-perikardial; M1b: satu lesi metastasis tunggal di satu organ jauh).",
+      "tx": [
+        "Terapi sistemik lini pertama berbasis penanda hayati: terapi target bila ditemukan mutasi driver (EGFR, ALK, ROS1, dll.), atau kemoterapi + imunoterapi bila tidak ditemukan.",
+        "Pada metastasis oligometastatik (mis. M1b tunggal), pertimbangkan terapi lokal (radioterapi stereotaktik/reseksi) pada lesi primer dan/atau lesi metastasis.",
+        "Perawatan suportif (manajemen nyeri, nutrisi, psikososial) berjalan paralel sejak awal."
+      ]
+    },
+    "IVB": {
+      "desc": "Metastasis jauh multipel/diseminata (M1c).",
+      "tx": [
+        "Terapi sistemik paliatif berbasis penanda hayati (terapi target atau kemoterapi + imunoterapi) sebagai tatalaksana utama.",
+        "Perawatan paliatif suportif diintegrasikan sejak diagnosis untuk kualitas hidup, bukan hanya di akhir perjalanan penyakit.",
+        "Radioterapi paliatif untuk lesi simtomatik (nyeri tulang, metastasis otak, dll.) sesuai kebutuhan."
+      ]
+    }
+  },
+  "OTHER_DRIVER_TX": {
+    "ros1": "ROS1 fusion: lini pertama preferred repotrectinib atau taletrectinib; entrectinib dan crizotinib kini other recommended (NCCN v1.2027). Entrectinib, repotrectinib, atau taletrectinib lebih baik bila ada metastasis otak. Mutasi resistensi (mis. G2032R): repotrectinib, taletrectinib, atau zidesamtinib.",
+    "braf": "BRAF V600E: dabrafenib + trametinib atau encorafenib + binimetinib lini pertama (preferred).",
+    "kras": "KRAS G12C: lini pertama tetap kemoimunoterapi/imunoterapi berbasis PD-L1; sotorasib atau adagrasib (kategori 1, NCCN v1.2027) setelah terapi sistemik sebelumnya.",
+    "met": "MET exon 14 skipping: capmatinib atau tepotinib lini pertama (preferred).",
+    "ret": "RET fusion: selpercatinib (preferred) atau pralsetinib lini pertama.",
+    "ntrk": "NTRK1/2/3 fusion: larotrectinib, entrectinib, atau repotrectinib.",
+    "her2": "HER2 (ERBB2) mutasi: lini pertama kemoimunoterapi; setelah progresi trastuzumab deruxtecan atau TKI HER2 (mis. zongertinib) sesuai ketersediaan.",
+    "nrg1": "NRG1 fusion: zenocutuzumab setelah terapi sistemik sebelumnya."
+  },
+  "LUNG_REGIMENS": {
+    "cis_pem": {
+      "label": "Sisplatin 60 + pemetreksat 500 (nonskuamosa, protokol lokal; NCCN: sisplatin 75)",
+      "drugs": [
+        [
+          "Sisplatin",
+          60,
+          "mg/m²"
+        ],
+        [
+          "Pemetreksat",
+          500,
+          "mg/m²"
+        ]
+      ]
+    },
+    "cis75_pem": {
+      "label": "Sisplatin 75 + pemetreksat 500 (dosis NCCN)",
+      "drugs": [
+        [
+          "Sisplatin",
+          75,
+          "mg/m²"
+        ],
+        [
+          "Pemetreksat",
+          500,
+          "mg/m²"
+        ]
+      ]
+    },
+    "carbo_pem": {
+      "label": "Karboplatin + pemetreksat (nonskuamosa)",
+      "drugs": [
+        [
+          "Karboplatin",
+          5,
+          "AUC"
+        ],
+        [
+          "Pemetreksat",
+          500,
+          "mg/m²"
+        ]
+      ]
+    },
+    "carbo_pac": {
+      "label": "Karboplatin + paklitaksel (skuamosa/KPKBSK)",
+      "drugs": [
+        [
+          "Karboplatin",
+          5,
+          "AUC"
+        ],
+        [
+          "Paklitaksel",
+          200,
+          "mg/m²"
+        ]
+      ]
+    },
+    "cis_gem": {
+      "label": "Sisplatin + gemsitabin",
+      "drugs": [
+        [
+          "Sisplatin",
+          75,
+          "mg/m²"
+        ],
+        [
+          "Gemsitabin",
+          1250,
+          "mg/m² hari 1 & 8"
+        ]
+      ]
+    },
+    "cis_etop": {
+      "label": "Sisplatin + etoposid",
+      "drugs": [
+        [
+          "Sisplatin",
+          75,
+          "mg/m²"
+        ],
+        [
+          "Etoposid",
+          100,
+          "mg/m² hari 1–3"
+        ]
+      ]
+    },
+    "carbo_etop": {
+      "label": "Karboplatin AUC 5–6 + etoposid 100 (KPKSK/KPKBSK)",
+      "drugs": [
+        [
+          "Karboplatin",
+          5,
+          "AUC"
+        ],
+        [
+          "Etoposid",
+          100,
+          "mg/m² hari 1–3"
+        ]
+      ]
+    },
+    "sclc_cis60_etop": {
+      "label": "KPKSK terbatas: sisplatin 60 + etoposid 120 (preferred)",
+      "drugs": [
+        [
+          "Sisplatin",
+          60,
+          "mg/m² hari 1"
+        ],
+        [
+          "Etoposid",
+          120,
+          "mg/m² hari 1–3"
+        ]
+      ]
+    },
+    "sclc_cis25_etop": {
+      "label": "KPKSK terbatas: sisplatin 25 H1–3 + etoposid 100 H1–3 (other recommended)",
+      "drugs": [
+        [
+          "Sisplatin",
+          25,
+          "mg/m² hari 1–3"
+        ],
+        [
+          "Etoposid",
+          100,
+          "mg/m² hari 1–3"
+        ]
+      ]
+    },
+    "sclc_durva_consol": {
+      "label": "KPKSK terbatas: durvalumab konsolidasi 1500 mg tiap 28 hari (maks. 24 bulan)",
+      "drugs": [
+        [
+          "Durvalumab",
+          1500,
+          "flat"
+        ]
+      ]
+    },
+    "sclc_carbo_etop_atezo": {
+      "label": "KPKSK luas: karboplatin AUC 5 + etoposid 100 + atezolizumab 1200 (tiap 21 hari, 4 siklus)",
+      "drugs": [
+        [
+          "Karboplatin",
+          5,
+          "AUC"
+        ],
+        [
+          "Etoposid",
+          100,
+          "mg/m² hari 1–3"
+        ],
+        [
+          "Atezolizumab",
+          1200,
+          "flat"
+        ]
+      ]
+    },
+    "sclc_carbo_etop_durva": {
+      "label": "KPKSK luas: karboplatin AUC 5–6 + etoposid 80–100 + durvalumab 1500 (tiap 21 hari, 4 siklus)",
+      "drugs": [
+        [
+          "Karboplatin",
+          5,
+          "AUC"
+        ],
+        [
+          "Etoposid",
+          100,
+          "mg/m² hari 1–3"
+        ],
+        [
+          "Durvalumab",
+          1500,
+          "flat"
+        ]
+      ]
+    },
+    "sclc_cis_etop_durva": {
+      "label": "KPKSK luas: sisplatin 75–80 + etoposid 80–100 + durvalumab 1500 (tiap 21 hari, 4 siklus)",
+      "drugs": [
+        [
+          "Sisplatin",
+          75,
+          "mg/m²"
+        ],
+        [
+          "Etoposid",
+          100,
+          "mg/m² hari 1–3"
+        ],
+        [
+          "Durvalumab",
+          1500,
+          "flat"
+        ]
+      ]
+    },
+    "sclc_lurbi_atezo": {
+      "label": "KPKSK luas, pemeliharaan: lurbinektedin 3,2 mg/m² + atezolizumab 1200 (tiap 21 hari)",
+      "drugs": [
+        [
+          "Lurbinektedin",
+          3.2,
+          "mg/m²"
+        ],
+        [
+          "Atezolizumab",
+          1200,
+          "flat"
+        ]
+      ]
+    }
+  },
+  "LESION_SITE": {
+    "central": [
+      "Bronkoskopi fleksibel",
+      "Bilasan dan sikatan bronkus → fiksasi alkohol 96% (sitologi)",
+      "Biopsi forceps → formalin 10% (histopatologi)",
+      "Aspirasi jarum transbronkial (TBNA) bila lesi submukosa/kompresi ekstrinsik"
+    ],
+    "peripheral": [
+      "Biopsi transbronkial (TBB/TBLB) dengan panduan fluoroskopi atau radial EBUS",
+      "Alternatif: TTNA CT-guided bila tidak terjangkau bronkoskopi"
+    ],
+    "nodes": [
+      "EBUS-TBNA (pilihan utama) atau TBNA konvensional",
+      "Tujuan: staging mediastinum, bedakan N2a (1 stasiun) vs N2b (≥2 stasiun) dan singkirkan N3",
+      "Mediastinoskopi bila EBUS negatif tetapi kecurigaan klinis tinggi"
+    ],
+    "wall": [
+      "Transthoracic needle aspiration/core biopsy dengan panduan CT",
+      "Atau panduan USG toraks dengan Doppler (hindari pembuluh darah)"
+    ],
+    "effusion": [
+      "USG toraks → pungsi pleura diagnostik (sitologi, kimia, ADA)",
+      "Biopsi pleura jarum Abrams atau pleuroskopi/torakoskopi medik",
+      "Efusi paramaligna (sitologi negatif) tetap M0; efusi maligna (sitologi/biopsi +) = M1a"
+    ],
+    "neck": [
+      "FNAB atau core biopsy KGB supraklavikula/leher (USG-guided bila perlu)",
+      "KGB supraklavikula positif = N3 (stage minimal IIIB)"
+    ]
+  },
+  "RT_TEXT": {
+    "none": "Pilih kondisi klinis untuk menampilkan pilihan dan dosis radioterapi yang relevan.",
+    "early": "<b>Stage awal — tidak operabel:</b> terapi radiasi stereotaktik tubuh (SBRT/SABR) pada lesi terpilih. <b>Dosis contoh: 48–60 Gy dalam 3–8 fraksi</b>, disesuaikan lokasi dan organ berisiko.",
+    "n2b": "<b>IIIA dengan N2b (T1N2b):</b> menurut NCCN v2.2027, terapi sistemik (doublet platinum) ± radioterapi. Pilih kemoradiasi konkuren bila PS dan fungsi organ baik, atau sekuensial bila tidak toleran. <b>Dosis: 60–66 Gy dalam 30–33 fraksi</b>, lalu imunoterapi konsolidasi (durvalumab) bila tersedia, atau osimertinib bila EGFR ex19del/L858R (LAURA).",
+    "stage3": "<b>Stage III unresektabel:</b> terapi radiasi sinar eksternal (EBRT) definitif, umumnya bersama kemoradiasi konkuren. <b>Dosis: 60–66 Gy dalam 30–33 fraksi</b>.",
+    "oligo": "<b>Oligoprogresi/lesi terbatas:</b> terapi radiasi stereotaktik untuk kontrol lokal pada pasien terpilih. <b>Dosis contoh: 24–50 Gy dalam 3–5 fraksi</b>, bergantung lokasi dan organ berisiko.",
+    "brain": "<b>Metastasis otak/SSP:</b> <b>SRS</b> (radiosurgery stereotaktik) atau <b>FSRT</b> (radioterapi stereotaktik fraksinasi) untuk lesi terpilih; <b>WBRT</b> (radioterapi seluruh otak) pada kasus terpilih. <b>Dosis contoh: SRS 18–24 Gy/1 fraksi; FSRT 24–30 Gy/3–5 fraksi; WBRT 30 Gy/10 fraksi.</b>",
+    "pall": "<b>Terapi radiasi paliatif:</b> dipilih berdasarkan gejala, lokasi, prognosis, dan tujuan terapi. <ul><li><b>Nyeri tulang:</b> 8 Gy/1 fraksi, atau 20 Gy/5 fraksi, atau 30 Gy/10 fraksi.</li><li><b>Gejala toraks, perdarahan, atau obstruksi:</b> contoh 20 Gy/5 fraksi atau 30 Gy/10 fraksi, disesuaikan kondisi klinis dan organ berisiko.</li><li><b>Metastasis otak:</b> gunakan pendekatan SRS/FSRT/WBRT sesuai jumlah, ukuran, lokasi lesi, dan kondisi pasien.</li></ul>"
+  },
+  "ONC_EM": {
+    "hemoptisis": {
+      "t": "Hemoptisis masif",
+      "k": "Saluran napas dan paru",
+      "risk": "Risiko utama: asfiksia.",
+      "a": [
+        "Posisi lateral dekubitus dengan sisi sakit di bawah; oksigen; akses IV besar",
+        "Intubasi dengan ETT ≥8,5 mm bila jalan napas terancam; koreksi koagulopati; asam traneksamat IV"
+      ],
+      "d": [
+        "Bronkoskopi untuk evakuasi bekuan; bronchial blocker bila tidak stabil",
+        "Embolisasi arteri bronkial (BAE) sebagai tindakan definitif lini awal",
+        "Hemoptisis berulang pada kanker lanjut non-resektabel: radioterapi paliatif eksternal 20 Gy/5 fraksi atau 30 Gy/10 fraksi; 8–10 Gy/1 fraksi pada PS buruk (respons hemostasis 70–85%)"
+      ],
+      "alg": "hemoptisis"
+    },
+    "cao": {
+      "t": "Obstruksi saluran napas sentral (CAO)",
+      "k": "Saluran napas dan paru",
+      "risk": "Oklusi ≥50% trakea/bronkus utama.",
+      "a": [
+        "Amankan jalan napas; CT toraks bila stabil",
+        "Hindari sedasi yang dapat memicu kolaps jalan napas"
+      ],
+      "d": [
+        "Bronkoskopi terapeutik dengan anestesi umum",
+        "Lesi intrinsik: debulking mekanik, APC, laser, atau krioekstraksi",
+        "Lesi ekstrinsik/campuran: stent jalan napas, lalu terapi tumor",
+        "Radioterapi paliatif cepat: 20 Gy/5 fraksi atau 30 Gy/10 fraksi"
+      ]
+    },
+    "mpe": {
+      "t": "Efusi pleura ganas",
+      "k": "Saluran napas dan paru",
+      "a": [
+        "Torakosentesis terapeutik terpandu USG; kirim 25–50 mL cairan untuk sitologi"
+      ],
+      "d": [
+        "Paru mengembang: pleurodesis talk atau kateter pleura indwelling (IPC)",
+        "Paru terperangkap (trapped lung): IPC sebagai pilihan utama"
+      ],
+      "alg": "efusi"
+    },
+    "svc": {
+      "t": "Sindrom vena kava superior (SVKS)",
+      "k": "Kardiovaskular",
+      "a": [
+        "Elevasi kepala, oksigen sesuai kebutuhan; hindari akses vena ekstremitas atas",
+        "Stabil (Yu grade 1–2): tegakkan diagnosis histopatologi sebelum terapi tumor",
+        "Darurat (Yu grade 3–4: edema laring/serebral, stridor, syok): stent endovaskular segera"
+      ],
+      "d": [
+        "Terapi kanker spesifik setelah diagnosis",
+        "Radioterapi paliatif bila tumor tidak kemosensitif atau stent tidak tersedia: 20 Gy/5 fraksi atau 30 Gy/10 fraksi",
+        "Steroid terutama bila limfoma atau edema dengan indikasi khusus"
+      ]
+    },
+    "tamponade": {
+      "t": "Tamponade jantung",
+      "k": "Kardiovaskular",
+      "risk": "Petunjuk: trias Beck dan pulsus paradoksus.",
+      "a": [
+        "Perikardiosentesis segera terpandu ekokardiografi/fluoroskopi; jangan menunda tindakan dengan vasopresor saja"
+      ],
+      "d": [
+        "Pertahankan drain sampai produksi minimal",
+        "Pertimbangkan pericardial window atau skleroterapi"
+      ]
+    },
+    "brain": {
+      "t": "Metastasis otak dengan edema/peningkatan TIK",
+      "k": "Neurologi",
+      "a": [
+        "Deksametason 4–8 mg/hari untuk edema ringan–sedang; hingga 16 mg/hari pada edema berat",
+        "Antikonvulsan hanya bila ada kejang; MRI otak kontras"
+      ],
+      "d": [
+        "SRS untuk lesi terbatas sesuai kriteria; WBRT 30 Gy/10 fraksi untuk lesi multipel terpilih",
+        "EGFR/ALK positif dengan metastasis otak asimtomatik: TKI berpenetrasi SSP dapat memengaruhi waktu radioterapi lokal"
+      ]
+    },
+    "mscc": {
+      "t": "Kompresi medula spinalis metastatik (MSCC)",
+      "k": "Neurologi",
+      "risk": "Petunjuk: nyeri punggung disertai paresis atau gangguan sfingter.",
+      "a": [
+        "Imobilisasi spinal; deksametason 16 mg/hari segera",
+        "MRI seluruh tulang belakang ≤24 jam; jangan menunda karena foto polos normal"
+      ],
+      "d": [
+        "Dekompresi bedah + radioterapi pascaoperasi pada pasien yang sesuai",
+        "Radioterapi paliatif 8 Gy/1 fraksi (atau fraksinasi lain) sesuai prognosis"
+      ]
+    },
+    "mg": {
+      "t": "Krisis miastenia gravis (terkait ICI/timoma)",
+      "k": "Neurologi",
+      "a": [
+        "Pemantauan ketat/ICU; pertimbangkan intubasi dini",
+        "Hentikan ICI bila dicurigai penyebab; skrining miokarditis (troponin, CK, EKG)"
+      ],
+      "d": [
+        "IVIG atau plasmaferesis + kortikosteroid bersama neurologi",
+        "Piridostigmin dihentikan sementara saat terintubasi"
+      ]
+    },
+    "fn": {
+      "t": "Neutropenia febril",
+      "k": "Metabolik dan hematologi",
+      "risk": "Suhu ≥38,3°C dan ANC <500 sel/mm³.",
+      "a": [
+        "Kultur darah; antibiotik IV antipseudomonas ≤1 jam (sefepim, piperasilin-tazobaktam, atau meropenem)",
+        "Vankomisin tidak rutin; hanya bila curiga infeksi kateter, syok, atau MRSA"
+      ],
+      "d": [
+        "G-CSF bukan terapi tunggal; sesuai indikasi",
+        "Nilai risiko (MASCC), fokus infeksi, dan kebutuhan rawat inap"
+      ]
+    },
+    "hyperca": {
+      "t": "Hiperkalsemia keganasan",
+      "k": "Metabolik dan hematologi",
+      "risk": "Petunjuk: poliuria, dehidrasi, delirium, QT pendek.",
+      "a": [
+        "Hidrasi IV NaCl 0,9% dengan pemantauan cairan/elektrolit",
+        "Koreksi terhadap albumin atau ukur kalsium ion; EKG"
+      ],
+      "d": [
+        "Denosumab 120 mg SK atau asam zoledronat 4 mg IV (nilai fungsi ginjal)",
+        "Ca >14 mg/dL: kalsitonin sementara 48–72 jam"
+      ]
+    },
+    "tls": {
+      "t": "Sindrom lisis tumor (SLT)",
+      "k": "Metabolik dan hematologi",
+      "risk": "Hiperkalemia, hiperfosfatemia, hiperurisemia, hipokalsemia, risiko AKI.",
+      "a": [
+        "Hidrasi IV pada pasien berisiko; koreksi elektrolit yang mengancam jiwa; pertimbangkan dialisis"
+      ],
+      "d": [
+        "Allopurinol untuk profilaksis; rasburikase untuk risiko tinggi atau SLT yang terjadi (periksa G6PD)",
+        "Kalsium glukonat hanya bila hipokalsemia simptomatik atau aritmia"
+      ]
+    }
+  },
+  "HISTO_REF": {
+    "title": "Histopatologi dan IHK (NCCN NSCLC v2.2027)",
+    "sections": [
+      {
+        "h": "Titik awal",
+        "items": [
+          "Tentukan jenis histopatologi lebih dahulu: KPKSK → pedoman SCLC; KPKBSK → tentukan subtipe; karsinoid/neuroendokrin → pedoman neuroendokrin",
+          "Pertimbangkan metastasis dari organ lain bila asal primer tidak jelas"
+        ]
+      },
+      {
+        "h": "Subtipe KPKBSK",
+        "items": [
+          "Adenokarsinoma (nonskuamosa): pertahankan jaringan untuk pemeriksaan molekuler",
+          "Karsinoma sel skuamosa: biomarker tetap dapat dipertimbangkan pada penyakit metastatik",
+          "Adenoskuamosa: pemeriksaan molekuler bila ada komponen adenokarsinoma",
+          "NSCC-NOS: hanya bila subtipe tidak dapat ditentukan setelah morfologi/IHK",
+          "Karsinoma sel besar: hanya dari tumor reseksi yang disampling menyeluruh"
+        ]
+      },
+      {
+        "h": "IHK pada spesimen kecil",
+        "items": [
+          "Panel terbatas TTF-1 (atau Napsin A) + p40 (atau p63) cukup pada banyak kasus",
+          "TTF-1/Napsin A positif: mendukung adenokarsinoma; p40 positif: mendukung skuamosa",
+          "Dugaan KPKSK: INSM1, CD56, kromogranin, sinaptofisin",
+          "Hemat jaringan untuk biomarker (PD-L1, ALK, NGS)"
+        ]
+      }
+    ]
+  },
+  "SCLC_REF": {
+    "title": "KPKSK: patologi, biomarker, surveilans, dan suportif (NCCN SCLC v1.2027)",
+    "sections": [
+      {
+        "h": "Patologi dan IHK",
+        "items": [
+          "Karsinoma neuroendokrin berdiferensiasi buruk: sel kecil, sitoplasma sedikit, kromatin granular, nuclear molding, mitosis tinggi",
+          "IHK: sitokeratin AE1/AE3, INSM1, CD56, sinaptofisin, kromogranin A; TTF-1 positif ±85–90%; Ki-67 umumnya 50–100%",
+          "Combined SCLC: tidak ada persentase minimum komponen KPKBSK, kecuali LCNEC ≥10%"
+        ]
+      },
+      {
+        "h": "Biomarker",
+        "items": [
+          "Tidak wajib rutin; pertimbangkan pada tahap luas/relaps bukan perokok atau perokok ringan, dilema diagnostik/terapi, atau kelayakan uji klinis",
+          "KPKSK hasil transformasi dari KPKBSK dengan driver: kemoterapi mengikuti pedoman SCLC; hindari ICI bila TKI dilanjutkan"
+        ]
+      },
+      {
+        "h": "Surveilans",
+        "items": [
+          "CT toraks ± abdomen/pelvis tiap 2–6 bulan (lebih sering pada 1–2 tahun pertama)",
+          "MRI otak kontras tiap 3–4 bulan pada tahun pertama, tiap 6 bulan pada tahun kedua, terlepas dari status PCI",
+          "FDG-PET/CT tidak untuk surveilans rutin; nodul baru dievaluasi sebagai kemungkinan kanker primer baru"
+        ]
+      },
+      {
+        "h": "Suportif",
+        "items": [
+          "G-CSF/GM-CSF tidak dianjurkan selama kemoradiasi konkuren; trilaciclib atau G-CSF sebagai profilaksis mielosupresi pada tahap luas sesuai indikasi",
+          "SIADH: restriksi cairan, salin bila simptomatik, demeklosiklin atau antagonis reseptor vasopresin bila refrakter",
+          "Cushing paraneoplastik: ketokonazol, lalu metirapon dengan endokrinologi",
+          "Lambert-Eaton: amifampridin atau IVIG dengan neurologi",
+          "Berhenti merokok (5A) dan perawatan paliatif sejak awal"
+        ]
+      }
+    ]
+  },
+  "EGFR_CLASS": [
+    {
+      "h": "1. Mutasi umum (klasik, ±80–90%)",
+      "d": "Sensitif tinggi terhadap inhibitor tirosin kinase (<i>tyrosine kinase inhibitor</i>, TKI) EGFR generasi ke-1 hingga ke-3.",
+      "items": [
+        [
+          "del19",
+          "Delesi ekson 19 (ex19del, ±45–50%): delesi."
+        ],
+        [
+          "l858r",
+          "Ekson 21 L858R (±35–40%): mutasi titik."
+        ]
+      ]
+    },
+    {
+      "h": "2. Mutasi tidak umum (atipik, ±10–15%)",
+      "items": [
+        [
+          "major",
+          "Kelompok mayor (<i>sensitizing uncommon</i>): responsif terhadap afatinib atau osimertinib, meliputi ekson 18 G719X (±3%), ekson 20 S768I (±1–2%), dan ekson 21 L861Q (±2%)."
+        ],
+        [
+          "rare",
+          "Kelompok jarang (per ekson): ekson 18 (E709X, G724S, L718Q/V), ekson 19 non-delesi klasik (insersi ekson 19, L747S/P/F), ekson 20 non-insersi (V765A, V774M, R776C/H), serta ekson 21 non-L858R (L833V/F, V843I, H835L)."
+        ]
+      ]
+    },
+    {
+      "h": "3. Kategori lainnya",
+      "items": [
+        [
+          "ex20",
+          "Insersi ekson 20 (ex20ins, ±4–10%): subtipe sensitif regio αC-helix (A763_Y764insFQEA) serta subtipe <i>near-loop</i> (A767–P772) dan <i>far-loop</i> (H773–C775) yang umumnya resisten terhadap TKI konvensional."
+        ],
+        [
+          "compound",
+          "Mutasi majemuk (<i>compound</i>, ±5–20%): ko-eksistensi ≥2 mutasi EGFR pada satu sampel tumor (common + uncommon, uncommon + uncommon, atau sensitizing + T790M)."
+        ],
+        [
+          "t790m",
+          "Mutasi resistensi: T790M (ekson 20, pasca-TKI generasi ke-1/2) serta mutasi <i>on-target</i> pasca-osimertinib seperti kodon C797 (C797S/G) dan regio <i>solvent-front/hinge</i> (G796X, L792X, L718Q/V)."
+        ],
+        [
+          "struct",
+          "Perubahan struktural besar (&lt;1%): duplikasi domain kinase (EGFR-KDD), fusi gen (EGFR-RAD51, EGFR-PURB, EGFR-SEPT14), dan varian domain ekstraseluler/transmembran (EGFRvIII, R108K, A289V)."
+        ]
+      ]
+    }
+  ],
+  "EGFR_SUB_TX": {
+    "rare": "EGFR mutasi tidak umum kelompok jarang: bukti terbatas (seri kasus); afatinib atau osimertinib dapat dipertimbangkan setelah diskusi tim multidisiplin, dengan kemoterapi berbasis platinum sebagai alternatif.<sup>3–5</sup>",
+    "ex20fqea": "ex20ins A763_Y764insFQEA (regio αC-helix): berbeda dari ex20ins lain, umumnya sensitif terhadap EGFR-TKI konvensional (mis. osimertinib, erlotinib, gefitinib).<sup>3</sup>",
+    "compound": "Mutasi majemuk: respons bergantung komponennya. Common + uncommon umumnya responsif terhadap TKI (osimertinib atau afatinib); uncommon + uncommon lebih bervariasi; sensitizing + T790M de novo: osimertinib.<sup>3,4</sup>",
+    "c797": "Resistensi on-target pasca-osimertinib (C797S/G, G796X, L792X, L718Q/V): lakukan biopsi ulang jaringan atau ctDNA. Umumnya beralih ke kemoterapi berbasis platinum + pemetreksat ± amivantamab (MARIPOSA-2); C797S tanpa T790M setelah osimertinib lini pertama dilaporkan responsif terhadap EGFR-TKI generasi 1. Pertimbangkan uji klinis.<sup>6</sup>",
+    "struct": "Perubahan struktural besar: EGFR-KDD dan fusi EGFR dilaporkan responsif terhadap EGFR-TKI (afatinib/osimertinib) pada laporan kasus; EGFRvIII jarang pada kanker paru dan belum menjadi target TKI baku. Bahas dalam tim multidisiplin."
+  }
+}

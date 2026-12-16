@@ -1,0 +1,552 @@
+{
+  "GUIDES": {
+    "mutation": {
+      "title": "Adenokarsinoma: Penanda Hayati & Terapi",
+      "sub": "Urutan pemeriksaan dan terapi sistemik",
+      "warning": "Gunakan panel molekuler luas sebelum terapi bila kondisi klinis memungkinkan. Skema lama “EGFR tipe liar → cek ALK → PD-L1” dapat kehilangan driver lain yang dapat diterapi.",
+      "steps": [
+        {
+          "h": "1. Konfirmasi bahan dan histologi",
+          "items": [
+            "Pastikan NSCLC nonskuamosa/adenokarsinoma dan kecukupan jaringan; pertimbangkan plasma ctDNA bila jaringan tidak memadai, tetapi hasil negatif plasma perlu konfirmasi jaringan bila memungkinkan.",
+            "Lakukan MRI otak pada stadium yang sesuai dan nilai PS serta komorbid."
+          ]
+        },
+        {
+          "h": "2. Panel penanda hayati",
+          "items": [
+            "Periksa EGFR, ALK, ROS1, BRAF V600E, KRAS (termasuk G12C), MET exon 14 skipping, RET, NTRK1/2/3, HER2/ERBB2, NRG1 serta PD-L1; NGS lebih efisien daripada serial single-gene testing. Pada stadium IB–IIIA resektabel, EGFR dan ALK wajib diketahui sebelum imunoterapi perioperatif/adjuvan.",
+            "EGFR common: exon 19 deletion dan exon 21 L858R. G719X, L861Q, S768I termasuk uncommon sensitizing tertentu. T790M dan C797S lebih sering merupakan mekanisme resistansi didapat, bukan sekadar kelompok “uncommon” untuk terapi lini pertama."
+          ]
+        },
+        {
+          "h": "3. Driver actionable ditemukan",
+          "items": [
+            "EGFR exon 19 del/L858R: preferred NCCN — osimertinib, osimertinib + pemetreksat-platinum (FLAURA2), atau amivantamab + lazertinib (MARIPOSA); metastasis otak bukan alasan otomatis memilih afatinib.",
+            "ALK positif: alectinib, brigatinib, atau lorlatinib adalah opsi beraktivitas SSP tinggi; alectinib lazim 600 mg dua kali sehari, brigatinib memerlukan lead-in, lorlatinib 100 mg sekali sehari—verifikasi label/protokol.",
+            "ALK: ensartinib juga tercantum lini pertama; terapi berikutnya neladalkib untuk G1202R/L1196M (NCCN 2027).",
+            "Driver lain: ROS1 → repotrectinib/taletrectinib (preferred), entrectinib/crizotinib (other recommended), zidesamtinib untuk resistensi; BRAF V600E → dabrafenib+trametinib atau encorafenib+binimetinib; MET ex14 → capmatinib/tepotinib; RET → selpercatinib/pralsetinib; NTRK → larotrectinib/entrectinib; KRAS G12C → sotorasib/adagrasib (kategori 1) setelah lini pertama; HER2 → trastuzumab deruxtecan setelah lini pertama; NRG1 → zenocutuzumab."
+          ]
+        },
+        {
+          "h": "4. Tidak ada driver actionable",
+          "items": [
+            "PD-L1 ≥50%: imunoterapi tunggal dapat dipilih pada pasien terpilih; kemoterapi–imunoterapi lebih sesuai bila beban/tempo penyakit tinggi.",
+            "PD-L1 1–49% atau <1%: kemoterapi–imunoterapi berbasis histologi umumnya menjadi pilihan. Nonskuamosa: platinum+pemetreksat+pembrolizumab; skuamosa: carboplatin+taxane+pembrolizumab sebagai contoh."
+          ]
+        },
+        {
+          "h": "5. Progresi",
+          "items": [
+            "Bedakan oligoprogresi dari progresi sistemik; pertimbangkan terapi lokal sambil melanjutkan TKI pada kasus terpilih.",
+            "Ulang biopsi jaringan/ctDNA untuk mekanisme resistansi; T790M relevan terutama setelah TKI generasi awal, sedangkan C797S dapat menyebabkan resistansi osimertinib.",
+            "Jangan mengganti terapi hanya berdasarkan marker tanpa korelasi klinis, radiologis, dan tumor board."
+          ]
+        }
+      ]
+    },
+    "oncEmergency": {
+      "title": "Kegawatan Onkologi",
+      "sub": "Identifikasi cepat dan tindakan awal",
+      "warning": "Ini adalah pengingat awal. Stabilkan ABC, libatkan onkologi/paru/bedah/radiasi/ICU, dan ikuti protokol rumah sakit.",
+      "steps": [
+        {
+          "h": "1. ABC dan red flags",
+          "items": [
+            "Ancaman saluran napas, stridor, hemoptisis masif, syok, penurunan kesadaran, defisit neurologis baru, neutropenia dengan demam, atau gangguan elektrolit berat memerlukan respons emergensi.",
+            "Ambil akses IV, monitor, darah lengkap, elektrolit/renal/hati, koagulasi, kultur bila demam, serta Pencitraan terarah tanpa menunda resusitasi."
+          ]
+        },
+        {
+          "h": "2. Sindrom vena cava superior",
+          "items": [
+            "Posisikan kepala elevasi, oksigen sesuai kebutuhan, hindari akses ekstremitas atas bila memungkinkan.",
+            "CT kontras dan diagnosis jaringan bila stabil; Sten segera pada kompromi saluran napas/hemodinamik/edema serebri, lalu terapi kanker spesifik. Steroid terutama bila limfoma/edema atau indikasi khusus."
+          ]
+        },
+        {
+          "h": "3. Kompresi medula spinalis",
+          "items": [
+            "Nyeri punggung + kelemahan/sensori/disfungsi sfingter: deksametason segera sesuai protokol, MRI seluruh tulang belakang, konsultasi bedah saraf dan radioterapi emergensi.",
+            "Jangan menunda Pencitraan karena foto polos normal."
+          ]
+        },
+        {
+          "h": "4. Hiperkalsemia keganasan",
+          "items": [
+            "Cairan saline IV bila tidak kontraindikasi; kalsitonin untuk efek cepat dan bisfosfonat IV atau denosumab untuk kontrol berkelanjutan.",
+            "Koreksi terhadap albumin/ukur kalsium ion, nilai ginjal, ECG, obat, dan penyebab lain."
+          ]
+        },
+        {
+          "h": "5. Tumor lysis syndrome",
+          "items": [
+            "Hidrasi, Pemantauan ketat K/PO4/Ca/urat/Cr, rasburicase untuk risiko tinggi/hiperurisemia sesuai indikasi; allopurinol untuk profilaksis tertentu.",
+            "Hiperkalemia, aritmia, kejang, atau AKI memerlukan tata laksana emergensi dan pertimbangan dialisis."
+          ]
+        },
+        {
+          "h": "6. Febrile neutropenia",
+          "items": [
+            "Demam dengan ANC rendah: kultur segera dan antibiotik antipseudomonas IV secepatnya; jangan menunggu hasil kultur.",
+            "Nilai risiko, fokus infeksi, instabilitas, dan kebutuhan rawat inap; tambahkan anti-MRSA hanya bila indikasi klinis."
+          ]
+        },
+        {
+          "h": "7. Otak, saluran napas, dan perdarahan",
+          "items": [
+            "Metastasis otak dengan edema/peningkatan TIK: deksametason, antikejang hanya bila kejang, MRI, bedah/radiasi sesuai lesi.",
+            "Obstruksi saluran napas sentral: bronkoskopi intervensi/Sten/debulking atau radioterapi sesuai stabilitas. Hemoptisis masif: proteksi Saluran napas, sisi perdarahan di bawah, bronkoskopi/embolisasi arteri bronkial."
+          ]
+        }
+      ]
+    },
+    "whoPain": {
+      "title": "WHO Analgesic Ladder",
+      "sub": "Pendekatan nyeri kanker bertahap dan individual",
+      "warning": "Jangan memaksa pasien melewati setiap tangga bila nyeri berat. Opioid kuat dapat dimulai langsung dengan titrasi dan Pemantauan yang tepat.",
+      "steps": [
+        {
+          "h": "1. Nilai nyeri",
+          "widget": "vasWidget",
+          "widgetInit": "calcVas",
+          "items": [
+            "Tentukan intensitas, mekanisme nosiseptif/neuropatik, breakthrough pain, fungsi ginjal/hati, risiko delirium/falls, penggunaan opioid sebelumnya, dan tujuan pasien.",
+            "Atasi penyebab yang dapat diterapi: fraktur, kompresi saraf, metastasis tulang, obstruksi, atau infeksi."
+          ]
+        },
+        {
+          "h": "2. Nyeri ringan (VAS 1–3) — Tangga 1",
+          "items": [
+            "Parasetamol atau NSAID bila tidak kontraindikasi; tambahkan adjuvan spesifik seperti antikonvulsan/antidepresan untuk nyeri neuropatik."
+          ]
+        },
+        {
+          "h": "3. Nyeri sedang (VAS 4–6) — Tangga 2",
+          "items": [
+            "Opioid dosis rendah/“weak opioid” dapat digunakan, tetapi pada kanker sering lebih rasional memulai opioid kuat dosis rendah daripada menunda analgesia.",
+            "Berikan profilaksis konstipasi; antiemetik sesuai kebutuhan."
+          ]
+        },
+        {
+          "h": "4. Nyeri berat (VAS 7–10) — Tangga 3",
+          "items": [
+            "Opioid kuat—misalnya morfin, oksikodon, hidromorfon, atau fentanyl pada kondisi terpilih—dititrasi terhadap nyeri dan toksisitas.",
+            "Sediakan rescue dose untuk breakthrough pain; evaluasi sedasi, frekuensi napas, delirium, konstipasi, mual, dan fungsi ginjal."
+          ]
+        },
+        {
+          "h": "5. Refrakter atau toksisitas",
+          "items": [
+            "Rotasi opioid, rute parenteral/subkutan, blok saraf, radioterapi paliatif, prosedur ortopedi, atau intervensi nyeri.",
+            "Integrasikan perawatan paliatif; nilai ulang rutin dan dokumentasikan total dosis opioid harian."
+          ]
+        }
+      ]
+    },
+    "capGuide": {
+      "title": "Algoritma Tata Laksana CAP",
+      "sub": "ATS/IDSA 2019 + pembaruan ATS 2025",
+      "warning": "Regimen berikut adalah contoh yang harus disesuaikan dengan alergi, fungsi ginjal/hati, QTc, kultur, epidemiologi serta antibiogram lokal.",
+      "steps": [
+        {
+          "h": "1. Tentukan tempat perawatan",
+          "items": [
+            "Gunakan penilaian klinis bersama PSI/PORT atau CURB-65. ICU bila perlu vasopresor atau ventilasi mekanik; pertimbangkan kriteria severe CAP mayor/minor."
+          ]
+        },
+        {
+          "h": "2. Rawat jalan tanpa komorbid",
+          "items": [
+            "Pilihan: amoksisilin 1 g PO tiga kali sehari; doksisiklin 100 mg PO dua kali sehari; makrolid hanya bila resistansi pneumokokus lokal rendah dan sesuai pedoman lokal.",
+            "ATS 2025: bila tes virus respirasi positif dan tanpa komorbid, antibiotik empiris tidak disarankan."
+          ]
+        },
+        {
+          "h": "3. Rawat jalan dengan komorbid",
+          "items": [
+            "Amoksisilin-klavulanat atau sefalosporin oral + makrolid/doksisiklin; atau fluorokuinolon respiratorik tunggal pada pasien terpilih.",
+            "Contoh lokal: amoksiklav 625 mg tiga kali sehari + azitromisin; sefuroksim 500 mg dua kali sehari + azitromisin; atau levofloksasin 750 mg sekali sehari."
+          ]
+        },
+        {
+          "h": "4. Rawat inap",
+          "items": [
+            "Non-severe: beta-laktam + makrolid atau fluorokuinolon respiratorik. Severe: beta-laktam + makrolid (preferred) atau beta-laktam + fluorokuinolon.",
+            "Contoh beta-laktam: ampisilin-sulbaktam, sefotaksim, atau seftriakson; dosis mengikuti protokol dan fungsi organ.",
+            "Kortikosteroid (ATS 2025): TIDAK diberikan rutin pada CAP non-berat (rekomendasi kuat). Pada CAP berat dapat dipertimbangkan (kondisional, mis. hidrokortison 200 mg/hari, CAPE COD), bukan otomatis: nilai influenza, infeksi jamur invasif/aspergilosis, diabetes tidak terkontrol, perdarahan saluran cerna. Gunakan kalkulator Durasi & Steroid CAP."
+          ]
+        },
+        {
+          "h": "5. Risiko MRSA/Pseudomonas",
+          "items": [
+            "Tambahkan cakupan hanya bila ada isolasi sebelumnya atau rawat inap + antibiotik parenteral 90 hari terakhir serta faktor lokal yang tervalidasi.",
+            "MRSA: vancomycin berbasis AUC atau linezolid. Pseudomonas: pilih beta-laktam antipseudomonas seperti piperasilin-tazobaktam, cefepime, ceftazidime, aztreonam, meropenem, atau imipenem. Ambil kultur dan de-eskalasi."
+          ]
+        },
+        {
+          "h": "6. Evaluasi 48–72 jam dan sulih terapi",
+          "items": [
+            "Nilai stabilitas hemodinamik, perbaikan klinis, kemampuan oral, kultur, komplikasi, dan diagnosis alternatif. Severe CAP dapat memerlukan waktu lebih panjang sebelum dinilai gagal.",
+            "Bila stabil, alihkan IV ke oral: sequential (obat sama), switch-over (obat berbeda setara), atau step-down (spektrum/potensi lebih rendah). Durasi (ATS 2025) dihitung setelah stabil klinis: rawat jalan dan rawat inap non-berat <5 hari, minimal 3 hari; CAP berat minimal 5 hari; lebih panjang dan individual bila belum stabil, ada komplikasi, patogen tertentu (MRSA, Pseudomonas, bakteremia), atau faktor host."
+          ]
+        }
+      ]
+    },
+    "tbEval": {
+      "title": "Evaluasi Pengobatan TB",
+      "sub": "Dahak, radiologi, hasil akhir, dan follow-up",
+      "warning": "Jadwal dan definisi harus diselaraskan dengan program TB nasional terbaru; bahan PDPI lokal ditampilkan sebagai alur kerja.",
+      "steps": [
+        {
+          "h": "1. Akhir bulan ke-2",
+          "items": [
+            "Periksa Dahak BTA dan foto toraks sesuai indikasi/program. Bila BTA positif: masuk fase lanjutan dan evaluasi ulang bulan ke-3.",
+            "Dalam alur update: lakukan TCM. TCM negatif → lanjut OAT; Rif sensitif → LPA-1 dan DST; Rif resistan → LPA-2 dan DST serta alur TB RO."
+          ]
+        },
+        {
+          "h": "2. Bulan ke-5",
+          "items": [
+            "BTA positif persisten atau reversi pada bulan ke-5 dan seterusnya = gagal pengobatan; ambil kultur/DST dan evaluasi kepatuhan, absorbsi, serta resistansi."
+          ]
+        },
+        {
+          "h": "3. Akhir bulan ke-6",
+          "items": [
+            "Periksa BTA dan foto toraks sesuai indikasi. BTA positif = gagal pengobatan dan memerlukan DST/alur TB RO."
+          ]
+        },
+        {
+          "h": "4. Klasifikasi hasil",
+          "items": [
+            "Sembuh: bukti bakteriologis negatif pada akhir terapi dan minimal satu pemeriksaan sebelumnya sesuai definisi program.",
+            "Pengobatan lengkap: terapi selesai tanpa bukti gagal, tetapi tidak memenuhi bukti bakteriologis untuk “sembuh”.",
+            "Gagal, meninggal, putus berobat/loss to follow-up, atau tidak dievaluasi ditetapkan sesuai definisi program nasional."
+          ]
+        },
+        {
+          "h": "5. Pascapengobatan",
+          "items": [
+            "Bahan lokal: evaluasi klinis, Dahak, dan foto toraks pada bulan 3, 6, dan 12 pascasembuh; lakukan lebih dini bila gejala kambuh."
+          ]
+        }
+      ]
+    },
+    "tbDili": {
+      "title": "DILI akibat OAT",
+      "sub": "Deteksi, penghentian, evaluasi, dan reintroduksi",
+      "warning": "Rechallenge OAT harus dilakukan oleh klinisi berpengalaman setelah penyebab lain dievaluasi. Regimen alternatif tidak dipilih otomatis dari kalkulator.",
+      "steps": [
+        {
+          "h": "1. Curiga DILI",
+          "items": [
+            "ALT/AST >5× batas atas normal tanpa gejala; atau >3× disertai gejala hepatitis; atau ikterus/mual-muntah yang mendukung cedera hati.",
+            "Nilai bilirubin, INR, gejala gagal hati, alkohol/obat/herbal, hepatitis virus, sepsis, dan obstruksi bilier."
+          ]
+        },
+        {
+          "h": "2. Tindakan awal",
+          "items": [
+            "Hentikan obat hepatotoksik/OAT terkait bila memenuhi kriteria; pertahankan obat nonhepatotoksik hanya atas arahan program TB.",
+            "Periksa HBsAg, anti-HCV sesuai risiko, USG abdomen, dan ulang AST/ALT/bilirubin/INR. Rujuk emergensi bila ensefalopati, INR meningkat, hipoglikemia, atau gagal hati."
+          ]
+        },
+        {
+          "h": "3. Pemantauan",
+          "items": [
+            "Ulang fungsi hati berkala—misalnya tiap 2–3 hari pada fase akut—berdasarkan beratnya kondisi. Hepatoprotektor tidak menggantikan penghentian obat penyebab dan bukti manfaatnya terbatas."
+          ]
+        },
+        {
+          "h": "4. Reintroduksi",
+          "items": [
+            "Setelah gejala membaik dan ALT turun umumnya <2× batas atas/menurut protokol, reintroduksi bertahap dimulai dari rifampisin ± etambutol, lalu isoniazid; pyrazinamide dipertimbangkan terakhir karena hepatotoksisitas.",
+            "Mulai dosis bertahap hanya bila protokol lokal mengharuskan; banyak pedoman menggunakan dosis penuh berurutan. Pantau fungsi hati setelah tiap penambahan."
+          ]
+        },
+        {
+          "h": "5. Bila obat tidak dapat digunakan",
+          "items": [
+            "Susun regimen dan durasi alternatif bersama tim TB berdasarkan obat yang dapat ditoleransi, lokasi/berat penyakit, dan DST; jangan memilih 9RHE/2RHES/18–24LES tanpa validasi pedoman terkini."
+          ]
+        }
+      ]
+    },
+    "tbHiv": {
+      "title": "Algoritma TB–HIV",
+      "sub": "OAT, waktu ART, PCP, dan IRIS",
+      "warning": "Semua pasien TB harus ditawarkan tes HIV. Prinsip waktu ART mengikuti derajat imunosupresi dan lokasi TB, bukan gejala skrining saja.",
+      "steps": [
+        {
+          "h": "1. Diagnosis dan baseline",
+          "items": [
+            "Konfirmasi TB dan HIV; periksa CD4, viral load, fungsi ginjal/hati, interaksi obat, infeksi oportunistik, kehamilan, dan kemungkinan meningitis TB.",
+            "Pada imunosupresi berat, TB ekstraparu/diseminata dan BTA negatif lebih sering, tetapi pola klinis tidak cukup untuk menyingkirkan TB."
+          ]
+        },
+        {
+          "h": "2. Mulai OAT",
+          "items": [
+            "Mulai OAT lebih dahulu, kemudian ART sesegera aman. Rifampisin memiliki interaksi penting dengan antiretroviral; pilih regimen ART kompatibel bersama tim HIV."
+          ]
+        },
+        {
+          "h": "3. Waktu ART dan pilihan ARV",
+          "items": [
+            "TB sensitif obat tanpa meningitis: mulai ART sesegera mungkin dan dalam 2 minggu setelah OAT, terlepas dari CD4.",
+            "TB meningitis: tunda ART minimal 4 minggu dan mulai dalam 8 minggu setelah OAT dimulai karena risiko IRIS neurologis.",
+            "Pilihan lini pertama: DTG + 2 NRTI. Bila menggunakan rifampisin, sesuaikan dosis/interaksi ARV sesuai pedoman; konsultasikan tim HIV bila memakai regimen alternatif.",
+            "Urutan ini bertujuan menyeimbangkan manfaat ART dini dengan risiko komplikasi IRIS."
+          ]
+        },
+        {
+          "h": "4. Profilaksis dan infeksi oportunistik",
+          "items": [
+            "Berikan kotrimoksazol profilaksis sesuai pedoman: dewasa umumnya TMP-SMX 960 mg (TMP 160 mg/SMX 800 mg) sekali sehari; alternatif 480 mg sekali sehari pada konteks tertentu sesuai pedoman/program. Evaluasi PCP bila batuk/sesak/hipoksemia. Dosis terapi PCP berbeda dari profilaksis."
+          ]
+        },
+        {
+          "h": "5. IRIS",
+          "widget": "irisWidget",
+          "widgetInit": "calcIris",
+          "items": [
+            "Bila memburuk setelah ART, singkirkan kegagalan OAT, resistansi, ketidakpatuhan, infeksi lain, dan toksisitas sebelum menyimpulkan IRIS.",
+            "Lanjutkan OAT dan ART pada kebanyakan kasus; NSAID untuk ringan, kortikosteroid untuk IRIS sedang–berat sesuai protokol."
+          ]
+        }
+      ]
+    },
+    "tbMono": {
+      "title": "TB Monoresistan INH & TB Resistan Obat",
+      "sub": "TCM/LPA, pemilihan regimen, dan Pemantauan",
+      "warning": "WHO April 2025 menambah regimen 6 bulan BDLLfxC dan regimen 9 bulan semua-oral (BLMZ/BLLfxCZ/BDLLfxZ). Regimen STR 9–11 bulan berbasis Eto–Hdt dalam bahan lama bukan lagi pilihan utama; ikuti juknis TB RO nasional terbaru dan DST.",
+      "steps": [
+        {
+          "h": "1. Riwayat terapi dan pemeriksaan",
+          "items": [
+            "Pada riwayat terapi sebelumnya atau risiko TB RO: TCM, LPA-1, LPA-2, kultur dan DST. TCM rifampisin resistan → alur TB RR/MDR.",
+            "LPA-1: rpoB untuk rifampisin; inhA berkaitan resistansi H dosis rendah dan silang Eto/Pto; katG berkaitan resistansi H dosis tinggi. LPA-2: gyrA/gyrB untuk FQ dan rrs/eis untuk obat injeksi tertentu."
+          ]
+        },
+        {
+          "h": "2. INH-resistan, rifampisin-sensitif",
+          "items": [
+            "Regimen WHO modern umumnya rifampisin–etambutol–pyrazinamide–levofloxacin selama 6 bulan bila FQ dapat digunakan; sesuaikan hasil DST, interaksi, kehamilan, ginjal, dan toleransi.",
+            "Bila FQ tidak dapat digunakan atau terdapat resistansi tambahan, rujuk tim TB RO; jangan otomatis menggunakan 6RHZE tanpa validasi."
+          ]
+        },
+        {
+          "h": "3. Baseline TB RR/MDR",
+          "items": [
+            "Darah lengkap, elektrolit termasuk K/Mg/Ca, renal, hati, glukosa, TSH, HIV, tes kehamilan, ECG, foto toraks, BTA, kultur/DST, LPA-2; evaluasi mata/kejiwaan/neuropati sesuai obat."
+          ]
+        },
+        {
+          "h": "4. Pilih regimen (WHO Module 4, pembaruan 2025)",
+          "items": [
+            "Regimen 6 bulan: BPaLM (bedakuilin–pretomanid–linezolid–moksifloksasin; BPaL bila resistan FQ) atau BDLLfxC (bedakuilin–delamanid–linezolid–levofloksasin–klofazimin), yang dapat dipakai pada semua usia, kehamilan, dan TB ekstraparu tertentu.",
+            "Regimen 9 bulan semua-oral (bila FQ sensitif): BLMZ, BLLfxCZ, atau BDLLfxZ; regimen 9 bulan lama berbasis etionamid/injeksi tidak lagi menjadi pilihan utama.",
+            "Regimen individual lebih panjang (≥18 bulan) bila tidak memenuhi syarat regimen pendek atau terdapat resistansi/intoleransi luas.",
+            "Susun regimen berdasarkan obat efektif; bedaquiline, linezolid, FQ, clofazimine, cycloserine, delamanid dan obat lain dipilih sesuai DST dan profil pasien."
+          ]
+        },
+        {
+          "h": "5. Pemantauan",
+          "items": [
+            "BTA dan kultur bulanan sampai konversi dan sesuai jadwal; ECG untuk obat pemanjang QT; darah lengkap untuk linezolid; fungsi hati/ginjal, neuropati, penglihatan, psikiatri, berat badan, dan efek samping.",
+            "Kegagalan konversi atau reversi: evaluasi kepatuhan, absorbsi, interaksi, ulang kultur/DST/LPA, dan susun ulang regimen dengan tim ahli."
+          ]
+        },
+        {
+          "h": "6. Setelah terapi",
+          "items": [
+            "Evaluasi klinis dan mikrobiologis sesuai program; surveilans berkala minimal 2 tahun pada TB RO atau segera bila gejala berulang."
+          ]
+        }
+      ]
+    },
+    "ppak": {
+      "title": "7 Langkah Penegakan Diagnosis PPAK",
+      "sub": "Penyakit paru akibat kerja",
+      "warning": "Kesimpulan PPAK memerlukan integrasi klinis, pajanan, bukti ilmiah, dan penyebab alternatif—bukan hanya adanya pekerjaan berisiko.",
+      "steps": [
+        {
+          "h": "1. Diagnosis klinis penyakit paru",
+          "items": [
+            "Ditegakkan Sp.P melalui anamnesis, pemeriksaan fisis, radiologi, spirometri, laboratorium, bronkoskopi, patologi, atau pemeriksaan sesuai indikasi. Lengkapi diagnosis sebelum atribusi pekerjaan."
+          ]
+        },
+        {
+          "h": "2. Pajanan di tempat kerja",
+          "items": [
+            "Catat pekerjaan/tugas, masa kerja, durasi harian, agen, frekuensi/intensitas, ventilasi, APD, hubungan gejala dengan hari kerja/libur, dan pekerja lain yang terdampak."
+          ]
+        },
+        {
+          "h": "3. Hubungan ilmiah",
+          "items": [
+            "Nilai apakah agen dapat menyebabkan penyakit berdasarkan literatur, pedoman, epidemiologi, toksikologi, mekanisme biologis, dan kesesuaian manifestasi."
+          ]
+        },
+        {
+          "h": "4. Besar pajanan",
+          "items": [
+            "Nilai kualitatif melalui pola kerja/observasi dan kuantitatif melalui pengukuran lingkungan atau biomonitoring serta perbandingan dengan NAB. Pajanan di bawah NAB tidak selalu meniadakan risiko individu rentan."
+          ]
+        },
+        {
+          "h": "5. Faktor individu",
+          "items": [
+            "Usia, jenis kelamin, atopi/penyakit paru, keluarga, merokok, hobi otomotif/asbes, pembakaran sampah, dan biomassa."
+          ]
+        },
+        {
+          "h": "6. Faktor lain",
+          "items": [
+            "Pekerjaan sampingan, rumah tangga, polusi, lokasi dekat pabrik, serta pajanan debu/asap/gas/kimia di luar pekerjaan utama."
+          ]
+        },
+        {
+          "h": "7. Kesimpulan",
+          "items": [
+            "PPAK bila diagnosis, pajanan relevan, hubungan ilmiah/temporal dan dosis memadai serta penyebab lain tidak lebih kuat.",
+            "Bukan PPAK bila pajanan/hubungan tidak mendukung atau penyebab lain lebih kuat.",
+            "Belum dapat disingkirkan bila data belum cukup: lengkapi riwayat, workplace assessment, data lingkungan, dan pemeriksaan objektif lalu evaluasi ulang."
+          ]
+        }
+      ]
+    },
+    "sepsis": {
+      "title": "Sepsis & Syok Septik — SSC 2026",
+      "sub": "Waktu antimikroba, resusitasi, OAT pada sepsis TB, DIC",
+      "warning": "Definisi sepsis tetap Sepsis-3: disfungsi organ akibat respons host terhadap infeksi (kenaikan SOFA ≥2). NEWS2/NEWS/MEWS/SIRS dipakai untuk skrining (SSC 2026 lebih menyarankan ini daripada qSOFA tunggal), bukan sebagai definisi.",
+      "steps": [
+        {
+          "h": "1. Skrining",
+          "items": [
+            "Gunakan NEWS2 (Skala 2 bila target SpO2 88–92%) untuk skrining; nilai SOFA untuk menegakkan disfungsi organ.",
+            "NICE: NEWS2 ≥7 risiko tinggi; 5–6 risiko sedang; satu parameter bernilai 3 → reviu dalam 30 menit."
+          ]
+        },
+        {
+          "h": "2. Waktu antimikroba",
+          "items": [
+            "Syok septik: ≤1 jam. Sepsis probable/definite tanpa syok: ≤1 jam. Possible sepsis tanpa syok: ≤3 jam.",
+            "Infus β-laktam diperpanjang setelah dosis muat; de-eskalasi sesuai kultur; hindari antijamur empiris rutin; anti-MRSA/ganda Gram-negatif hanya bila risiko MDR tinggi."
+          ]
+        },
+        {
+          "h": "3. Resusitasi hemodinamik",
+          "items": [
+            "Kristaloid ≥30 mL/kgBB dalam 3 jam pertama pada hipoperfusi/syok (IMT >30: berat badan ideal/terkoreksi).",
+            "Kristaloid seimbang (RL/Plasmalyte) dibanding NaCl 0,9%; hindari starch/gelatin; albumin tidak rutin. Pandu dengan CRT + laktat; lakukan pengeluaran cairan aktif setelah fase akut.",
+            "Norepinefrin lini pertama (boleh vena perifer sementara). Target MAP 65 mmHg; usia ≥65 tahun 60–65 mmHg.",
+            "Hidrokortison 200 mg/hari IV pada syok septik."
+          ]
+        },
+        {
+          "h": "4. Dukungan napas",
+          "items": [
+            "Gagal napas hipoksemik akut akibat sepsis: HFNC lebih disarankan dibanding NIV atau strategi bergantian HFNC–NIV."
+          ]
+        },
+        {
+          "h": "5. Sepsis TB",
+          "items": [
+            "Mulai OAT segera bila TB kuat/terkonfirmasi (TCM sputum/aspirat endotrakeal/cairan tubuh, foto toraks milier/kavitas luas): 2RHZE/4RH, via NGT bila terintubasi.",
+            "Waspadai malabsorpsi dan DILI (pantau SGOT/SGPT, bilirubin). Bila gangguan hati berat: paduan ramah hati/parenteral sementara (levofloksasin IV, streptomisin/amikasin, etambutol)."
+          ]
+        },
+        {
+          "h": "6. DIC",
+          "items": [
+            "Hitung skor ISTH overt DIC (≥5 = overt), ulangi tiap 6–24 jam.",
+            "Tatalaksana utama: atasi penyebab. Transfusi berdasarkan perdarahan: trombosit bila perdarahan + <50.000/µL (tanpa perdarahan <10.000–20.000); FFP 10–15 mL/kg bila PT/aPTT >1,5×; kriopresipitat bila fibrinogen <100–150 mg/dL; PRC target Hb ≥7–8 g/dL (>10 bila hemoptisis masif/iskemia).",
+            "Profilaksis DVT (UFH/LMWH) pada DIC tanpa perdarahan; hindari antifibrinolitik rutin."
+          ]
+        }
+      ]
+    },
+    "hap": {
+      "title": "Pneumonia Nosokomial (HAP)",
+      "sub": "IDSA/ATS + SSC 2026",
+      "warning": "HAP: muncul ≥48 jam setelah rawat inap dan tidak terkait ventilasi mekanis. VAP: ≥48 jam pascaintubasi. Istilah HCAP sudah dihapus. Sesuaikan dengan antibiogram lokal.",
+      "steps": [
+        {
+          "h": "1. Patogen, risiko mortalitas, dan risiko MRSA",
+          "widget": "hapRiskWidget",
+          "widgetInit": "calcHapRisk",
+          "items": [
+            "Patogen: S. aureus (MSSA/MRSA), P. aeruginosa, Enterobacterales (K. pneumoniae, E. coli, Enterobacter), A. baumannii.",
+            "Risiko MDR: antibiotik IV ≤90 hari (terkuat), syok septik/butuh ventilator, unit dengan MRSA >20% atau tidak diketahui, penyakit paru struktural (bronkiektasis, fibrosis kistik)."
+          ]
+        },
+        {
+          "h": "2. Risiko mortalitas rendah, tanpa risiko MRSA",
+          "items": [
+            "Monoterapi 1 anti-Pseudomonas: piperasilin-tazobaktam 4,5 g IV/6 jam, sefepim 2 g IV/8 jam, levofloksasin 750 mg IV/24 jam, atau meropenem 1 g IV/8 jam."
+          ]
+        },
+        {
+          "h": "3. Risiko mortalitas rendah + risiko MRSA",
+          "items": [
+            "1 anti-Pseudomonas + anti-MRSA: vankomisin 15 mg/kg IV/8–12 jam (loading 25–30 mg/kg pada sakit kritis) atau linezolid 600 mg IV/12 jam."
+          ]
+        },
+        {
+          "h": "4. Risiko mortalitas tinggi atau antibiotik IV ≤90 hari",
+          "items": [
+            "Dua anti-Pseudomonas dari golongan berbeda (β-laktam + fluorokuinolon atau aminoglikosida/amikasin) + anti-MRSA (vankomisin atau linezolid)."
+          ]
+        },
+        {
+          "h": "5. Prinsip pemberian & durasi",
+          "items": [
+            "Infus β-laktam diperpanjang setelah dosis muat (SSC 2026).",
+            "De-eskalasi saat hasil kultur keluar. Durasi standar 7 hari, sesuaikan respons klinis, radiologis, dan PCT."
+          ]
+        }
+      ]
+    },
+    "ppakPrev": {
+      "title": "PPOK Akibat Kerja & PPAK",
+      "sub": "Pencegahan, hirarki pengendalian, ISPU, berhenti merokok",
+      "warning": "Sumber: PDPI (penyakit paru kerja, 7 langkah diagnosis PAK), hirarki pengendalian NIOSH, GOLD 2027, ISPU Permen LHK P.14/2020, dan pedoman berhenti merokok Kemenkes.",
+      "steps": [
+        {
+          "h": "1. Tujuh langkah diagnosis PAK",
+          "items": [
+            "Diagnosis klinis → pajanan di tempat kerja → hubungan pajanan dengan penyakit → besar pajanan cukup → faktor individu → faktor lain di luar pekerjaan → tetapkan diagnosis PAK."
+          ]
+        },
+        {
+          "h": "2. Hirarki pengendalian",
+          "items": [
+            "Eliminasi → substitusi → rekayasa teknik (ventilasi, penyekat) → administratif (rotasi kerja, pelatihan) → APD (masker N95/respirator) sebagai lapis terakhir."
+          ]
+        },
+        {
+          "h": "3. Tingkat pencegahan",
+          "items": [
+            "Primer: kendalikan pajanan, edukasi, berhenti merokok, vaksinasi.",
+            "Sekunder: skrining berkala (spirometri, foto toraks) untuk deteksi dini.",
+            "Tersier: tatalaksana PPOK (grup GOLD A: LAMA; B: LABA+LAMA; E: LABA+LAMA, triple bila eosinofil ≥300 atau ≥100 dengan eksaserbasi berulang), rehabilitasi paru, penyesuaian pekerjaan."
+          ]
+        },
+        {
+          "h": "4. Indeks Standar Pencemar Udara (ISPU)",
+          "items": [
+            "1–50 baik; 51–100 sedang; 101–200 tidak sehat; 201–300 sangat tidak sehat; >300 berbahaya. Pasien PPOK kurangi aktivitas luar ruang dan pakai masker saat ISPU tidak sehat."
+          ]
+        },
+        {
+          "h": "5. Upaya berhenti merokok (UBM)",
+          "items": [
+            "Tanyakan, Telaah, Tolong (konseling ± farmakoterapi), Tindak lanjut (Tan–Te–Tol–Til)."
+          ]
+        }
+      ]
+    }
+  }
+}
