@@ -1074,8 +1074,7 @@ function cxrToolHtml(){
   const ai=!!(window.PFD_CXR_AI&&typeof window.PFD_CXR_AI.analyze==='function');
   return `<div class="mini-note">Urutan baca: informasi pasien → teknik → tulang dan jaringan lunak → pleura → diafragma → trakea → paru → jantung dan mediastinum → kesimpulan. <button type="button" class="mini-btn" onclick="openAlgo('cxr')">Buka sebagai algoritma langkah demi langkah</button></div>
   <div class="pathway-block cxr-ai"><h4>Gambar foto toraks (opsional)</h4><input type="file" id="cxrImg" accept="image/*" onchange="cxrLoadImg(this)"><div id="cxrImgPrev">${cxrState.img?`<img src="${cxrState.img}" alt="Pratinjau foto toraks">`:''}</div>${ai?'<button type="button" class="mini-btn" id="cxrAiBtn" onclick="cxrRunAi()">Analisis AI</button>':''}<div class="w-note">Gambar hanya ditampilkan di perangkat ini dan tidak dikirim ke mana pun.</div>
-  <h4>Analisis langsung dengan MedGemma (Colab)</h4><div class="w-note">Hanya berfungsi di versi web yang di-deploy sendiri (Cloudflare Pages); di claude.ai koneksi keluar diblokir, jadi gunakan tempel JSON di bawah. Jalankan Sel 4 notebook, tempel URL yang tercetak, dan centang konfirmasi anonimisasi; setelah itu setiap foto yang diunggah langsung dianalisis. Foto dikirim ke sesi Colab Anda. Hasil AI hanya untuk riset dan edukasi, <b>bukan dasar keputusan klinis</b>.</div><label class="cxr-k" for="cxrEp">URL endpoint MedGemma</label><input type="url" id="cxrEp" placeholder="https://....trycloudflare.com/analyze?k=..." value="${cxrEpGet().replace(/"/g,'&quot;')}" style="width:100%;min-height:44px;font-size:16px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);box-sizing:border-box"><label class="cxr-i" style="margin:8px 0"><input type="checkbox" id="cxrDeid"> Foto sudah dianonimkan (tanpa nama, nomor RM, tanggal, nama RS)</label><br><button type="button" class="mini-btn" onclick="cxrRunEp()">Analisis dengan MedGemma</button> <span class="rs-copied" id="cxrEpMsg" role="status"></span>
-  <h4>Tempel hasil MedGemma (Colab)</h4><div class="w-note">Jalankan notebook MedGemma 2 E4B di Google Colab, unggah foto yang <b>sudah dianonimkan</b> (potong nama, nomor RM, tanggal, nama RS), lalu tempel JSON hasilnya di sini. Hasil AI hanya untuk riset dan edukasi, <b>bukan dasar keputusan klinis</b>; periksa ulang setiap temuan.</div><label class="cxr-k" for="cxrAiJson">JSON hasil MedGemma</label><textarea id="cxrAiJson" rows="3" placeholder='{"findings":[{"section":"paru","finding":"Kavitas","side":"kanan","zone":"lapangan atas"}],"impression":"..."}'></textarea><button type="button" class="mini-btn" onclick="cxrApplyAi()">Terapkan ke checklist</button> <span class="rs-copied" id="cxrAiMsg" role="status"></span></div>
+  <h4>Prompt analisis untuk AI online</h4><div class="w-note">Salin prompt ini ke AI pilihan Anda (misalnya ChatGPT, Gemini, atau Claude) bersama foto yang <b>sudah dianonimkan</b> (potong nama, nomor RM, tanggal, nama RS). Jawaban akan memakai istilah dan urutan ceklis di bawah. Hasil AI hanya untuk riset dan edukasi, <b>bukan dasar keputusan klinis</b>; cocokkan setiap temuan dengan foto dan ceklis.</div><textarea id="cxrPrompt" rows="6" readonly aria-label="Prompt analisis foto toraks">${cxrPrompt().replace(/</g,'&lt;')}</textarea><button type="button" class="mini-btn" onclick="cxrCopyPrompt()">Salin prompt</button> <span class="rs-copied" id="cxrPromptMsg" role="status"></span></div>
   <div class="cxr-form" data-secs="info,teknik,tulang,pleura,diafragma,trakea,paru,jantung">${cxrFormHtml(['info','teknik','tulang','pleura','diafragma','trakea','paru','jantung'])}</div>
   <div class="cxr-form" data-secs="report">${cxrReportHtml()}</div>
   <div class="disclaimer">Sumber: Foto Toraks, panduan pembacaan (Marscha Iradyta Ais; Felson's Principles of Chest Roentgenology; Radiopaedia). Bukan pengganti ekspertise radiologi.</div>`;
@@ -1093,23 +1092,38 @@ function cxrBind(){
 }
 function cxrCopy(kind){ const t=kind==='json'?cxrJson():cxrReport(), st=document.getElementById('cxrCopied'); const ok=()=>{ if(st) st.textContent=kind==='json'?'JSON tersalin.':'Laporan tersalin.'; }; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,()=>{ if(st) st.textContent='Salin manual dari kotak laporan.'; }); }
 function cxrReset(){ cxrState={info:{},tech:{proyeksi:'PA',penanda:'penanda R/L sesuai',rotasi:'simetris',inspirasi:'cukup',kekerasan:'cukup'},find:{},ctr:{},kesan:'',img:null}; cxrRefresh(); const p=document.getElementById('cxrImgPrev'); if(p) p.innerHTML=''; }
-function cxrLoadImg(inp){ const f=inp.files&&inp.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ cxrState.img=r.result; const p=document.getElementById('cxrImgPrev'); if(p) p.innerHTML=`<img src="${r.result}" alt="Pratinjau foto toraks">`; const ep=document.getElementById('cxrEp'), de=document.getElementById('cxrDeid'); if(ep&&ep.value.trim()&&de&&de.checked) cxrRunEp(); }; r.readAsDataURL(f); }
+function cxrLoadImg(inp){ const f=inp.files&&inp.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ cxrState.img=r.result; const p=document.getElementById('cxrImgPrev'); if(p) p.innerHTML=`<img src="${r.result}" alt="Pratinjau foto toraks">`; }; r.readAsDataURL(f); }
 async function cxrRunAi(){ if(!(window.PFD_CXR_AI&&cxrState.img)) return; try{ const res=await window.PFD_CXR_AI.analyze({image:cxrState.img,schema:CXR_SCHEMA}); (res&&res.findings||[]).forEach(f=>{ if(f.section&&f.finding) cxrState.find[f.section+'|'+f.finding]={side:f.side||'',zone:f.zone||''}; }); if(res&&res.impression) cxrState.kesan=res.impression; cxrRefresh(); }catch(e){ console.error(e); } }
-function cxrApplyAi(){ const m=document.getElementById('cxrAiMsg'), t=(document.getElementById('cxrAiJson')||{}).value||''; let d; try{ d=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1)); }catch(e){ m.textContent='JSON tidak valid. Salin satu baris JSON utuh dari Colab.'; return; }
-  m.textContent=cxrApplyData(d); }
-function cxrApplyData(d){ let n=0, skip=0; (Array.isArray(d.findings)?d.findings:[]).forEach(f=>{ const S=f&&cxrSec(f.section); if(S&&S.items&&S.items.includes(f.finding)){ cxrState.find[f.section+'|'+f.finding]={side:(S.sides||['kanan','kiri','bilateral']).includes(f.side)?f.side:'',zone:(S.zones||[]).includes(f.zone)?f.zone:''}; n++; } else skip++; });
-  if(typeof d.impression==='string'&&d.impression.trim()) cxrState.kesan='[MedGemma, belum diverifikasi] '+d.impression.trim(); cxrRefresh(); return `${n} temuan diterapkan${skip?`, ${skip} diabaikan (di luar daftar)`:''}. Verifikasi sebelum dipakai.`; }
-function cxrEpGet(){ try{ return localStorage.getItem('pfd.cxrEndpoint')||''; }catch(e){ return ''; } }
-async function cxrRunEp(){ const m=document.getElementById('cxrEpMsg'), url=(document.getElementById('cxrEp').value||'').trim();
-  if(!cxrState.img){ m.textContent='Unggah foto toraks dulu.'; return; }
-  if(!/^https:\/\/[^\s]+$/.test(url)){ m.textContent='Tempel URL https dari Sel 4 notebook.'; return; }
-  if(!document.getElementById('cxrDeid').checked){ m.textContent='Centang konfirmasi bahwa foto sudah dianonimkan.'; return; }
-  try{ localStorage.setItem('pfd.cxrEndpoint',url); }catch(e){}
-  m.textContent='Menganalisis, bisa 1 sampai 2 menit...';
-  try{ const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:cxrState.img})});
-    if(!r.ok) throw new Error(r.status===401?'kunci salah, salin ulang URL dari Sel 4':'server menjawab '+r.status);
-    m.textContent=cxrApplyData(await r.json());
-  }catch(e){ m.textContent='Gagal: '+(e.message||e)+'. Pastikan sesi Colab masih berjalan dan halaman ini bukan versi claude.ai.'; } }
+function cxrPrompt(){ const sides=S=>(S.sides||['kanan','kiri','bilateral']).filter(Boolean);
+  const tek=cxrSec('teknik').fields.map(([k,l,t,o])=>`- ${l}: ${o.join(' / ')}`).join('\n');
+  const sec=CXR_SCHEMA.filter(S=>S.items).map(S=>`${S.h.toUpperCase()}\n- Pilihan temuan: ${S.items.join('; ')}${sides(S).length?`\n- Sisi: ${sides(S).join(' / ')}`:''}${S.zones?`\n- Lokasi: ${S.zones.join(' / ')}`:''}\n- Kalimat bila normal: "${S.normal}"`).join('\n\n');
+  return `Anda membantu dokter membaca foto toraks untuk tujuan edukasi. Foto terlampir sudah dianonimkan. Baca secara sistematis dengan urutan: teknik, tulang dan jaringan lunak, pleura, diafragma, trakea, paru, jantung dan mediastinum, lalu kesan.
+
+Aturan:
+1. Gunakan HANYA istilah temuan dari daftar di bawah, tulis persis sama, tambahkan sisi dan lokasi bila relevan.
+2. Bila suatu bagian normal, pakai kalimat normal yang disediakan.
+3. Bila foto tidak cukup jelas untuk menilai suatu bagian, tulis "tidak dapat dinilai" beserta alasannya. Jangan menebak.
+4. Perkirakan CTR hanya bila batas jantung dan toraks terlihat jelas; sebutkan proyeksinya.
+5. Jawab dalam bahasa Indonesia, tanpa nama pasien.
+
+TEKNIK (pilih satu per baris)
+${tek}
+
+${sec}
+
+Format jawaban, isi tiap bagian:
+TEKNIK
+TULANG DAN JARINGAN LUNAK
+PLEURA
+DIAFRAGMA
+TRAKEA
+PARU
+JANTUNG DAN MEDIASTINUM (sertakan CTR bila dapat dinilai)
+KESAN/KESIMPULAN (bernomor)
+TINGKAT KEYAKINAN (rendah/sedang/tinggi) dan hal yang perlu dikonfirmasi dokter atau radiolog
+
+Akhiri dengan: "Hasil AI, belum diverifikasi dokter. Bukan dasar keputusan klinis."`; }
+function cxrCopyPrompt(){ const st=document.getElementById('cxrPromptMsg'), t=cxrPrompt(); const fail=()=>{ if(st) st.textContent='Salin manual dari kotak prompt.'; const a=document.getElementById('cxrPrompt'); if(a) a.select(); }; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(()=>{ if(st) st.textContent='Prompt tersalin.'; },fail); else fail(); }
 CXR_SCHEMA.forEach(sec=>{ window['cxrW_'+sec.id]=()=>`<div class="calc-card cxr"><div class="cxr-form" data-secs="${sec.id}">${cxrFormHtml([sec.id])}</div></div>`; });
 window.cxrW_report=()=>`<div class="calc-card cxr"><div class="cxr-form" data-secs="report">${cxrReportHtml()}</div></div>`;
 window.PFD_CXR={schema:CXR_SCHEMA,getState:()=>cxrState,report:cxrReport,json:cxrJson,setFindings(list){ (list||[]).forEach(f=>{ cxrState.find[f.section+'|'+f.finding]={side:f.side||'',zone:f.zone||''}; }); cxrRefresh(); }};
