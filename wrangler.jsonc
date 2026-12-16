@@ -1,11 +1,6 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "pulmonology-for-dummies",
-  "compatibility_date": "2026-12-08",
-  "observability": {
-    "enabled": true
-  },
-  "assets": {
-    "directory": "."
-  }
+  // Ganti dengan nama worker Anda yang sudah ada (bagian depan alamat NAMA.akun.workers.dev)
+  "name": "NAMA_WORKER_ANDA",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" }
 }
