@@ -30,8 +30,8 @@
     },
     "hemoptisis": {
       "label": "Hemoptisis",
-      "sub": "Algoritma · masif vs non-masif",
-      "action": "openAlgo('hemoptisis')"
+      "sub": "Kriteria masif, stabilisasi, embolisasi, dan tindak lanjut",
+      "action": "openCustom('hemoptisis')"
     },
     "psiport": {
       "label": "Pneumonia",
@@ -252,22 +252,22 @@
     "bmi": {
       "label": "Indeks Massa Tubuh",
       "sub": "Kategori WHO Asia-Pasifik",
-      "action": "openView('bmi')"
+      "action": "openCustom('bmi')"
     },
     "egfr": {
-      "label": "Creatinine Clearance (CrCl)",
-      "sub": "Cockcroft–Gault & peringatan penyesuaian dosis",
-      "action": "openView('egfr')"
+      "label": "Klirens Kreatinin (CrCl)",
+      "sub": "Cockcroft–Gault dan peringatan dosis",
+      "action": "openCustom('egfr')"
     },
     "qtc": {
       "label": "Interval QTc",
-      "sub": "5 formula koreksi",
-      "action": "openView('qtc')"
+      "sub": "Lima rumus koreksi dan ambang tindakan",
+      "action": "openCustom('qtc')"
     },
     "alc": {
       "label": "Hitung Limfosit Absolut (ALC)",
-      "sub": "Perkiraan kasar CD4",
-      "action": "openView('alc')"
+      "sub": "Limfopenia dan perkiraan kasar CD4",
+      "action": "openCustom('alc')"
     },
     "asma": {
       "label": "Asma Terintegrasi",
@@ -306,8 +306,8 @@
     },
     "ph": {
       "label": "Hipertensi Pulmoner",
-      "sub": "Algoritma · ESC/ERS 2022 & WSPH 2024",
-      "action": "openAlgo('ph')"
+      "sub": "Probabilitas ekokardiografi, hemodinamik, grup, risiko, dan terapi",
+      "action": "openCustom('ph')"
     },
     "geneva": {
       "label": "Skor Geneva (Revisi)",
@@ -321,7 +321,7 @@
     },
     "cxrRead": {
       "label": "Pembacaan Foto Toraks",
-      "sub": "Algoritma langkah demi langkah, ceklis, CTR, dan laporan",
+      "sub": "Ceklis berurutan, CTR, dan laporan",
       "action": "openCustom('cxrRead')"
     },
     "cxrAlgo": {
@@ -356,11 +356,6 @@
       "sub": "ARISCAT, faal paru, dan Gupta dalam satu penilaian praoperasi",
       "action": "openCustom('periop')"
     },
-    "umum": {
-      "label": "Kalkulator Penunjang Umum",
-      "sub": "Limfosit absolut (ALC), klirens kreatinin (CrCl), dan interval QTc",
-      "action": "openCustom('umum')"
-    },
     "ild": {
       "label": "ILD Terintegrasi",
       "sub": "Pembacaan HRCT, alur diagnosis, GAP, PPF, dan pemantauan antifibrotik",
@@ -375,6 +370,42 @@
       "label": "Latihan Kasus",
       "sub": "10 pasien simulasi dengan umpan balik dan skor",
       "action": "openCustom('kasus')"
+    },
+    "dosis": {
+      "label": "Dosis Antimikroba",
+      "sub": "Penyesuaian menurut CrCl, HD, CRRT, dan berat badan",
+      "action": "openCustom('dosis')",
+      "isNew": 1
+    },
+    "mikosis": {
+      "label": "Mikosis dan Aspergilosis Paru",
+      "sub": "Mungkin, diyakini, terbukti; ABPA, CPA, IPA, dan terapi",
+      "action": "openCustom('mikosis')",
+      "isNew": 1
+    },
+    "bronkiektasis": {
+      "label": "Bronkiektasis",
+      "sub": "BSI, FACED, penyebab, eksaserbasi, dan terapi jangka panjang",
+      "action": "openCustom('bronkiektasis')",
+      "isNew": 1
+    },
+    "ntm": {
+      "label": "Mikobakterium Nontuberkulosis (NTM)",
+      "sub": "Kriteria diagnosis, spesies, BACES, dan paduan obat",
+      "action": "openCustom('ntm')",
+      "isNew": 1
+    },
+    "abses": {
+      "label": "Abses Paru",
+      "sub": "Primer atau sekunder, antibiotik, drainase, dan evaluasi",
+      "action": "openCustom('abses')",
+      "isNew": 1
+    },
+    "usgTut": {
+      "label": "Tutorial USG Toraks",
+      "sub": "Animasi geseran paru, garis A dan B, efusi, konsolidasi, dan pneumotoraks",
+      "action": "openView('usg')",
+      "isNew": 1
     }
   },
   "CATEGORIES": [
@@ -397,16 +428,14 @@
       "items": [
         "ctt",
         "bronkoTut",
+        "usgTut",
         "pleura",
         "ptx",
         "hemoptisis",
         "gagalNapas",
         "abg",
         "pe",
-        "periop",
-        "infusion",
-        "umum",
-        "kasus"
+        "periop"
       ]
     },
     {
@@ -414,10 +443,12 @@
       "items": [
         "psiport",
         "tbInt",
+        "ntm",
+        "mikosis",
+        "abses",
         "sepsis",
-        "cxrRead",
-        "umum",
-        "kasus"
+        "dosis",
+        "cxrRead"
       ]
     },
     {
@@ -425,12 +456,10 @@
       "items": [
         "asma",
         "ppok",
-        "bsi",
+        "bronkiektasis",
         "spiroTut",
         "spirometry",
-        "stopBang",
-        "bmi",
-        "kasus"
+        "stopBang"
       ]
     },
     {
@@ -440,8 +469,7 @@
         "ph",
         "steroid",
         "spirometry",
-        "cxrRead",
-        "kasus"
+        "cxrRead"
       ]
     },
     {
@@ -449,7 +477,19 @@
       "items": [
         "pakerja",
         "spirometry",
-        "cxrRead",
+        "cxrRead"
+      ]
+    },
+    {
+      "name": "Kalkulator Umum",
+      "items": [
+        "bmi",
+        "alc",
+        "egfr",
+        "qtc",
+        "dosis",
+        "infusion",
+        "steroid",
         "kasus"
       ]
     }
@@ -478,6 +518,10 @@
     "Paru Kerja & Lingkungan": [
       "--amber",
       "<path d=\"M2 18h20M4 18v-3a8 8 0 0 1 16 0v3M10 8V5h4v3\"/>"
+    ],
+    "Kalkulator Umum": [
+      "--blue",
+      "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01\"/>"
     ]
   },
   "CAT_TAG": {
@@ -494,7 +538,7 @@
     ],
     "peakflow": [
       "Arus Puncak Ekspirasi",
-      "Prediksi Pneumobile, zona, VEP1/KVP"
+      "Prediksi Pneumobile, zona, FEV1/FVC"
     ],
     "sofa2": [
       "SOFA-2 Score",
@@ -502,7 +546,7 @@
     ],
     "cxrRead": [
       "Pembacaan Foto Toraks",
-      "Algoritma langkah demi langkah, ceklis, CTR, dan laporan"
+      "Ceklis berurutan, CTR, dan laporan"
     ],
     "peCat": [
       "Kategori Klinis PE",
@@ -542,7 +586,7 @@
     ],
     "spirometry": [
       "Interpretasi Spirometri",
-      "VEP1, KVP, respons bronkodilator"
+      "FEV1, FVC, respons bronkodilator"
     ],
     "chemodose": [
       "Kalkulator Dosis Kemoterapi",
@@ -624,10 +668,6 @@
       "Sepsis dan Kegawatan Infeksi",
       "NEWS2, SOFA-2, SSC 2026, MEDS, dan ISTH overt DIC"
     ],
-    "umum": [
-      "Kalkulator Penunjang Umum",
-      "Limfosit absolut (ALC), klirens kreatinin (CrCl), dan interval QTc"
-    ],
     "ild": [
       "ILD Terintegrasi",
       "Pembacaan HRCT, alur diagnosis, GAP, PPF, dan pemantauan antifibrotik"
@@ -639,14 +679,57 @@
     "kasus": [
       "Latihan Kasus",
       "10 pasien simulasi dengan umpan balik dan skor"
+    ],
+    "bmi": [
+      "Indeks Massa Tubuh",
+      "Kategori WHO Asia-Pasifik"
+    ],
+    "alc": [
+      "Hitung Limfosit Absolut (ALC)",
+      "Limfopenia dan perkiraan kasar CD4"
+    ],
+    "egfr": [
+      "Klirens Kreatinin (CrCl)",
+      "Cockcroft–Gault dan peringatan dosis"
+    ],
+    "qtc": [
+      "Interval QTc",
+      "Lima rumus koreksi dan ambang tindakan"
+    ],
+    "hemoptisis": [
+      "Hemoptisis",
+      "Kriteria masif, stabilisasi, embolisasi, dan tindak lanjut"
+    ],
+    "ph": [
+      "Hipertensi Pulmoner",
+      "Probabilitas ekokardiografi, hemodinamik, grup, risiko, dan terapi"
+    ],
+    "dosis": [
+      "Dosis Antimikroba",
+      "Penyesuaian menurut CrCl, HD, CRRT, dan berat badan"
+    ],
+    "mikosis": [
+      "Mikosis dan Aspergilosis Paru",
+      "Mungkin, diyakini, terbukti; ABPA, CPA, IPA, dan terapi"
+    ],
+    "bronkiektasis": [
+      "Bronkiektasis",
+      "BSI, FACED, penyebab, eksaserbasi, dan terapi jangka panjang"
+    ],
+    "ntm": [
+      "Mikobakterium Nontuberkulosis (NTM)",
+      "Kriteria diagnosis, spesies, BACES, dan paduan obat"
+    ],
+    "abses": [
+      "Abses Paru",
+      "Primer atau sekunder, antibiotik, drainase, dan evaluasi"
     ]
   },
   "KW": {
     "tnm": "tnm staging kanker paru iaslc stadium nsclc sclc kpksk kpkbsk svc kompresi medula hiperkalsemia tls adjuvan perioperatif neoadjuvan penanda hayati mutasi egfr alk ros1 kras kegawatan onkologi",
     "psiport": "psi port cap hap vap pneumonia komunitas nosokomial antibiotik durasi steroid curb curb65 piro mrsa vaksin pneumokokus pcv",
     "abg": "agd abg asam basa gas darah celah anion gradien a-a hipoksemia pirau",
-    "bsi": "bsi bronkiektasis",
-    "hemoptisis": "hemoptisis batuk darah busroh",
+    "hemoptisis": "hemoptisis batuk darah busroh bae embolisasi masif",
     "ctt": "chest tube icd wsd ctt segitiga aman",
     "spiroTut": "spirometri tutorial vep1 kvp fev1 fvc",
     "spirometry": "spirometri vep1 kvp fev1 fvc bd bronkodilator",
@@ -654,7 +737,7 @@
     "ppok": "ppok copd gold abe cat mmrc rome eksaserbasi niv eosinofil laba lama ics",
     "pe": "pe emboli paru wells geneva d-dimer ctpa trombolisis antikoagulan spesi esc",
     "fleischner": "nodul fleischner",
-    "bmi": "bmi imt",
+    "bmi": "bmi imt berat badan tinggi obesitas",
     "chemodose": "kemoterapi dosis bsa mosteller calvert auc karboplatin siklus recist rencana siklus",
     "bronkoTut": "bronkoskopi bronchoscopy osce segmen bronkus nomenklatur biopsi sikatan forseps aspirasi jarum ebus",
     "tbInt": "tb tbc tuberkulosis oat rhze kdt hiv iris ginjal hemodialisis ro mdr monoresistan inh dili steroid meningitis evaluasi kambuh putus obat gagal tpt terapi pencegahan eso efek samping 3hp 6h",
@@ -666,10 +749,837 @@
     "ptx": "pneumotoraks tension psp ssp wsd icd ctt paru terjerat trapped lung repe reekspansi kebocoran udara",
     "periop": "ariscat gupta praoperasi perioperatif toleransi operasi reseksi asa",
     "sepsis": "sepsis syok septik news2 sofa meds dic isth ssc laktat",
-    "umum": "alc limfosit crcl klirens kreatinin cockcroft ginjal qtc qt ekg",
     "ild": "ild ipf hrct uip nsip hp gap ppf fibrosis paru antifibrotik nintedanib pirfenidon interstisial sarang tawon",
     "pakerja": "paru kerja pak pneumokoniosis silikosis asbestosis ilo asma kerja pajanan okupasi ispu",
     "kasus": "latihan kasus simulasi kuis ujian osce soal belajar",
-    "cxrRead": "foto toraks cxr rontgen ctr laporan algoritma ceklis"
+    "cxrRead": "foto toraks cxr rontgen ctr laporan algoritma ceklis",
+    "alc": "alc limfosit cd4",
+    "egfr": "crcl klirens kreatinin cockcroft ginjal creatinine clearance",
+    "qtc": "qt qtc ekg bazett fridericia",
+    "ph": "hipertensi pulmoner pulmonal ph pah cteph rhc mpap",
+    "dosis": "dosis antibiotik antimikroba ginjal crcl hemodialisis crrt meropenem sefepim vankomisin penyesuaian obesitas",
+    "mikosis": "mikosis jamur aspergilosis aspergillus abpa cpa ipa aspergiloma kriptokokus mukor kandida pneumosistis pcp galaktomanan",
+    "bronkiektasis": "bronkiektasis bsi faced pseudomonas eradikasi azitromisin brensocatib bersihan jalan napas bsi bronkiektasis",
+    "ntm": "ntm mott mac abscessus kansasii xenopi baces mikobakterium nontuberkulosis",
+    "abses": "abses paru kavitas aspirasi anaerob drainase",
+    "usgTut": "usg ultrasonografi toraks blue garis a b lung sliding pneumotoraks efusi"
+  },
+  "ALUR": {
+    "tnm": [
+      [
+        "person",
+        "Data awal",
+        "Sisi, jenis penilaian, histologi"
+      ],
+      [
+        "target",
+        "Pilih T, N, M",
+        "Stage muncul otomatis"
+      ],
+      [
+        "form",
+        "Status klinis",
+        "Hanya isian yang relevan"
+      ],
+      [
+        "flow",
+        "Terapi",
+        "Sesuai NCCN dan stage"
+      ],
+      [
+        "copy",
+        "Dosis dan salin",
+        "Resume siap tempel"
+      ]
+    ],
+    "pleura": [
+      [
+        "usg",
+        "Klinis dan cairan",
+        "Sisi, dugaan, tampilan"
+      ],
+      [
+        "lab",
+        "Kriteria Light",
+        "Transudat atau eksudat"
+      ],
+      [
+        "flow",
+        "Modul terbuka",
+        "Infeksi, TB, ganas"
+      ],
+      [
+        "copy",
+        "Salin diagnosis",
+        "Resume otomatis"
+      ]
+    ],
+    "ptx": [
+      [
+        "steth",
+        "Nilai awal",
+        "Jenis, gejala, risiko"
+      ],
+      [
+        "tube",
+        "Selang dada",
+        "Pengembangan, gelembung"
+      ],
+      [
+        "flow",
+        "Tindakan",
+        "Konservatif sampai bedah"
+      ],
+      [
+        "copy",
+        "Salin diagnosis",
+        "Resume otomatis"
+      ]
+    ],
+    "hemoptisis": [
+      [
+        "blood",
+        "Volume dan Hb",
+        "Kriteria masif"
+      ],
+      [
+        "bp",
+        "Kegawatan",
+        "Jalan napas, hemodinamik"
+      ],
+      [
+        "scan",
+        "Penyebab",
+        "CT dan bronkoskopi"
+      ],
+      [
+        "flow",
+        "Tindakan",
+        "Konservatif, BAE, bedah"
+      ],
+      [
+        "copy",
+        "Salin diagnosis",
+        "Resume otomatis"
+      ]
+    ],
+    "gagalNapas": [
+      [
+        "mask",
+        "AGD dan FiO₂",
+        "P/F, S/F, tipe gagal napas"
+      ],
+      [
+        "scan",
+        "Kriteria ARDS",
+        "Pencitraan dan penyebab"
+      ],
+      [
+        "tube",
+        "Dukungan napas",
+        "HFNC, NIV, ventilator"
+      ],
+      [
+        "copy",
+        "Salin diagnosis",
+        "Resume otomatis"
+      ]
+    ],
+    "abg": [
+      [
+        "lab",
+        "Isi AGD",
+        "pH, PaCO₂, HCO₃, PaO₂"
+      ],
+      [
+        "chart",
+        "Kompensasi",
+        "Gangguan primer dan campuran"
+      ],
+      [
+        "wind",
+        "Gradien A-a",
+        "Mekanisme hipoksemia"
+      ],
+      [
+        "copy",
+        "Salin hasil",
+        "Interpretasi lengkap"
+      ]
+    ],
+    "pe": [
+      [
+        "form",
+        "Peluang klinis",
+        "Wells dan Geneva"
+      ],
+      [
+        "lab",
+        "D-dimer dan CTPA",
+        "Sesuai peluang"
+      ],
+      [
+        "bp",
+        "Risiko dini",
+        "AHA/ACC dan ESC"
+      ],
+      [
+        "copy",
+        "Salin diagnosis",
+        "Resume otomatis"
+      ]
+    ],
+    "periop": [
+      [
+        "person",
+        "Data pasien",
+        "Usia, SpO₂, komorbid"
+      ],
+      [
+        "knife",
+        "Jenis operasi",
+        "Lokasi dan durasi"
+      ],
+      [
+        "chart",
+        "Empat skor",
+        "ARISCAT, faal paru, Gupta"
+      ],
+      [
+        "copy",
+        "Salin hasil",
+        "Untuk konsultasi"
+      ]
+    ],
+    "psiport": [
+      [
+        "person",
+        "Data klinis",
+        "Sekali isi untuk semua skor"
+      ],
+      [
+        "chart",
+        "PSI dan CURB-65",
+        "Tempat rawat"
+      ],
+      [
+        "pill",
+        "Antibiotik",
+        "Sesuai derajat dan risiko"
+      ],
+      [
+        "copy",
+        "Salin diagnosis",
+        "Resume otomatis"
+      ]
+    ],
+    "tbInt": [
+      [
+        "person",
+        "Data pasien",
+        "Berat badan, HIV, ginjal"
+      ],
+      [
+        "lab",
+        "Bakteriologi",
+        "TCM, BTA, uji kepekaan"
+      ],
+      [
+        "pill",
+        "OAT",
+        "Dosis dan efek samping"
+      ],
+      [
+        "cal",
+        "Evaluasi",
+        "Hasil dan TPT"
+      ],
+      [
+        "copy",
+        "Salin diagnosis",
+        "Resume otomatis"
+      ]
+    ],
+    "sepsis": [
+      [
+        "bp",
+        "Tanda vital",
+        "NEWS2"
+      ],
+      [
+        "lab",
+        "Laboratorium",
+        "SOFA-2 dan DIC"
+      ],
+      [
+        "cal",
+        "Tenggat",
+        "Antibiotik, cairan, vasopresor"
+      ],
+      [
+        "copy",
+        "Salin diagnosis",
+        "Resume otomatis"
+      ]
+    ],
+    "cxrRead": [
+      [
+        "person",
+        "Identitas dan teknik",
+        "Kualitas film"
+      ],
+      [
+        "scan",
+        "Baca berurutan",
+        "Jalan napas sampai tulang"
+      ],
+      [
+        "ruler",
+        "Hitung CTR",
+        "Dari foto PA"
+      ],
+      [
+        "copy",
+        "Salin laporan",
+        "Kesan otomatis"
+      ]
+    ],
+    "asma": [
+      [
+        "form",
+        "Kontrol gejala",
+        "Empat pertanyaan dan mMRC"
+      ],
+      [
+        "wind",
+        "Derajat eksaserbasi",
+        "Tanda vital dan APE"
+      ],
+      [
+        "pill",
+        "Terapi",
+        "Jalur GINA 2026"
+      ],
+      [
+        "copy",
+        "Salin diagnosis",
+        "Resume otomatis"
+      ]
+    ],
+    "ppok": [
+      [
+        "chart",
+        "Spirometri",
+        "GOLD 1–4"
+      ],
+      [
+        "form",
+        "Gejala",
+        "CAT dan mMRC"
+      ],
+      [
+        "cal",
+        "Eksaserbasi",
+        "Grup ABE dan Rome"
+      ],
+      [
+        "copy",
+        "Salin diagnosis",
+        "Resume otomatis"
+      ]
+    ],
+    "bronkiektasis": [
+      [
+        "scan",
+        "CT dan faal paru",
+        "Lobus, FEV₁"
+      ],
+      [
+        "bug",
+        "Riwayat dan kuman",
+        "BSI dan FACED"
+      ],
+      [
+        "lab",
+        "Cari penyebab",
+        "Pemeriksaan wajib"
+      ],
+      [
+        "pill",
+        "Terapi",
+        "Stabil atau eksaserbasi"
+      ],
+      [
+        "copy",
+        "Salin diagnosis",
+        "Resume otomatis"
+      ]
+    ],
+    "ild": [
+      [
+        "person",
+        "Riwayat",
+        "Pajanan, jaringan ikat, obat"
+      ],
+      [
+        "scan",
+        "Baca HRCT",
+        "Pola UIP, NSIP, HP"
+      ],
+      [
+        "chart",
+        "GAP dan PPF",
+        "Prognosis dan progresi"
+      ],
+      [
+        "pill",
+        "Antifibrotik",
+        "Pemantauan"
+      ],
+      [
+        "copy",
+        "Salin diagnosis",
+        "Resume otomatis"
+      ]
+    ],
+    "ph": [
+      [
+        "usg",
+        "Ekokardiografi",
+        "Probabilitas"
+      ],
+      [
+        "heart",
+        "Kateterisasi",
+        "mPAP, PAWP, PVR"
+      ],
+      [
+        "flow",
+        "Grup 1–5",
+        "Penyebab"
+      ],
+      [
+        "pill",
+        "Risiko dan terapi",
+        "PAH, CTEPH"
+      ],
+      [
+        "copy",
+        "Salin diagnosis",
+        "Resume otomatis"
+      ]
+    ],
+    "pakerja": [
+      [
+        "factory",
+        "Pajanan",
+        "Jenis, lama, kadar"
+      ],
+      [
+        "steth",
+        "Klinis dan faal paru",
+        "Hubungan waktu"
+      ],
+      [
+        "scan",
+        "Klasifikasi ILO",
+        "Pneumokoniosis"
+      ],
+      [
+        "copy",
+        "Salin riwayat",
+        "Untuk surat PAK"
+      ]
+    ],
+    "mikosis": [
+      [
+        "shieldx",
+        "Faktor pejamu",
+        "Tentukan bentuk penyakit"
+      ],
+      [
+        "scan",
+        "CT toraks",
+        "Temuan khas"
+      ],
+      [
+        "lab",
+        "Mikologi",
+        "GM, biakan, IgE, IgG"
+      ],
+      [
+        "pill",
+        "Terapi",
+        "Obat dan lama"
+      ],
+      [
+        "copy",
+        "Salin diagnosis",
+        "Mungkin sampai terbukti"
+      ]
+    ],
+    "ntm": [
+      [
+        "steth",
+        "Kriteria klinis",
+        "Gejala dan pencitraan"
+      ],
+      [
+        "bug",
+        "Mikrobiologi",
+        "Jumlah biakan positif"
+      ],
+      [
+        "chart",
+        "BACES",
+        "Prognosis"
+      ],
+      [
+        "pill",
+        "Paduan obat",
+        "Sesuai spesies"
+      ],
+      [
+        "copy",
+        "Salin diagnosis",
+        "Resume otomatis"
+      ]
+    ],
+    "abses": [
+      [
+        "person",
+        "Faktor risiko",
+        "Primer atau sekunder"
+      ],
+      [
+        "scan",
+        "CT toraks",
+        "Ukuran dan jumlah"
+      ],
+      [
+        "pill",
+        "Antibiotik",
+        "Empiris dan lama"
+      ],
+      [
+        "tube",
+        "Drainase",
+        "Bila gagal terapi"
+      ],
+      [
+        "copy",
+        "Salin diagnosis",
+        "Resume otomatis"
+      ]
+    ],
+    "dosis": [
+      [
+        "person",
+        "Data pasien",
+        "CrCl dan berat dosis"
+      ],
+      [
+        "pill",
+        "Pilih obat",
+        "Cari nama generik"
+      ],
+      [
+        "target",
+        "Indikasi",
+        "Dosis penuh atau ringan"
+      ],
+      [
+        "kidney",
+        "Dosis akhir",
+        "CrCl, HD, CRRT"
+      ],
+      [
+        "copy",
+        "Salin resep",
+        "Dengan catatan"
+      ]
+    ],
+    "mediastinum": [
+      [
+        "scan",
+        "Lokasi tumor",
+        "Kompartemen"
+      ],
+      [
+        "lab",
+        "Penanda",
+        "AFP, hCG, AChR"
+      ],
+      [
+        "target",
+        "Stadium",
+        "TNM-9 dan Masaoka"
+      ],
+      [
+        "copy",
+        "Salin diagnosis",
+        "Resume otomatis"
+      ]
+    ],
+    "mesothelioma": [
+      [
+        "target",
+        "Pilih T, N, M",
+        "Stadium"
+      ],
+      [
+        "person",
+        "Status klinis",
+        "Histologi dan PS"
+      ],
+      [
+        "pill",
+        "Terapi",
+        "Bedah atau sistemik"
+      ]
+    ],
+    "chemodose": [
+      [
+        "person",
+        "Tinggi dan berat",
+        "BSA Mosteller"
+      ],
+      [
+        "pill",
+        "Pilih rejimen",
+        "mg/m² atau AUC"
+      ],
+      [
+        "kidney",
+        "Fungsi ginjal",
+        "Calvert"
+      ],
+      [
+        "cal",
+        "Rencana siklus",
+        "CT RECIST"
+      ]
+    ],
+    "recist": [
+      [
+        "ruler",
+        "Lesi target",
+        "Maksimal 5 lesi"
+      ],
+      [
+        "chart",
+        "Jumlah diameter",
+        "Dasar, nadir, kini"
+      ],
+      [
+        "target",
+        "Respons",
+        "CR, PR, SD, PD"
+      ]
+    ],
+    "egfrTox": [
+      [
+        "form",
+        "Efek samping",
+        "Pilih jenis"
+      ],
+      [
+        "chart",
+        "Derajat CTCAE",
+        "Dari nilai atau gejala"
+      ],
+      [
+        "pill",
+        "Tindakan",
+        "Tunda atau turunkan dosis"
+      ]
+    ],
+    "whoPain": [
+      [
+        "form",
+        "Geser VAS",
+        "0–10"
+      ],
+      [
+        "chart",
+        "Anak tangga WHO",
+        "Sesuai nyeri"
+      ],
+      [
+        "pill",
+        "Analgesik",
+        "Dosis dan ajuvan"
+      ]
+    ],
+    "fleischner": [
+      [
+        "ruler",
+        "Ukuran nodul",
+        "Padat atau subsolid"
+      ],
+      [
+        "smoke",
+        "Risiko",
+        "Rendah atau tinggi"
+      ],
+      [
+        "cal",
+        "Jadwal CT",
+        "Fleischner 2017"
+      ]
+    ],
+    "cancerRisk": [
+      [
+        "form",
+        "9 pertanyaan",
+        "Tekan kartu"
+      ],
+      [
+        "chart",
+        "Skor NARU",
+        "Rendah sampai tinggi"
+      ],
+      [
+        "scan",
+        "LDCT",
+        "Bila memenuhi"
+      ]
+    ],
+    "spirometry": [
+      [
+        "person",
+        "Data pasien",
+        "Prediksi otomatis"
+      ],
+      [
+        "chart",
+        "FEV₁ dan FVC",
+        "Pre dan pasca"
+      ],
+      [
+        "flow",
+        "Pola",
+        "Obstruksi, restriksi, campuran"
+      ]
+    ],
+    "infusion": [
+      [
+        "weight",
+        "Berat badan",
+        "kg"
+      ],
+      [
+        "pill",
+        "Dosis target",
+        "mcg/kg/menit"
+      ],
+      [
+        "iv",
+        "Laju pompa",
+        "mL/jam"
+      ]
+    ],
+    "steroid": [
+      [
+        "pill",
+        "Steroid asal",
+        "Obat dan dosis"
+      ],
+      [
+        "flow",
+        "Steroid tujuan",
+        "Dosis setara"
+      ],
+      [
+        "shield",
+        "Peringatan",
+        "Penurunan bertahap"
+      ]
+    ],
+    "kasus": [
+      [
+        "person",
+        "Pilih pasien",
+        "10 kasus"
+      ],
+      [
+        "form",
+        "Ambil keputusan",
+        "Langkah demi langkah"
+      ],
+      [
+        "chart",
+        "Umpan balik",
+        "Skor dan alasan"
+      ]
+    ],
+    "bmi": [
+      [
+        "weight",
+        "Berat dan tinggi",
+        "kg dan cm"
+      ],
+      [
+        "chart",
+        "Kategori",
+        "WHO Asia-Pasifik"
+      ],
+      [
+        "copy",
+        "Salin hasil",
+        "Resume otomatis"
+      ]
+    ],
+    "alc": [
+      [
+        "lab",
+        "Leukosit dan limfosit",
+        "Dari hitung jenis"
+      ],
+      [
+        "chart",
+        "Derajat",
+        "Limfopenia"
+      ],
+      [
+        "copy",
+        "Salin hasil",
+        "Resume otomatis"
+      ]
+    ],
+    "egfr": [
+      [
+        "person",
+        "Usia, berat, kreatinin",
+        "Cockcroft–Gault"
+      ],
+      [
+        "chart",
+        "CrCl",
+        "mL/menit"
+      ],
+      [
+        "pill",
+        "Dosis",
+        "Buka dosis antimikroba"
+      ]
+    ],
+    "qtc": [
+      [
+        "ekg",
+        "QT dan laju jantung",
+        "ms atau kotak"
+      ],
+      [
+        "chart",
+        "QTc",
+        "Lima rumus"
+      ],
+      [
+        "pill",
+        "Tindakan",
+        "Obat dan elektrolit"
+      ]
+    ]
   }
 }

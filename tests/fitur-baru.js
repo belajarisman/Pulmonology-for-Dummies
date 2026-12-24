@@ -5,14 +5,14 @@ function T(name,expect,actual){R.push((String(actual).includes(expect)?'PASS':'F
 function TN(name,notexp,actual){R.push((!String(actual).includes(notexp)?'PASS':'FAIL')+' | '+name+' | must NOT contain: '+notexp+' | got: '+String(actual).slice(0,200));}
 try{
 // Pneumobile
-let p=pnmPred('m',24,163); T('Pneumobile pria 24 th 163 cm APE L/s','9.97',p.ape.toFixed(2)); T('Pneumobile pria VEP1 mL',String(Math.round((-4.10074+0.04864*24+0.03947*163+1.4969-0.07433*24)*1000)),Math.round(p.fev1));
+let p=pnmPred('m',24,163); T('Pneumobile pria 24 th 163 cm APE L/s','9.97',p.ape.toFixed(2)); T('Pneumobile pria FEV1 mL',String(Math.round((-4.10074+0.04864*24+0.03947*163+1.4969-0.07433*24)*1000)),Math.round(p.fev1));
 p=pnmPred('f',20,153); T('Pneumobile wanita <21 th flag dewasa false','false',String(p.adult)); T('Pneumobile wanita 20 th APE',(-5.12502+0.09006*20+0.0698*153-0.00145669*400).toFixed(2),p.ape.toFixed(2));
 openCustom('peakflow'); setv('pfSex','m');setv('pfAge','24');setv('pfHt','163');setv('pfUnit','lmin');setv('pfActual','250'); calcPeakFlow();
 T('APE prediksi tampil','APE prediksi: 598 L/menit',txt('pfTotalBox')); T('APE 250 = zona merah','Zona merah',txt('pfTotalBox'));
 setv('pfActual','550'); calcPeakFlow(); T('APE 550 = zona hijau','Zona hijau',txt('pfTotalBox'));
 openCustom('asthmaPeak'); T('Asma APE punya pilihan jenis kelamin','Jenis kelamin',txt('content')+document.body.innerText.slice(0,0)+ (document.getElementById('apSex')?'Jenis kelamin':'')); 
 openCustom('spirometry'); T('Spirometri punya blok Pneumobile','ok',document.getElementById('spnSex')?'ok':'no');
-setv('spnSex','m');setv('spnAge','24');setv('spnHt','163'); pnmFillSpiro(); T('Spirometri VEP1 prediksi terisi otomatis (L)',(pnmPred('m',24,163).fev1/1000).toFixed(2),document.getElementById('spFevPred').value);
+setv('spnSex','m');setv('spnAge','24');setv('spnHt','163'); pnmFillSpiro(); T('Spirometri FEV1 prediksi terisi otomatis (L)',(pnmPred('m',24,163).fev1/1000).toFixed(2),document.getElementById('spFevPred').value);
 // SOFA-2
 openCustom('sofa2'); const s2=o=>{['s2Gcs','s2Pao2','s2Fio2','s2Spo2','s2Map','s2Ne','s2Bili','s2Cr','s2Plt'].forEach(i=>setv(i,''));['s2Del','s2RespCeil','s2Other','s2Mcs','s2VasoCeil','s2Rrt','s2RrtCrit'].forEach(i=>setv(i,false));setv('s2Sup','none');setv('s2Uo','0');setv('s2BiliU','mg');setv('s2CrU','mg');Object.entries(o).forEach(([k,v])=>setv(k,v));calcSofa2();return txt('s2Box');};
 T('SOFA-2 normal = 0','SOFA-2 total: 0Otak',s2({s2Gcs:15,s2Pao2:95,s2Fio2:21,s2Map:85,s2Bili:0.8,s2Cr:0.9,s2Plt:250}));
@@ -32,7 +32,7 @@ openCustom('cxrRead'); cxrReset(); T('CXR laporan normal berisi kesan normal','F
 const pl=CXR_SCHEMA.find(x=>x.id==='pleura'); cxrState.find['pleura|'+pl.items[0]]={side:'kanan'}; cxrState.ctr={h:16,t:28};
 const rep=cxrReport(); T('CXR temuan pleura masuk laporan',pl.items[0].toLowerCase().slice(0,8),rep.toLowerCase()); T('CXR CTR dihitung','CTR 0,57',rep);
 T('CXR JSON skema AI','pfd.cxr-read/v1',cxrJson()); T('CXR API AI tersedia','function',typeof window.PFD_CXR.setFindings);
-openCustom('cxrRead'); T('Algoritma foto toraks: 9 langkah','Langkah 1 dari 9',txt('cxrBody')); cxrGo('alg',8); T('Langkah akhir berisi laporan','Kesimpulan',txt('cxrBody')); cxrGo('cek',0);
+openCustom('cxrRead'); T('Foto toraks satu layar','Informasi pasien',txt('cxrBody')); T('Laporan foto toraks tampil bersama ceklis','Kesimpulan',txt('cxrBody'));
 // RECIST
 openCustom('recist'); setv('reType1','node');setv('reBase1','20');setv('reNadir1','15');setv('reCurrent1','8');calcRECIST();
 T('RECIST KGB <10 mm = CR','CR',txt('reBox')); T('RECIST label sumbu pendek untuk KGB','sumbu pendek',document.querySelector('.re-ax').textContent);
@@ -55,7 +55,7 @@ const s14=ALGORITHMS.hemoptisis.steps[14]; T('Temuan CTA semua opsi valid','ok',
 openView('tnm'); const tn=(t,n,m,h,d)=>{sel.t=t;sel.n=n;sel.m=m;setv('lungHistology',h||'adeno');setv('lungDriver',d||'unknown');setv('sclcExtent','unknown');renderTNM();return txt('tnmResult');};
 let r=tn('T2a','N0','M0','adeno','none'); TN('Staging tanpa EGFR: kotak klasifikasi EGFR tersembunyi','Klasifikasi konvensional mutasi',r);
 T('Staging: panel kegawatan onkologi ada','Kegawatan onkologi',r); TN('Staging: opsi Hemoptisis kanker di radioterapi dihapus','Hemoptisis akibat kanker paru',[...document.querySelectorAll('#tnmResult option')].map(o=>o.textContent).join('|'));
-T('Staging: referensi onkologi terintegrasi','Penanda Hayati',r+' '+document.getElementById('tnmResult').textContent);
+TN('Staging: blok adenokarsinoma dihapus','Adenokarsinoma: Penanda Hayati',document.getElementById('tnmResult').textContent); TN('Staging: blok perioperatif dihapus','Terapi Perioperatif & Adjuvan',document.getElementById('tnmResult').textContent);
 r=tn('T2a','N0','M1c','adeno','egfr'); T('Staging EGFR: kotak klasifikasi EGFR tampil','Klasifikasi konvensional',r);
 setv('oncEmSel','svc'); document.getElementById('oncEmSel').dispatchEvent(new Event('change')); T('Kegawatan SVC memunculkan kerangka','vena kava',txt('oncEmBox').toLowerCase());
 r=tn('T2a','N1','M1b','sclc'); T('SCLC M1 otomatis tahap luas','tahap luas',r.toLowerCase()); T('SCLC luas: lurbinektedin rumatan','lurbinektedin',r);
@@ -130,7 +130,7 @@ T('Resume timoma','Timoma tipe B2 mediastinum prevaskular (anterior) pT2N0M0 sta
 // Risiko kanker, beranda, masukan
 T('Batas skor NARU','rendah menengah menengah tinggi',[11,12,16,17].map(x=>crCat(x)[0].replace('Risiko ','')).join(' '));
 openCustom('cancerRisk'); CR_Q.forEach(q=>document.querySelectorAll(`input[name="${q[0]}"]`)[1].click()); T('Skor risiko kanker terisi lengkap','17 poin',txt('cancerRiskBox')+' '+CR_Q.reduce((a,q)=>a+q[2][1][0],0)+' poin');
-T('Enam divisi','6',String(CATEGORIES.length)); T('Semua alat punya divisi','ok',Object.keys(TOOLS).every(k=>CATEGORIES.some(c=>c.items.includes(k)))&&CATEGORIES.every(c=>c.items.every(i=>TOOLS[i]))?'ok':'no');
+T('Tujuh divisi','7',String(CATEGORIES.length)); T('Semua alat punya divisi','ok',Object.keys(TOOLS).every(k=>CATEGORIES.some(c=>c.items.includes(k)))&&CATEGORIES.every(c=>c.items.every(i=>TOOLS[i]))?'ok':'no');
 T('Alat lama menyatu','ok',['oncEmergency','capGuide','capDur','tbDose','tbHiv','tbDili','tbguide'].every(k=>!TOOLS[k])?'ok':'no');
 goHome(); brSelect('rml',true); T('Pohon bronkus menampilkan segmen','B4 lateral',txt('brInfo')); T('Formulir masukan ada','ok',document.getElementById('fbForm')?'ok':'no');
 

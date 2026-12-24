@@ -46,53 +46,6 @@
         }
       ]
     },
-    "adjuvant": {
-      "title": "Terapi Perioperatif & Adjuvan NSCLC I–IIIB",
-      "sub": "NCCN NSCLC v2.2027 (NSCLC-E) · TNM edisi 9",
-      "sections": [
-        {
-          "h": "Sebelum memilih terapi",
-          "items": [
-            "Stage IB–IIIA dan IIIB (T2–T3 N2b; T4 N2) dievaluasi untuk terapi sistemik neoadjuvan dan/atau adjuvan",
-            "Biomarker jaringan, sebaiknya MGPT: minimal EGFR, ALK, RET, dan PD-L1 IHK; target gene testing bila MGPT menunda terapi",
-            "Operasi atau SABR sebaiknya dalam 1–2 bulan sejak diagnosis; resektabilitas ditentukan bedah toraks sebelum terapi apa pun",
-            "Kontraindikasi PD-1/PD-L1: penyakit autoimun aktif/riwayat atau imunosupresan; manfaat lebih kecil pada EGFR, ALK, RET, ROS1"
-          ]
-        },
-        {
-          "h": "Kemoterapi adjuvan",
-          "items": [
-            "Stadium IA: tidak direkomendasikan",
-            "Stadium IB dan IIA (T2b N0; T1 N1): bila ada faktor risiko tinggi (diferensiasi buruk, invasi vaskular, reseksi baji, invasi pleura viseral, Nx)",
-            "IIB (T1 N2a; T2 N1; T3 N0), IIIA, dan IIIB (T2–T3 N2b; T4 N2): direkomendasikan; doublet berbasis cisplatin, karboplatin bila tidak layak cisplatin"
-          ]
-        },
-        {
-          "h": "Kemoimunoterapi neoadjuvan / perioperatif (tumor ≥4 cm atau N+, tanpa EGFR/ALK)",
-          "items": [
-            "Nivolumab + kemoterapi platinum 3 siklus neoadjuvan (CheckMate 816), atau perioperatif nivolumab (CheckMate 77T)",
-            "Pembrolizumab + kemoterapi neoadjuvan lalu pembrolizumab adjuvan (KEYNOTE-671)",
-            "Durvalumab + kemoterapi neoadjuvan lalu durvalumab adjuvan (AEGEAN)"
-          ]
-        },
-        {
-          "h": "Terapi target / imunoterapi adjuvan setelah reseksi",
-          "items": [
-            "EGFR ex19del/L858R, IB–IIIA dan IIIB (T2–T3 N2b; T4 N2): osimertinib 3 tahun setelah kemoterapi adjuvan atau bila tidak layak platinum (kategori 1); neoadjuvan osimertinib ± kemoterapi dapat dipertimbangkan untuk II–IIIB tersebut",
-            "ALK+, ≥4 cm atau N+, IB–IIIB (T2–T3 N2b; T4 N2): alektinib 600 mg 2×/hari selama 2 tahun (kategori 1); ensartinib setelah kemoterapi adjuvan (baru di NCCN 2027)",
-            "RET fusion, IB–IIIA: selpercatinib (kategori 1)",
-            "Tanpa EGFR/ALK, ≥4 cm atau N+, setelah kemoterapi: atezolizumab bila PD-L1 ≥1% atau pembrolizumab hingga 1 tahun (manfaat PD-L1 <1% belum jelas)"
-          ]
-        },
-        {
-          "h": "Radioterapi pascaoperasi (PORT)",
-          "items": [
-            "Tidak rutin pada N0–N1 maupun N2 yang direseksi R0 (Lung ART, PORT-C)",
-            "Pertimbangkan pada margin positif (R1/R2) atau keterlibatan N2 ekstensif setelah diskusi multidisiplin"
-          ]
-        }
-      ]
-    },
     "fleischner": {
       "title": "Fleischner Society — Nodul Paru Insidental",
       "sub": "Untuk pasien ≥35 tahun, bukan untuk skrining",
@@ -278,7 +231,7 @@
           "h": "Parameter",
           "items": [
             "Usia",
-            "PPOK (disabilitas fungsional/rawat inap, atau VEP1 <75%)",
+            "PPOK (disabilitas fungsional/rawat inap, atau FEV1 <75%)",
             "Status fungsional, kelas ASA, sepsis",
             "Riwayat merokok 1 tahun terakhir",
             "Jenis prosedur bedah"

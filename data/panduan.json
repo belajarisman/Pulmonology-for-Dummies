@@ -1,50 +1,5 @@
 {
   "GUIDES": {
-    "mutation": {
-      "title": "Adenokarsinoma: Penanda Hayati & Terapi",
-      "sub": "Urutan pemeriksaan dan terapi sistemik",
-      "warning": "Gunakan panel molekuler luas sebelum terapi bila kondisi klinis memungkinkan. Skema lama “EGFR tipe liar → cek ALK → PD-L1” dapat kehilangan driver lain yang dapat diterapi.",
-      "steps": [
-        {
-          "h": "1. Konfirmasi bahan dan histologi",
-          "items": [
-            "Pastikan NSCLC nonskuamosa/adenokarsinoma dan kecukupan jaringan; pertimbangkan plasma ctDNA bila jaringan tidak memadai, tetapi hasil negatif plasma perlu konfirmasi jaringan bila memungkinkan.",
-            "Lakukan MRI otak pada stadium yang sesuai dan nilai PS serta komorbid."
-          ]
-        },
-        {
-          "h": "2. Panel penanda hayati",
-          "items": [
-            "Periksa EGFR, ALK, ROS1, BRAF V600E, KRAS (termasuk G12C), MET exon 14 skipping, RET, NTRK1/2/3, HER2/ERBB2, NRG1 serta PD-L1; NGS lebih efisien daripada serial single-gene testing. Pada stadium IB–IIIA resektabel, EGFR dan ALK wajib diketahui sebelum imunoterapi perioperatif/adjuvan.",
-            "EGFR common: exon 19 deletion dan exon 21 L858R. G719X, L861Q, S768I termasuk uncommon sensitizing tertentu. T790M dan C797S lebih sering merupakan mekanisme resistansi didapat, bukan sekadar kelompok “uncommon” untuk terapi lini pertama."
-          ]
-        },
-        {
-          "h": "3. Driver actionable ditemukan",
-          "items": [
-            "EGFR exon 19 del/L858R: preferred NCCN — osimertinib, osimertinib + pemetreksat-platinum (FLAURA2), atau amivantamab + lazertinib (MARIPOSA); metastasis otak bukan alasan otomatis memilih afatinib.",
-            "ALK positif: alectinib, brigatinib, atau lorlatinib adalah opsi beraktivitas SSP tinggi; alectinib lazim 600 mg dua kali sehari, brigatinib memerlukan lead-in, lorlatinib 100 mg sekali sehari—verifikasi label/protokol.",
-            "ALK: ensartinib juga tercantum lini pertama; terapi berikutnya neladalkib untuk G1202R/L1196M (NCCN 2027).",
-            "Driver lain: ROS1 → repotrectinib/taletrectinib (preferred), entrectinib/crizotinib (other recommended), zidesamtinib untuk resistensi; BRAF V600E → dabrafenib+trametinib atau encorafenib+binimetinib; MET ex14 → capmatinib/tepotinib; RET → selpercatinib/pralsetinib; NTRK → larotrectinib/entrectinib; KRAS G12C → sotorasib/adagrasib (kategori 1) setelah lini pertama; HER2 → trastuzumab deruxtecan setelah lini pertama; NRG1 → zenocutuzumab."
-          ]
-        },
-        {
-          "h": "4. Tidak ada driver actionable",
-          "items": [
-            "PD-L1 ≥50%: imunoterapi tunggal dapat dipilih pada pasien terpilih; kemoterapi–imunoterapi lebih sesuai bila beban/tempo penyakit tinggi.",
-            "PD-L1 1–49% atau <1%: kemoterapi–imunoterapi berbasis histologi umumnya menjadi pilihan. Nonskuamosa: platinum+pemetreksat+pembrolizumab; skuamosa: carboplatin+taxane+pembrolizumab sebagai contoh."
-          ]
-        },
-        {
-          "h": "5. Progresi",
-          "items": [
-            "Bedakan oligoprogresi dari progresi sistemik; pertimbangkan terapi lokal sambil melanjutkan TKI pada kasus terpilih.",
-            "Ulang biopsi jaringan/ctDNA untuk mekanisme resistansi; T790M relevan terutama setelah TKI generasi awal, sedangkan C797S dapat menyebabkan resistansi osimertinib.",
-            "Jangan mengganti terapi hanya berdasarkan marker tanpa korelasi klinis, radiologis, dan tumor board."
-          ]
-        }
-      ]
-    },
     "capGuide": {
       "title": "Algoritma Tata Laksana CAP",
       "sub": "ATS/IDSA 2019 + pembaruan ATS 2025",

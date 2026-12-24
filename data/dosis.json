@@ -1,0 +1,2275 @@
+{
+ "GRUP": [
+  [
+   "pen",
+   "Penisilin"
+  ],
+  [
+   "sef",
+   "Sefalosporin"
+  ],
+  [
+   "kar",
+   "Karbapenem dan aztreonam"
+  ],
+  [
+   "fq",
+   "Fluorokuinolon"
+  ],
+  [
+   "gp",
+   "Gram positif resisten"
+  ],
+  [
+   "ag",
+   "Aminoglikosida dan polimiksin"
+  ],
+  [
+   "lain",
+   "Makrolid, tetrasiklin, lain-lain"
+  ],
+  [
+   "jamur",
+   "Antijamur"
+  ],
+  [
+   "virus",
+   "Antivirus"
+  ],
+  [
+   "oat",
+   "Antituberkulosis"
+  ]
+ ],
+ "OBAT": [
+  {
+   "id": "amox",
+   "n": "Amoksisilin",
+   "g": "pen",
+   "r": "PO",
+   "ind": [
+    "Dosis lazim",
+    "Pneumonia komunitas",
+    "Profilaksis tindakan"
+   ],
+   "rows": [
+    [
+     30,
+     [
+      "500 mg tiap 8 jam atau 1.000 mg tiap 8–12 jam",
+      "1.000 mg tiap 8 jam",
+      "2.000 mg sekali"
+     ]
+    ],
+    [
+     10,
+     [
+      "500 mg tiap 12 jam",
+      "1.000 mg tiap 12 jam",
+      "tidak tercantum di sumber"
+     ]
+    ],
+    [
+     0,
+     [
+      "500 mg tiap 12–24 jam",
+      "500 mg tiap 12–24 jam",
+      "tidak tercantum di sumber"
+     ]
+    ]
+   ],
+   "hd": [
+    "500 mg tiap 12–24 jam",
+    "500 mg tiap 12–24 jam",
+    "tidak tercantum di sumber"
+   ],
+   "crrt": null,
+   "gap": [
+    30,
+    50
+   ]
+  },
+  {
+   "id": "amoxclav",
+   "n": "Amoksisilin/klavulanat",
+   "g": "pen",
+   "r": "PO",
+   "ind": [
+    "Dosis lazim",
+    "Pneumonia komunitas",
+    "Intraabdomen atau bakteremia Gram negatif (lanjutan oral)"
+   ],
+   "rows": [
+    [
+     30.01,
+     [
+      "500 mg tiap 8 jam atau 875 mg tiap 12 jam",
+      "875 mg tiap 12 jam",
+      "hingga 875 mg tiap 8 jam"
+     ]
+    ],
+    [
+     10,
+     [
+      "500 mg tiap 12 jam",
+      "500 mg tiap 12 jam",
+      "hingga 875 mg tiap 12 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "500 mg tiap 24 jam",
+      "500 mg tiap 24 jam",
+      "hingga 875 mg tiap 24 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "500 mg tiap 24 jam, diberikan setelah dialisis",
+    "500 mg tiap 24 jam, diberikan setelah dialisis",
+    "500 mg tiap 24 jam, diberikan setelah dialisis"
+   ],
+   "crrt": null,
+   "gap": [
+    30.01,
+    50
+   ],
+   "ob": 1
+  },
+  {
+   "id": "ampi",
+   "n": "Ampisilin",
+   "g": "pen",
+   "r": "IV",
+   "ind": [
+    "Ringan atau tanpa komplikasi",
+    "Meningitis, endovaskular, atau berat"
+   ],
+   "rows": [
+    [
+     50,
+     [
+      "1–2 g tiap 6 jam",
+      "2 g tiap 4 jam"
+     ]
+    ],
+    [
+     30,
+     [
+      "1–2 g tiap 8 jam",
+      "2 g tiap 6 jam"
+     ]
+    ],
+    [
+     15,
+     [
+      "1–2 g tiap 12 jam",
+      "2 g tiap 8 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "1–2 g tiap 24 jam",
+      "2 g tiap 12 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "1–2 g tiap 24 jam",
+    "2 g tiap 12 jam"
+   ],
+   "crrt": [
+    "2 g tiap 8–12 jam",
+    "2 g tiap 6–8 jam"
+   ],
+   "ob": 1,
+   "note": "CrCl >130: dapat dipertimbangkan 2 g tiap 4 jam pada infeksi ringan dan infus kontinu pada infeksi berat."
+  },
+  {
+   "id": "ampisul",
+   "n": "Ampisilin/sulbaktam",
+   "g": "pen",
+   "r": "IV",
+   "ind": [
+    "Ringan atau tanpa komplikasi",
+    "Infeksi sistemik",
+    "<i>A. baumannii</i>"
+   ],
+   "rows": [
+    [
+     30.01,
+     [
+      "1,5 g tiap 6 jam",
+      "3 g tiap 6 jam",
+      "3 g tiap 4 jam"
+     ]
+    ],
+    [
+     15,
+     [
+      "1,5 g tiap 12 jam",
+      "3 g tiap 12 jam",
+      "3 g tiap 8 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "1,5 g tiap 24 jam",
+      "3 g tiap 24 jam",
+      "3 g tiap 12 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "1,5 g tiap 24 jam",
+    "3 g tiap 24 jam",
+    "3 g tiap 12 jam"
+   ],
+   "crrt": [
+    "3 g tiap 12 jam",
+    "3 g tiap 8 jam",
+    "3 g tiap 6 jam"
+   ]
+  },
+  {
+   "id": "naf",
+   "n": "Nafsilin",
+   "g": "pen",
+   "r": "IV",
+   "ind": [
+    "Semua indikasi"
+   ],
+   "rows": [
+    [
+     0,
+     [
+      "2 g tiap 4 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "2 g tiap 4 jam"
+   ],
+   "crrt": [
+    "2 g tiap 4 jam"
+   ],
+   "same": 1,
+   "note": "Sumber tidak mencantumkan penyesuaian ginjal. Penyesuaian mungkin perlu bila ada gangguan hati dan ginjal bersamaan."
+  },
+  {
+   "id": "peng",
+   "n": "Penisilin G",
+   "g": "pen",
+   "r": "IV",
+   "ind": [
+    "Dosis lazim atau ringan",
+    "Infeksi berat"
+   ],
+   "rows": [
+    [
+     50.01,
+     [
+      "2–4 juta unit tiap 4 jam (12–24 juta unit/hari)",
+      "2–4 juta unit tiap 4 jam (12–24 juta unit/hari)"
+     ]
+    ],
+    [
+     10,
+     [
+      "2–3 juta unit tiap 4 jam",
+      "2–3 juta unit tiap 4 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "1–2 juta unit tiap 6 jam",
+      "1–2 juta unit tiap 6 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "0,5–1 juta unit tiap 4–6 jam atau 1–2 juta unit tiap 8–12 jam",
+    "2 juta unit tiap 4–6 jam atau 4 juta unit tiap 8–12 jam"
+   ],
+   "crrt": [
+    "4 juta unit tiap 4–6 jam",
+    "4 juta unit tiap 4–6 jam"
+   ]
+  },
+  {
+   "id": "piptaz",
+   "n": "Piperasilin/tazobaktam",
+   "g": "pen",
+   "r": "IV",
+   "ind": [
+    "Infus diperpanjang 4 jam (umum, <i>Pseudomonas</i>, HAP)",
+    "Infus 30 menit, umum",
+    "Infus 30 menit, berat, sepsis, atau HAP"
+   ],
+   "rows": [
+    [
+     40.01,
+     [
+      "3,375–4,5 g tiap 8 jam selama 4 jam",
+      "3,375 g tiap 6 jam",
+      "4,5 g tiap 6 jam"
+     ]
+    ],
+    [
+     20.01,
+     [
+      "3,375–4,5 g tiap 8 jam selama 4 jam",
+      "2,25 g tiap 6 jam",
+      "3,375 g tiap 6 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "3,375 g tiap 12 jam selama 4 jam",
+      "2,25 g tiap 8 jam",
+      "2,25 g tiap 6 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "3,375 g tiap 12 jam selama 4 jam",
+    "2,25 g tiap 12 jam",
+    "2,25 g tiap 8 jam"
+   ],
+   "crrt": [
+    "3,375–4,5 g tiap 8 jam selama 4 jam",
+    "3,375 g tiap 6 jam",
+    "3,375 g tiap 6 jam"
+   ],
+   "note": "Isolat peka tergantung dosis: 4,5 g tiap 8 jam selama 4 jam."
+  },
+  {
+   "id": "cefazolin",
+   "n": "Sefazolin",
+   "g": "sef",
+   "r": "IV",
+   "ind": [
+    "Ringan",
+    "Sedang atau berat"
+   ],
+   "rows": [
+    [
+     30.01,
+     [
+      "1 g tiap 8 jam",
+      "2 g tiap 8 jam"
+     ]
+    ],
+    [
+     10,
+     [
+      "1 g tiap 12 jam",
+      "2 g tiap 12 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "1 g tiap 24 jam",
+      "2 g tiap 24 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "1 g tiap 24 jam (setelah HD pada hari HD); alternatif 2 g/2 g/3 g hanya setelah HD",
+    "1 g tiap 24 jam (setelah HD pada hari HD); alternatif 2 g/2 g/3 g hanya setelah HD"
+   ],
+   "crrt": [
+    "2 g tiap 12 jam",
+    "2 g tiap 12 jam"
+   ],
+   "ob": 1
+  },
+  {
+   "id": "cefepime",
+   "n": "Sefepim",
+   "g": "sef",
+   "r": "IV",
+   "ind": [
+    "Umum",
+    "Paru, neutropenia febril, <i>Pseudomonas</i>, atau berat"
+   ],
+   "rows": [
+    [
+     60.01,
+     [
+      "1 g tiap 8 jam atau 2 g tiap 12 jam",
+      "2 g tiap 8 jam"
+     ]
+    ],
+    [
+     30,
+     [
+      "1 g tiap 12 jam atau 2 g tiap 24 jam",
+      "2 g tiap 12 jam"
+     ]
+    ],
+    [
+     10,
+     [
+      "1 g tiap 24 jam",
+      "1 g tiap 12 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "500 mg tiap 24 jam",
+      "1 g tiap 24 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "0,5–1 g tiap 24 jam (setelah HD pada hari HD); alternatif 2 g hanya setelah HD",
+    "0,5–1 g tiap 24 jam (setelah HD pada hari HD); alternatif 2 g hanya setelah HD"
+   ],
+   "crrt": [
+    "2 g muatan, lalu 1 g tiap 8 jam (infus 4 jam)",
+    "2 g muatan, lalu 1 g tiap 8 jam (infus 4 jam)"
+   ],
+   "ob": 1,
+   "note": "Infus diperpanjang 4 jam. Pantau neurotoksisitas pada gangguan ginjal."
+  },
+  {
+   "id": "cefid",
+   "n": "Sefiderokol",
+   "g": "sef",
+   "r": "IV",
+   "ind": [
+    "Semua indikasi"
+   ],
+   "rows": [
+    [
+     120.01,
+     [
+      "2 g tiap 6 jam"
+     ]
+    ],
+    [
+     60,
+     [
+      "2 g tiap 8 jam"
+     ]
+    ],
+    [
+     30,
+     [
+      "1,5 g tiap 8 jam"
+     ]
+    ],
+    [
+     15,
+     [
+      "1 g tiap 8 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "750 mg tiap 12 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "750 mg tiap 12 jam"
+   ],
+   "crrt": [
+    "sesuai laju efluen: ≤2 L/jam 1,5 g tiap 12 jam; 2,1–3 L/jam 2 g tiap 12 jam; 3,1–4 L/jam 1,5 g tiap 8 jam; ≥4,1 L/jam 2 g tiap 8 jam"
+   ]
+  },
+  {
+   "id": "cefpod",
+   "n": "Sefpodoksim",
+   "g": "sef",
+   "r": "PO",
+   "ind": [
+    "Sistitis tanpa komplikasi",
+    "Pneumonia komunitas atau bronkitis",
+    "Kulit dan jaringan lunak"
+   ],
+   "rows": [
+    [
+     30,
+     [
+      "100 mg tiap 12 jam",
+      "200 mg tiap 12 jam",
+      "400 mg tiap 12 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "100 mg tiap 24 jam",
+      "200 mg tiap 24 jam",
+      "400 mg tiap 24 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "100 mg hanya setelah HD",
+    "200 mg hanya setelah HD",
+    "400 mg hanya setelah HD"
+   ],
+   "crrt": null,
+   "gap": [
+    30,
+    50
+   ]
+  },
+  {
+   "id": "ceftar",
+   "n": "Seftarolin",
+   "g": "sef",
+   "r": "IV",
+   "ind": [
+    "Umum",
+    "Endokarditis, bakteremia <i>S. aureus</i>, atau berat"
+   ],
+   "rows": [
+    [
+     50.01,
+     [
+      "600 mg tiap 12 jam",
+      "600 mg tiap 8 jam (infus 2 jam)"
+     ]
+    ],
+    [
+     30.01,
+     [
+      "400 mg tiap 12 jam",
+      "400 mg tiap 8 jam (infus 2 jam)"
+     ]
+    ],
+    [
+     15,
+     [
+      "300 mg tiap 12 jam",
+      "300 mg tiap 8 jam (infus 2 jam)"
+     ]
+    ],
+    [
+     0,
+     [
+      "200 mg tiap 12 jam",
+      "200 mg tiap 8–12 jam (infus 2 jam)"
+     ]
+    ]
+   ],
+   "hd": [
+    "200 mg tiap 12 jam",
+    "200 mg tiap 8–12 jam (infus 2 jam)"
+   ],
+   "crrt": null
+  },
+  {
+   "id": "ceftaz",
+   "n": "Seftazidim",
+   "g": "sef",
+   "r": "IV",
+   "ind": [
+    "Lazim",
+    "Berat"
+   ],
+   "rows": [
+    [
+     50.01,
+     [
+      "1–2 g tiap 8 jam",
+      "2 g tiap 8 jam"
+     ]
+    ],
+    [
+     30.01,
+     [
+      "1–2 g tiap 12 jam",
+      "1–2 g tiap 12 jam"
+     ]
+    ],
+    [
+     15.01,
+     [
+      "1–2 g tiap 24 jam",
+      "1–2 g tiap 24 jam"
+     ]
+    ],
+    [
+     5,
+     [
+      "0,5–1 g tiap 24 jam",
+      "0,5–1 g tiap 24 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "0,5 g tiap 24 jam",
+      "0,5 g tiap 24 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "0,5–1 g tiap 24 jam (setelah HD pada hari HD); alternatif 1–2 g tiap 48–72 jam atau 1 g 3×/minggu setelah HD",
+    "0,5–1 g tiap 24 jam (setelah HD pada hari HD); alternatif 1–2 g tiap 48–72 jam atau 1 g 3×/minggu setelah HD"
+   ],
+   "crrt": [
+    "2 g muatan, lalu 1 g tiap 8 jam atau 2 g tiap 12 jam",
+    "2 g muatan, lalu 1 g tiap 8 jam atau 2 g tiap 12 jam"
+   ]
+  },
+  {
+   "id": "cazavi",
+   "n": "Seftazidim/avibaktam",
+   "g": "sef",
+   "r": "IV",
+   "ind": [
+    "Semua indikasi"
+   ],
+   "rows": [
+    [
+     50.01,
+     [
+      "2,5 g tiap 8 jam"
+     ]
+    ],
+    [
+     30.01,
+     [
+      "1,25 g tiap 8 jam"
+     ]
+    ],
+    [
+     15.01,
+     [
+      "0,94 g tiap 12 jam"
+     ]
+    ],
+    [
+     5,
+     [
+      "0,94 g tiap 24 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "0,94 g tiap 48 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "0,94 g tiap 24–48 jam (setelah HD pada hari HD)"
+   ],
+   "crrt": [
+    "1,25 g tiap 8 jam (2,5 g tiap 8 jam bila MIC >4 µg/mL atau infeksi dalam)"
+   ]
+  },
+  {
+   "id": "ceftolo",
+   "n": "Seftolozan/tazobaktam",
+   "g": "sef",
+   "r": "IV",
+   "ind": [
+    "Sistitis",
+    "HAP, VAP, atau sistemik"
+   ],
+   "rows": [
+    [
+     50.01,
+     [
+      "1,5 g tiap 8 jam",
+      "3 g tiap 8 jam"
+     ]
+    ],
+    [
+     30,
+     [
+      "750 mg tiap 8 jam",
+      "1,5 g tiap 8 jam"
+     ]
+    ],
+    [
+     15,
+     [
+      "375 mg tiap 8 jam",
+      "750 mg tiap 8 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "750 mg muatan, lalu 150 mg tiap 8 jam",
+      "2,25 g muatan, lalu 450 mg tiap 8 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "750 mg muatan, lalu 150 mg tiap 8 jam",
+    "2,25 g muatan, lalu 450 mg tiap 8 jam"
+   ],
+   "crrt": [
+    "750 mg tiap 8 jam",
+    "1,5 g tiap 8 jam (alternatif 3 g muatan, lalu 750 mg tiap 8 jam)"
+   ]
+  },
+  {
+   "id": "ceftri",
+   "n": "Seftriakson",
+   "g": "sef",
+   "r": "IV",
+   "ind": [
+    "Umum",
+    "Endovaskular, osteomielitis, atau sendi prostetik",
+    "Meningitis atau endokarditis <i>E. faecalis</i>"
+   ],
+   "rows": [
+    [
+     0,
+     [
+      "1–2 g tiap 24 jam",
+      "2 g tiap 24 jam",
+      "2 g tiap 12 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "1–2 g tiap 24 jam",
+    "2 g tiap 24 jam",
+    "2 g tiap 12 jam"
+   ],
+   "crrt": [
+    "1–2 g tiap 24 jam",
+    "2 g tiap 24 jam",
+    "2 g tiap 12 jam"
+   ],
+   "same": 1
+  },
+  {
+   "id": "cephalexin",
+   "n": "Sefaleksin",
+   "g": "sef",
+   "r": "PO",
+   "ind": [
+    "Dosis lazim",
+    "Sistitis tanpa komplikasi",
+    "Infeksi saluran kemih berkomplikasi",
+    "Selulitis"
+   ],
+   "rows": [
+    [
+     30,
+     [
+      "250–1.000 mg tiap 6 jam",
+      "500 mg tiap 12 jam",
+      "1 g 3×/hari",
+      "500 mg tiap 6 jam"
+     ]
+    ],
+    [
+     15,
+     [
+      "250 mg tiap 8–12 jam",
+      "250 mg tiap 8–12 jam",
+      "250 mg tiap 8–12 jam",
+      "250 mg tiap 8–12 jam"
+     ]
+    ],
+    [
+     5,
+     [
+      "250 mg tiap 24 jam",
+      "250 mg tiap 24 jam",
+      "250 mg tiap 24 jam",
+      "250 mg tiap 24 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "tidak ada data",
+      "tidak ada data",
+      "tidak ada data",
+      "tidak ada data"
+     ]
+    ]
+   ],
+   "hd": [
+    "500 mg tiap 24 jam (setelah HD pada hari HD)",
+    "500 mg tiap 24 jam (setelah HD pada hari HD)",
+    "500 mg tiap 24 jam (setelah HD pada hari HD)",
+    "500 mg tiap 24 jam (setelah HD pada hari HD)"
+   ],
+   "crrt": null,
+   "gap": [
+    30,
+    50
+   ]
+  },
+  {
+   "id": "azt",
+   "n": "Aztreonam",
+   "g": "kar",
+   "r": "IV",
+   "ind": [
+    "Umum",
+    "Berat atau meningitis"
+   ],
+   "rows": [
+    [
+     30.01,
+     [
+      "1–2 g tiap 8 jam",
+      "2 g tiap 6–8 jam"
+     ]
+    ],
+    [
+     10,
+     [
+      "1 g tiap 8 jam",
+      "1 g tiap 6–8 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "500 mg tiap 8 jam atau 1 g tiap 12 jam",
+      "500 mg tiap 8 jam atau 1 g tiap 12 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "1 g tiap 24 jam",
+    "1 g tiap 12 jam"
+   ],
+   "crrt": [
+    "2 g muatan, lalu 1 g tiap 8 jam atau 2 g tiap 12 jam",
+    "2 g muatan, lalu 1 g tiap 8 jam atau 2 g tiap 12 jam"
+   ],
+   "gap": [
+    30.01,
+    50
+   ],
+   "ob": 1
+  },
+  {
+   "id": "erta",
+   "n": "Ertapenem",
+   "g": "kar",
+   "r": "IV/IM",
+   "ind": [
+    "Semua indikasi"
+   ],
+   "rows": [
+    [
+     30,
+     [
+      "1 g tiap 24 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "500 mg tiap 24 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "500 mg tiap 24 jam (setelah HD pada hari HD); alternatif 500–1.000 mg setelah HD"
+   ],
+   "crrt": [
+    "1 g tiap 24 jam"
+   ],
+   "gap": [
+    30,
+    50
+   ]
+  },
+  {
+   "id": "imi",
+   "n": "Imipenem/silastatin",
+   "g": "kar",
+   "r": "IV",
+   "ind": [
+    "Umum",
+    "Mikobakterium nontuberkulosis"
+   ],
+   "rows": [
+    [
+     60,
+     [
+      "500 mg tiap 6 jam atau 1 g tiap 8 jam",
+      "1.000 mg tiap 12 jam"
+     ]
+    ],
+    [
+     30,
+     [
+      "500 mg tiap 8 jam",
+      "750 mg tiap 12 jam"
+     ]
+    ],
+    [
+     15,
+     [
+      "500 mg tiap 12 jam",
+      "500 mg tiap 12 jam"
+     ]
+    ],
+    [
+     10,
+     [
+      "tidak tercantum di sumber",
+      "tidak tercantum di sumber"
+     ]
+    ],
+    [
+     0,
+     [
+      "tidak dianjurkan kecuali dialisis dimulai dalam 48 jam",
+      "tidak dianjurkan kecuali dialisis dimulai dalam 48 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "250–500 mg tiap 12 jam",
+    "250–500 mg tiap 12 jam"
+   ],
+   "crrt": [
+    "1 g muatan, lalu 500 mg tiap 6 jam",
+    "1 g muatan, lalu 500 mg tiap 6 jam"
+   ]
+  },
+  {
+   "id": "mero",
+   "n": "Meropenem",
+   "g": "kar",
+   "r": "IV",
+   "ind": [
+    "Lazim (pneumonia, neutropenia febril, <i>Pseudomonas</i>)",
+    "Fibrosis kistik atau sistem saraf pusat"
+   ],
+   "rows": [
+    [
+     50.01,
+     [
+      "1 g tiap 8 jam",
+      "2 g tiap 8 jam"
+     ]
+    ],
+    [
+     25.01,
+     [
+      "1 g tiap 12 jam",
+      "2 g tiap 12 jam"
+     ]
+    ],
+    [
+     10,
+     [
+      "0,5 g tiap 12 jam",
+      "1 g tiap 12 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "0,5 g tiap 24 jam",
+      "1 g tiap 24 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "0,5 g tiap 24 jam (setelah HD pada hari HD)",
+    "1 g tiap 24 jam (setelah HD pada hari HD)"
+   ],
+   "crrt": [
+    "1 g tiap 8 jam",
+    "2 g tiap 12 jam"
+   ],
+   "ob": 1,
+   "note": "Infus diperpanjang 3 jam. Dosis 2 g tiap 8 jam dapat dipertimbangkan bila MIC 2 mg/L, CrCl ≥130, atau obesitas tertentu."
+  },
+  {
+   "id": "cipro",
+   "n": "Siprofloksasin",
+   "g": "fq",
+   "r": "IV/PO",
+   "ind": [
+    "Umum",
+    "<i>Pseudomonas</i> atau berat"
+   ],
+   "rows": [
+    [
+     50.01,
+     [
+      "400 mg IV tiap 12 jam atau 500 mg PO tiap 12 jam",
+      "400 mg IV tiap 8 jam atau 750 mg PO tiap 12 jam"
+     ]
+    ],
+    [
+     30,
+     [
+      "400 mg IV tiap 12 jam atau 500 mg PO tiap 12 jam",
+      "400 mg IV tiap 8–12 jam atau 500 mg PO tiap 12 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "200–400 mg IV tiap 24 jam atau 250–500 mg PO tiap 24 jam",
+      "200–400 mg IV tiap 24 jam atau 250–500 mg PO tiap 24 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "400 mg IV tiap 24 jam atau 500 mg PO tiap 24 jam (setelah HD pada hari HD)",
+    "400 mg IV tiap 24 jam atau 500 mg PO tiap 24 jam (setelah HD pada hari HD)"
+   ],
+   "crrt": [
+    "400 mg IV tiap 12 jam atau 500 mg PO tiap 12 jam",
+    "400 mg IV tiap 8–12 jam"
+   ],
+   "ob": 1
+  },
+  {
+   "id": "levo",
+   "n": "Levofloksasin",
+   "g": "fq",
+   "r": "IV/PO",
+   "ind": [
+    "Sistitis",
+    "Kaki diabetik ringan–sedang atau prostatitis",
+    "Pneumonia, <i>Pseudomonas</i>, atau berat"
+   ],
+   "rows": [
+    [
+     50,
+     [
+      "250 mg tiap 24 jam",
+      "500 mg tiap 24 jam",
+      "750 mg tiap 24 jam"
+     ]
+    ],
+    [
+     20,
+     [
+      "250 mg tiap 24 jam",
+      "500 mg sekali, lalu 250 mg tiap 24 jam",
+      "750 mg tiap 48 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "250 mg tiap 24 jam",
+      "500 mg sekali, lalu 250 mg tiap 48 jam",
+      "750 mg sekali, lalu 500 mg tiap 48 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "250 mg tiap 24 jam (setelah HD pada hari HD)",
+    "500 mg sekali, lalu 250 mg tiap 48 jam (setelah HD pada hari HD)",
+    "750 mg sekali, lalu 500 mg tiap 48 jam (setelah HD pada hari HD)"
+   ],
+   "crrt": [
+    "250 mg tiap 24 jam",
+    "500 mg sekali, lalu 250 mg tiap 24 jam atau 500 mg tiap 48 jam",
+    "750 mg sekali, lalu 500–750 mg tiap 48 jam (atau 500 mg IV tiap 24 jam)"
+   ]
+  },
+  {
+   "id": "moxi",
+   "n": "Moksifloksasin",
+   "g": "fq",
+   "r": "IV/PO",
+   "ind": [
+    "Semua indikasi"
+   ],
+   "rows": [
+    [
+     0,
+     [
+      "400 mg tiap 24 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "400 mg tiap 24 jam"
+   ],
+   "crrt": [
+    "400 mg tiap 24 jam"
+   ],
+   "same": 1
+  },
+  {
+   "id": "azi",
+   "n": "Azitromisin",
+   "g": "lain",
+   "r": "IV/PO",
+   "ind": [
+    "Semua indikasi"
+   ],
+   "rows": [
+    [
+     0,
+     [
+      "500 mg tiap 24 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "500 mg tiap 24 jam"
+   ],
+   "crrt": [
+    "500 mg tiap 24 jam"
+   ],
+   "same": 1
+  },
+  {
+   "id": "clinda",
+   "n": "Klindamisin",
+   "g": "lain",
+   "r": "IV/PO",
+   "ind": [
+    "IV",
+    "PO"
+   ],
+   "rows": [
+    [
+     0,
+     [
+      "600–900 mg IV tiap 8 jam",
+      "150–450 mg PO tiap 6 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "600–900 mg IV tiap 8 jam",
+    "150–450 mg PO tiap 6 jam"
+   ],
+   "crrt": [
+    "600–900 mg IV tiap 8 jam",
+    "150–450 mg PO tiap 6 jam"
+   ],
+   "same": 1,
+   "ob": 1
+  },
+  {
+   "id": "doxy",
+   "n": "Doksisiklin",
+   "g": "lain",
+   "r": "IV/PO",
+   "ind": [
+    "Semua indikasi"
+   ],
+   "rows": [
+    [
+     0,
+     [
+      "100 mg tiap 12 jam (muatan 200 mg sekali pada infeksi berat)"
+     ]
+    ]
+   ],
+   "hd": [
+    "100 mg tiap 12 jam (muatan 200 mg sekali pada infeksi berat)"
+   ],
+   "crrt": [
+    "100 mg tiap 12 jam (muatan 200 mg sekali pada infeksi berat)"
+   ],
+   "same": 1
+  },
+  {
+   "id": "metro",
+   "n": "Metronidazol",
+   "g": "lain",
+   "r": "IV/PO",
+   "ind": [
+    "SSP, <i>C. difficile</i>, atau jaringan lunak nekrotikans",
+    "Intraabdomen",
+    "Gangguan hati berat"
+   ],
+   "rows": [
+    [
+     0,
+     [
+      "500 mg tiap 8 jam",
+      "500 mg tiap 8–12 jam",
+      "500 mg tiap 12 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "500 mg tiap 8 jam",
+    "500 mg tiap 8–12 jam",
+    "500 mg tiap 12 jam"
+   ],
+   "crrt": [
+    "500 mg tiap 8 jam",
+    "500 mg tiap 8–12 jam",
+    "500 mg tiap 12 jam"
+   ],
+   "same": 1,
+   "note": "Sumber tidak mencantumkan penyesuaian ginjal. Waspadai akumulasi bila CrCl <30 dan dipakai lebih dari 1–2 minggu."
+  },
+  {
+   "id": "tmp",
+   "n": "Trimetoprim/sulfametoksazol",
+   "g": "lain",
+   "r": "IV/PO",
+   "ind": [
+    "Sistitis tanpa komplikasi",
+    "Kulit dan jaringan lunak",
+    "<i>S. aureus</i> tulang/sendi atau bakteremia Gram negatif",
+    "<i>Stenotrophomonas</i>",
+    "Pneumoni pneumosistis"
+   ],
+   "rows": [
+    [
+     30.01,
+     [
+      "1 tablet DS 2×/hari",
+      "1–2 tablet DS 2×/hari",
+      "8–10 mg/kg/hari TMP terbagi",
+      "10–15 mg/kg/hari TMP terbagi tiap 8–12 jam",
+      "10–15 mg/kg/hari TMP terbagi tiap 8 jam"
+     ]
+    ],
+    [
+     15,
+     [
+      "50% dosis lazim",
+      "50% dosis lazim",
+      "4–5 mg/kg/hari TMP terbagi (50% dosis lazim)",
+      "5–7,5 mg/kg/hari TMP terbagi (50% dosis lazim)",
+      "5–7,5 mg/kg/hari TMP terbagi (50% dosis lazim)"
+     ]
+    ],
+    [
+     0,
+     [
+      "tidak dianjurkan",
+      "tidak dianjurkan",
+      "tidak dianjurkan",
+      "tidak dianjurkan",
+      "tidak dianjurkan; bila perlu 5–7,5 mg/kg TMP tiap 24 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "2,5–5 mg/kg TMP tiap 24 jam",
+    "2,5–5 mg/kg TMP tiap 24 jam",
+    "2,5–5 mg/kg TMP tiap 24 jam",
+    "5–7,5 mg/kg TMP tiap 24 jam (setelah HD pada hari HD)",
+    "5–7,5 mg/kg TMP tiap 24 jam (setelah HD pada hari HD)"
+   ],
+   "crrt": [
+    "5–10 mg/kg/hari TMP terbagi tiap 12 jam",
+    "5–10 mg/kg/hari TMP terbagi tiap 12 jam",
+    "5–10 mg/kg/hari TMP terbagi tiap 12 jam",
+    "10–15 mg/kg/hari TMP terbagi tiap 8–12 jam",
+    "10–15 mg/kg/hari TMP terbagi tiap 8 jam"
+   ],
+   "gap": [
+    30.01,
+    50
+   ],
+   "w": "adj",
+   "note": "Tablet DS = 160 mg TMP, tablet biasa = 80 mg TMP. Pantau kalium dan kreatinin."
+  },
+  {
+   "id": "dalba",
+   "n": "Dalbavansin",
+   "g": "gp",
+   "r": "IV",
+   "ind": [
+    "Kulit dan jaringan lunak",
+    "Bakteremia <i>S. aureus</i> berkomplikasi, tulang, atau sendi"
+   ],
+   "rows": [
+    [
+     30,
+     [
+      "1.500 mg sekali (alternatif 1.000 mg, lalu 500 mg hari ke-8)",
+      "1.500 mg hari ke-1 dan hari ke-8"
+     ]
+    ],
+    [
+     0,
+     [
+      "1.125 mg sekali (alternatif 750 mg, lalu 375 mg hari ke-8)",
+      "1.125 mg hari ke-1 dan hari ke-8"
+     ]
+    ]
+   ],
+   "hd": [
+    "1.500 mg sekali (alternatif 1.000 mg, lalu 500 mg hari ke-8)",
+    "tidak ada data"
+   ],
+   "crrt": null
+  },
+  {
+   "id": "dapto",
+   "n": "Daptomisin",
+   "g": "gp",
+   "r": "IV",
+   "ind": [
+    "Kulit dan jaringan lunak",
+    "Bakteremia atau endovaskular",
+    "<i>E. faecium</i>"
+   ],
+   "rows": [
+    [
+     30,
+     [
+      "4–6 mg/kg tiap 24 jam",
+      "6–8 mg/kg tiap 24 jam",
+      "10–12 mg/kg tiap 24 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "4–6 mg/kg tiap 48 jam",
+      "8 mg/kg tiap 48 jam",
+      "10–12 mg/kg tiap 48 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "6 mg/kg setelah HD (alternatif 4–6 mg/kg tiap 48 jam)",
+    "8 mg/kg setelah HD atau tiap 48 jam",
+    "8–10 mg/kg setelah HD"
+   ],
+   "crrt": [
+    "6 mg/kg tiap 24 jam",
+    "8 mg/kg tiap 24 jam",
+    "tidak ada data"
+   ],
+   "w": "adj",
+   "note": "Tidak untuk pneumonia karena diinaktivasi surfaktan. Dosis >8 mg/kg meningkatkan risiko miopati; pantau CK."
+  },
+  {
+   "id": "linez",
+   "n": "Linezolid",
+   "g": "gp",
+   "r": "IV/PO",
+   "ind": [
+    "Semua indikasi"
+   ],
+   "rows": [
+    [
+     0,
+     [
+      "600 mg tiap 12 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "600 mg tiap 12 jam"
+   ],
+   "crrt": [
+    "600 mg tiap 12 jam"
+   ],
+   "same": 1
+  },
+  {
+   "id": "tedi",
+   "n": "Tedizolid",
+   "g": "gp",
+   "r": "IV/PO",
+   "ind": [
+    "Semua indikasi"
+   ],
+   "rows": [
+    [
+     0,
+     [
+      "200 mg tiap 24 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "200 mg tiap 24 jam"
+   ],
+   "crrt": [
+    "200 mg tiap 24 jam"
+   ],
+   "same": 1
+  },
+  {
+   "id": "vankoiv",
+   "n": "Vankomisin",
+   "g": "gp",
+   "r": "IV",
+   "ind": [
+    "Semua indikasi"
+   ],
+   "rows": [],
+   "prot": 1,
+   "note": "Sumber merujuk ke protokol vankomisin terpisah yang tidak termasuk dalam berkas ini. Tentukan dosis dengan pemantauan kadar (AUC/MIC)."
+  },
+  {
+   "id": "vankopo",
+   "n": "Vankomisin PO",
+   "g": "gp",
+   "r": "PO",
+   "ind": [
+    "<i>C. difficile</i> ringan sampai berat",
+    "<i>C. difficile</i> berat berkomplikasi"
+   ],
+   "rows": [
+    [
+     0,
+     [
+      "125 mg tiap 6 jam",
+      "500 mg tiap 6 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "125 mg tiap 6 jam",
+    "500 mg tiap 6 jam"
+   ],
+   "crrt": [
+    "125 mg tiap 6 jam",
+    "500 mg tiap 6 jam"
+   ],
+   "same": 1,
+   "note": "Absorpsi sistemik buruk; hanya untuk diare akibat <i>C. difficile</i>."
+  },
+  {
+   "id": "fidax",
+   "n": "Fidaksomisin",
+   "g": "gp",
+   "r": "PO",
+   "ind": [
+    "<i>C. difficile</i>"
+   ],
+   "rows": [
+    [
+     0,
+     [
+      "200 mg tiap 12 jam selama 10 hari"
+     ]
+    ]
+   ],
+   "hd": [
+    "200 mg tiap 12 jam selama 10 hari"
+   ],
+   "crrt": [
+    "200 mg tiap 12 jam selama 10 hari"
+   ],
+   "same": 1
+  },
+  {
+   "id": "amik",
+   "n": "Amikasin",
+   "g": "ag",
+   "r": "IV",
+   "ind": [
+    "Semua indikasi"
+   ],
+   "rows": [],
+   "prot": 1,
+   "w": "adj",
+   "note": "Sumber merujuk ke protokol aminoglikosida terpisah yang tidak termasuk dalam berkas ini. Tentukan dosis dengan pemantauan kadar."
+  },
+  {
+   "id": "genta",
+   "n": "Gentamisin",
+   "g": "ag",
+   "r": "IV",
+   "ind": [
+    "Semua indikasi"
+   ],
+   "rows": [],
+   "prot": 1,
+   "w": "adj",
+   "note": "Sumber merujuk ke protokol aminoglikosida terpisah yang tidak termasuk dalam berkas ini. Tentukan dosis dengan pemantauan kadar."
+  },
+  {
+   "id": "tobra",
+   "n": "Tobramisin",
+   "g": "ag",
+   "r": "IV",
+   "ind": [
+    "Semua indikasi"
+   ],
+   "rows": [],
+   "prot": 1,
+   "w": "adj",
+   "note": "Sumber merujuk ke protokol aminoglikosida terpisah yang tidak termasuk dalam berkas ini. Tentukan dosis dengan pemantauan kadar."
+  },
+  {
+   "id": "poly",
+   "n": "Polimiksin B",
+   "g": "ag",
+   "r": "IV",
+   "ind": [
+    "Muatan",
+    "Rumatan"
+   ],
+   "rows": [
+    [
+     50.01,
+     [
+      "20.000–25.000 unit/kg sekali",
+      "12.500–15.000 unit/kg tiap 12 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "tidak ada data",
+      "tidak ada data"
+     ]
+    ]
+   ],
+   "hd": [
+    "tidak ada data",
+    "tidak ada data"
+   ],
+   "crrt": [
+    "20.000–25.000 unit/kg sekali",
+    "12.500–15.000 unit/kg tiap 12 jam"
+   ],
+   "w": "adj",
+   "note": "10.000 unit = 1 mg."
+  },
+  {
+   "id": "amfob",
+   "n": "Amfoterisin B liposomal",
+   "g": "jamur",
+   "r": "IV",
+   "ind": [
+    "Semua indikasi"
+   ],
+   "rows": [
+    [
+     0,
+     [
+      "3–5 mg/kg/hari"
+     ]
+    ]
+   ],
+   "hd": [
+    "3–5 mg/kg/hari"
+   ],
+   "crrt": [
+    "3–5 mg/kg/hari"
+   ],
+   "same": 1,
+   "ob": 1,
+   "note": "Pantau kreatinin, kalium, dan magnesium."
+  },
+  {
+   "id": "kaspo",
+   "n": "Kaspofungin",
+   "g": "jamur",
+   "r": "IV",
+   "ind": [
+    "Dosis lazim",
+    "Bersama fenitoin, rifampisin, atau penginduksi enzim kuat",
+    "Endokarditis atau endovaskular"
+   ],
+   "rows": [
+    [
+     0,
+     [
+      "70 mg sekali, lalu 50 mg tiap 24 jam",
+      "70 mg tiap 24 jam",
+      "150 mg tiap 24 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "70 mg sekali, lalu 50 mg tiap 24 jam",
+    "70 mg tiap 24 jam",
+    "150 mg tiap 24 jam"
+   ],
+   "crrt": [
+    "70 mg sekali, lalu 50 mg tiap 24 jam",
+    "70 mg tiap 24 jam",
+    "150 mg tiap 24 jam"
+   ],
+   "same": 1,
+   "ob": 1,
+   "note": "Sirosis Child–Pugh B atau C tidak memerlukan penyesuaian menurut sumber ini."
+  },
+  {
+   "id": "fluko",
+   "n": "Flukonazol",
+   "g": "jamur",
+   "r": "IV/PO",
+   "ind": [
+    "Orofaring atau peritonitis <i>Candida</i>",
+    "Esofagus, tulang/sendi, atau pielonefritis",
+    "Kandidiasis berat",
+    "<i>C. glabrata</i> peka tergantung dosis"
+   ],
+   "rows": [
+    [
+     50.01,
+     [
+      "muatan 200 mg, lalu 100–200 mg tiap 24 jam",
+      "muatan 400 mg (6 mg/kg), lalu 200 mg (3 mg/kg) tiap 24 jam",
+      "muatan 800 mg (12 mg/kg), lalu 400–800 mg tiap 24 jam",
+      "800 mg (12 mg/kg) tiap 24 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "muatan 200 mg, lalu 100 mg tiap 24 jam",
+      "muatan 400 mg, lalu 200 mg tiap 24 jam",
+      "muatan 800 mg, lalu 200–400 mg tiap 24 jam",
+      "muatan 800 mg, lalu 400 mg tiap 24 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "muatan 200 mg, lalu 200 mg tiap 48 jam setelah HD",
+    "muatan 400 mg, lalu 400 mg setelah HD atau 200 mg tiap 24 jam",
+    "muatan 800 mg, lalu 400–800 mg setelah HD atau 200–400 mg tiap 24 jam",
+    "muatan 800 mg, lalu 800 mg setelah HD atau 400 mg tiap 24 jam"
+   ],
+   "crrt": [
+    "muatan 400 mg, lalu 100–200 mg tiap 24 jam",
+    "muatan 800 mg, lalu 400 mg tiap 24 jam",
+    "muatan 800–1.200 mg, lalu 400–800 mg tiap 24 jam",
+    "muatan 800–1.200 mg, lalu 800 mg tiap 24 jam"
+   ],
+   "ob": 1
+  },
+  {
+   "id": "isavu",
+   "n": "Isavukonazol",
+   "g": "jamur",
+   "r": "IV/PO",
+   "ind": [
+    "Awal",
+    "Rumatan"
+   ],
+   "rows": [
+    [
+     0,
+     [
+      "372 mg isavukonazonium (200 mg isavukonazol) tiap 8 jam, 6 dosis",
+      "372 mg isavukonazonium (200 mg isavukonazol) tiap 24 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "372 mg isavukonazonium (200 mg isavukonazol) tiap 8 jam, 6 dosis",
+    "372 mg isavukonazonium (200 mg isavukonazol) tiap 24 jam"
+   ],
+   "crrt": [
+    "372 mg isavukonazonium (200 mg isavukonazol) tiap 8 jam, 6 dosis",
+    "372 mg isavukonazonium (200 mg isavukonazol) tiap 24 jam"
+   ],
+   "same": 1
+  },
+  {
+   "id": "posa",
+   "n": "Posakonazol",
+   "g": "jamur",
+   "r": "IV/PO",
+   "ind": [
+    "Tablet lepas tunda",
+    "IV"
+   ],
+   "rows": [
+    [
+     0,
+     [
+      "300 mg tiap 12 jam 2 dosis, lalu 300 mg tiap 24 jam",
+      "300 mg tiap 12 jam 2 dosis, lalu 300 mg tiap 24 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "300 mg tiap 12 jam 2 dosis, lalu 300 mg tiap 24 jam",
+    "300 mg tiap 12 jam 2 dosis, lalu 300 mg tiap 24 jam"
+   ],
+   "crrt": [
+    "300 mg tiap 12 jam 2 dosis, lalu 300 mg tiap 24 jam",
+    "300 mg tiap 12 jam 2 dosis, lalu 300 mg tiap 24 jam"
+   ],
+   "same": 1,
+   "note": "Suspensi dan tablet lepas tunda tidak dapat saling menggantikan. Pantau kadar obat."
+  },
+  {
+   "id": "vori",
+   "n": "Vorikonazol",
+   "g": "jamur",
+   "r": "IV/PO",
+   "ind": [
+    "IV",
+    "PO"
+   ],
+   "rows": [
+    [
+     0,
+     [
+      "6 mg/kg tiap 12 jam 2 dosis, lalu 4 mg/kg tiap 12 jam",
+      "400 mg tiap 12 jam 2 dosis, lalu 200 mg tiap 12 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "6 mg/kg tiap 12 jam 2 dosis, lalu 4 mg/kg tiap 12 jam",
+    "400 mg tiap 12 jam 2 dosis, lalu 200 mg tiap 12 jam"
+   ],
+   "crrt": [
+    "6 mg/kg tiap 12 jam 2 dosis, lalu 4 mg/kg tiap 12 jam",
+    "400 mg tiap 12 jam 2 dosis, lalu 200 mg tiap 12 jam"
+   ],
+   "same": 1,
+   "w": "adj",
+   "low": [
+    50,
+    "CrCl <50: pembawa siklodekstrin pada sediaan IV dapat menumpuk; utamakan sediaan oral."
+   ],
+   "note": "Pantau kadar obat, fungsi hati, dan QTc."
+  },
+  {
+   "id": "acvi",
+   "n": "Asiklovir",
+   "g": "virus",
+   "r": "IV",
+   "ind": [
+    "Umum (HSV mukokutan)",
+    "Berat (HSV SSP, okular, diseminata, atau zoster)",
+    "Profilaksis hematologi–onkologi"
+   ],
+   "rows": [
+    [
+     50.01,
+     [
+      "5 mg/kg tiap 8 jam",
+      "10 mg/kg tiap 8 jam",
+      "250 mg/m² tiap 12 jam atau 2 mg/kg tiap 12 jam"
+     ]
+    ],
+    [
+     25,
+     [
+      "5 mg/kg tiap 12 jam",
+      "10 mg/kg tiap 12 jam",
+      "2 mg/kg tiap 12 jam"
+     ]
+    ],
+    [
+     10,
+     [
+      "5 mg/kg tiap 24 jam",
+      "10 mg/kg tiap 24 jam",
+      "62,5 mg/m² tiap 24 jam atau 1 mg/kg tiap 24 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "2,5 mg/kg tiap 24 jam",
+      "5 mg/kg tiap 24 jam",
+      "62,5 mg/m² tiap 24 jam atau 1 mg/kg tiap 24 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "2,5 mg/kg tiap 24 jam",
+    "5 mg/kg tiap 24 jam",
+    "62,5 mg/m² tiap 24 jam atau 1 mg/kg tiap 24 jam"
+   ],
+   "crrt": [
+    "5–10 mg/kg tiap 12 jam",
+    "10 mg/kg tiap 12 jam",
+    "125 mg/m² tiap 12 jam atau 2 mg/kg tiap 12 jam"
+   ],
+   "w": "adj",
+   "note": "Profilaksis transplantasi sumsum tulang: 125 mg/m² tiap 12 jam. Hidrasi cukup untuk mencegah nefropati kristal."
+  },
+  {
+   "id": "acvo",
+   "n": "Asiklovir PO",
+   "g": "virus",
+   "r": "PO",
+   "ind": [
+    "HSV mukokutan",
+    "Varisela-zoster",
+    "Profilaksis hematologi–onkologi"
+   ],
+   "rows": [
+    [
+     50.01,
+     [
+      "400 mg tiap 8 jam (alternatif 200 mg 5×/hari)",
+      "800 mg 5×/hari",
+      "400 mg 2×/hari"
+     ]
+    ],
+    [
+     25,
+     [
+      "200 mg tiap 8 jam",
+      "800 mg tiap 8 jam",
+      "400 mg 2×/hari"
+     ]
+    ],
+    [
+     10,
+     [
+      "200 mg tiap 12 jam",
+      "800 mg tiap 12 jam",
+      "200 mg 1–2×/hari"
+     ]
+    ],
+    [
+     0,
+     [
+      "200 mg tiap 12 jam",
+      "800 mg tiap 12 jam",
+      "200 mg tiap 24 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "200 mg tiap 12 jam",
+    "800 mg tiap 12 jam",
+    "200 mg tiap 24 jam"
+   ],
+   "crrt": null
+  },
+  {
+   "id": "foscar",
+   "n": "Foskarnet",
+   "g": "virus",
+   "r": "IV",
+   "ind": [
+    "CMV induksi",
+    "CMV rumatan",
+    "HSV"
+   ],
+   "rows": [
+    [
+     1.4001,
+     [
+      "60 mg/kg tiap 8 jam (90 mg/kg tiap 12 jam)",
+      "90–120 mg/kg tiap 24 jam",
+      "40 mg/kg tiap 8–12 jam"
+     ]
+    ],
+    [
+     1.0001,
+     [
+      "45 mg/kg tiap 8 jam (70 mg/kg tiap 12 jam)",
+      "70–90 mg/kg tiap 24 jam",
+      "30 mg/kg tiap 8–12 jam"
+     ]
+    ],
+    [
+     0.8001,
+     [
+      "50 mg/kg tiap 12 jam",
+      "50–65 mg/kg tiap 24 jam",
+      "20–35 mg/kg tiap 12 jam"
+     ]
+    ],
+    [
+     0.6001,
+     [
+      "40 mg/kg tiap 12 jam (80 mg/kg tiap 24 jam)",
+      "80–105 mg/kg tiap 48 jam",
+      "25–35 mg/kg tiap 12–24 jam"
+     ]
+    ],
+    [
+     0.5001,
+     [
+      "60 mg/kg tiap 24 jam",
+      "60–80 mg/kg tiap 48 jam",
+      "25–40 mg/kg tiap 24 jam"
+     ]
+    ],
+    [
+     0.4,
+     [
+      "50 mg/kg tiap 24 jam",
+      "50–65 mg/kg tiap 48 jam",
+      "20–35 mg/kg tiap 24 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "tidak dianjurkan",
+      "tidak dianjurkan",
+      "tidak dianjurkan"
+     ]
+    ]
+   ],
+   "hd": [
+    "45–60 mg/kg per dosis hanya setelah HD",
+    "45–60 mg/kg per dosis hanya setelah HD",
+    "45–60 mg/kg per dosis hanya setelah HD"
+   ],
+   "crrt": null,
+   "w": "adj",
+   "perkg": 1,
+   "note": "Memakai CrCl per kg berat badan (mL/menit/kg)."
+  },
+  {
+   "id": "ganci",
+   "n": "Gansiklovir",
+   "g": "virus",
+   "r": "IV",
+   "ind": [
+    "CMV induksi",
+    "CMV rumatan"
+   ],
+   "rows": [
+    [
+     70,
+     [
+      "5 mg/kg tiap 12 jam",
+      "5 mg/kg tiap 24 jam"
+     ]
+    ],
+    [
+     50,
+     [
+      "2,5 mg/kg tiap 12 jam",
+      "2,5 mg/kg tiap 24 jam"
+     ]
+    ],
+    [
+     25,
+     [
+      "2,5 mg/kg tiap 24 jam",
+      "1,25 mg/kg tiap 24 jam"
+     ]
+    ],
+    [
+     10,
+     [
+      "1,25 mg/kg tiap 24 jam",
+      "0,625 mg/kg tiap 24 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "1,25 mg/kg 3×/minggu",
+      "0,625 mg/kg 3×/minggu"
+     ]
+    ]
+   ],
+   "hd": [
+    "1,25 mg/kg 3×/minggu (setelah HD pada hari HD)",
+    "0,625 mg/kg 3×/minggu (setelah HD pada hari HD)"
+   ],
+   "crrt": [
+    "2,5 mg/kg tiap 12 jam",
+    "2,5 mg/kg tiap 24 jam"
+   ],
+   "w": "adj"
+  },
+  {
+   "id": "osel",
+   "n": "Oseltamivir",
+   "g": "virus",
+   "r": "PO",
+   "ind": [
+    "Terapi",
+    "Profilaksis"
+   ],
+   "rows": [
+    [
+     60,
+     [
+      "75 mg tiap 12 jam",
+      "75 mg tiap 24 jam"
+     ]
+    ],
+    [
+     30.01,
+     [
+      "30 mg tiap 12 jam",
+      "30 mg tiap 24 jam"
+     ]
+    ],
+    [
+     10.01,
+     [
+      "30 mg tiap 24 jam",
+      "30 mg tiap 48 jam"
+     ]
+    ],
+    [
+     0,
+     [
+      "75 mg sekali, lalu 30 mg selang sehari",
+      "30 mg 1×/minggu"
+     ]
+    ]
+   ],
+   "hd": [
+    "30 mg sekali, lalu 30 mg hanya setelah HD",
+    "30 mg sekali, lalu 30 mg setelah HD berselang"
+   ],
+   "crrt": [
+    "75 mg tiap 12 jam",
+    "75 mg tiap 24 jam"
+   ]
+  },
+  {
+   "id": "valac",
+   "n": "Valasiklovir",
+   "g": "virus",
+   "r": "PO",
+   "ind": [
+    "Varisela-zoster",
+    "Herpes genital awal",
+    "Herpes genital berulang",
+    "Herpes labialis"
+   ],
+   "rows": [
+    [
+     50.01,
+     [
+      "1 g tiap 8 jam",
+      "1 g tiap 12 jam",
+      "500 mg tiap 12 jam",
+      "2 g tiap 12 jam, 2 dosis"
+     ]
+    ],
+    [
+     30,
+     [
+      "1 g tiap 12 jam",
+      "tidak tercantum di sumber",
+      "tidak tercantum di sumber",
+      "1 g tiap 12 jam, 2 dosis"
+     ]
+    ],
+    [
+     10,
+     [
+      "1 g tiap 24 jam",
+      "1 g tiap 24 jam",
+      "500 mg tiap 24 jam",
+      "500 mg tiap 12 jam, 2 dosis"
+     ]
+    ],
+    [
+     0,
+     [
+      "500 mg tiap 24 jam",
+      "500 mg tiap 24 jam",
+      "500 mg tiap 24 jam",
+      "500 mg sekali"
+     ]
+    ]
+   ],
+   "hd": [
+    "500 mg tiap 24 jam (setelah HD pada hari HD)",
+    "500 mg tiap 24 jam (setelah HD pada hari HD)",
+    "500 mg tiap 24 jam (setelah HD pada hari HD)",
+    "500 mg tiap 24 jam (setelah HD pada hari HD)"
+   ],
+   "crrt": null
+  },
+  {
+   "id": "valgan",
+   "n": "Valgansiklovir",
+   "g": "virus",
+   "r": "PO",
+   "ind": [
+    "CMV induksi (14–21 hari)",
+    "Rumatan atau profilaksis"
+   ],
+   "rows": [
+    [
+     60,
+     [
+      "900 mg tiap 12 jam",
+      "900 mg tiap 24 jam"
+     ]
+    ],
+    [
+     40,
+     [
+      "450 mg tiap 12 jam",
+      "450 mg tiap 24 jam"
+     ]
+    ],
+    [
+     25,
+     [
+      "450 mg tiap 24 jam",
+      "450 mg tiap 48 jam"
+     ]
+    ],
+    [
+     10,
+     [
+      "450 mg tiap 48 jam",
+      "450 mg 2×/minggu"
+     ]
+    ],
+    [
+     0,
+     [
+      "200 mg 3×/minggu (samakan dengan HD)",
+      "100 mg 3×/minggu (samakan dengan HD)"
+     ]
+    ]
+   ],
+   "hd": [
+    "200 mg 3×/minggu hanya setelah HD",
+    "100 mg 3×/minggu hanya setelah HD"
+   ],
+   "crrt": null
+  },
+  {
+   "id": "emb",
+   "n": "Etambutol",
+   "g": "oat",
+   "r": "PO",
+   "ind": [
+    "TB sensitif obat"
+   ],
+   "rows": [
+    [
+     30,
+     [
+      "15–25 mg/kg/hari (maks. 1.600 mg/hari)"
+     ]
+    ],
+    [
+     0,
+     [
+      "15–25 mg/kg 3×/minggu"
+     ]
+    ]
+   ],
+   "hd": [
+    "15–25 mg/kg 3×/minggu hanya setelah HD"
+   ],
+   "crrt": null,
+   "gap": [
+    30,
+    50
+   ],
+   "w": "lean",
+   "max": 1600,
+   "note": "Berat tanpa lemak 40–55 kg: 800 mg; 56–75 kg: 1.200 mg; 76–90 kg: 1.600 mg. Periksa ketajaman dan persepsi warna."
+  },
+  {
+   "id": "inh",
+   "n": "Isoniazid",
+   "g": "oat",
+   "r": "PO",
+   "ind": [
+    "TB sensitif obat"
+   ],
+   "rows": [
+    [
+     0,
+     [
+      "300 mg tiap 24 jam (5 mg/kg/hari)"
+     ]
+    ]
+   ],
+   "hd": [
+    "300 mg tiap 24 jam (5 mg/kg/hari)"
+   ],
+   "crrt": [
+    "300 mg tiap 24 jam (5 mg/kg/hari)"
+   ],
+   "same": 1,
+   "note": "Berikan piridoksin pada pasien berisiko neuropati."
+  },
+  {
+   "id": "pza",
+   "n": "Pirazinamid",
+   "g": "oat",
+   "r": "PO",
+   "ind": [
+    "TB sensitif obat"
+   ],
+   "rows": [
+    [
+     30,
+     [
+      "25 mg/kg tiap 24 jam (maks. 2.000 mg/hari)"
+     ]
+    ],
+    [
+     0,
+     [
+      "25 mg/kg 3×/minggu"
+     ]
+    ]
+   ],
+   "hd": [
+    "25 mg/kg 3×/minggu (setelah HD pada hari HD)"
+   ],
+   "crrt": null,
+   "gap": [
+    30,
+    50
+   ],
+   "w": "lean",
+   "max": 2000,
+   "note": "Berat tanpa lemak 40–55 kg: 1.000 mg; 56–75 kg: 1.500 mg; 76–90 kg: 2.000 mg."
+  },
+  {
+   "id": "rif",
+   "n": "Rifampisin",
+   "g": "oat",
+   "r": "IV/PO",
+   "ind": [
+    "TB",
+    "Endokarditis",
+    "Sendi prostetik",
+    "Osteomielitis vertebra"
+   ],
+   "rows": [
+    [
+     0,
+     [
+      "600 mg tiap 24 jam (≤45 kg: 10 mg/kg tiap 24 jam)",
+      "300 mg tiap 8 jam",
+      "300–450 mg tiap 12 jam",
+      "600 mg tiap 24 jam"
+     ]
+    ]
+   ],
+   "hd": [
+    "600 mg tiap 24 jam (≤45 kg: 10 mg/kg tiap 24 jam)",
+    "300 mg tiap 8 jam",
+    "300–450 mg tiap 12 jam",
+    "600 mg tiap 24 jam"
+   ],
+   "crrt": [
+    "600 mg tiap 24 jam (≤45 kg: 10 mg/kg tiap 24 jam)",
+    "300 mg tiap 8 jam",
+    "300–450 mg tiap 12 jam",
+    "600 mg tiap 24 jam"
+   ],
+   "same": 1,
+   "note": "Periksa interaksi obat karena induksi CYP3A4."
+  }
+ ]
+}

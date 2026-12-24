@@ -532,7 +532,7 @@
      ]
     },
     {
-     "q": "Pasien pulih. VEP1 42%, dua eksaserbasi setahun, eosinofil 360/µL. Terapi pemeliharaan?",
+     "q": "Pasien pulih. FEV1 42%, dua eksaserbasi setahun, eosinofil 360/µL. Terapi pemeliharaan?",
      "info": "",
      "opts": [
       [
@@ -589,7 +589,7 @@
       [
        "Asma terkontrol",
        0,
-       "Ini eksaserbasi akut."
+       "Ini eksaserbasi."
       ]
      ]
     },

@@ -4,11 +4,7 @@ const setv=(id,v)=>{const e=document.getElementById(id); if(!e){R.push('MISSING 
 function T(name,expect,actual){R.push((actual.includes(expect)?'PASS':'FAIL')+' | '+name+' | expect: '+expect+' | got: '+actual.slice(0,230));}
 function TN(name,notexp,actual){R.push((!actual.includes(notexp)?'PASS':'FAIL')+' | '+name+' | must NOT contain: '+notexp+' | got: '+actual.slice(0,200));}
 try{
-// ---- PE algorithm navigation
-openAlgo('pe'); algoNext(2); const opts=[...document.querySelectorAll('.algo-opt-btn')].map(b=>b.innerText);
-T('PE step2 option1','Ya, terdapat syok',opts[0]||''); T('PE step2 option2','Tidak, hemodinamik stabil',opts[1]||'');
-algoChoose(1); T('PE stable -> pretest','probabilitas klinis pra-uji',txt('algoContainer'));
-algoRestart(); algoNext(2); algoChoose(0); T('PE unstable -> high risk','kegagalan kardiopulmoner',txt('algoContainer'));
+// ---- PE classifier
 // PE classifier
 openCustom('peCat');
 const pe=(o)=>{['peAki','peUo','peAms','peCi','peMap'].forEach(i=>setv(i,false)); setv('peLact',''); setv('peSym','sym');setv('peSubseg','unknown');setv('peScore','unknown');setv('peRV','unknown');setv('peBio','unknown');setv('peHemo','normal');setv('peResp','none'); Object.entries(o).forEach(([k,v])=>setv(k,v)); calcPeCat(); return txt('peCatOut');};
@@ -37,7 +33,7 @@ T('Pleura loculated only pH 7.30 LDH 400','Belum ada indikasi selang dada',pl({p
 T('Pleura pH 7.10 not safely accessible','JANGAN pasang selang dada',pl({plPh:'7.10',plAccess:'no',plVol:'small'}));
 T('Pleura pH 7.25 LDH unknown','Periksa LDH',pl({plPh:'7.25'}));
 T('Pleura pH invalid 9','di luar rentang',pl({plPh:'9'}));
-T('Pleura algo step 10 widget','Infeksi pleura (BTS 2023)',(openAlgo('efusi'),algoStack=[10],showAlgoStep(),txt('algoContainer')));
+openCustom('pleura'); T('Modul infeksi pleura','Infeksi pleura',document.getElementById('toolContainer').textContent);
 // ---- TNM
 openView('tnm');
 const tnm=(t,n,m,o)=>{sel.t=t;sel.n=n;sel.m=m;setv('lungHistology','adeno');setv('lungResect','resektabel');setv('lungOperability','fit');['iiiaBulky','iiiaInvasive','iiiaCrit','iiiaPneum'].forEach(i=>setv(i,false));setv('iiiaR0','unknown');setv('iiiaMM','unknown');if(o)Object.entries(o).forEach(([k,v])=>setv(k,v));renderTNM();return {stage:(stageOf(t,n,m)||{}).stage,res:txt('tnmResult'),wrap:document.getElementById('resectWrap')?.style.display,iiia:document.getElementById('iiiaParams')?.style.display};};
@@ -69,7 +65,7 @@ T('Spiro normal','dalam batas normal',sp({spFevPre:3.2,spFvcPre:4.0,spZRatio:-0.
 T('Spiro BDR positive','positif (>10%)',sp({spFevPre:2.0,spFvcPre:3.5,spFevPred:3.2,spFvcPred:4.0,spFevPost:2.4,spFvcPost:3.6,spZRatio:-1.9}));
 T('Spiro BDR negative','negatif (≤10%)',sp({spFevPre:2.0,spFvcPre:3.5,spFevPred:3.2,spFvcPred:4.0,spFevPost:2.1,spFvcPost:3.55,spZRatio:-1.9}));
 T('Spiro no LLN -> undetermined','belum dapat ditentukan',sp({spFevPre:2.0,spFvcPre:3.5}));
-T('Spiro FEV1>FVC warning','VEP1 lebih besar dari KVP',sp({spFevPre:4.0,spFvcPre:3.0}));
+T('Spiro FEV1>FVC warning','FEV1 lebih besar dari FVC',sp({spFevPre:4.0,spFvcPre:3.0}));
 // ---- Asthma
 openCustom('asthmaSev');
 const as=(o)=>{setv('asSpeak','sentences');setv('asCons','alert');['asRR','asHR','asSp','asPef'].forEach(i=>setv(i,''));['asAcc','asSilent','asCyan','asAna'].forEach(i=>setv(i,false));setv('asO2','air');Object.entries(o).forEach(([k,v])=>setv(k,v));calcAsthmaSev();return txt('asOut');};
@@ -86,11 +82,7 @@ T('Asthma O2 target 92-95','92–95%',as({asSp:88,asRR:28}));
 T('Asthma anaphylaxis epinephrine','epinefrin',as({asAna:true,asSp:95}));
 T('Asthma incomplete data','Data belum lengkap',as({}));
 TN('Asthma O2 sat on O2 not used for severe','Berat atau mengancam jiwa',as({asO2:'o2',asSp:90,asRR:22}));
-openAlgo('asma'); algoStack=[4]; showAlgoStep(); T('Asthma poor response option','Memburuk atau tidak membaik',txt('algoContainer'));
-algoStack=[10]; showAlgoStep(); T('Asthma ICU criteria','Kriteria ICU',txt('algoContainer'));
-algoStack=[5]; showAlgoStep(); T('Asthma discharge criteria','rencana aksi asma tertulis',txt('algoContainer')); T('Asthma discharge follow-up','anak 2–5 hari',txt('algoContainer'));
-algoStack=[2]; showAlgoStep(); T('Asthma 4 severity options','Mengancam jiwa akut',txt('algoContainer'));
-algoStack=[13]; showAlgoStep(); T('Asthma moderate step','ipratropium 4 semprot',txt('algoContainer').toLowerCase());
+openCustom('asma'); const asT=document.getElementById('toolContainer').textContent; T('Asthma ICU criteria','Kriteria ICU',asT); T('Asthma discharge criteria','rencana aksi asma tertulis',asT); T('Asthma discharge follow-up','anak 2–5 hari',asT); T('Asthma moderate step','ipratropium 4 semprot',asT.toLowerCase());
 // ---- COPD
 openCustom('copdExac');
 const cx=(o)=>{['cxVas','cxRR','cxHR','cxSp','cxDrop','cxCrp','cxFio2','cxPh','cxCo2','cxO2a','cxHco3'].forEach(i=>setv(i,''));['cxChronic','cxDistress','cxAms','cxArrest','cxNivFail'].forEach(i=>setv(i,false));setv('cxO2','air');setv('cxVent','');Object.entries(o).forEach(([k,v])=>setv(k,v));calcCopdExac();return txt('cxOut');};
@@ -122,7 +114,7 @@ T('CAP not stable','Belum stabil klinis',cd({cdSet:'inns'}));
 T('CAP severe steroid','dapat dipertimbangkan',cd({...stab,cdSet:'insev'}));
 T('CAP severe with influenza','tidak otomatis',cd({...stab,cdSet:'insev',cdFlu:true}));
 // ---- ARDS
-openAlgo('ards'); algoStack=[8]; showAlgoStep();
+openCustom('gagalNapas');
 const ar=(o)=>{ARDS_ITEMS.forEach(([k])=>setv('ard_'+k,'todo'));['ardPF','ardPplat','ardPeep','ardVt','ardCo2','ardPh','ardHrs'].forEach(i=>setv(i,''));Object.entries(o).forEach(([k,v])=>setv(k,v));calcArds();return txt('ardOut');};
 T('ARDS prone only not refractory','Belum dapat disebut refrakter',ar({ard_prone:'done',ardPF:90}));
 T('ARDS NMB only','Belum dapat disebut refrakter',ar({ard_nmb:'done',ardPF:90}));
@@ -133,8 +125,7 @@ T('ARDS ECMO candidate','EOLIA',ar({...all,ardPF:70,ardHrs:8}));
 T('ARDS combination w/ CI','hipoksemia refrakter',ar({...all,ard_nmb:'ci',ard_ster:'na',ardPF:100}));
 T('ARDS mild PF 250','tidak tergolong hipoksemia refrakter',ar({ardPF:250}));
 T('ARDS driving pressure','Driving pressure 16',ar({ardPF:120,ardPplat:28,ardPeep:12,ardVt:420}));
-algoStack=[9]; showAlgoStep(); T('ARDS prone step goes to reassess not all-three','Lanjutkan',txt('algoContainer'));
-algoNext(10); TN('ARDS reassess no all-three claim','Meskipun pronasi + NMB + steroid',txt('algoContainer'));
+TN('ARDS reassess no all-three claim','Meskipun pronasi + NMB + steroid',document.getElementById('toolContainer').textContent);
 // GOLD
 const gold=o=>CALCS.goldAbe.compute({ratio:.6,fev:46,mmrc:'0',cat:NaN,mod:0,hosp:0,eos:NaN,...o});
 T('GOLD satu eksaserbasi sedang = E','E',gold({mod:1}).score); T('GOLD A LAMA','LAMA',gold({}).tree.branches[0].steps[0].t); T('GOLD B','B',gold({mmrc:'2'}).score);

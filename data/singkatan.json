@@ -219,10 +219,6 @@
   "kanker paru jenis karsinoma sel kecil",
   "small cell lung cancer"
  ],
- "KVP": [
-  "kapasitas vital paksa",
-  "forced vital capacity"
- ],
  "LABA": [
   "agonis beta-2 kerja lama",
   "long-acting beta2-agonist"
@@ -371,10 +367,6 @@
   "torakoskopi berbantuan video",
   "video-assisted thoracoscopic surgery"
  ],
- "VEP1": [
-  "volume ekspirasi paksa detik pertama",
-  "forced expiratory volume in 1 second"
- ],
  "V/Q": [
   "ventilasi/perfusi",
   "ventilation/perfusion"
@@ -386,5 +378,173 @@
  "mMRC": [
   "skala sesak modified Medical Research Council",
   "modified Medical Research Council dyspnea scale"
+ ],
+ "HD": [
+  "hemodialisis",
+  "hemodialysis"
+ ],
+ "IBW": [
+  "berat badan ideal",
+  "ideal body weight"
+ ],
+ "AdjBW": [
+  "berat badan terkoreksi",
+  "adjusted body weight"
+ ],
+ "LBW": [
+  "berat badan tanpa lemak",
+  "lean body weight"
+ ],
+ "CK": [
+  "kreatin kinase",
+  "creatine kinase"
+ ],
+ "IMT": [
+  "indeks massa tubuh",
+  "body mass index"
+ ],
+ "QTc": [
+  "interval QT terkoreksi",
+  "corrected QT interval"
+ ],
+ "CT": [
+  "tomografi terkomputasi",
+  "computed tomography"
+ ],
+ "PCR": [
+  "reaksi rantai polimerase",
+  "polymerase chain reaction"
+ ],
+ "IPA": [
+  "aspergilosis paru invasif",
+  "invasive pulmonary aspergillosis"
+ ],
+ "CPA": [
+  "aspergilosis paru kronik",
+  "chronic pulmonary aspergillosis"
+ ],
+ "ABPA": [
+  "aspergilosis bronkopulmoner alergi",
+  "allergic bronchopulmonary aspergillosis"
+ ],
+ "PCP": [
+  "pneumoni pneumosistis",
+  "Pneumocystis pneumonia"
+ ],
+ "CrAg": [
+  "antigen kriptokokus",
+  "cryptococcal antigen"
+ ],
+ "GVHD": [
+  "penyakit tandur lawan pejamu",
+  "graft-versus-host disease"
+ ],
+ "TDM": [
+  "pemantauan kadar obat",
+  "therapeutic drug monitoring"
+ ],
+ "NTM": [
+  "mikobakterium nontuberkulosis",
+  "nontuberculous mycobacteria"
+ ],
+ "MAC": [
+  "kompleks Mycobacterium avium",
+  "Mycobacterium avium complex"
+ ],
+ "ALIS": [
+  "amikasin liposomal inhalasi",
+  "amikacin liposome inhalation suspension"
+ ],
+ "BACES": [
+  "indeks massa tubuh, usia, kavitas, laju endap darah, dan jenis kelamin",
+  "body mass index, age, cavity, erythrocyte sedimentation rate, and sex"
+ ],
+ "FACED": [
+  "FEV1, usia, kolonisasi kronik, luas lesi, dan dispne",
+  "FEV1, age, chronic colonisation, extension, and dyspnoea"
+ ],
+ "LED": [
+  "laju endap darah",
+  "erythrocyte sedimentation rate"
+ ],
+ "DAH": [
+  "perdarahan alveolar difus",
+  "diffuse alveolar haemorrhage"
+ ],
+ "CTA": [
+  "angiografi tomografi terkomputasi",
+  "computed tomography angiography"
+ ],
+ "ETT": [
+  "pipa endotrakeal",
+  "endotracheal tube"
+ ],
+ "APC": [
+  "koagulasi plasma argon",
+  "argon plasma coagulation"
+ ],
+ "PRC": [
+  "sel darah merah pekat",
+  "packed red cells"
+ ],
+ "TEVAR": [
+  "perbaikan aorta torakal endovaskular",
+  "thoracic endovascular aortic repair"
+ ],
+ "PAWP": [
+  "tekanan baji arteri pulmoner",
+  "pulmonary artery wedge pressure"
+ ],
+ "PVR": [
+  "tahanan vaskular paru",
+  "pulmonary vascular resistance"
+ ],
+ "mPAP": [
+  "rerata tekanan arteri paru",
+  "mean pulmonary artery pressure"
+ ],
+ "TRV": [
+  "kecepatan regurgitasi trikuspid",
+  "tricuspid regurgitation velocity"
+ ],
+ "WU": [
+  "unit Wood",
+  "Wood units"
+ ],
+ "ERA": [
+  "antagonis reseptor endotelin",
+  "endothelin receptor antagonist"
+ ],
+ "PDE5i": [
+  "inhibitor fosfodiesterase tipe 5",
+  "phosphodiesterase type 5 inhibitor"
+ ],
+ "RHC": [
+  "kateterisasi jantung kanan",
+  "right heart catheterization"
+ ],
+ "pMDI": [
+  "penghirup dosis terukur bertekanan",
+  "pressurized metered-dose inhaler"
+ ],
+ "OCS": [
+  "kortikosteroid oral",
+  "oral corticosteroids"
+ ],
+ "PEF": [
+  "arus puncak ekspirasi",
+  "peak expiratory flow"
+ ],
+ "IGRA": [
+  "uji pelepasan interferon gamma",
+  "interferon gamma release assay"
+ ],
+ "TST": [
+  "tes kulit tuberkulin",
+  "tuberculin skin test"
+ ],
+ "MSSA": [
+  "Staphylococcus aureus peka metisilin",
+  "methicillin-susceptible Staphylococcus aureus"
  ]
 }

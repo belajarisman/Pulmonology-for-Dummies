@@ -2,6 +2,8 @@
   "T_OPTIONS": [
     "TX",
     "T0",
+    "Tis",
+    "T1mi",
     "T1a",
     "T1b",
     "T1c",
@@ -27,6 +29,8 @@
   "TNM_INFO": {
     "TX": "Tumor primer tidak dapat dinilai, atau tumor terbukti dari sel ganas pada dahak/bilasan bronkus tetapi tidak tampak pada pencitraan maupun bronkoskopi.",
     "T0": "Tidak ada bukti tumor primer.",
+    "Tis": "Karsinoma in situ: adenokarsinoma in situ (AIS) ≤3 cm dengan pola lepidik murni, atau karsinoma skuamosa in situ. Hanya sah dengan N0 M0 (stage 0).",
+    "T1mi": "Adenokarsinoma invasif minimal (<i>minimally invasive adenocarcinoma</i>, MIA): tumor soliter ≤3 cm, dominan lepidik, komponen invasif ≤5 mm pada fokus mana pun.",
     "T1a": "Tumor ≤1 cm. Pada lesi campuran opasitas alas gelas (<i>ground-glass opacity</i>, GGO) dan komponen padat, ukuran T diambil dari komponen padat (klinis) atau komponen invasif (patologis).",
     "T1b": "Tumor >1–2 cm.",
     "T1c": "Tumor >2–3 cm.",
