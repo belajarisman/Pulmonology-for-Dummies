@@ -56,7 +56,7 @@
     "IA1": {
       "desc": "Tumor ≤1 cm (T1a), N0, M0.",
       "tx": [
-        "Reseksi bedah (lobektomi atau reseksi sublobar pada kasus terpilih) adalah tatalaksana utama.",
+        "Reseksi bedah (lobektomi atau reseksi sublobar pada kasus terpilih) adalah tata laksana utama.",
         "Tidak ada indikasi kemoterapi maupun radioterapi adjuvan."
       ]
     },
@@ -132,7 +132,7 @@
     "IVB": {
       "desc": "Metastasis jauh multipel/diseminata (M1c).",
       "tx": [
-        "Terapi sistemik paliatif berbasis penanda hayati (terapi target atau kemoterapi + imunoterapi) sebagai tatalaksana utama.",
+        "Terapi sistemik paliatif berbasis penanda hayati (terapi target atau kemoterapi + imunoterapi) sebagai tata laksana utama.",
         "Perawatan paliatif suportif diintegrasikan sejak diagnosis untuk kualitas hidup, bukan hanya di akhir perjalanan penyakit.",
         "Radioterapi paliatif untuk lesi simtomatik (nyeri tulang, metastasis otak, dll.) sesuai kebutuhan."
       ]
@@ -416,7 +416,7 @@
       "risk": "Risiko utama: asfiksia.",
       "a": [
         "Posisi lateral dekubitus dengan sisi sakit di bawah; oksigen; akses IV besar",
-        "Intubasi dengan ETT ≥8,5 mm bila jalan napas terancam; koreksi koagulopati; asam traneksamat IV"
+        "Intubasi dengan ETT ≥8,5 mm bila saluran napas terancam; koreksi koagulopati; asam traneksamat IV"
       ],
       "d": [
         "Bronkoskopi untuk evakuasi bekuan; bronchial blocker bila tidak stabil",
@@ -430,13 +430,13 @@
       "k": "Saluran napas dan paru",
       "risk": "Oklusi ≥50% trakea/bronkus utama.",
       "a": [
-        "Amankan jalan napas; CT toraks bila stabil",
-        "Hindari sedasi yang dapat memicu kolaps jalan napas"
+        "Amankan saluran napas; CT toraks bila stabil",
+        "Hindari sedasi yang dapat memicu kolaps saluran napas"
       ],
       "d": [
         "Bronkoskopi terapeutik dengan anestesi umum",
         "Lesi intrinsik: debulking mekanik, APC, laser, atau krioekstraksi",
-        "Lesi ekstrinsik/campuran: stent jalan napas, lalu terapi tumor",
+        "Lesi ekstrinsik/campuran: stent saluran napas, lalu terapi tumor",
         "Radioterapi paliatif cepat: 20 Gy/5 fraksi atau 30 Gy/10 fraksi"
       ]
     },
@@ -448,7 +448,7 @@
       ],
       "d": [
         "Paru mengembang: pleurodesis talk atau kateter pleura indwelling (IPC)",
-        "Paru terperangkap (trapped lung): IPC sebagai pilihan utama"
+        "Paru terjerat (<i>trapped lung</i>): IPC sebagai pilihan utama"
       ],
       "alg": "efusi"
     },
@@ -520,7 +520,7 @@
       "k": "Metabolik dan hematologi",
       "risk": "Suhu ≥38,3°C dan ANC <500 sel/mm³.",
       "a": [
-        "Kultur darah; antibiotik IV antipseudomonas ≤1 jam (sefepim, piperasilin-tazobaktam, atau meropenem)",
+        "Biakan darah; antibiotik IV antipseudomonas ≤1 jam (sefepim, piperasilin-tazobaktam, atau meropenem)",
         "Vankomisin tidak rutin; hanya bila curiga infeksi kateter, syok, atau MRSA"
       ],
       "d": [

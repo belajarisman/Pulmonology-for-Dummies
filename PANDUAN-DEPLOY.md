@@ -193,3 +193,10 @@ Alurnya: formulir di beranda mengirim ke `/api/saran`, lalu `worker/index.js` di
 5. Deploy, kirim satu masukan uji, lalu periksa tab Issues.
 
 Sebelum langkah ini selesai, formulir menampilkan "Masukan belum terkirim" dan tombol "Salin teks". Belum ada pembatas laju; bila muncul spam, tambahkan aturan *rate limiting* atau Turnstile di Cloudflare. Uji worker: `node tests/worker.mjs`.
+
+## Pemasangan di ponsel dan pemakaian luring
+
+- Buka situs sekali saat daring. Tombol **Pasang di perangkat ini** ada di kaki halaman (Android/Chrome); di iPhone pakai Safari, Bagikan, lalu **Tambah ke Layar Utama**.
+- Setelah itu kalkulator dan latihan kasus dapat dibuka tanpa internet. Formulir masukan dan pembaruan isi tetap memerlukan internet.
+- Saat daring, aplikasi selalu mengambil versi terbaru lebih dahulu. Versi satu file tidak memiliki fitur ini.
+- Uji: `node tests/luring.js`.

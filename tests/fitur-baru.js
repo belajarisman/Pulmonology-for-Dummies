@@ -32,7 +32,7 @@ openCustom('cxrRead'); cxrReset(); T('CXR laporan normal berisi kesan normal','F
 const pl=CXR_SCHEMA.find(x=>x.id==='pleura'); cxrState.find['pleura|'+pl.items[0]]={side:'kanan'}; cxrState.ctr={h:16,t:28};
 const rep=cxrReport(); T('CXR temuan pleura masuk laporan',pl.items[0].toLowerCase().slice(0,8),rep.toLowerCase()); T('CXR CTR dihitung','CTR 0,57',rep);
 T('CXR JSON skema AI','pfd.cxr-read/v1',cxrJson()); T('CXR API AI tersedia','function',typeof window.PFD_CXR.setFindings);
-T('Algoritma foto toraks ada','ok',ALGORITHMS.cxr&&Object.keys(ALGORITHMS.cxr.steps).length>=8?'ok':'no');
+openCustom('cxrRead'); T('Algoritma foto toraks: 9 langkah','Langkah 1 dari 9',txt('cxrBody')); cxrGo('alg',8); T('Langkah akhir berisi laporan','Kesimpulan',txt('cxrBody')); cxrGo('cek',0);
 // RECIST
 openCustom('recist'); setv('reType1','node');setv('reBase1','20');setv('reNadir1','15');setv('reCurrent1','8');calcRECIST();
 T('RECIST KGB <10 mm = CR','CR',txt('reBox')); T('RECIST label sumbu pendek untuk KGB','sumbu pendek',document.querySelector('.re-ax').textContent);

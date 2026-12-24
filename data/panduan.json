@@ -48,7 +48,7 @@
     "capGuide": {
       "title": "Algoritma Tata Laksana CAP",
       "sub": "ATS/IDSA 2019 + pembaruan ATS 2025",
-      "warning": "Regimen berikut adalah contoh yang harus disesuaikan dengan alergi, fungsi ginjal/hati, QTc, kultur, epidemiologi serta antibiogram lokal.",
+      "warning": "Regimen berikut adalah contoh yang harus disesuaikan dengan alergi, fungsi ginjal/hati, QTc, biakan, epidemiologi serta antibiogram lokal.",
       "steps": [
         {
           "h": "1. Tentukan tempat perawatan",
@@ -93,14 +93,14 @@
           "h": "5. Risiko MRSA/Pseudomonas",
           "items": [
             "Tambahkan cakupan hanya bila ada isolasi sebelumnya atau rawat inap + antibiotik parenteral 90 hari terakhir serta faktor lokal yang tervalidasi.",
-            "MRSA: vancomycin berbasis AUC atau linezolid. Pseudomonas: pilih beta-laktam antipseudomonas seperti piperasilin-tazobaktam, cefepime, ceftazidime, aztreonam, meropenem, atau imipenem. Ambil kultur dan de-eskalasi."
+            "MRSA: vancomycin berbasis AUC atau linezolid. Pseudomonas: pilih beta-laktam antipseudomonas seperti piperasilin-tazobaktam, cefepime, ceftazidime, aztreonam, meropenem, atau imipenem. Ambil biakan dan de-eskalasi."
           ],
           "k": "mdr"
         },
         {
           "h": "6. Evaluasi 48–72 jam dan sulih terapi",
           "items": [
-            "Nilai stabilitas hemodinamik, perbaikan klinis, kemampuan oral, kultur, komplikasi, dan diagnosis alternatif. Severe CAP dapat memerlukan waktu lebih panjang sebelum dinilai gagal.",
+            "Nilai stabilitas hemodinamik, perbaikan klinis, kemampuan oral, biakan, komplikasi, dan diagnosis alternatif. Severe CAP dapat memerlukan waktu lebih panjang sebelum dinilai gagal.",
             "Bila stabil, alihkan IV ke oral: sequential (obat sama), switch-over (obat berbeda setara), atau step-down (spektrum/potensi lebih rendah). Durasi (ATS 2025) dihitung setelah stabil klinis: rawat jalan dan rawat inap non-berat <5 hari, minimal 3 hari; CAP berat minimal 5 hari; lebih panjang dan individual bila belum stabil, ada komplikasi, patogen tertentu (MRSA, Pseudomonas, bakteremia), atau faktor host."
           ],
           "k": "eval"
@@ -122,7 +122,7 @@
         {
           "h": "2. Bulan ke-5",
           "items": [
-            "BTA positif persisten atau reversi pada bulan ke-5 dan seterusnya = gagal pengobatan; ambil kultur/DST dan evaluasi kepatuhan, absorbsi, serta resistansi."
+            "BTA positif persisten atau reversi pada bulan ke-5 dan seterusnya = gagal pengobatan; ambil biakan/DST dan evaluasi kepatuhan, absorbsi, serta resistansi."
           ]
         },
         {
@@ -239,7 +239,7 @@
         {
           "h": "1. Riwayat terapi dan pemeriksaan",
           "items": [
-            "Pada riwayat terapi sebelumnya atau risiko TB RO: TCM, LPA-1, LPA-2, kultur dan DST. TCM rifampisin resistan → alur TB RR/MDR.",
+            "Pada riwayat terapi sebelumnya atau risiko TB RO: TCM, LPA-1, LPA-2, biakan dan DST. TCM rifampisin resistan → alur TB RR/MDR.",
             "LPA-1: rpoB untuk rifampisin; inhA berkaitan resistansi H dosis rendah dan silang Eto/Pto; katG berkaitan resistansi H dosis tinggi. LPA-2: gyrA/gyrB untuk FQ dan rrs/eis untuk obat injeksi tertentu."
           ]
         },
@@ -253,7 +253,7 @@
         {
           "h": "3. Baseline TB RR/MDR",
           "items": [
-            "Darah lengkap, elektrolit termasuk K/Mg/Ca, renal, hati, glukosa, TSH, HIV, tes kehamilan, ECG, foto toraks, BTA, kultur/DST, LPA-2; evaluasi mata/kejiwaan/neuropati sesuai obat."
+            "Darah lengkap, elektrolit termasuk K/Mg/Ca, renal, hati, glukosa, TSH, HIV, tes kehamilan, ECG, foto toraks, BTA, biakan/DST, LPA-2; evaluasi mata/kejiwaan/neuropati sesuai obat."
           ]
         },
         {
@@ -268,8 +268,8 @@
         {
           "h": "5. Pemantauan",
           "items": [
-            "BTA dan kultur bulanan sampai konversi dan sesuai jadwal; ECG untuk obat pemanjang QT; darah lengkap untuk linezolid; fungsi hati/ginjal, neuropati, penglihatan, psikiatri, berat badan, dan efek samping.",
-            "Kegagalan konversi atau reversi: evaluasi kepatuhan, absorbsi, interaksi, ulang kultur/DST/LPA, dan susun ulang regimen dengan tim ahli."
+            "BTA dan biakan bulanan sampai konversi dan sesuai jadwal; ECG untuk obat pemanjang QT; darah lengkap untuk linezolid; fungsi hati/ginjal, neuropati, penglihatan, psikiatri, berat badan, dan efek samping.",
+            "Kegagalan konversi atau reversi: evaluasi kepatuhan, absorbsi, interaksi, ulang biakan/DST/LPA, dan susun ulang regimen dengan tim ahli."
           ]
         },
         {
@@ -347,7 +347,7 @@
           "h": "2. Waktu antimikroba",
           "items": [
             "Syok septik: ≤1 jam. Sepsis probable/definite tanpa syok: ≤1 jam. Possible sepsis tanpa syok: ≤3 jam.",
-            "Infus β-laktam diperpanjang setelah dosis muat; de-eskalasi sesuai kultur; hindari antijamur empiris rutin; anti-MRSA/ganda Gram-negatif hanya bila risiko MDR tinggi."
+            "Infus β-laktam diperpanjang setelah dosis muat; de-eskalasi sesuai biakan; hindari antijamur empiris rutin; anti-MRSA/ganda Gram-negatif hanya bila risiko MDR tinggi."
           ]
         },
         {
@@ -368,7 +368,7 @@
         {
           "h": "5. Sepsis TB",
           "items": [
-            "Mulai OAT segera bila TB kuat/terkonfirmasi (TCM sputum/aspirat endotrakeal/cairan tubuh, foto toraks milier/kavitas luas): 2RHZE/4RH, via NGT bila terintubasi.",
+            "Mulai OAT segera bila TB kuat/terkonfirmasi (TCM dahak/aspirat endotrakeal/cairan tubuh, foto toraks milier/kavitas luas): 2RHZE/4RH, via NGT bila terintubasi.",
             "Waspadai malabsorpsi dan DILI (pantau SGOT/SGPT, bilirubin). Bila gangguan hati berat: paduan ramah hati/parenteral sementara (levofloksasin IV, streptomisin/amikasin, etambutol)."
           ]
         },
@@ -376,7 +376,7 @@
           "h": "6. DIC",
           "items": [
             "Hitung skor ISTH overt DIC (≥5 = overt), ulangi tiap 6–24 jam.",
-            "Tatalaksana utama: atasi penyebab. Transfusi berdasarkan perdarahan: trombosit bila perdarahan + <50.000/µL (tanpa perdarahan <10.000–20.000); FFP 10–15 mL/kg bila PT/aPTT >1,5×; kriopresipitat bila fibrinogen <100–150 mg/dL; PRC target Hb ≥7–8 g/dL (>10 bila hemoptisis masif/iskemia).",
+            "Tata laksana utama: atasi penyebab. Transfusi berdasarkan perdarahan: trombosit bila perdarahan + <50.000/µL (tanpa perdarahan <10.000–20.000); FFP 10–15 mL/kg bila PT/aPTT >1,5×; kriopresipitat bila fibrinogen <100–150 mg/dL; PRC target Hb ≥7–8 g/dL (>10 bila hemoptisis masif/iskemia).",
             "Profilaksis DVT (UFH/LMWH) pada DIC tanpa perdarahan; hindari antifibrinolitik rutin."
           ]
         }
@@ -418,7 +418,7 @@
           "h": "5. Prinsip pemberian & durasi",
           "items": [
             "Infus β-laktam diperpanjang setelah dosis muat (SSC 2026).",
-            "De-eskalasi saat hasil kultur keluar. Durasi standar 7 hari, sesuaikan respons klinis, radiologis, dan PCT."
+            "De-eskalasi saat hasil biakan keluar. Durasi standar 7 hari, sesuaikan respons klinis, radiologis, dan PCT."
           ]
         }
       ]
@@ -445,7 +445,7 @@
           "items": [
             "Primer: kendalikan pajanan, edukasi, berhenti merokok, vaksinasi.",
             "Sekunder: skrining berkala (spirometri, foto toraks) untuk deteksi dini.",
-            "Tersier: tatalaksana PPOK (grup GOLD A: LAMA; B: LABA+LAMA; E: LABA+LAMA, triple bila eosinofil ≥300 atau ≥100 dengan eksaserbasi berulang), rehabilitasi paru, penyesuaian pekerjaan."
+            "Tersier: tata laksana PPOK (grup GOLD A: LAMA; B: LABA+LAMA; E: LABA+LAMA, triple bila eosinofil ≥300 atau ≥100 dengan eksaserbasi berulang), rehabilitasi paru, penyesuaian pekerjaan."
           ]
         },
         {

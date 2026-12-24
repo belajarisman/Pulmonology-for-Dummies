@@ -29,12 +29,12 @@ T('PE lactate invalid','di luar rentang',pe({peLact:'55'}));
 // ---- Pleural
 openCustom('pleuralInf');
 const pl=(o)=>{['plPus','plGram','plSept','plLoc','plThick','plFever'].forEach(i=>setv(i,false));['plPh','plGlu','plLdh'].forEach(i=>setv(i,''));setv('plVol','unknown');setv('plAccess','yes');Object.entries(o).forEach(([k,v])=>setv(k,v));calcPleural();return txt('plOut');};
-T('Pleura pH 7.15','Risiko tinggi',pl({plPh:'7.15'})); T('Pleura pH 7.15 drain','Drain interkostal diindikasikan',pl({plPh:'7.15'}));
-T('Pleura pH 7.25 LDH 1200','pertimbangkan drain',pl({plPh:'7.25',plLdh:'1200'}));
+T('Pleura pH 7.15','Risiko tinggi',pl({plPh:'7.15'})); T('Pleura pH 7.15 drain','Selang dada diindikasikan',pl({plPh:'7.15'}));
+T('Pleura pH 7.25 LDH 1200','pertimbangkan selang dada',pl({plPh:'7.25',plLdh:'1200'}));
 T('Pleura pH 7.30 glu 60 + septasi, LDH 500','beberapa fitur pendukung',pl({plPh:'7.30',plGlu:'60',plSept:true,plLdh:'500'}));
 T('Pleura pH 7.45','Risiko rendah',pl({plPh:'7.45'}));
-T('Pleura loculated only pH 7.30 LDH 400','Belum ada indikasi drain',pl({plPh:'7.30',plLdh:'400',plLoc:true}));
-T('Pleura pH 7.10 not safely accessible','JANGAN pasang drain',pl({plPh:'7.10',plAccess:'no',plVol:'small'}));
+T('Pleura loculated only pH 7.30 LDH 400','Belum ada indikasi selang dada',pl({plPh:'7.30',plLdh:'400',plLoc:true}));
+T('Pleura pH 7.10 not safely accessible','JANGAN pasang selang dada',pl({plPh:'7.10',plAccess:'no',plVol:'small'}));
 T('Pleura pH 7.25 LDH unknown','Periksa LDH',pl({plPh:'7.25'}));
 T('Pleura pH invalid 9','di luar rentang',pl({plPh:'9'}));
 T('Pleura algo step 10 widget','Infeksi pleura (BTS 2023)',(openAlgo('efusi'),algoStack=[10],showAlgoStep(),txt('algoContainer')));
@@ -136,8 +136,8 @@ T('ARDS driving pressure','Driving pressure 16',ar({ardPF:120,ardPplat:28,ardPee
 algoStack=[9]; showAlgoStep(); T('ARDS prone step goes to reassess not all-three','Lanjutkan',txt('algoContainer'));
 algoNext(10); TN('ARDS reassess no all-three claim','Meskipun pronasi + NMB + steroid',txt('algoContainer'));
 // GOLD
-openCustom('gold'); setv('goldExac','one'); calcGOLD(); T('GOLD 2027 one moderate exac = E','Grup E',txt('goldTotalBox')); TN('GOLD no validation flag','Perlu validasi',txt('goldTotalBox'));
-setv('goldExac','low'); setv('goldMmrc','0'); setv('goldCat',''); calcGOLD(); T('GOLD A LAMA','LAMA untuk semua',txt('goldTotalBox'));
+const gold=o=>CALCS.goldAbe.compute({ratio:.6,fev:46,mmrc:'0',cat:NaN,mod:0,hosp:0,eos:NaN,...o});
+T('GOLD satu eksaserbasi sedang = E','E',gold({mod:1}).score); T('GOLD A LAMA','LAMA',gold({}).tree.branches[0].steps[0].t); T('GOLD B','B',gold({mmrc:'2'}).score);
 }catch(e){R.push('ERROR '+e.stack);}
 const pre=document.createElement('pre');pre.id='TESTOUT';pre.textContent=R.join('\n');document.body.appendChild(pre);
 })();

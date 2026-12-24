@@ -1,0 +1,1404 @@
+{
+ "KASUS": [
+  {
+   "id": "tb",
+   "kat": "Infeksi",
+   "t": "Batuk lama dan berat badan turun",
+   "tool": "tbInt",
+   "intro": "Laki-laki 32 tahun, batuk berdahak 5 minggu, demam sore, keringat malam, dan berat badan turun 6 kg. Belum pernah minum OAT. TD 118/74, FNp 20/menit, SpO2 97% udara ruang. Foto toraks: infiltrat dan kavitas lobus atas kanan.",
+   "st": [
+    {
+     "q": "Pemeriksaan apa yang paling tepat untuk menegakkan diagnosis?",
+     "info": "",
+     "opts": [
+      [
+       "TCM dahak",
+       2,
+       "TCM adalah alat diagnosis utama dan sekaligus menilai resistansi rifampisin."
+      ],
+      [
+       "BTA mikroskopis saja",
+       1,
+       "BTA mendukung, tetapi kurang sensitif dan tidak menilai resistansi."
+      ],
+      [
+       "IGRA",
+       0,
+       "IGRA tidak membedakan infeksi dari penyakit TB aktif."
+      ],
+      [
+       "Langsung OAT tanpa bukti bakteriologis",
+       0,
+       "Pada pasien stabil, kirim spesimen terlebih dahulu."
+      ]
+     ]
+    },
+    {
+     "q": "Pemeriksaan apa lagi yang harus ditawarkan kepada semua pasien TB?",
+     "info": "TCM: MTB terdeteksi, rifampisin sensitif.",
+     "opts": [
+      [
+       "Tes HIV dan skrining gula darah",
+       2,
+       "HIV dan diabetes memengaruhi luaran dan tata laksana TB."
+      ],
+      [
+       "Bronkoskopi",
+       0,
+       "Tidak rutin bila dahak sudah memberi diagnosis."
+      ],
+      [
+       "CT toraks kontras",
+       0,
+       "Tidak rutin bila gambaran klinis dan TCM sudah jelas."
+      ],
+      [
+       "Biopsi kelenjar getah bening",
+       0,
+       "Tidak ada indikasi pada kasus ini."
+      ]
+     ]
+    },
+    {
+     "q": "Paduan apa yang Anda mulai?",
+     "info": "Berat badan 52 kg. Tes HIV positif, CD4 180 sel/µL, belum ARV, tanpa tanda meningitis.",
+     "opts": [
+      [
+       "2RHZE/4RH dosis harian sesuai berat badan",
+       2,
+       "Ini paduan standar TB sensitif obat."
+      ],
+      [
+       "RH saja selama 6 bulan",
+       0,
+       "Fase awal memerlukan empat obat."
+      ],
+      [
+       "Paduan TB RO",
+       0,
+       "Tidak ada bukti resistansi rifampisin."
+      ],
+      [
+       "Levofloksasin tunggal",
+       0,
+       "Monoterapi memicu resistansi."
+      ]
+     ]
+    },
+    {
+     "q": "Kapan ARV dimulai?",
+     "info": "",
+     "opts": [
+      [
+       "Dalam 2 minggu setelah mulai OAT",
+       2,
+       "Tanpa meningitis TB, ARV dimulai sedini mungkin dalam 2 minggu setelah OAT."
+      ],
+      [
+       "Setelah OAT selesai",
+       0,
+       "Penundaan meningkatkan kematian."
+      ],
+      [
+       "Sebelum OAT",
+       0,
+       "OAT didahulukan untuk mengurangi risiko sindrom pulih imun."
+      ],
+      [
+       "Pada bulan ketiga",
+       1,
+       "Terlalu lambat pada CD4 rendah."
+      ]
+     ]
+    },
+    {
+     "q": "Minggu ke-3: mual, ikterus, ALT 6 kali batas atas normal. Tindakan Anda?",
+     "info": "",
+     "opts": [
+      [
+       "Hentikan rifampisin, isoniazid, dan pirazinamid; cari penyebab lain, lalu mulai kembali bertahap setelah membaik",
+       2,
+       "ALT ≥5 kali, atau ≥3 kali dengan gejala, memenuhi kriteria penghentian."
+      ],
+      [
+       "Lanjutkan semua obat dan beri hepatoprotektor",
+       0,
+       "Berisiko gagal hati."
+      ],
+      [
+       "Hentikan etambutol saja",
+       0,
+       "Etambutol jarang menyebabkan hepatotoksisitas."
+      ],
+      [
+       "Turunkan semua dosis setengah",
+       0,
+       "Dosis kurang tidak aman dan memicu resistansi."
+      ]
+     ]
+    }
+   ],
+   "pearl": "Bukti bakteriologis, status HIV, dan kriteria penghentian OAT menentukan keselamatan pasien TB."
+  },
+  {
+   "id": "cap",
+   "kat": "Infeksi",
+   "t": "Demam dan sesak pada usia lanjut",
+   "tool": "psiport",
+   "intro": "Perempuan 74 tahun dengan gagal jantung, demam dan batuk purulen 3 hari. Bingung sejak pagi. FNp 32/menit, TD 96/58, nadi 118/menit, suhu 38,9 °C, SpO2 88% udara ruang.",
+   "st": [
+    {
+     "q": "Langkah pertama Anda?",
+     "info": "",
+     "opts": [
+      [
+       "Oksigen, akses vena, AGD dan laktat, biakan darah, serta foto toraks",
+       2,
+       "Pasien tidak stabil: stabilkan sambil mengambil spesimen."
+      ],
+      [
+       "Menunggu foto toraks sebelum oksigen",
+       0,
+       "Hipoksemia harus segera dikoreksi."
+      ],
+      [
+       "Antibiotik oral dan kontrol 2 hari",
+       0,
+       "Pasien memiliki banyak tanda bahaya."
+      ],
+      [
+       "CT toraks lebih dahulu",
+       0,
+       "CT tidak boleh menunda stabilisasi."
+      ]
+     ]
+    },
+    {
+     "q": "Skor mana yang dianjurkan ATS/IDSA untuk menentukan tempat rawat?",
+     "info": "Foto toraks: konsolidasi multilobar. Ureum 68 mg/dL, leukosit 19.000/µL, PaO2/FiO2 210.",
+     "opts": [
+      [
+       "PSI/PORT bersama penilaian klinis",
+       2,
+       "ATS/IDSA lebih menganjurkan PSI daripada CURB-65."
+      ],
+      [
+       "Skor Wells",
+       0,
+       "Wells untuk dugaan emboli paru."
+      ],
+      [
+       "CURB-65 saja",
+       1,
+       "Dapat membantu, tetapi bukan pilihan utama ATS/IDSA."
+      ],
+      [
+       "Skor MEDS",
+       0,
+       "MEDS menilai prognosis sepsis di IGD."
+      ]
+     ]
+    },
+    {
+     "q": "Kriteria minor CAP berat yang terpenuhi minimal tiga. Di mana pasien dirawat?",
+     "info": "",
+     "opts": [
+      [
+       "ICU atau ruang intermediat",
+       2,
+       "FNp ≥30, kebingungan, P/F ≤250, multilobar, dan uremia: CAP berat."
+      ],
+      [
+       "Rawat jalan",
+       0,
+       "Tidak aman."
+      ],
+      [
+       "Bangsal biasa tanpa pemantauan",
+       0,
+       "Risiko perburukan tinggi."
+      ],
+      [
+       "Observasi IGD 6 jam lalu pulang",
+       0,
+       "Tidak sesuai derajat penyakit."
+      ]
+     ]
+    },
+    {
+     "q": "Antibiotik empiris yang tepat tanpa risiko MRSA atau Pseudomonas?",
+     "info": "",
+     "opts": [
+      [
+       "Beta-laktam ditambah makrolid, atau beta-laktam ditambah fluorokuinolon respirasi",
+       2,
+       "Terapi kombinasi dianjurkan pada CAP berat."
+      ],
+      [
+       "Azitromisin tunggal",
+       0,
+       "Tidak cukup untuk CAP berat."
+      ],
+      [
+       "Meropenem dan vankomisin untuk semua pasien",
+       0,
+       "Spektrum luas hanya bila ada faktor risiko."
+      ],
+      [
+       "Amoksisilin oral",
+       0,
+       "Tidak sesuai untuk CAP berat."
+      ]
+     ]
+    },
+    {
+     "q": "Hari ke-5: stabil klinis dan tanpa komplikasi. Rencana antibiotik?",
+     "info": "",
+     "opts": [
+      [
+       "Hentikan bila sudah stabil dan minimal 5 hari terpenuhi",
+       2,
+       "ATS 2025: CAP berat minimal 5 hari setelah stabil klinis tercapai."
+      ],
+      [
+       "Lanjutkan sampai foto toraks normal",
+       0,
+       "Perbaikan radiologis tertinggal dari klinis."
+      ],
+      [
+       "Lanjutkan 21 hari untuk semua",
+       0,
+       "Tidak ada manfaat tanpa komplikasi."
+      ],
+      [
+       "Ganti antibiotik lebih luas",
+       0,
+       "Pasien membaik; tidak perlu eskalasi."
+      ]
+     ]
+    }
+   ],
+   "pearl": "Nilai derajat CAP dengan PSI, kriteria minor, dan stabilitas klinis, bukan dengan foto toraks saja."
+  },
+  {
+   "id": "ptx",
+   "kat": "Gawat napas",
+   "t": "Sesak mendadak setelah batuk keras",
+   "tool": "ptx",
+   "intro": "Laki-laki 24 tahun, tinggi kurus, perokok, nyeri dada kiri dan sesak mendadak. FNp 38/menit, nadi 142/menit, TD 76/40, SpO2 82%. Suara napas kiri menghilang, hipersonor, trakea terdorong ke kanan.",
+   "st": [
+    {
+     "q": "Tindakan pertama?",
+     "info": "",
+     "opts": [
+      [
+       "Dekompresi dada kiri segera",
+       2,
+       "Ini tension pneumotoraks; diagnosis klinis dan tidak menunggu foto."
+      ],
+      [
+       "Foto toraks segera",
+       0,
+       "Menunda dekompresi dapat fatal."
+      ],
+      [
+       "Intubasi lebih dahulu",
+       0,
+       "Ventilasi tekanan positif memperburuk tension."
+      ],
+      [
+       "Cairan 2 liter lalu observasi",
+       0,
+       "Tidak mengatasi penyebab syok."
+      ]
+     ]
+    },
+    {
+     "q": "Setelah dekompresi TD 108/66 dan SpO2 95%. Langkah berikutnya?",
+     "info": "",
+     "opts": [
+      [
+       "Pasang selang dada dan ambil foto toraks",
+       2,
+       "Dekompresi hanya sementara."
+      ],
+      [
+       "Cabut kateter dan pulangkan",
+       0,
+       "Tension dapat berulang."
+      ],
+      [
+       "Bronkoskopi",
+       0,
+       "Belum ada indikasi."
+      ],
+      [
+       "CT toraks sebelum selang dada",
+       0,
+       "Selang dada didahulukan."
+      ]
+     ]
+    },
+    {
+     "q": "Dua jam kemudian pasien batuk dan sesak, dahak berbusa, SpO2 86%. Foto: paru kiri mengembang dengan opasitas baru di sisi yang sama. Penyebab paling mungkin?",
+     "info": "",
+     "opts": [
+      [
+       "Edema reekspansi paru",
+       2,
+       "Timbul dalam 24 jam setelah pengembangan cepat."
+      ],
+      [
+       "Pneumonia aspirasi",
+       0,
+       "Awitan dan konteks lebih sesuai dengan edema reekspansi."
+      ],
+      [
+       "Tension berulang",
+       0,
+       "Paru sudah mengembang."
+      ],
+      [
+       "Emboli paru",
+       0,
+       "Kurang sesuai dengan opasitas unilateral pascadrainase."
+      ]
+     ]
+    },
+    {
+     "q": "Tata laksana edema reekspansi?",
+     "info": "",
+     "opts": [
+      [
+       "Oksigen, hentikan suction, posisikan, dan beri dukungan ventilasi bila perlu",
+       2,
+       "Terapi bersifat suportif."
+      ],
+      [
+       "Naikkan tekanan suction",
+       0,
+       "Memperberat edema."
+      ],
+      [
+       "Furosemid dosis tinggi rutin",
+       0,
+       "Pasien dapat hipovolemik."
+      ],
+      [
+       "Cabut selang dada",
+       0,
+       "Pneumotoraks dapat kambuh."
+      ]
+     ]
+    },
+    {
+     "q": "Hari ke-6: gelembung masih ada dan paru belum mengembang penuh. Langkah Anda?",
+     "info": "",
+     "opts": [
+      [
+       "Diskusikan dengan bedah toraks",
+       2,
+       "Kebocoran udara persisten memerlukan penilaian bedah atau pilihan nonbedah."
+      ],
+      [
+       "Tunggu 4 minggu",
+       0,
+       "Memperpanjang rawat dan risiko infeksi."
+      ],
+      [
+       "Klem selang dada",
+       0,
+       "Klem saat ada kebocoran berisiko tension."
+      ],
+      [
+       "Pulangkan tanpa kontrol",
+       0,
+       "Tidak aman."
+      ]
+     ]
+    }
+   ],
+   "pearl": "Tension pneumotoraks adalah diagnosis klinis. Jangan menjepit selang dada yang masih bergelembung."
+  },
+  {
+   "id": "ppok",
+   "kat": "Saluran napas",
+   "t": "Perokok berat dengan sesak dan mengantuk",
+   "tool": "ppok",
+   "intro": "Laki-laki 66 tahun, 45 bungkus-tahun, PPOK. Sesak memberat 3 hari dan dahak menjadi kuning. FNp 30/menit, nadi 112/menit, SpO2 81% udara ruang, memakai otot bantu napas.",
+   "st": [
+    {
+     "q": "Target SpO2?",
+     "info": "",
+     "opts": [
+      [
+       "88–92%",
+       2,
+       "Mengurangi risiko hiperkapnia."
+      ],
+      [
+       "98–100%",
+       0,
+       "Oksigen berlebih dapat memperberat hiperkapnia."
+      ],
+      [
+       "94–98%",
+       1,
+       "Target umum, tetapi pasien ini berisiko hiperkapnia."
+      ],
+      [
+       "Tidak perlu oksigen",
+       0,
+       "Hipoksemia berat harus dikoreksi."
+      ]
+     ]
+    },
+    {
+     "q": "Terapi farmakologis awal?",
+     "info": "AGD dengan Venturi 28%: pH 7,28, PaCO2 68, PaO2 58, HCO3 31.",
+     "opts": [
+      [
+       "SABA dengan antikolinergik kerja singkat, prednison 40 mg selama 5 hari, dan antibiotik",
+       2,
+       "Dahak purulen mendukung pemberian antibiotik."
+      ],
+      [
+       "Teofilin intravena",
+       0,
+       "Tidak dianjurkan karena efek samping."
+      ],
+      [
+       "Hanya mukolitik",
+       0,
+       "Tidak cukup."
+      ],
+      [
+       "Prednison 40 mg selama 4 minggu",
+       1,
+       "Steroid tepat, tetapi 5 hari sudah cukup."
+      ]
+     ]
+    },
+    {
+     "q": "Bagaimana menafsirkan AGD?",
+     "info": "",
+     "opts": [
+      [
+       "Asidosis respiratorik akut pada kronik",
+       2,
+       "HCO3 tinggi menunjukkan kompensasi kronik, tetapi pH masih rendah."
+      ],
+      [
+       "Asidosis metabolik",
+       0,
+       "HCO3 tidak menurun."
+      ],
+      [
+       "Alkalosis respiratorik",
+       0,
+       "PaCO2 meningkat."
+      ],
+      [
+       "Hiperkapnia kronik terkompensasi",
+       1,
+       "Ada komponen kronik, tetapi pH 7,28 berarti dekompensasi akut."
+      ]
+     ]
+    },
+    {
+     "q": "Dukungan napas?",
+     "info": "",
+     "opts": [
+      [
+       "NIV (BiPAP) dan ulangi AGD dalam 1–2 jam",
+       2,
+       "pH ≤7,35 dengan PaCO2 ≥45 mmHg adalah indikasi NIV."
+      ],
+      [
+       "Intubasi segera untuk semua",
+       0,
+       "Coba NIV dahulu bila tidak ada kontraindikasi."
+      ],
+      [
+       "Nasal kanul 10 L/menit",
+       0,
+       "Tidak mengatasi hiperkapnia."
+      ],
+      [
+       "Sedasi agar tidak gelisah",
+       0,
+       "Berisiko henti napas."
+      ]
+     ]
+    },
+    {
+     "q": "Pasien pulih. VEP1 42%, dua eksaserbasi setahun, eosinofil 360/µL. Terapi pemeliharaan?",
+     "info": "",
+     "opts": [
+      [
+       "LABA + LAMA + ICS",
+       2,
+       "Grup E dengan eosinofil ≥300/µL."
+      ],
+      [
+       "SABA saja",
+       0,
+       "Tidak mencegah eksaserbasi."
+      ],
+      [
+       "LABA + ICS",
+       1,
+       "Tidak dianjurkan; bila ICS diindikasikan, pilih terapi tripel."
+      ],
+      [
+       "ICS saja",
+       0,
+       "Tidak dianjurkan pada PPOK."
+      ]
+     ]
+    }
+   ],
+   "pearl": "pH menentukan NIV, sedangkan eosinofil membantu menentukan ICS."
+  },
+  {
+   "id": "asma",
+   "kat": "Saluran napas",
+   "t": "Serangan asma di IGD",
+   "tool": "asma",
+   "intro": "Perempuan 21 tahun dengan asma, sesak sejak semalam. Hanya memakai salbutamol. Bicara kata demi kata, FNp 34/menit, nadi 128/menit, SpO2 90% udara ruang, mengi difus.",
+   "st": [
+    {
+     "q": "Derajat serangan?",
+     "info": "",
+     "opts": [
+      [
+       "Berat",
+       2,
+       "FNp >30, SpO2 <92%, dan tidak mampu bicara kalimat."
+      ],
+      [
+       "Ringan",
+       0,
+       "Banyak tanda bahaya."
+      ],
+      [
+       "Sedang",
+       0,
+       "Kriteria berat sudah terpenuhi."
+      ],
+      [
+       "Asma terkontrol",
+       0,
+       "Ini eksaserbasi akut."
+      ]
+     ]
+    },
+    {
+     "q": "Terapi awal?",
+     "info": "Setelah 1 jam: mengantuk, mengi hampir tidak terdengar, PaCO2 48 mmHg.",
+     "opts": [
+      [
+       "SABA berulang dengan ipratropium, kortikosteroid sistemik, dan oksigen target 92–95%",
+       2,
+       "Ketiganya dimulai segera."
+      ],
+      [
+       "SABA saja lalu tunggu 4 jam",
+       0,
+       "Kortikosteroid tidak boleh ditunda."
+      ],
+      [
+       "Antibiotik intravena",
+       0,
+       "Tidak rutin."
+      ],
+      [
+       "Sedatif",
+       0,
+       "Dapat memicu henti napas."
+      ]
+     ]
+    },
+    {
+     "q": "Apa makna perubahan ini?",
+     "info": "",
+     "opts": [
+      [
+       "Mengancam jiwa: rawat ICU dan siapkan intubasi",
+       2,
+       "Dada senyap dan PaCO2 naik menandakan kelelahan otot napas."
+      ],
+      [
+       "Membaik karena mengi hilang",
+       0,
+       "Aliran udara justru sangat lemah."
+      ],
+      [
+       "Boleh pulang",
+       0,
+       "Sangat berbahaya."
+      ],
+      [
+       "Tambah sedatif",
+       0,
+       "Memperburuk ventilasi."
+      ]
+     ]
+    },
+    {
+     "q": "Setelah diintubasi, strategi ventilator?",
+     "info": "",
+     "opts": [
+      [
+       "Frekuensi rendah, ekspirasi panjang, dan pantau auto-PEEP",
+       2,
+       "Mengurangi udara terperangkap."
+      ],
+      [
+       "Frekuensi tinggi agar PaCO2 cepat normal",
+       0,
+       "Memperberat hiperinflasi."
+      ],
+      [
+       "Volume tidal 12 mL/kg",
+       0,
+       "Berisiko barotrauma."
+      ],
+      [
+       "PEEP 15 cmH2O rutin",
+       0,
+       "Dapat menambah hiperinflasi."
+      ]
+     ]
+    },
+    {
+     "q": "Rencana saat pulang?",
+     "info": "",
+     "opts": [
+      [
+       "ICS-formoterol, rencana aksi tertulis, dan kontrol 2–7 hari",
+       2,
+       "SABA saja tidak lagi dianjurkan."
+      ],
+      [
+       "Salbutamol saja",
+       0,
+       "Risiko serangan berat berulang."
+      ],
+      [
+       "Prednison jangka panjang",
+       0,
+       "Efek samping besar."
+      ],
+      [
+       "Tanpa kontrol",
+       0,
+       "Kontrol dini mengurangi kekambuhan."
+      ]
+     ]
+    }
+   ],
+   "pearl": "PaCO2 normal atau naik pada serangan asma berat adalah tanda bahaya."
+  },
+  {
+   "id": "pe",
+   "kat": "Gawat napas",
+   "t": "Sesak setelah operasi lutut",
+   "tool": "pe",
+   "intro": "Perempuan 61 tahun, 9 hari setelah operasi lutut, sesak mendadak dan nyeri dada pleuritik. Nadi 114/menit, TD 124/78, SpO2 91%. Betis kanan bengkak dan nyeri. Foto toraks normal.",
+   "st": [
+    {
+     "q": "Langkah pertama menilai emboli paru?",
+     "info": "",
+     "opts": [
+      [
+       "Hitung probabilitas klinis dengan Wells atau Geneva",
+       2,
+       "Hemodinamik stabil: skor pra-uji menentukan pemeriksaan berikutnya."
+      ],
+      [
+       "D-dimer pada semua pasien",
+       0,
+       "D-dimer hanya berguna bila probabilitas tidak tinggi."
+      ],
+      [
+       "Trombolisis",
+       0,
+       "Belum ada diagnosis dan pasien stabil."
+      ],
+      [
+       "Angiografi paru invasif",
+       0,
+       "Bukan pemeriksaan awal."
+      ]
+     ]
+    },
+    {
+     "q": "Wells 9 poin. Pemeriksaan berikutnya?",
+     "info": "CTPA: emboli lobar bilateral, rasio RV/LV 1,2. Troponin meningkat. TD tetap 122/74.",
+     "opts": [
+      [
+       "CTPA, dengan antikoagulan bila pencitraan tertunda",
+       2,
+       "Probabilitas tinggi langsung ke CTPA."
+      ],
+      [
+       "D-dimer",
+       0,
+       "Hasil negatif tidak cukup menyingkirkan pada probabilitas tinggi."
+      ],
+      [
+       "Observasi",
+       0,
+       "Berisiko fatal."
+      ],
+      [
+       "Spirometri",
+       0,
+       "Tidak relevan."
+      ]
+     ]
+    },
+    {
+     "q": "Klasifikasi risiko ESC 2019?",
+     "info": "",
+     "opts": [
+      [
+       "Menengah-tinggi",
+       2,
+       "Stabil, disfungsi RV, dan troponin meningkat."
+      ],
+      [
+       "Tinggi",
+       0,
+       "Risiko tinggi memerlukan instabilitas hemodinamik."
+      ],
+      [
+       "Rendah",
+       0,
+       "Ada disfungsi RV dan troponin."
+      ],
+      [
+       "Menengah-rendah",
+       1,
+       "Dekat, tetapi kedua penanda positif."
+      ]
+     ]
+    },
+    {
+     "q": "Terapi awal?",
+     "info": "",
+     "opts": [
+      [
+       "Antikoagulan dan pemantauan ketat",
+       2,
+       "Reperfusi disimpan untuk dekompensasi."
+      ],
+      [
+       "Trombolisis sistemik rutin",
+       0,
+       "Perdarahan melebihi manfaat pada pasien stabil."
+      ],
+      [
+       "Aspirin",
+       0,
+       "Bukan terapi emboli paru akut."
+      ],
+      [
+       "Filter vena kava untuk semua",
+       0,
+       "Hanya bila antikoagulan dikontraindikasikan."
+      ]
+     ]
+    },
+    {
+     "q": "Berapa lama antikoagulan pada PE yang dipicu operasi?",
+     "info": "",
+     "opts": [
+      [
+       "Minimal 3 bulan, lalu nilai ulang",
+       2,
+       "Faktor pencetus sementara besar umumnya cukup 3 bulan."
+      ],
+      [
+       "2 minggu",
+       0,
+       "Terlalu singkat."
+      ],
+      [
+       "Seumur hidup untuk semua",
+       0,
+       "Tidak perlu bila pencetus sudah hilang."
+      ],
+      [
+       "Hentikan saat sesak hilang",
+       0,
+       "Risiko kekambuhan tinggi."
+      ]
+     ]
+    }
+   ],
+   "pearl": "D-dimer tidak dipakai untuk menyingkirkan emboli paru pada probabilitas tinggi."
+  },
+  {
+   "id": "empiem",
+   "kat": "Infeksi",
+   "t": "Demam menetap dengan efusi pleura",
+   "tool": "pleura",
+   "intro": "Laki-laki 48 tahun dengan diabetes, pneumonia kanan hari ke-6 dan masih demam 38,8 °C. Pekak di basal kanan. USG: efusi sedang dengan septa.",
+   "st": [
+    {
+     "q": "Langkah berikutnya?",
+     "info": "",
+     "opts": [
+      [
+       "Pungsi pleura dengan panduan USG",
+       2,
+       "Setiap efusi pada pneumonia yang aman dijangkau perlu dinilai."
+      ],
+      [
+       "Ganti antibiotik dan tunggu",
+       0,
+       "Menunda diagnosis infeksi pleura."
+      ],
+      [
+       "Diuretik",
+       0,
+       "Klinis tidak mengarah ke gagal jantung."
+      ],
+      [
+       "Torakotomi",
+       0,
+       "Belum ada diagnosis cairan."
+      ]
+     ]
+    },
+    {
+     "q": "Pemeriksaan cairan yang paling menentukan perlunya drainase bila cairan tidak bernanah?",
+     "info": "Cairan keruh, pH 7,08, glukosa 28 mg/dL, LDH 2.100 U/L, Gram: kokus positif.",
+     "opts": [
+      [
+       "pH",
+       2,
+       "pH ≤7,20 menandakan risiko tinggi."
+      ],
+      [
+       "Warna cairan",
+       0,
+       "Kurang andal."
+      ],
+      [
+       "Trigliserida",
+       0,
+       "Untuk kilotoraks."
+      ],
+      [
+       "Limfosit",
+       0,
+       "Tidak menentukan drainase."
+      ]
+     ]
+    },
+    {
+     "q": "Tata laksana?",
+     "info": "",
+     "opts": [
+      [
+       "Selang dada dengan panduan USG dan antibiotik intravena",
+       2,
+       "pH rendah dan Gram positif memastikan infeksi pleura."
+      ],
+      [
+       "Pungsi berulang saja",
+       0,
+       "Kurang efektif pada cairan bersepta."
+      ],
+      [
+       "Antibiotik oral",
+       0,
+       "Tidak cukup."
+      ],
+      [
+       "Pleurodesis talk",
+       0,
+       "Bukan untuk infeksi aktif."
+      ]
+     ]
+    },
+    {
+     "q": "Hari ke-3: drainase sedikit, septa menetap, masih demam. Pilihan berikutnya?",
+     "info": "",
+     "opts": [
+      [
+       "Terapi intrapleura tPA dan DNase atau rujuk bedah",
+       2,
+       "Memperbaiki drainase pada kasus yang gagal dengan selang dada."
+      ],
+      [
+       "Cabut selang dada",
+       0,
+       "Sumber infeksi belum terkendali."
+      ],
+      [
+       "Tambah diuretik",
+       0,
+       "Tidak relevan."
+      ],
+      [
+       "Hentikan antibiotik",
+       0,
+       "Infeksi masih aktif."
+      ]
+     ]
+    },
+    {
+     "q": "ADA 62 U/L pada cairan ini. Kesimpulan terbaik?",
+     "info": "",
+     "opts": [
+      [
+       "ADA dapat tinggi pada empiem; kirim TCM dan biakan TB sebelum menyimpulkan",
+       2,
+       "ADA harus dibaca bersama hitung jenis sel."
+      ],
+      [
+       "Pasti TB pleura",
+       0,
+       "Empiem juga menaikkan ADA."
+      ],
+      [
+       "Abaikan TB sepenuhnya",
+       0,
+       "Di wilayah endemis TB tetap perlu disingkirkan."
+      ],
+      [
+       "Ulang ADA tiap hari",
+       0,
+       "Tidak menambah informasi."
+      ]
+     ]
+    }
+   ],
+   "pearl": "pH dan ultrasonografi menentukan drainase; ADA tinggi tidak selalu berarti TB."
+  },
+  {
+   "id": "ipf",
+   "kat": "ILD",
+   "t": "Batuk kering dan jari tabuh",
+   "tool": "ild",
+   "intro": "Laki-laki 69 tahun, bekas perokok, sesak saat aktivitas dan batuk kering 14 bulan. Ronki basah halus di kedua basal dan jari tabuh. FVC 68% dan DLCO 44% prediksi.",
+   "st": [
+    {
+     "q": "Pemeriksaan pencitraan berikutnya?",
+     "info": "",
+     "opts": [
+      [
+       "HRCT irisan tipis, dengan posisi telungkup dan ekspirasi bila perlu",
+       2,
+       "HRCT adalah dasar penilaian pola ILD."
+      ],
+      [
+       "Foto toraks ulang tiap bulan",
+       0,
+       "Kurang sensitif."
+      ],
+      [
+       "MRI toraks",
+       0,
+       "Bukan standar."
+      ],
+      [
+       "PET-CT",
+       0,
+       "Tidak menilai pola ILD secara memadai."
+      ]
+     ]
+    },
+    {
+     "q": "Apa pola ini?",
+     "info": "HRCT: sarang tawon dan bronkiektasis traksi, dominan subpleura dan basal, tanpa kaca asahan luas.",
+     "opts": [
+      [
+       "Pola UIP",
+       2,
+       "Sarang tawon subpleura basal dengan bronkiektasis traksi."
+      ],
+      [
+       "NSIP",
+       0,
+       "NSIP umumnya didominasi kaca asahan tanpa sarang tawon."
+      ],
+      [
+       "HP nonfibrotik",
+       0,
+       "Tidak ada tanda saluran napas kecil dan sudah ada fibrosis."
+      ],
+      [
+       "Sarkoidosis",
+       0,
+       "Tidak ada nodul perilimfatik."
+      ]
+     ]
+    },
+    {
+     "q": "Sebelum menyebut IPF, apa yang wajib dilakukan?",
+     "info": "",
+     "opts": [
+      [
+       "Cari pajanan, obat, dan penyakit jaringan ikat, lalu diskusi multidisiplin",
+       2,
+       "IPF adalah diagnosis setelah penyebab lain disingkirkan."
+      ],
+      [
+       "Biopsi paru bedah pada semua pasien",
+       0,
+       "Tidak diperlukan pada pola UIP dengan klinis yang sesuai."
+      ],
+      [
+       "Coba prednison 3 bulan",
+       0,
+       "Tidak dianjurkan untuk IPF."
+      ],
+      [
+       "Bronkoskopi terapeutik",
+       0,
+       "Tidak ada indikasi."
+      ]
+     ]
+    },
+    {
+     "q": "Berapa skor GAP pasien ini?",
+     "info": "",
+     "opts": [
+      [
+       "5 (stadium II)",
+       2,
+       "Laki-laki 1, usia >65 2, FVC 50–75% 1, DLCO 36–55% 1."
+      ],
+      [
+       "2 (stadium I)",
+       0,
+       "Usia dan jenis kelamin belum dihitung."
+      ],
+      [
+       "8 (stadium III)",
+       0,
+       "Terlalu tinggi."
+      ],
+      [
+       "3 (stadium I)",
+       0,
+       "Periksa kembali poin usia dan DLCO."
+      ]
+     ]
+    },
+    {
+     "q": "Nintedanib sudah 6 minggu. ALT 3,6 kali batas atas normal tanpa gejala. Tindakan?",
+     "info": "",
+     "opts": [
+      [
+       "Hentikan sementara atau turunkan ke 100 mg dua kali sehari dan pantau",
+       2,
+       "Berlaku untuk kenaikan >3 sampai 5 kali tanpa gejala."
+      ],
+      [
+       "Lanjutkan tanpa perubahan",
+       0,
+       "Perlu penyesuaian dan pemantauan."
+      ],
+      [
+       "Hentikan permanen tanpa evaluasi",
+       1,
+       "Penghentian tetap untuk >5 kali atau >3 kali dengan gejala."
+      ],
+      [
+       "Tambah prednison dosis tinggi",
+       0,
+       "Tidak ada indikasi."
+      ]
+     ]
+    }
+   ],
+   "pearl": "Pola UIP dengan klinis yang sesuai tidak memerlukan biopsi."
+  },
+  {
+   "id": "silika",
+   "kat": "Paru kerja",
+   "t": "Pemecah batu dengan sesak",
+   "tool": "pakerja",
+   "intro": "Laki-laki 51 tahun, 22 tahun bekerja memecah batu tanpa respirator. Sesak saat menanjak sejak 2 tahun. Foto toraks: nodul kecil bulat di kedua zona atas dan KGB hilus dengan kalsifikasi tepi.",
+   "st": [
+    {
+     "q": "Riwayat apa yang paling penting dilengkapi?",
+     "info": "",
+     "opts": [
+      [
+       "Agen, lama, intensitas, masa laten, dan perlindungan kerja",
+       2,
+       "Bagian dari tujuh langkah diagnosis penyakit akibat kerja."
+      ],
+      [
+       "Riwayat alergi makanan",
+       0,
+       "Kurang relevan."
+      ],
+      [
+       "Golongan darah",
+       0,
+       "Tidak relevan."
+      ],
+      [
+       "Warna dahak saja",
+       0,
+       "Tidak cukup."
+      ]
+     ]
+    },
+    {
+     "q": "Bentuk opasitas kecil bulat berdiameter 2 mm menurut ILO?",
+     "info": "",
+     "opts": [
+      [
+       "q",
+       2,
+       "q: bulat >1,5–3 mm."
+      ],
+      [
+       "p",
+       1,
+       "p untuk ≤1,5 mm."
+      ],
+      [
+       "t",
+       0,
+       "t ireguler >1,5–3 mm."
+      ],
+      [
+       "r",
+       0,
+       "r untuk >3–10 mm."
+      ]
+     ]
+    },
+    {
+     "q": "Diagnosis yang paling sesuai?",
+     "info": "Profusi 2/2, bentuk q/q, zona atas dan tengah, tanpa opasitas besar.",
+     "opts": [
+      [
+       "Silikosis",
+       2,
+       "Nodul zona atas, kalsifikasi kulit telur, dan pajanan silika."
+      ],
+      [
+       "Asbestosis",
+       0,
+       "Asbestosis dominan di zona bawah dan sering disertai plakat pleura."
+      ],
+      [
+       "Edema paru",
+       0,
+       "Tidak sesuai dengan perjalanan kronik."
+      ],
+      [
+       "Asma kerja",
+       0,
+       "Tidak menjelaskan nodul."
+      ]
+     ]
+    },
+    {
+     "q": "Tiga bulan kemudian demam, berat badan turun, dan ada kavitas baru. Langkah pertama?",
+     "info": "",
+     "opts": [
+      [
+       "TCM dan biakan dahak untuk TB",
+       2,
+       "Silikosis meningkatkan risiko TB."
+      ],
+      [
+       "Anggap progresi silikosis",
+       0,
+       "Kavitas baru harus dianggap TB sampai terbukti bukan."
+      ],
+      [
+       "Prednison",
+       0,
+       "Berbahaya bila TB aktif."
+      ],
+      [
+       "Kontrol tahun depan",
+       0,
+       "Penundaan berbahaya."
+      ]
+     ]
+    },
+    {
+     "q": "Tindakan bagi rekan kerja?",
+     "info": "",
+     "opts": [
+      [
+       "Pengendalian debu, respirator yang sesuai, dan skrining berkala",
+       2,
+       "Pengendalian sumber didahulukan; respirator sebagai lapis terakhir."
+      ],
+      [
+       "Tidak perlu tindakan",
+       0,
+       "Pekerja lain berisiko sama."
+      ],
+      [
+       "Masker kain saja",
+       0,
+       "Tidak melindungi dari silika respirabel."
+      ],
+      [
+       "Antibiotik profilaksis",
+       0,
+       "Tidak ada indikasi."
+      ]
+     ]
+    }
+   ],
+   "pearl": "Kavitas baru pada silikosis adalah TB sampai terbukti bukan."
+  },
+  {
+   "id": "hemo",
+   "kat": "Gawat napas",
+   "t": "Batuk darah banyak",
+   "tool": "hemoptisis",
+   "intro": "Laki-laki 45 tahun, bekas TB, batuk darah segar sekitar 400 mL dalam 6 jam. FNp 28/menit, nadi 116/menit, TD 104/68, SpO2 90%. Foto lama: destruksi lobus atas kiri.",
+   "st": [
+    {
+     "q": "Prioritas pertama?",
+     "info": "",
+     "opts": [
+      [
+       "Amankan saluran napas dan oksigenasi",
+       2,
+       "Kematian umumnya karena asfiksia, bukan perdarahan."
+      ],
+      [
+       "Bronkoskopi elektif besok",
+       0,
+       "Terlalu lambat."
+      ],
+      [
+       "OAT segera",
+       0,
+       "Diagnosis TB aktif belum ada dan bukan prioritas pertama."
+      ],
+      [
+       "Kodein dosis tinggi",
+       0,
+       "Menekan batuk dan berisiko aspirasi."
+      ]
+     ]
+    },
+    {
+     "q": "Bila sisi perdarahan diduga kiri, posisi pasien?",
+     "info": "",
+     "opts": [
+      [
+       "Miring ke kiri",
+       2,
+       "Sisi sakit di bawah melindungi paru sehat."
+      ],
+      [
+       "Miring ke kanan",
+       0,
+       "Darah mengalir ke paru sehat."
+      ],
+      [
+       "Telentang datar",
+       0,
+       "Tidak melindungi paru sehat."
+      ],
+      [
+       "Kepala lebih rendah",
+       0,
+       "Tidak dianjurkan."
+      ]
+     ]
+    },
+    {
+     "q": "Pasien stabil setelah resusitasi. Pencitraan yang paling membantu?",
+     "info": "CT angiografi: hipertrofi arteri bronkial kiri.",
+     "opts": [
+      [
+       "CT angiografi toraks",
+       2,
+       "Menentukan sumber dan arteri yang terlibat sebelum embolisasi."
+      ],
+      [
+       "USG abdomen",
+       0,
+       "Tidak relevan."
+      ],
+      [
+       "MRI",
+       0,
+       "Terlalu lama."
+      ],
+      [
+       "Foto toraks lateral saja",
+       0,
+       "Informasi terbatas."
+      ]
+     ]
+    },
+    {
+     "q": "Terapi pilihan?",
+     "info": "",
+     "opts": [
+      [
+       "Embolisasi arteri bronkial",
+       2,
+       "Pilihan utama untuk mengendalikan perdarahan."
+      ],
+      [
+       "Lobektomi segera",
+       1,
+       "Dipertimbangkan bila embolisasi gagal dan faal paru memadai."
+      ],
+      [
+       "Antikoagulan",
+       0,
+       "Memperberat perdarahan."
+      ],
+      [
+       "Observasi di rumah",
+       0,
+       "Tidak aman."
+      ]
+     ]
+    },
+    {
+     "q": "Perdarahan berhenti. Pemeriksaan lanjutan yang penting?",
+     "info": "",
+     "opts": [
+      [
+       "TCM dan biakan dahak TB serta evaluasi aspergiloma",
+       2,
+       "Mencari penyebab mencegah kekambuhan."
+      ],
+      [
+       "Tidak perlu",
+       0,
+       "Risiko berulang tinggi."
+      ],
+      [
+       "Uji alergi",
+       0,
+       "Tidak relevan."
+      ],
+      [
+       "Endoskopi rutin",
+       0,
+       "Hanya bila sumber saluran cerna dicurigai."
+      ]
+     ]
+    }
+   ],
+   "pearl": "Pada hemoptisis masif, lindungi paru sehat terlebih dahulu."
+  }
+ ]
+}

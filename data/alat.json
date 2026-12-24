@@ -34,8 +34,8 @@
       "action": "openAlgo('hemoptisis')"
     },
     "psiport": {
-      "label": "Pneumonia Komunitas (CAP): PSI/PORT",
-      "sub": "Skor, diagnosis siap salin, antibiotik, durasi, dan steroid",
+      "label": "Pneumonia",
+      "sub": "CAP (PSI/PORT dan CURB-65), HAP, PIRO, dan vaksinasi",
       "action": "openCustom('psiport')",
       "isNew": 1
     },
@@ -56,7 +56,7 @@
     },
     "efusi": {
       "label": "Efusi Pleura",
-      "sub": "Algoritma diagnosis & tatalaksana",
+      "sub": "Algoritma diagnosis & tata laksana",
       "action": "openAlgo('efusi')"
     },
     "icdNoExpansion": {
@@ -85,9 +85,9 @@
       "action": "openScore('dic')"
     },
     "sepsis": {
-      "label": "Sepsis & Syok Septik",
-      "sub": "SSC 2026 · sepsis TB · DIC",
-      "action": "openGuide('sepsis')"
+      "label": "Sepsis dan Kegawatan Infeksi",
+      "sub": "NEWS2, SOFA-2, SSC 2026, MEDS, dan ISTH overt DIC",
+      "action": "openCustom('sepsis')"
     },
     "hap": {
       "label": "Pneumonia Nosokomial (HAP)",
@@ -151,12 +151,12 @@
     },
     "aagrad": {
       "label": "Gradien A-a O2",
-      "sub": "Shunting & V/Q mismatch",
+      "sub": "Shunting & ketidakseimbangan V/Q",
       "action": "openCustom('aagrad')"
     },
     "abg": {
-      "label": "Analisis Gas Darah (AGD)",
-      "sub": "pH, Celah anion, kompensasi",
+      "label": "Analisis Gas Darah dan Gradien A-a",
+      "sub": "Asam basa, kompensasi, celah anion, dan mekanisme hipoksemia",
       "action": "openCustom('abg')"
     },
     "fio2adjust": {
@@ -221,7 +221,7 @@
     },
     "tbRoEso": {
       "label": "ESO Obat TB RO",
-      "sub": "Derajat keparahan dan saran tatalaksana",
+      "sub": "Derajat keparahan dan saran tata laksana",
       "action": "openCustom('tbRoEso')"
     },
     "recist": {
@@ -270,14 +270,14 @@
       "action": "openView('alc')"
     },
     "asma": {
-      "label": "Eksaserbasi Asma",
-      "sub": "Algoritma · GINA 2026",
-      "action": "openAlgo('asma')"
+      "label": "Asma Terintegrasi",
+      "sub": "Kontrol gejala, mMRC, eksaserbasi GINA 2026, dan pemantauan APE",
+      "action": "openCustom('asma')"
     },
     "ppok": {
-      "label": "Eksaserbasi PPOK",
-      "sub": "Algoritma · GOLD 2027, derajat Rome + AGD",
-      "action": "openAlgo('ppok')"
+      "label": "PPOK Terintegrasi",
+      "sub": "GOLD 2027, grup ABE, CAT, dan eksaserbasi Rome",
+      "action": "openCustom('ppok')"
     },
     "peCat": {
       "label": "Kategori Klinis PE (AHA/ACC 2026)",
@@ -301,11 +301,11 @@
     },
     "pe": {
       "label": "Emboli Paru",
-      "sub": "Algoritma · AHA/ACC 2026 (A–E) + pembanding ESC 2019",
-      "action": "openAlgo('pe')"
+      "sub": "Wells dan Geneva, algoritma, kategori AHA/ACC 2026, dan ESC 2019",
+      "action": "openCustom('pe')"
     },
     "ph": {
-      "label": "Hipertensi Pulmonal",
+      "label": "Hipertensi Pulmoner",
       "sub": "Algoritma · ESC/ERS 2022 & WSPH 2024",
       "action": "openAlgo('ph')"
     },
@@ -321,7 +321,7 @@
     },
     "cxrRead": {
       "label": "Pembacaan Foto Toraks",
-      "sub": "Ceklis sistematis, CTR, laporan, JSON siap AI",
+      "sub": "Algoritma langkah demi langkah, ceklis, CTR, dan laporan",
       "action": "openCustom('cxrRead')"
     },
     "cxrAlgo": {
@@ -331,15 +331,50 @@
     },
     "tbInt": {
       "label": "TB Terintegrasi",
-      "sub": "Diagnosis siap salin, OAT, HIV, ginjal, TB RO, steroid, meningitis, DILI, evaluasi",
+      "sub": "Diagnosis siap salin, OAT, HIV, TB RO, efek samping, TPT, dan evaluasi",
       "action": "openCustom('tbInt')",
       "isNew": 1
     },
     "gagalNapas": {
-      "label": "Gagal Napas dan ARDS",
-      "sub": "Diagnosis siap salin, P/F, S/F, derajat ARDS, HFNC-ROX, NIV-HACOR, dan ventilasi protektif",
+      "label": "Gagal Napas, ARDS, dan Terapi Oksigen",
+      "sub": "P/F, ARDS, HFNC-ROX, NIV-HACOR, ventilasi, FiO2, dan kalkulator oksigen",
       "action": "openCustom('gagalNapas')",
       "isNew": 1
+    },
+    "pleura": {
+      "label": "Penyakit Pleura",
+      "sub": "Efusi, kriteria Light, dan infeksi pleura (BTS 2023) dalam satu alur",
+      "action": "openCustom('pleura')"
+    },
+    "ptx": {
+      "label": "Pneumotoraks dan Selang Dada",
+      "sub": "Pneumotoraks spontan, paru tidak mengembang, kebocoran udara, dan REPE",
+      "action": "openCustom('ptx')"
+    },
+    "periop": {
+      "label": "Risiko Pulmonal Perioperatif",
+      "sub": "ARISCAT, faal paru, dan Gupta dalam satu penilaian praoperasi",
+      "action": "openCustom('periop')"
+    },
+    "umum": {
+      "label": "Kalkulator Penunjang Umum",
+      "sub": "Limfosit absolut (ALC), klirens kreatinin (CrCl), dan interval QTc",
+      "action": "openCustom('umum')"
+    },
+    "ild": {
+      "label": "ILD Terintegrasi",
+      "sub": "Pembacaan HRCT, alur diagnosis, GAP, PPF, dan pemantauan antifibrotik",
+      "action": "openCustom('ild')"
+    },
+    "pakerja": {
+      "label": "Paru Kerja Terintegrasi",
+      "sub": "Tujuh langkah diagnosis, asma kerja, ILO, dan riwayat pajanan siap salin",
+      "action": "openCustom('pakerja')"
+    },
+    "kasus": {
+      "label": "Latihan Kasus",
+      "sub": "10 pasien simulasi dengan umpan balik dan skor",
+      "action": "openCustom('kasus')"
     }
   },
   "CATEGORIES": [
@@ -362,86 +397,60 @@
       "items": [
         "ctt",
         "bronkoTut",
-        "efusi",
-        "pleuralInf",
-        "light",
-        "pneumotoraks",
+        "pleura",
+        "ptx",
         "hemoptisis",
-        "icdNoExpansion",
         "gagalNapas",
-        "fio2adjust",
-        "aaGrad",
         "abg",
-        "o2therapy",
-        "o2calc",
         "pe",
-        "peCat",
-        "wellsPe",
-        "geneva",
-        "ariscat",
-        "preopLung",
-        "guptaresp",
-        "guptapneu",
-        "infusion"
+        "periop",
+        "infusion",
+        "umum",
+        "kasus"
       ]
     },
     {
       "name": "Infeksi",
       "items": [
         "psiport",
-        "curb65",
         "tbInt",
-        "tpt",
-        "tbRoEso",
-        "hap",
-        "pcv",
-        "meds",
-        "piro",
         "sepsis",
-        "news2",
-        "sofa2",
-        "dic",
-        "alc",
-        "egfr",
-        "qtc",
         "cxrRead",
-        "cxrAlgo"
+        "umum",
+        "kasus"
       ]
     },
     {
       "name": "Penyakit Saluran Napas Kecil",
       "items": [
         "asma",
-        "asthmaSev",
-        "asthmaPeak",
         "ppok",
-        "copdExac",
-        "cat",
-        "goldAbe",
         "bsi",
         "spiroTut",
         "spirometry",
-        "peakflow",
         "stopBang",
-        "bmi"
+        "bmi",
+        "kasus"
       ]
     },
     {
       "name": "Imunologi & ILD",
       "items": [
+        "ild",
         "ph",
         "steroid",
         "spirometry",
-        "cxrRead"
+        "cxrRead",
+        "kasus"
       ]
     },
     {
       "name": "Paru Kerja & Lingkungan",
       "items": [
-        "ppokWork",
-        "ppakPrev",
+        "pakerja",
         "spirometry",
-        "cxrRead"
+        "cxrRead",
+        "kasus"
       ]
     }
   ],
@@ -480,16 +489,8 @@
   },
   "CUSTOM_TITLES": {
     "psiport": [
-      "Pneumonia Komunitas (CAP): PSI/PORT",
-      "Skor, tata laksana, durasi antibiotik, dan steroid"
-    ],
-    "light": [
-      "Kriteria Light",
-      "Eksudat vs transudat cairan pleura"
-    ],
-    "gold": [
-      "Kriteria GOLD PPOK",
-      "Klasifikasi grup A/B/E"
+      "Pneumonia",
+      "CAP (PSI/PORT dan CURB-65), HAP, PIRO, dan vaksinasi"
     ],
     "peakflow": [
       "Arus Puncak Ekspirasi",
@@ -501,11 +502,7 @@
     ],
     "cxrRead": [
       "Pembacaan Foto Toraks",
-      "Ceklis sistematis, laporan, dan JSON siap AI"
-    ],
-    "rox": [
-      "Indeks ROX",
-      "Prediksi kegagalan HFNC"
+      "Algoritma langkah demi langkah, ceklis, CTR, dan laporan"
     ],
     "peCat": [
       "Kategori Klinis PE",
@@ -527,17 +524,9 @@
       "Kalkulator Oksigen",
       "CaO2, DO2, durasi tabung, konsumsi O2 HFNC"
     ],
-    "spo2fio2": [
-      "Rasio SpO2/FiO2",
-      "Estimasi fungsi paru"
-    ],
-    "aagrad": [
-      "Gradien A-a O2",
-      "Shunting & V/Q mismatch"
-    ],
     "abg": [
-      "Analisis Gas Darah",
-      "Interpretasi dasar AGD"
+      "Analisis Gas Darah dan Gradien A-a",
+      "Asam basa, kompensasi, celah anion, dan mekanisme hipoksemia"
     ],
     "steroid": [
       "Konversi Steroid",
@@ -577,7 +566,7 @@
     ],
     "tbRoEso": [
       "ESO Obat TB RO",
-      "Derajat keparahan dan saran tatalaksana"
+      "Derajat keparahan dan saran tata laksana"
     ],
     "egfrTox": [
       "Efek Samping Kemoterapi",
@@ -587,10 +576,6 @@
       "Terapi Pencegahan TB",
       "Pilihan WHO 2024: 6H, 3RH, 3HP, 1HP, 4R, 6Lfx"
     ],
-    "preopLung": [
-      "Risiko Operasi Berdasarkan Faal Paru",
-      "AGD, spirometri, dan jenis pembedahan"
-    ],
     "asthmaPeak": [
       "Variabilitas APE & Kontrol Asma",
       "Variabilitas diurnal dan kontrol gejala GINA 2026"
@@ -599,55 +584,92 @@
       "Faktor Risiko Kanker Paru",
       "Skor NARU, rujukan skrining IASTO"
     ],
-    "guptaresp": [
-      "Gupta Postoperative Respiratory Failure Risk",
-      "Kalkulator edukasi"
-    ],
-    "guptapneu": [
-      "Gupta Postoperative Pneumonia Risk",
-      "Kalkulator edukasi"
-    ],
     "tbInt": [
       "TB Terintegrasi",
-      "Diagnosis, OAT, dan penyulit dalam satu kalkulator"
+      "Diagnosis siap salin, OAT, HIV, TB RO, efek samping, TPT, dan evaluasi"
     ],
     "whoPain": [
       "WHO Analgesic Ladder",
       "Geser VAS untuk melihat pilihan analgesik"
     ],
     "gagalNapas": [
-      "Gagal Napas dan ARDS",
-      "Oksigenasi, dukungan napas, ROX, HACOR, dan ARDS dalam satu kalkulator"
+      "Gagal Napas, ARDS, dan Terapi Oksigen",
+      "P/F, ARDS, HFNC-ROX, NIV-HACOR, ventilasi, FiO2, dan kalkulator oksigen"
+    ],
+    "pleura": [
+      "Penyakit Pleura",
+      "Efusi, kriteria Light, dan infeksi pleura (BTS 2023) dalam satu alur"
+    ],
+    "ptx": [
+      "Pneumotoraks dan Selang Dada",
+      "Pneumotoraks spontan, paru tidak mengembang, kebocoran udara, dan REPE"
+    ],
+    "pe": [
+      "Emboli Paru",
+      "Wells dan Geneva, algoritma, kategori AHA/ACC 2026, dan ESC 2019"
+    ],
+    "periop": [
+      "Risiko Pulmonal Perioperatif",
+      "ARISCAT, faal paru, dan Gupta dalam satu penilaian praoperasi"
+    ],
+    "asma": [
+      "Asma Terintegrasi",
+      "Kontrol gejala, mMRC, eksaserbasi GINA 2026, dan pemantauan APE"
+    ],
+    "ppok": [
+      "PPOK Terintegrasi",
+      "GOLD 2027, grup ABE, CAT, dan eksaserbasi Rome"
+    ],
+    "sepsis": [
+      "Sepsis dan Kegawatan Infeksi",
+      "NEWS2, SOFA-2, SSC 2026, MEDS, dan ISTH overt DIC"
+    ],
+    "umum": [
+      "Kalkulator Penunjang Umum",
+      "Limfosit absolut (ALC), klirens kreatinin (CrCl), dan interval QTc"
+    ],
+    "ild": [
+      "ILD Terintegrasi",
+      "Pembacaan HRCT, alur diagnosis, GAP, PPF, dan pemantauan antifibrotik"
+    ],
+    "pakerja": [
+      "Paru Kerja Terintegrasi",
+      "Tujuh langkah diagnosis, asma kerja, ILO, dan riwayat pajanan siap salin"
+    ],
+    "kasus": [
+      "Latihan Kasus",
+      "10 pasien simulasi dengan umpan balik dan skor"
     ]
   },
   "KW": {
     "tnm": "tnm staging kanker paru iaslc stadium nsclc sclc kpksk kpkbsk svc kompresi medula hiperkalsemia tls adjuvan perioperatif neoadjuvan penanda hayati mutasi egfr alk ros1 kras kegawatan onkologi",
-    "psiport": "psi port cap pneumonia komunitas antibiotik durasi steroid algoritma",
-    "abg": "agd abg asam basa gas darah",
-    "cat": "cat ppok copd assessment",
+    "psiport": "psi port cap hap vap pneumonia komunitas nosokomial antibiotik durasi steroid curb curb65 piro mrsa vaksin pneumokokus pcv",
+    "abg": "agd abg asam basa gas darah celah anion gradien a-a hipoksemia pirau",
     "bsi": "bsi bronkiektasis",
-    "sofa2": "sofa sepsis organ",
     "hemoptisis": "hemoptisis batuk darah busroh",
-    "efusi": "efusi pleura",
-    "pneumotoraks": "pneumotoraks wsd icd",
     "ctt": "chest tube icd wsd ctt segitiga aman",
     "spiroTut": "spirometri tutorial vep1 kvp fev1 fvc",
     "spirometry": "spirometri vep1 kvp fev1 fvc bd bronkodilator",
-    "asma": "asma gina eksaserbasi",
-    "ppok": "ppok copd eksaserbasi",
-    "pe": "pe emboli paru",
-    "o2calc": "oksigen o2 tabung do2 cao2",
+    "asma": "asma gina eksaserbasi kontrol mmrc ape arus puncak ekspirasi peak flow variabilitas",
+    "ppok": "ppok copd gold abe cat mmrc rome eksaserbasi niv eosinofil laba lama ics",
+    "pe": "pe emboli paru wells geneva d-dimer ctpa trombolisis antikoagulan spesi esc",
     "fleischner": "nodul fleischner",
-    "meds": "meds sepsis",
-    "egfr": "crcl kreatinin cockcroft ginjal",
-    "qtc": "qtc qt ekg",
     "bmi": "bmi imt",
     "chemodose": "kemoterapi dosis bsa mosteller calvert auc karboplatin siklus recist rencana siklus",
     "bronkoTut": "bronkoskopi bronchoscopy osce segmen bronkus nomenklatur biopsi sikatan forseps aspirasi jarum ebus",
-    "tbInt": "tb tbc tuberkulosis oat rhze kdt hiv iris ginjal hemodialisis ro mdr monoresistan inh dili steroid meningitis evaluasi kambuh putus obat gagal",
+    "tbInt": "tb tbc tuberkulosis oat rhze kdt hiv iris ginjal hemodialisis ro mdr monoresistan inh dili steroid meningitis evaluasi kambuh putus obat gagal tpt terapi pencegahan eso efek samping 3hp 6h",
     "mediastinum": "mediastinum timoma karsinoma timus masaoka koga tnm limfoma sel germinal seminoma",
     "cancerRisk": "naru iasto skrining ldct risiko kanker paru",
     "whoPain": "nyeri vas analgesik opioid morfin who",
-    "gagalNapas": "gagal napas ards berlin global p/f s/f pf sf pao2 fio2 spo2 rox hfnc kaht niv cpap bipap hacor ventilator volume tidal pbw peep pronasi telungkup ecmo intubasi"
+    "gagalNapas": "gagal napas ards berlin global p/f s/f pf sf pao2 fio2 spo2 rox hfnc kaht niv cpap bipap hacor ventilator volume tidal pbw peep pronasi telungkup ecmo intubasi oksigen o2 venturi penyapihan tabung do2 cao2",
+    "pleura": "efusi pleura light eksudat transudat empiem parapneumonik ada ph pleuritis tb kilotoraks pleurodesis ipc",
+    "ptx": "pneumotoraks tension psp ssp wsd icd ctt paru terjerat trapped lung repe reekspansi kebocoran udara",
+    "periop": "ariscat gupta praoperasi perioperatif toleransi operasi reseksi asa",
+    "sepsis": "sepsis syok septik news2 sofa meds dic isth ssc laktat",
+    "umum": "alc limfosit crcl klirens kreatinin cockcroft ginjal qtc qt ekg",
+    "ild": "ild ipf hrct uip nsip hp gap ppf fibrosis paru antifibrotik nintedanib pirfenidon interstisial sarang tawon",
+    "pakerja": "paru kerja pak pneumokoniosis silikosis asbestosis ilo asma kerja pajanan okupasi ispu",
+    "kasus": "latihan kasus simulasi kuis ujian osce soal belajar",
+    "cxrRead": "foto toraks cxr rontgen ctr laporan algoritma ceklis"
   }
 }

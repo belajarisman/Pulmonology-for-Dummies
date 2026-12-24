@@ -351,7 +351,7 @@ function pdl1TreatmentBox(stage,hist,driver,pdl1){
   if(pdl1==='high')options=['Imunoterapi tunggal: pembrolizumab, atezolizumab, atau cemiplimab pada kandidat yang sesuai','Platinum-based chemoimmunotherapy sesuai histologi dan kondisi klinis (lebih dipilih bila beban/tempo penyakit tinggi)'];
   else options=['Platinum-based chemoimmunotherapy berbasis histologi merupakan kerangka lini pertama yang dapat dipertimbangkan pada kandidat yang sesuai.'];
   options.push('Dosis imunoterapi: pembrolizumab 200 mg IV tiap 3 minggu; atezolizumab 1.200 mg IV tiap 3 minggu.','Bevasizumab dikontraindikasikan bila hemoptisis bermakna (≥2,5 mL) atau histologi skuamosa.','Evaluasi respons dengan CT (RECIST 1.1) setelah siklus 2, lalu tiap 2–4 siklus.');
-  return `<div class="pathway-block"><h4>Tatalaksana berdasarkan PD-L1</h4><ul>${options.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  return `<div class="pathway-block"><h4>Tata laksana berdasarkan PD-L1</h4><ul>${options.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
 }
 function stagingPathwayBox(){return "";}
 const LESION_SITE=PFD_DATA["onkologi"].LESION_SITE;
@@ -417,7 +417,7 @@ function renderTNM(){
   if(stageSummary)stageSummary.innerHTML=stageCardHtml(stage,t,n,m,mode,hist); syncSegRows(); const dx=document.getElementById('finalDx'), dose=document.getElementById('tnmDose'); if(dose){dose.innerHTML='';dose.hidden=true;}
   const bw=document.getElementById('penandaHayatiWarning');if(bw)bw.innerHTML=(hist!=='sclc'&&hist!=='unknown'&&driver==='unknown')?'⚠️ <b>EGFR belum diperiksa.</b> Pada konteks aplikasi ini, pemeriksaan EGFR diprioritaskan sebelum menetapkan terapi sistemik definitif bila kondisi klinis memungkinkan.':'';
   if(!result)return;if(!stageObj){if(dx)dx.value=(t&&n&&m)?`${t}${n}${m}: tidak memiliki stage pada matriks TNM-9.`:'Pilih T, N, dan M.';result.innerHTML=(t&&n&&m)?`<div class="mini-note"><b>${t}${n}${m}</b> tidak memiliki stage pada matriks TNM-9. Lengkapi evaluasi tumor primer (pencitraan, bronkoskopi) dan konfirmasi patologis.</div>`:'<div class="mini-note">Pilih T, N, dan M untuk menentukan stage.</div>';result.insertAdjacentHTML('beforeend',`<div class="tn-sub">${oncEmPanel()}</div>`);return;}
-  if(stage==='Okult'){if(dx)dx.value='Karsinoma okult paru (TX N0 M0).';result.innerHTML='<h3 class="tn-ch">2. Kerangka Tatalaksana NCCN v2.2027 &amp; Terapi</h3><div class="pathway-block"><b>Karsinoma okult</b><ul><li>Sel ganas ditemukan pada dahak atau bilasan bronkus tanpa tumor tampak pada pencitraan maupun bronkoskopi; TNM-9 tidak memberi stage berangka.<sup>2</sup></li><li>Lanjutkan lokalisasi tumor: CT toraks resolusi tinggi, bronkoskopi (autofluoresens/NBI bila tersedia), dan pemantauan ketat. Terapi ditentukan setelah lesi terlokalisasi.</li></ul></div>';return;}
+  if(stage==='Okult'){if(dx)dx.value='Karsinoma okult paru (TX N0 M0).';result.innerHTML='<h3 class="tn-ch">2. Kerangka Tata laksana NCCN v2.2027 &amp; Terapi</h3><div class="pathway-block"><b>Karsinoma okult</b><ul><li>Sel ganas ditemukan pada dahak atau bilasan bronkus tanpa tumor tampak pada pencitraan maupun bronkoskopi; TNM-9 tidak memberi stage berangka.<sup>2</sup></li><li>Lanjutkan lokalisasi tumor: CT toraks resolusi tinggi, bronkoskopi (autofluoresens/NBI bila tersedia), dan pemantauan ketat. Terapi ditentukan setelah lesi terlokalisasi.</li></ul></div>';return;}
   const modeLabel=mode==='pathologic'?'pTNM':mode==='yc'?'ycTNM':mode==='yp'?'ypTNM':'cTNM';
   const alkText=alk==='pos'?'ALK positif':alk==='neg'?'ALK negatif':'ALK belum diperiksa';
   let diagnosis=hist==='unknown'?`Kanker paru ${side} jenis ? ${t}${n}${m} stage ${stage} PS ${ps}`:`${histLabel} paru ${side} ${t}${n}${m} stage ${stage} PS ${ps}`;
@@ -430,23 +430,23 @@ function renderTNM(){
   const egSub=document.getElementById('lungDriverDetail')?.value;
   const sub=(h,x)=>x?`<div class="tn-sub"><h4>${h}</h4>${x}</div>`:'';
   const strip=x=>x.replace(/^<div class="pathway-block"[^>]*>/,'').replace(/<\/div>$/,'').replace(/<h4>[^<]*<\/h4>/,'').replace(/^<b style=[^>]*>[^<]*<\/b>/,'');
-  result.innerHTML=`<h3 class="tn-ch">2. Kerangka Tatalaksana NCCN v2.2027 &amp; Terapi</h3><p class="tn-note">${modeLabel} · paru ${side} · stage ${stage}</p>${therapyIntentOptions(stage,hist,resect,mode,op)}<div class="tn-sub"><h4>Kerangka tatalaksana</h4><ul>${plan.plan.filter(Boolean).map(x=>`<li>${x}</li>`).join('')}${driver==='egfr'&&EGFR_SUB_TX[egSub]&&['IVA','IVB'].includes(stage)?`<li>${EGFR_SUB_TX[egSub]}</li>`:''}</ul>${oncEmPanel()}</div>${rt.length?`<div class="tn-sub"><h4>Radioterapi sesuai kondisi klinis</h4><ul>${rt.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}${plan.driverInfo?sub('Terapi target sesuai mutasi EGFR',strip(plan.driverInfo)):''}${(x=>x?sub('Tata laksana berdasarkan PD-L1',strip(x)):'')(pdl1TreatmentBox(stage,hist,driver,pdl1))}${(x=>x?sub('Pilihan terapi target EGFR',strip(x)):'')(lungTargetBox(stage,hist,driver,intent,mode))}${(x=>x?sub('Alur progresi terapi',strip(x)):'')(egfrProgressionBox(stage,hist,driver))}${driver==='egfr'&&hist!=='sclc'&&hist!=='unknown'?egfrClassBox():''}${oncRefsHtml(stage,hist,driver)}`;
+  result.innerHTML=`<h3 class="tn-ch">2. Kerangka Tata laksana NCCN v2.2027 &amp; Terapi</h3><p class="tn-note">${modeLabel} · paru ${side} · stage ${stage}</p>${therapyIntentOptions(stage,hist,resect,mode,op)}<div class="tn-sub"><h4>Kerangka tata laksana</h4><ul>${plan.plan.filter(Boolean).map(x=>`<li>${x}</li>`).join('')}${driver==='egfr'&&EGFR_SUB_TX[egSub]&&['IVA','IVB'].includes(stage)?`<li>${EGFR_SUB_TX[egSub]}</li>`:''}</ul>${oncEmPanel()}</div>${rt.length?`<div class="tn-sub"><h4>Radioterapi sesuai kondisi klinis</h4><ul>${rt.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}${plan.driverInfo?sub('Terapi target sesuai mutasi EGFR',strip(plan.driverInfo)):''}${(x=>x?sub('Tata laksana berdasarkan PD-L1',strip(x)):'')(pdl1TreatmentBox(stage,hist,driver,pdl1))}${(x=>x?sub('Pilihan terapi target EGFR',strip(x)):'')(lungTargetBox(stage,hist,driver,intent,mode))}${(x=>x?sub('Alur progresi terapi',strip(x)):'')(egfrProgressionBox(stage,hist,driver))}${driver==='egfr'&&hist!=='sclc'&&hist!=='unknown'?egfrClassBox():''}${oncRefsHtml(stage,hist,driver)}`;
   const doseHtml=lungDoseBox(filterRegimensForTargetOnly(plan.regimens,stage,hist,driver));
   if(dose&&doseHtml){dose.hidden=false;dose.innerHTML=`<div class="tn-h"><h3 class="tn-ch">3. Kalkulator Dosis Kemoterapi (BSA Mosteller &amp; Calvert AUC Karboplatin)</h3><span class="pill badge-prussian">Terintegrasi</span></div>${strip(doseHtml)}`;updateChemoPlan('cpT');if(document.getElementById('lungRegimen'))calcLungRegimen();}
   const ti=document.getElementById('lungTherapyIntent');if(ti&&intent!=='standard')ti.value=intent;if(document.getElementById('targetDrug'))calcTargetDose();
 }
 
-// ---------- Kegawatan onkologi toraks (terintegrasi di Kerangka Tatalaksana) ----------
+// ---------- Kegawatan onkologi toraks (terintegrasi di Kerangka Tata laksana) ----------
 const ONC_EM=PFD_DATA["onkologi"].ONC_EM;
+const ONC_EM_ORDER=['brain','mg','svc','cao','hemoptisis','tamponade','mpe','mscc','fn','hyperca','tls']; // kranial ke kaudal, lalu sistemik
 function oncEmHtml(v){
-  if(!v||v==='none') return '<p class="tn-note">Tidak ada kegawatan onkologi. Bila muncul, tatalaksana kegawatan didahulukan; stabilkan ABC sebelum melanjutkan terapi kanker definitif.</p>';
+  if(!v||v==='none') return '<p class="tn-note">Tidak ada kegawatan onkologi. Bila muncul, tata laksana kegawatan didahulukan; stabilkan ABC sebelum melanjutkan terapi kanker definitif.</p>';
   const e=ONC_EM[v]; if(!e) return '';
-  return `<div class="pathway-block onc-em-box"><b>${e.t}</b> <span class="pill badge-carmine">${e.k}</span>${e.risk?`<p>${e.risk}</p>`:''}<p><b>Tatalaksana akut</b></p><ul>${e.a.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>Tatalaksana definitif</b></p><ul>${e.d.map(x=>`<li>${x}</li>`).join('')}</ul>${e.alg?`<button type="button" class="mini-btn" onclick="openAlgo('${e.alg}')">Buka algoritma terkait</button>`:''}<p class="tn-note">Setelah stabil, kembali ke kerangka tatalaksana stage di atas. Libatkan onkologi, paru, bedah, radiasi, dan ICU sesuai kebutuhan.</p></div>`;
+  return `<div class="pathway-block onc-em-box"><b>${e.t}</b> <span class="pill badge-carmine">${e.k}</span>${e.risk?`<p>${e.risk}</p>`:''}<p><b>Tata laksana akut</b></p><ul>${e.a.map(x=>`<li>${x}</li>`).join('')}</ul><p><b>Tata laksana definitif</b></p><ul>${e.d.map(x=>`<li>${x}</li>`).join('')}</ul>${e.alg?`<button type="button" class="mini-btn" onclick="${e.alg==='efusi'?`openCustom('pleura')`:`openAlgo('${e.alg}')`}">Buka algoritma terkait</button>`:''}<p class="tn-note">Setelah stabil, kembali ke kerangka tata laksana stage di atas. Libatkan onkologi, paru, bedah, radiasi, dan ICU sesuai kebutuhan.</p></div>`;
 }
 function oncEmPanel(){
   const v=window._oncEm||'none';
-  const groups={}; Object.entries(ONC_EM).forEach(([k,e])=>{(groups[e.k]=groups[e.k]||[]).push([k,e.t]);});
-  return `<div class="onc-em" id="oncEmWrap"><h4 style="margin-top:12px">Kegawatan onkologi</h4><div class="field"><label for="oncEmSel">Apakah terdapat kegawatan onkologi?</label><select id="oncEmSel" class="clin-select" onchange="window._oncEm=this.value;renderOncEm()"><option value="none"${v==='none'?' selected':''}>Tidak ada</option>${Object.entries(groups).map(([g,a])=>`<optgroup label="${g}">${a.map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${t}</option>`).join('')}</optgroup>`).join('')}</select></div><div id="oncEmBox">${oncEmHtml(v)}</div></div>`;
+  return `<div class="onc-em" id="oncEmWrap"><h4 style="margin-top:12px">Kegawatan onkologi</h4><div class="field"><label for="oncEmSel">Apakah terdapat kegawatan onkologi?</label><select id="oncEmSel" class="clin-select" onchange="window._oncEm=this.value;renderOncEm()"><option value="none"${v==='none'?' selected':''}>Tidak ada</option>${ONC_EM_ORDER.map((k,i)=>`<option value="${k}"${k===v?' selected':''}>${i+1}. ${ONC_EM[k].t}</option>`).join('')}</select></div><div id="oncEmBox">${oncEmHtml(v)}</div></div>`;
 }
 function renderOncEm(){ const b=document.getElementById('oncEmBox'); if(b) b.innerHTML=oncEmHtml(window._oncEm); }
 // ---------- Referensi onkologi terintegrasi (pengganti 5 alat terpisah) ----------
@@ -529,6 +529,7 @@ function showAlgoStep(){
   } else {
     html += `<div class="algo-end"><p>Algoritma selesai pada titik ini.</p><button class="btn-primary" onclick="algoRestart()">Mulai ulang algoritma</button></div>`;
   }
+  if(algoStack.length===1) html=singkatanHtml(JSON.stringify(algo))+html;
   document.getElementById('algoContainer').innerHTML = html;
   if(step.widgetInit && typeof window[step.widgetInit]==='function'){ try{ window[step.widgetInit](); }catch(e){ console.error(e); } }
 }
@@ -543,7 +544,7 @@ function peCatWidget(){
   <div><label>Biomarker jantung (troponin atau BNP/NT-proBNP)</label>${sel('peBio',[['unknown','Belum diperiksa'],['no','Normal'],['yes','Meningkat']])}</div>
   <div><label>Laktat (mmol/L, opsional)</label><input type="number" step="0.1" id="peLact" oninput="calcPeCat()"></div>
   <div><label>Hemodinamik</label>${sel('peHemo',[['normal','Normotensi, tanpa hipotensi'],['transient','Hipotensi transien/rekuren (TDS <90 atau turun >40 mmHg <15 menit, respons cairan)'],['persist','Hipotensi persisten/rekuren dengan syok kardiogenik (SCAI C)'],['refract','Syok refrakter (SCAI D–E) atau henti jantung']])}</div>
-  <div><label>Status respirasi</label>${sel('peResp',[['none','Tanpa hipoksemia/takipnea'],['c','SpO2 <90%, RR ≥30, atau butuh O2'],['d','Butuh O2 >6 L/menit kanul nasal atau NRM'],['e','Butuh NIV atau ventilasi invasif']])}</div>
+  <div><label>Status respirasi</label>${sel('peResp',[['none','Tanpa hipoksemia/takipnea'],['c','SpO2 <90%, RR ≥30, atau butuh O2'],['d','Butuh O2 >6 L/menit kanula hidung atau NRM'],['e','Butuh NIV atau ventilasi invasif']])}</div>
   </div>
   <p class="calc-sub">Tanda hipoperfusi (syok normotensif)</p>
   <div class="calc-checks">
@@ -590,7 +591,7 @@ function calcPeCat(){
   out.innerHTML=errBox(errs)+(cat?`<span class="cat">Kategori ${cat}${R}</span>`:'<span class="cat">Belum dapat diklasifikasi</span>')+
     (R?'<div>Modifier R: komponen respirasi bermakna untuk kategori ini.</div>':'')+
     (note.length?`<div class="calc-warn"><ul>${note.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'')+
-    (tx.length?`<b>Arah tatalaksana</b><ul>${tx.map(x=>`<li>${x}</li>`).join('')}</ul>`:'')+
+    (tx.length?`<b>Arah tata laksana</b><ul>${tx.map(x=>`<li>${x}</li>`).join('')}</ul>`:'')+
     '<div style="margin-top:8px">Semua kategori: LMWH lebih dipilih daripada UFH dan DOAC daripada AVK (kelas 1), kecuali reperfusi direncanakan.</div>'+
     refLine('2026 AHA/ACC/ACCP/ACEP/CHEST/SCAI/SHM/SIR/SVM/SVN Guideline for Acute Pulmonary Embolism (Circulation 2026; DOI 10.1161/CIR.0000000000001415). Definisi subkategori diambil dari ringkasan sekunder (LITFL, CritCareEdu); validasi dengan teks lengkap. Kategori ini terpisah dari stratifikasi ESC 2019.');
 }
@@ -606,7 +607,7 @@ function pleuralWidget(){
   </div>
   <div class="calc-checks">
     <label><input type="checkbox" id="plPus" onchange="calcPleural()"> Pus makroskopik</label>
-    <label><input type="checkbox" id="plGram" onchange="calcPleural()"> Gram/kultur cairan pleura positif</label>
+    <label><input type="checkbox" id="plGram" onchange="calcPleural()"> Gram/biakan cairan pleura positif</label>
     <label><input type="checkbox" id="plSept" onchange="calcPleural()"> Septasi pada USG</label>
     <label><input type="checkbox" id="plLoc" onchange="calcPleural()"> Lokulasi</label>
     <label><input type="checkbox" id="plThick" onchange="calcPleural()"> Penebalan pleura / enhancement pleura pada CT kontras</label>
@@ -621,28 +622,28 @@ function calcPleural(){
   const vol=vSel('plVol'), acc=vSel('plAccess'), pus=vChk('plPus'), gram=vChk('plGram');
   const feats=[]; if(glu.v!==null&&glu.v<=72) feats.push('glukosa ≤72 mg/dL (4,0 mmol/L)'); if(vol==='large') feats.push('volume besar'); if(vChk('plSept')) feats.push('septasi USG'); if(vChk('plLoc')) feats.push('lokulasi'); if(vChk('plThick')) feats.push('penebalan/enhancement pleura CT'); if(vChk('plFever')) feats.push('demam/infeksi menetap');
   let risk='', act=[], warn=[];
-  if(pus||gram){ risk='Empiema / infeksi pleura terbukti'; act.push('Drain interkostal diindikasikan'); }
+  if(pus||gram){ risk='Empiem / infeksi pleura terbukti'; act.push('Selang dada diindikasikan'); }
   else if(ph.v!==null){
-    if(ph.v<=7.20){ risk='Risiko tinggi (pH ≤7,20)'; act.push('Drain interkostal diindikasikan'); }
-    else if(ph.v<7.40){ risk='Risiko intermediate (pH >7,20 dan <7,40)';
-      if(ldh.v===null){ act.push('Periksa LDH cairan pleura untuk menentukan perlunya drain'); }
-      else if(ldh.v>900){ act.push(`LDH ${ldh.v} IU/L (>900): pertimbangkan drain${feats.length?', didukung oleh '+feats.join(', '):'; cari fitur pendukung (glukosa rendah, volume besar, septasi, enhancement pleura CT, demam menetap)'}`); }
-      else if(feats.length>=2){ act.push('LDH ≤900 IU/L tetapi ada beberapa fitur pendukung ('+feats.join(', ')+'): pertimbangkan drain berdasarkan penilaian klinis'); }
-      else { act.push('Belum ada indikasi drain saat ini: antibiotik, nilai ulang klinis dan USG, torasentesis ulang bila tidak membaik'); }
-    } else { risk='Risiko rendah (pH ≥7,40)'; act.push('Tidak ada indikasi drain segera berdasarkan pH; antibiotik dan pemantauan klinis'); if(feats.length) warn.push('Ada fitur klinis/radiologis ('+feats.join(', ')+'): nilai ulang, pH tunggal tidak menyingkirkan efusi kompleks.'); }
-  } else if(glu.v!==null && glu.v<60){ risk='pH tidak tersedia: glukosa <60 mg/dL (3,3 mmol/L)'; act.push('Probabilitas tinggi efusi parapneumonik kompleks; dapat dipakai untuk keputusan drain sesuai konteks klinis (BTS 2023)'); }
+    if(ph.v<=7.20){ risk='Risiko tinggi (pH ≤7,20)'; act.push('Selang dada diindikasikan'); }
+    else if(ph.v<7.40){ risk='Risiko intermediat (pH >7,20 dan <7,40)';
+      if(ldh.v===null){ act.push('Periksa LDH cairan pleura untuk menentukan perlunya selang dada'); }
+      else if(ldh.v>900){ act.push(`LDH ${ldh.v} IU/L (>900): pertimbangkan selang dada${feats.length?', didukung oleh '+feats.join(', '):'; cari fitur pendukung (glukosa rendah, volume besar, septasi, enhancement pleura CT, demam menetap)'}`); }
+      else if(feats.length>=2){ act.push('LDH ≤900 IU/L tetapi ada beberapa fitur pendukung ('+feats.join(', ')+'): pertimbangkan selang dada berdasarkan penilaian klinis'); }
+      else { act.push('Belum ada indikasi selang dada saat ini: antibiotik, nilai ulang klinis dan USG, torakosentesis ulang bila tidak membaik'); }
+    } else { risk='Risiko rendah (pH ≥7,40)'; act.push('Tidak ada indikasi selang dada segera berdasarkan pH; antibiotik dan pemantauan klinis'); if(feats.length) warn.push('Ada fitur klinis/radiologis ('+feats.join(', ')+'): nilai ulang, pH tunggal tidak menyingkirkan efusi kompleks.'); }
+  } else if(glu.v!==null && glu.v<60){ risk='pH tidak tersedia: glukosa <60 mg/dL (3,3 mmol/L)'; act.push('Probabilitas tinggi efusi parapneumonik kompleks; dapat dipakai untuk keputusan selang dada sesuai konteks klinis (BTS 2023)'); }
   else { risk='Belum dapat distratifikasi'; act.push('Ukur pH cairan pleura dengan analisator gas darah (bukan pada pus)'); }
-  const wantsDrain=act.some(a=>/diindikasikan|pertimbangkan drain|keputusan drain/.test(a));
-  if(wantsDrain && acc!=='yes'){ warn.push(acc==='no'?'Cairan tidak dapat diakses aman: JANGAN pasang drain sekarang. Lanjutkan antibiotik, ulangi USG/CT, pertimbangkan drainase dengan panduan radiologi intervensi atau konsultasi bedah toraks.':'Akses cairan belum dinilai: pastikan dengan USG bahwa volume cairan aman sebelum memasang drain.'); }
-  if(wantsDrain && acc==='yes') act.push('Drain small-bore ≤14F dengan panduan USG; tPA/DNase bila koleksi residual; VATS bila gagal terapi medis');
-  if(vChk('plLoc')||vChk('plSept')) warn.push('Septasi/lokulasi bukan pemicu tunggal drain menurut BTS 2023, tetapi mendukung keputusan drain pada risiko intermediate.');
+  const wantsDrain=act.some(a=>/diindikasikan|pertimbangkan selang dada|keputusan selang dada/.test(a));
+  if(wantsDrain && acc!=='yes'){ warn.push(acc==='no'?'Cairan tidak dapat diakses aman: JANGAN pasang selang dada sekarang. Lanjutkan antibiotik, ulangi USG/CT, pertimbangkan drainase dengan panduan radiologi intervensi atau konsultasi bedah toraks.':'Akses cairan belum dinilai: pastikan dengan USG bahwa volume cairan aman sebelum memasang selang dada.'); }
+  if(wantsDrain && acc==='yes') act.push('Selang dada berdiameter kecil ≤14F dengan panduan USG; tPA/DNase bila koleksi residual; VATS bila gagal terapi medis');
+  if(vChk('plLoc')||vChk('plSept')) warn.push('Septasi/lokulasi bukan pemicu tunggal selang dada menurut BTS 2023, tetapi mendukung keputusan selang dada pada risiko intermediat.');
   warn.push('Sampel pH: anaerob, tanpa kontaminasi lidokain/heparin (menurunkan pH), segera dianalisis (penundaan menaikkan pH). Artritis reumatoid dan keganasan dapat menyerupai pH rendah.');
   out.innerHTML=errBox(errs)+`<span class="cat">${risk}</span><ul>${act.map(x=>`<li>${x}</li>`).join('')}</ul>`+(warn.length?`<div class="calc-warn"><ul>${warn.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'')+refLine('BTS Guideline for Pleural Disease, Roberts dkk., Thorax 2023;78(Suppl 3):s1–s42. Ambang glukosa: 4,0 mmol/L sebagai fitur pendukung; 3,3 mmol/L bila pH tidak tersedia.');
 }
 
 // ---------- ARDS checklist ----------
 window._ards=window._ards||{};
-const ARDS_ITEMS=[['lpv','Ventilasi protektif paru optimal (VT 4–8 mL/kg BB prediksi)'],['pplat','Tekanan plateau ≤30 cmH2O dievaluasi'],['peep','PEEP dioptimalkan (PEEP lebih tinggi tanpa RM berkepanjangan)'],['prone','Posisi pronasi >12 jam/hari (bila indikasi)'],['nmb','Blokade neuromuskular (bila indikasi)'],['ster','Kortikosteroid (bila indikasi, ≤14 hari sejak onset)'],['hemo','Evaluasi hemodinamik dan fungsi RV'],['comp','Evaluasi komplikasi ventilasi (barotrauma, VAP, auto-PEEP)']];
+const ARDS_ITEMS=[['lpv','Ventilasi protektif paru optimal (VT 4–8 mL/kg BB prediksi)'],['pplat','Tekanan plateau ≤30 cmH2O dievaluasi'],['peep','PEEP dioptimalkan (PEEP lebih tinggi tanpa RM berkepanjangan)'],['prone','Posisi pronasi >12 jam/hari (bila indikasi)'],['nmb','Blokade neuromuskular (bila indikasi)'],['ster','Kortikosteroid (bila indikasi, ≤14 hari sejak awitan)'],['hemo','Evaluasi hemodinamik dan fungsi RV'],['comp','Evaluasi komplikasi ventilasi (barotrauma, VAP, auto-PEEP)']];
 function ardsWidget(){
   const st=[['todo','Belum dilakukan'],['done','Sudah dilakukan'],['ci','Kontraindikasi'],['na','Tidak tersedia / tidak indikasi']];
   return `<div class="calc-card"><h4>Status intervensi (independen)</h4>${ARDS_ITEMS.map(([k,l])=>`<div class="st-row"><span>${l}</span><select id="ard_${k}" onchange="calcArds()">${st.map(o=>`<option value="${o[0]}" ${(window._ards[k]||'todo')===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>`).join('')}
@@ -687,7 +688,7 @@ function asthmaSevWidget(){
   return `<div class="calc-card"><h4>Derajat eksaserbasi (GINA 2026, Gambar 9)</h4><div class="calc-grid">
   <div><label>Bicara dan posisi</label><select id="asSpeak" onchange="calcAsthmaSev()"><option value="sentences">Bicara kalimat, bisa berbaring</option><option value="phrases">Bicara frasa, lebih suka duduk</option><option value="none">Tidak mampu bicara, minum, atau berbaring</option></select></div>
   <div><label>Kesadaran</label><select id="asCons" onchange="calcAsthmaSev()"><option value="alert">Sadar, tidak gelisah</option><option value="drowsy">Mengantuk atau bingung</option></select></div>
-  <div><label>Laju napas (/menit)</label><input type="number" id="asRR" oninput="calcAsthmaSev()"></div>
+  <div><label>Frekuensi napas (/menit)</label><input type="number" id="asRR" oninput="calcAsthmaSev()"></div>
   <div><label>Denyut jantung (/menit)</label><input type="number" id="asHR" oninput="calcAsthmaSev()"></div>
   <div><label>SpO2 (%)</label><input type="number" id="asSp" oninput="calcAsthmaSev()"></div>
   <div><label>SpO2 diukur pada</label><select id="asO2" onchange="calcAsthmaSev()"><option value="air">Udara ruang</option><option value="o2">Oksigen suplemental</option></select></div>
@@ -698,7 +699,7 @@ function asthmaSevWidget(){
   <div><label>Tinggi (cm)</label><input type="number" id="asPnmHt" oninput="asPnmCalc()"></div>
   <div><label>APE aktual (L/menit)</label><input type="number" id="asPnmApe" oninput="asPnmCalc()"></div></div><div id="asPnmOut" class="calc-sub"></div></details><div class="calc-checks">
   <label><input type="checkbox" id="asAcc" onchange="calcAsthmaSev()"> Penggunaan otot bantu napas</label>
-  <label><input type="checkbox" id="asSilent" onchange="calcAsthmaSev()"> Silent chest atau suara napas sangat lemah</label>
+  <label><input type="checkbox" id="asSilent" onchange="calcAsthmaSev()"> Dada senyap (<i>silent chest</i>) atau suara napas sangat lemah</label>
   <label><input type="checkbox" id="asCyan" onchange="calcAsthmaSev()"> Sianosis</label>
   <label><input type="checkbox" id="asAna" onchange="calcAsthmaSev()"> Gambaran anafilaksis</label>
   </div><div id="asOut" class="calc-out"></div></div>`;
@@ -706,12 +707,12 @@ function asthmaSevWidget(){
 function asPnmCalc(){ const P=pnmPred(document.getElementById('asPnmSex')?.value,parseFloat(document.getElementById('asPnmAge')?.value),parseFloat(document.getElementById('asPnmHt')?.value)), a=parseFloat(document.getElementById('asPnmApe')?.value), o=document.getElementById('asPnmOut'); if(!o) return; if(!P){o.textContent='Isi usia dan tinggi badan.';return;} if(!(a>0)){o.textContent=`APE prediksi ${P.apeMin.toFixed(0)} L/menit.`;return;} const pct=Math.round(a/P.apeMin*100); document.getElementById('asPef').value=pct; o.textContent=`APE prediksi ${P.apeMin.toFixed(0)} L/menit; APE aktual = ${pct}% prediksi (diisikan otomatis).`; calcAsthmaSev(); }
 function calcAsthmaSev(){
   const out=document.getElementById('asOut'); if(!out) return;
-  const errs=[], rr=vNum('asRR',4,80,'Laju napas'), hr=vNum('asHR',20,250,'Denyut jantung'), sp=vNum('asSp',40,100,'SpO2'), pef=vNum('asPef',5,150,'APE');
+  const errs=[], rr=vNum('asRR',4,80,'Frekuensi napas'), hr=vNum('asHR',20,250,'Denyut jantung'), sp=vNum('asSp',40,100,'SpO2'), pef=vNum('asPef',5,150,'APE');
   [rr,hr,sp,pef].forEach(x=>x.err&&errs.push(x.err));
   const air=vSel('asO2')==='air', spk=vSel('asSpeak');
   const acute=[], sev=[], mod=[];
   if(vSel('asCons')==='drowsy') acute.push('mengantuk/bingung'); if(vChk('asCyan')) acute.push('sianosis');
-  if(spk==='none') sev.push('tidak mampu bicara, minum, atau berbaring'); if(vChk('asSilent')) sev.push('silent/quiet chest'); if(rr.v!==null&&rr.v>30) sev.push('RR >30'); if(sp.v!==null&&air&&sp.v<92) sev.push('SpO2 <92% udara ruang'); if(pef.v!==null&&pef.v<50) sev.push('APE <50%');
+  if(spk==='none') sev.push('tidak mampu bicara, minum, atau berbaring'); if(vChk('asSilent')) sev.push('dada senyap'); if(rr.v!==null&&rr.v>30) sev.push('frekuensi napas >30'); if(sp.v!==null&&air&&sp.v<92) sev.push('SpO2 <92% udara ruang'); if(pef.v!==null&&pef.v<50) sev.push('APE <50%');
   if(spk==='phrases') mod.push('bicara frasa, lebih suka duduk'); if(vChk('asAcc')) mod.push('otot bantu napas'); if(sp.v!==null&&air&&sp.v>=92&&sp.v<94) mod.push('SpO2 92–93%'); if(pef.v!==null&&pef.v>=50&&pef.v<=70) mod.push('APE 50–70%');
   let cat, basis;
   if(acute.length){ cat='Mengancam jiwa akut'; basis=acute.concat(sev); }
@@ -735,13 +736,13 @@ function calcAsthmaSev(){
 function copdExacWidget(){
   return `<div class="calc-card"><h4>Derajat eksaserbasi PPOK (Rome) dan AGD</h4><div class="calc-grid">
   <div><label>Sesak VAS (0–10)</label><input type="number" id="cxVas" oninput="calcCopdExac()"></div>
-  <div><label>Laju napas (/menit)</label><input type="number" id="cxRR" oninput="calcCopdExac()"></div>
+  <div><label>Frekuensi napas (/menit)</label><input type="number" id="cxRR" oninput="calcCopdExac()"></div>
   <div><label>Denyut jantung (/menit)</label><input type="number" id="cxHR" oninput="calcCopdExac()"></div>
   <div><label>SpO2 istirahat (udara ruang atau O2 biasa) (%)</label><input type="number" id="cxSp" oninput="calcCopdExac()"></div>
   <div><label>Penurunan SpO2 dari biasa (%)</label><input type="number" id="cxDrop" oninput="calcCopdExac()"></div>
   <div><label>CRP (mg/L)</label><input type="number" id="cxCrp" oninput="calcCopdExac()"></div>
   <div><label>SpO2/AGD diambil pada</label><select id="cxO2" onchange="calcCopdExac()"><option value="air">Udara ruang</option><option value="usual">Oksigen dosis biasa (LTOT)</option><option value="o2">Oksigen suplemental baru</option></select></div>
-  <div><label>Alat dan aliran/FiO2</label><select id="cxDev" onchange="calcCopdExac()"><option value="">Tidak ada / tidak diketahui</option><option value="nc">Kanul nasal</option><option value="venturi">Masker Venturi</option><option value="mask">Masker sederhana/NRM</option><option value="hfnc">HFNC</option><option value="niv">NIV</option></select></div>
+  <div><label>Alat dan aliran/FiO2</label><select id="cxDev" onchange="calcCopdExac()"><option value="">Tidak ada / tidak diketahui</option><option value="nc">Kanula hidung</option><option value="venturi">Masker Venturi</option><option value="mask">Masker sederhana/NRM</option><option value="hfnc">HFNC</option><option value="niv">NIV</option></select></div>
   <div><label>FiO2 (%) bila diketahui</label><input type="number" id="cxFio2" oninput="calcCopdExac()"></div>
   <div><label>Respons O2 via Venturi (rawat inap)</label><select id="cxVent" onchange="calcCopdExac()"><option value="">Belum dinilai</option><option value="low">Membaik dengan FiO2 24–35%</option><option value="high">Membaik dengan FiO2 &gt;35%</option><option value="fail">Tidak membaik / butuh FiO2 &gt;40%</option></select></div>
   <div><label>pH arteri</label><input type="number" step="0.01" id="cxPh" oninput="calcCopdExac()"></div>
@@ -815,7 +816,7 @@ function capDurWidget(){
   </div><p class="calc-sub">Stabilitas klinis (semua terpenuhi)</p><div class="calc-checks">
   <label><input type="checkbox" id="cdT" onchange="calcCapDur()"> Suhu ≤37,8 °C</label><label><input type="checkbox" id="cdHR" onchange="calcCapDur()"> HR ≤100/menit</label><label><input type="checkbox" id="cdRR" onchange="calcCapDur()"> RR ≤24/menit</label><label><input type="checkbox" id="cdBP" onchange="calcCapDur()"> TDS ≥90 mmHg</label><label><input type="checkbox" id="cdOx" onchange="calcCapDur()"> SpO2 ≥90% atau PaO2 ≥60 udara ruang</label><label><input type="checkbox" id="cdPO" onchange="calcCapDur()"> Asupan oral baik</label><label><input type="checkbox" id="cdMS" onchange="calcCapDur()"> Status mental normal</label>
   </div><p class="calc-sub">Faktor yang memperpanjang durasi</p><div class="calc-checks">
-  <label><input type="checkbox" id="cdComp" onchange="calcCapDur()"> Komplikasi (empiema, abses, meningitis, endokarditis)</label><label><input type="checkbox" id="cdPath" onchange="calcCapDur()"> Patogen perlu terapi lebih lama (S. aureus/MRSA, P. aeruginosa, bakteremia)</label><label><input type="checkbox" id="cdHost" onchange="calcCapDur()"> Imunokompromais / beban penyakit tinggi</label><label><input type="checkbox" id="cdMDR" onchange="calcCapDur()"> Risiko organisme MDR</label>
+  <label><input type="checkbox" id="cdComp" onchange="calcCapDur()"> Komplikasi (empiem, abses, meningitis, endokarditis)</label><label><input type="checkbox" id="cdPath" onchange="calcCapDur()"> Patogen perlu terapi lebih lama (S. aureus/MRSA, P. aeruginosa, bakteremia)</label><label><input type="checkbox" id="cdHost" onchange="calcCapDur()"> Imunokompromais / beban penyakit tinggi</label><label><input type="checkbox" id="cdMDR" onchange="calcCapDur()"> Risiko organisme MDR</label>
   </div><p class="calc-sub">Peringatan kortikosteroid</p><div class="calc-checks">
   <label><input type="checkbox" id="cdFlu" onchange="calcCapDur()"> Influenza</label><label><input type="checkbox" id="cdFung" onchange="calcCapDur()"> Infeksi jamur invasif (mis. aspergilosis)</label><label><input type="checkbox" id="cdDM" onchange="calcCapDur()"> Diabetes tidak terkontrol</label><label><input type="checkbox" id="cdGI" onchange="calcCapDur()"> Perdarahan saluran cerna (baru)</label><label><input type="checkbox" id="cdOther" onchange="calcCapDur()"> Risiko efek samping steroid lain</label>
   </div><div id="cdOut" class="calc-out"></div></div>`;
@@ -985,9 +986,9 @@ function buildMDRAlgorithm(){
   
   <div id="tbMdrInputs"></div><div class="inline-result" id="mdrBox"></div>
   <div class="pathway-block"><h4>Alur ringkas</h4><ol><li>Terduga TBC → TCM.</li><li>MTB negatif → penatalaksanaan sesuai kondisi klinis.</li><li>MTB positif + rifampisin sensitif → uji kepekaan INH bila ada riwayat pengobatan sebelumnya → monoresistan INH atau TBC sensitif obat.</li><li>MTB positif + rifampisin resistan → uji kepekaan genotipik dan fenotipik → klasifikasi RR/MDR, pre-XDR, atau XDR.</li></ol></div>
-  <div class="pathway-block"><h4>Konteks Indonesia: paduan TB RO jangka pendek 9–11 bulan</h4><div class="mini-note">Untuk aplikasi ini, alur program Indonesia ditampilkan terpisah dari algoritma WHO terbaru. Kelayakan harus dinilai berdasarkan DST, riwayat OAT lini kedua, kontak, lokasi/berat penyakit, usia, kehamilan/menyusui, dan HIV.</div><ul><li>Tidak resistan FQ.</li><li>Tidak ada kontak TB pre-XDR/XDR.</li><li>Tidak pernah mendapat OAT lini kedua ≥1 bulan.</li><li>Tidak ada resistansi/dugaan tidak efektif terhadap komponen paduan jangka pendek, dengan pengecualian sesuai ketentuan resistansi INH.</li><li>Tidak hamil/menyusui untuk kerangka paduan yang dimaksud.</li><li>Bukan TB paru berat atau TB ekstraparu berat.</li><li>HIV dapat ditatalaksana dengan paduan sesuai program.</li><li>Anak usia >6 tahun sesuai kriteria program.</li></ul><p><b>Durasi:</b> 9–11 bulan. Variasi dapat mencakup etionamid atau modifikasi linezolid sesuai protokol program.</p></div>
+  <div class="pathway-block"><h4>Konteks Indonesia: paduan TB RO jangka pendek 9–11 bulan</h4><div class="mini-note">Untuk aplikasi ini, alur program Indonesia ditampilkan terpisah dari algoritma WHO terbaru. Kelayakan harus dinilai berdasarkan DST, riwayat OAT lini kedua, kontak, lokasi/berat penyakit, usia, kehamilan/menyusui, dan HIV.</div><ul><li>Tidak resistan FQ.</li><li>Tidak ada kontak TB pre-XDR/XDR.</li><li>Tidak pernah mendapat OAT lini kedua ≥1 bulan.</li><li>Tidak ada resistansi/dugaan tidak efektif terhadap komponen paduan jangka pendek, dengan pengecualian sesuai ketentuan resistansi INH.</li><li>Tidak hamil/menyusui untuk kerangka paduan yang dimaksud.</li><li>Bukan TB paru berat atau TB ekstraparu berat.</li><li>HIV dapat ditata laksana dengan paduan sesuai program.</li><li>Anak usia >6 tahun sesuai kriteria program.</li></ul><p><b>Durasi:</b> 9–11 bulan. Variasi dapat mencakup etionamid atau modifikasi linezolid sesuai protokol program.</p></div>
   <div class="pathway-block"><h4>WHO Module 4 — pembaruan April 2025</h4><ul><li><b>6 bulan:</b> BPaLM (usia ≥14 tahun; BPaL bila resistan FQ) atau <b>BDLLfxC</b> — dapat dipakai pada anak, kehamilan, dan pre-XDR.</li><li><b>9 bulan semua-oral</b> (FQ sensitif): BLMZ, BLLfxCZ, atau BDLLfxZ.</li><li><b>Individual ≥18 bulan</b> bila tidak memenuhi regimen pendek, resistansi luas, atau intoleransi.</li></ul></div>
-  <div class="pathway-block"><h4>Modifikasi Linezolid pada BPaLM/BPaL</h4><ul><li>Penurunan dosis/penghentian sementara Lzd hanya setelah 9 minggu pertama 600 mg/hari selesai.</li><li>Bdq, Pa, dan Mfx tetap dilanjutkan bila Lzd diubah sesuai protokol.</li><li>Penghentian tunggal Lzd pada 9 minggu pertama tidak diperbolehkan dalam kerangka program.</li><li>Jika komponen BPaL/M dihentikan >14 hari → anggap gagal regimen pendek dan evaluasi regimen jangka panjang.</li><li>Penghentian permanen Lzd dapat dilakukan setelah total Lzd 600 mg minimal 9 minggu bila toksisitas signifikan, misalnya neuritis optik/neuropati derajat 3–4, anemia berulang, atau trombositopenia berat.</li><li>Dosis 300 mg/hari dapat dipertimbangkan setelah 600 mg/hari minimal 9 minggu untuk toksisitas derajat 1–2/mielosupresi, sampai akhir pengobatan.</li><li>Bila sisa durasi &lt;8 minggu dan pasien sudah konversi biakan sputum, BPaL/M dapat diselesaikan tanpa Lzd sesuai kerangka program.</li></ul></div>
+  <div class="pathway-block"><h4>Modifikasi Linezolid pada BPaLM/BPaL</h4><ul><li>Penurunan dosis/penghentian sementara Lzd hanya setelah 9 minggu pertama 600 mg/hari selesai.</li><li>Bdq, Pa, dan Mfx tetap dilanjutkan bila Lzd diubah sesuai protokol.</li><li>Penghentian tunggal Lzd pada 9 minggu pertama tidak diperbolehkan dalam kerangka program.</li><li>Jika komponen BPaL/M dihentikan >14 hari → anggap gagal regimen pendek dan evaluasi regimen jangka panjang.</li><li>Penghentian permanen Lzd dapat dilakukan setelah total Lzd 600 mg minimal 9 minggu bila toksisitas bermakna, misalnya neuritis optik/neuropati derajat 3–4, anemia berulang, atau trombositopenia berat.</li><li>Dosis 300 mg/hari dapat dipertimbangkan setelah 600 mg/hari minimal 9 minggu untuk toksisitas derajat 1–2/mielosupresi, sampai akhir pengobatan.</li><li>Bila sisa durasi &lt;8 minggu dan pasien sudah konversi biakan dahak, BPaL/M dapat diselesaikan tanpa Lzd sesuai kerangka program.</li></ul></div>
   <div class="pathway-block"><h4>Kondisi khusus</h4><p><b>Menyusui:</b> tampilkan status khusus dan keputusan regimen harus mengikuti program TB RO. Kerangka nasional tidak memasukkan pasien menyusui ke paduan jangka pendek; pemantauan bayi dan risiko transmisi harus dipertimbangkan.</p><p><b>Gangguan ginjal:</b> bila CrCl &lt;30 mL/menit atau hemodialisis, interval/dosis obat yang diekskresikan ginjal perlu disesuaikan; keputusan dilakukan bersama tim TB dan penyakit dalam.</p><div class="mini-note">Contoh dosis: INH tanpa penyesuaian; Z 25–35 mg/kg/kali 3×/minggu; E 15–25 mg/kg/kali 3×/minggu; streptomisin 12–15 mg/kg/kali 2–3×/minggu; amikasin 12–15 mg/kg/kali 2–3×/minggu; levofloksasin 750–1000 mg/kali 3×/minggu; moksifloksasin tanpa penyesuaian. Verifikasi dengan pedoman nasional/renal dosing terbaru sebelum digunakan.</div></div></div>`;
 }
 function calcMDR(){const t=document.getElementById('tbTcm')?.value,box=document.getElementById('mdrBox');if(!box)return;const el=document.getElementById('tbMdrInputs'),kind=['','neg','rs'].includes(t)?t:'rr',wrap=el.dataset.k===kind?null:el;el.dataset.k=kind;if(!t){if(wrap)wrap.innerHTML='';box.innerHTML='Pilih hasil TCM di bagian 1. Pilihan uji kepekaan dan regimen akan muncul setelah hasil TCM ditentukan.';return;}if(t==='neg'){if(wrap)wrap.innerHTML='';box.innerHTML='<b>MTB negatif.</b><br>Evaluasi diagnosis lain atau ulangi pemeriksaan bila kecurigaan klinis tetap tinggi.';return;}if(t==='rs'){if(wrap)wrap.innerHTML='<div class="field"><label>Uji kepekaan INH</label><select id="tbInh" onchange="calcTBInt()"><option value="unknown">Belum diperiksa</option><option value="sens">INH sensitif</option><option value="res">INH resistan</option></select></div>';const v=document.getElementById('tbInh')?.value||'unknown';box.innerHTML=v==='res'?'<b>TB monoresistan INH.</b><br>Masuk ke algoritma TB monoresistan INH; jangan memilih paduan lain sebelum hasil uji kepekaan dan riwayat terapi dinilai.':v==='sens'?'<b>TBC sensitif obat.</b><br>Gunakan paduan TBC sensitif obat sesuai program.':'<b>Lengkapi uji kepekaan INH.</b><br>Cabang terapi belum dapat dipilih sebelum hasil tersedia.';return;}if(wrap)wrap.innerHTML='<div class="clinical-grid"><div class="field"><label>Resistansi fluorokuinolon</label><select id="mdrFq" onchange="calcMDR()"><option value="unknown">Belum diketahui</option><option value="sens">Sensitif</option><option value="res">Resistan</option></select></div><div class="field"><label>Resistansi bedaquiline/linezolid</label><select id="mdrBL" onchange="calcMDR()"><option value="unknown">Belum diketahui</option><option value="sens">Tidak resistan</option><option value="res">Resistan</option></select></div><div class="field"><label>Kandidat BPaLM</label><select id="mdrBpalM" onchange="calcMDR()"><option value="yes">Ya</option><option value="no">Tidak</option></select></div><div class="field"><label>Kandidat paduan 9 bulan</label><select id="mdr9mo" onchange="calcMDR()"><option value="yes">Ya</option><option value="no">Tidak</option></select></div></div>';const fq=document.getElementById('mdrFq')?.value||'unknown',bl=document.getElementById('mdrBL')?.value||'unknown',six=document.getElementById('mdrBpalM')?.value==='yes',nine=document.getElementById('mdr9mo')?.value==='yes';let out='<b>MTB positif + '+(t==='ri'?'rifampisin indeterminate: ulangi TCM sebelum memakai cabang ini.':'rifampisin resistan.')+'</b><br>Cabang ini tetap pada algoritma TBC resistan obat; lengkapi uji kepekaan sebelum memilih regimen.';if(fq==='unknown'||bl==='unknown')out+='<br><br><b>Belum dapat memilih regimen definitif.</b> Lengkapi uji kepekaan fluorokuinolon serta bedaquiline/linezolid.';else if(fq==='res'&&bl==='res')out+='<br><br><b>Resistansi kompleks:</b> evaluasi regimen individual jangka lebih panjang bersama tim TB RO.';else if(fq==='res')out+='<br><br><b>Pre-XDR:</b> BPaL atau BDLLfxC 6 bulan bila memenuhi kriteria (WHO 2025); bila tidak, regimen individual.';else if(fq==='sens'&&six)out+='<br><br><b>RR/MDR:</b> BPaLM atau BDLLfxC 6 bulan bila seluruh kriteria terpenuhi.';else if(fq==='sens'&&nine)out+='<br><br><b>RR/MDR:</b> regimen 9 bulan semua-oral (BLMZ, BLLfxCZ, atau BDLLfxZ) bila memenuhi kriteria program.';else out+='<br><br><b>RR/MDR:</b> regimen alternatif/lebih panjang individual setelah DST lengkap.';box.innerHTML=out;}
@@ -1019,7 +1020,7 @@ function calcVas(){
 // ---------- HAP: risiko mortalitas & MRSA (IDSA/ATS 2016) ----------
 function hapRiskWidget(){
   const c=(id,l)=>`<label><input type="checkbox" id="${id}" onchange="calcHapRisk()"> ${l}</label>`;
-  return `<div class="calc-card"><h4>Penentuan risiko (IDSA/ATS 2016)</h4><p class="calc-sub">Risiko mortalitas tinggi</p><div class="calc-checks">${c('hapVent','Butuh dukungan ventilasi karena HAP')}${c('hapShock','Syok septik')}</div><p class="calc-sub">Risiko MRSA</p><div class="calc-checks">${c('hapIv90','Antibiotik IV dalam 90 hari terakhir')}${c('hapMrsaUnit','Unit dengan MRSA >20% isolat S. aureus, atau prevalensi tidak diketahui')}${c('hapMrsaCol','Kolonisasi/infeksi MRSA sebelumnya (pertimbangan klinis)')}</div><p class="calc-sub">Risiko Pseudomonas/gram negatif MDR</p><div class="calc-checks">${c('hapStruct','Penyakit paru struktural (bronkiektasis, fibrosis kistik)')}${c('hapGram','Pewarnaan Gram sputum: banyak basil gram negatif dominan')}</div><div id="hapOut" class="calc-out"></div></div>`;
+  return `<div class="calc-card"><h4>Penentuan risiko (IDSA/ATS 2016)</h4><p class="calc-sub">Risiko mortalitas tinggi</p><div class="calc-checks">${c('hapVent','Butuh dukungan ventilasi karena HAP')}${c('hapShock','Syok septik')}</div><p class="calc-sub">Risiko MRSA</p><div class="calc-checks">${c('hapIv90','Antibiotik IV dalam 90 hari terakhir')}${c('hapMrsaUnit','Unit dengan MRSA >20% isolat S. aureus, atau prevalensi tidak diketahui')}${c('hapMrsaCol','Kolonisasi/infeksi MRSA sebelumnya (pertimbangan klinis)')}</div><p class="calc-sub">Risiko Pseudomonas/gram negatif MDR</p><div class="calc-checks">${c('hapStruct','Penyakit paru struktural (bronkiektasis, fibrosis kistik)')}${c('hapGram','Pewarnaan Gram dahak: banyak basil gram negatif dominan')}</div><div id="hapOut" class="calc-out"></div></div>`;
 }
 function calcHapRisk(){
   const o=document.getElementById('hapOut'); if(!o) return; const k=id=>document.getElementById(id)?.checked;
@@ -1029,7 +1030,8 @@ function calcHapRisk(){
   else if(mrsa){ step='Langkah 3'; tx=(dbl?'Dua antipseudomonas berbeda golongan':'Satu antipseudomonas')+' + anti-MRSA (vankomisin atau linezolid).'; }
   else if(dbl){ step='Langkah 3–4'; tx='Dua antipseudomonas dari golongan berbeda; tanpa anti-MRSA bila tidak ada risiko MRSA.'; }
   else { step='Langkah 2'; tx='Monoterapi satu antipseudomonas (piperasilin-tazobaktam, sefepim, levofloksasin, imipenem, atau meropenem).'; }
-  o.innerHTML=`<span class="cat">Risiko mortalitas ${high?'tinggi':'tidak tinggi'} · risiko MRSA ${mrsa?'ada':'tidak ada'}</span><div><b>${step}:</b> ${tx}</div><div class="w-note">Sesuaikan antibiogram lokal; de-eskalasi setelah kultur; durasi 7 hari.</div>`;
+  o.innerHTML=`<span class="cat">Risiko mortalitas ${high?'tinggi':'tidak tinggi'} · risiko MRSA ${mrsa?'ada':'tidak ada'}</span><div><b>${step}:</b> ${tx}</div><div class="w-note">Sesuaikan antibiogram lokal; de-eskalasi setelah biakan; durasi 7 hari.</div>`;
+  const dx=document.getElementById('hapDx'); if(dx) dx.value=`Pneumonia ${vSel('hapType')==='vap'?'terkait ventilator (VAP)':'nosokomial (HAP)'}, risiko mortalitas ${high?'tinggi':'tidak tinggi'}, ${mrsa?'dengan':'tanpa'} faktor risiko MRSA, ${dbl?'dengan':'tanpa'} faktor risiko Pseudomonas atau gram negatif resisten multiobat`;
 }
 
 // ---------- Steroid IRIS pada TB-HIV ----------
@@ -1118,13 +1120,22 @@ function cxrReport(){
 }
 function cxrJson(){ return JSON.stringify({schema:'pfd.cxr-read/v1',generatedAt:new Date().toISOString(),patient:cxrState.info,technique:cxrState.tech,findings:cxrFindings(),measurements:{heartDiameterCm:parseFloat(cxrState.ctr.h)||null,thoraxDiameterCm:parseFloat(cxrState.ctr.t)||null,ctr:cxrCtr()},impression:(cxrState.kesan||'').trim()||null,image:cxrState.img?{attached:true}:null},null,2); }
 function cxrReportHtml(){ return `<div class="cxr-sec"><h5>Kesimpulan dan laporan</h5><label class="cxr-k" for="cxrKesanFull">Kesan (opsional; satu baris per butir, kosongkan untuk kesan otomatis)</label><textarea id="cxrKesanFull" rows="3">${(cxrState.kesan||'').replace(/</g,'&lt;')}</textarea><pre class="cxr-report" id="cxrReport">${cxrReport().replace(/</g,'&lt;')}</pre><div class="calc-actions"><button type="button" class="mini-btn" onclick="cxrCopy('report')">Salin laporan</button><button type="button" class="mini-btn" onclick="cxrCopy('json')">Salin JSON terstruktur</button><button type="button" class="mini-btn" onclick="cxrReset()">Kosongkan</button></div><span class="rs-copied" id="cxrCopied" role="status"></span></div>`; }
+const CXR_STEPS=['info','teknik','tulang','pleura','diafragma','trakea','paru','jantung','report'];
+let cxrMode='alg', cxrStep=0;
+function cxrBodyHtml(){
+  const form=ids=>`<div class="cxr-form" data-secs="${ids.join()}">${ids[0]==='report'?cxrReportHtml():cxrFormHtml(ids)}</div>`, n=CXR_STEPS.length, i=cxrStep;
+  return cxrMode==='cek'?form(CXR_STEPS.slice(0,-1))+form(['report']):`<p class="algo-stepnum" id="cxrStepNo" tabindex="-1">Langkah ${i+1} dari ${n}</p>${form([CXR_STEPS[i]])}<div class="calc-actions">${i?`<button type="button" class="mini-btn" onclick="cxrGo('alg',${i-1})">Kembali</button>`:''}${i<n-1?`<button type="button" class="btn-primary" onclick="cxrGo('alg',${i+1})">Lanjut</button>`:''}</div>`;
+}
+function cxrGo(m,i){
+  cxrMode=m; cxrStep=i; document.getElementById('cxrBody').innerHTML=cxrBodyHtml(); cxrBind();
+  document.querySelectorAll('[id^="cxrT_"]').forEach(b=>{const on=b.id==='cxrT_'+m; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1;}); document.getElementById('cxrStepNo')?.focus();
+}
 function cxrToolHtml(){
   const ai=!!(window.PFD_CXR_AI&&typeof window.PFD_CXR_AI.analyze==='function');
-  return `<div class="mini-note">Urutan baca: informasi pasien → teknik → tulang dan jaringan lunak → pleura → diafragma → trakea → paru → jantung dan mediastinum → kesimpulan. <button type="button" class="mini-btn" onclick="openAlgo('cxr')">Buka sebagai algoritma langkah demi langkah</button></div>
+  return `<div class="hub-tabs" role="tablist" aria-label="Cara membaca">${[['alg','Algoritma langkah demi langkah'],['cek','Ceklis dan laporan']].map(([m,t])=>`<button type="button" role="tab" class="seg-btn" id="cxrT_${m}" aria-controls="cxrBody" aria-selected="${cxrMode===m}" tabindex="${cxrMode===m?0:-1}" onclick="cxrGo('${m}',0)">${t}</button>`).join('')}</div><p class="tn-note">Isian kedua tab sama dan menyusun satu laporan.</p>
+  <div id="cxrBody" role="tabpanel">${cxrBodyHtml()}</div>
   <div class="pathway-block cxr-ai"><h4>Gambar foto toraks (opsional)</h4><input type="file" id="cxrImg" accept="image/*" onchange="cxrLoadImg(this)"><div id="cxrImgPrev">${cxrState.img?`<img src="${cxrState.img}" alt="Pratinjau foto toraks">`:''}</div>${ai?'<button type="button" class="mini-btn" id="cxrAiBtn" onclick="cxrRunAi()">Analisis AI</button>':''}<div class="w-note">Gambar hanya ditampilkan di perangkat ini dan tidak dikirim ke mana pun.</div>
   <h4>Prompt analisis untuk AI online</h4><div class="w-note">Salin prompt ini ke AI pilihan Anda (misalnya ChatGPT, Gemini, atau Claude) bersama foto yang <b>sudah dianonimkan</b> (potong nama, nomor RM, tanggal, nama RS). Jawaban akan memakai istilah dan urutan ceklis di bawah. Hasil AI hanya untuk riset dan edukasi, <b>bukan dasar keputusan klinis</b>; cocokkan setiap temuan dengan foto dan ceklis.</div><textarea id="cxrPrompt" rows="6" readonly aria-label="Prompt analisis foto toraks">${cxrPrompt().replace(/</g,'&lt;')}</textarea><button type="button" class="mini-btn" onclick="cxrCopyPrompt()">Salin prompt</button> <span class="rs-copied" id="cxrPromptMsg" role="status"></span></div>
-  <div class="cxr-form" data-secs="info,teknik,tulang,pleura,diafragma,trakea,paru,jantung">${cxrFormHtml(['info','teknik','tulang','pleura','diafragma','trakea','paru','jantung'])}</div>
-  <div class="cxr-form" data-secs="report">${cxrReportHtml()}</div>
   <div class="disclaimer">Rujukan: Bankier AA, MacMahon H, Colby T, Gevenois PA, Goo JM, Leung ANC, et al. Fleischner Society: glossary of terms for thoracic imaging. Radiology. 2024;310(2):e232558 (istilah temuan); American College of Radiology, Society for Pediatric Radiology, Society of Thoracic Radiology. ACR–SPR–STR practice parameter for the performance of chest radiography (teknik dan kualitas). Bukan pengganti ekspertise radiologi.</div>`;
 }
 function cxrRefresh(){
@@ -1172,8 +1183,6 @@ TINGKAT KEYAKINAN (rendah/sedang/tinggi) dan hal yang perlu dikonfirmasi dokter 
 
 Akhiri dengan: "Hasil AI, belum diverifikasi dokter. Bukan dasar keputusan klinis."`; }
 function cxrCopyPrompt(){ const st=document.getElementById('cxrPromptMsg'), t=cxrPrompt(); const fail=()=>{ if(st) st.textContent='Salin manual dari kotak prompt.'; const a=document.getElementById('cxrPrompt'); if(a) a.select(); }; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(()=>{ if(st) st.textContent='Prompt tersalin.'; },fail); else fail(); }
-CXR_SCHEMA.forEach(sec=>{ window['cxrW_'+sec.id]=()=>`<div class="calc-card cxr"><div class="cxr-form" data-secs="${sec.id}">${cxrFormHtml([sec.id])}</div></div>`; });
-window.cxrW_report=()=>`<div class="calc-card cxr"><div class="cxr-form" data-secs="report">${cxrReportHtml()}</div></div>`;
 window.PFD_CXR={schema:CXR_SCHEMA,getState:()=>cxrState,report:cxrReport,json:cxrJson,setFindings(list){ (list||[]).forEach(f=>{ cxrState.find[f.section+'|'+f.finding]={side:f.side||'',zone:f.zone||''}; }); cxrRefresh(); }};
 function guideHtml(id){
   const g=GUIDES[id];
@@ -1189,6 +1198,7 @@ function openGuide(id){
 }
 
 function openTool(){
+  const box=document.getElementById('toolContainer'); box.insertAdjacentHTML('afterbegin',singkatanHtml(box.textContent));
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.getElementById('view-tool').classList.add('active');
   document.getElementById('backBtn').classList.add('show');
@@ -1265,7 +1275,7 @@ geneva:{title:'Skor Geneva (Revisi)',sub:'Probabilitas pra-uji PE',
     {id:'palp',type:'checkbox',label:'Nyeri palpasi tungkai bawah + edema unilateral',points:4},
     {id:'hrrad',type:'radio',label:'Denyut jantung',options:[{label:'<75/menit',points:0},{label:'75–94/menit',points:3},{label:'≥95/menit',points:5}]}
   ],
-  interpret:t=> t<=3 ? {cat:'Risiko rendah (0–3)',text:'Pertimbangkan aturan PERC untuk konfirmasi sebelum workup lebih lanjut.'} : t<=10 ? {cat:'Risiko sedang (4–10)',text:'Pertimbangkan pemeriksaan D-dimer sensitivitas tinggi.'} : {cat:'Risiko tinggi (≥11)',text:'Pertimbangkan langsung ke CTPA.'}
+  interpret:t=> t<=3 ? {cat:'Risiko rendah (0–3)',text:'Pertimbangkan aturan PERC untuk konfirmasi sebelum pemeriksaan lebih lanjut.'} : t<=10 ? {cat:'Risiko sedang (4–10)',text:'Pertimbangkan pemeriksaan D-dimer sensitivitas tinggi.'} : {cat:'Risiko tinggi (≥11)',text:'Pertimbangkan langsung ke CTPA.'}
 },
 stopbang:{title:'Skor STOP-BANG',sub:'Skrining apnea tidur obstruktif',
   fields:[
@@ -1278,7 +1288,7 @@ stopbang:{title:'Skor STOP-BANG',sub:'Skrining apnea tidur obstruktif',
     {id:'neck',type:'checkbox',label:'Lingkar leher >40 cm',points:1},
     {id:'gender',type:'checkbox',label:'Jenis kelamin laki-laki',points:1}
   ],
-  interpret:t=> t<=2 ? {cat:'Risiko rendah OSA (0–2)',text:'Skrining tidak menunjukkan OSA signifikan.'} : t<=4 ? {cat:'Risiko sedang OSA (3–4)',text:'Pertimbangkan evaluasi lebih lanjut sesuai konteks klinis.'} : {cat:'Risiko tinggi OSA (5–8)',text:'Pertimbangkan modifikasi perioperatif (dosis narkotik, pemantauan PACU diperpanjang) dan rujukan polisomnografi.'}
+  interpret:t=> t<=2 ? {cat:'Risiko rendah OSA (0–2)',text:'Skrining tidak menunjukkan OSA bermakna.'} : t<=4 ? {cat:'Risiko sedang OSA (3–4)',text:'Pertimbangkan evaluasi lebih lanjut sesuai konteks klinis.'} : {cat:'Risiko tinggi OSA (5–8)',text:'Pertimbangkan modifikasi perioperatif (dosis narkotik, pemantauan PACU diperpanjang) dan rujukan polisomnografi.'}
 },
 ariscat:{title:'Skor ARISCAT',sub:'Risiko komplikasi pulmonal pascaoperasi (bedah non-kardiotoraks)',
   fields:[
@@ -1302,25 +1312,25 @@ news2:{title:'Skor NEWS2 — Skala SpO2 1',sub:'Pasien umum (target SpO2 94–98
   fields:[
     {id:'spo2',type:'radio',def:3,label:'Saturasi oksigen — Skala 1',options:[{label:'≤91%',points:3},{label:'92–93%',points:2},{label:'94–95%',points:1},{label:'≥96%',points:0}]},
     {id:'o2',type:'checkbox',label:'Menggunakan oksigen tambahan (bukan udara ruangan)',points:2},
-    {id:'rr',type:'radio',def:2,label:'Laju napas (napas/menit)',options:[{label:'≤8',points:3},{label:'9–11',points:1},{label:'12–20',points:0},{label:'21–24',points:2},{label:'≥25',points:3}]},
+    {id:'rr',type:'radio',def:2,label:'Frekuensi napas (napas/menit)',options:[{label:'≤8',points:3},{label:'9–11',points:1},{label:'12–20',points:0},{label:'21–24',points:2},{label:'≥25',points:3}]},
     {id:'sbp',type:'radio',def:3,label:'Tekanan darah sistolik (mmHg)',options:[{label:'≤90',points:3},{label:'91–100',points:2},{label:'101–110',points:1},{label:'111–219',points:0},{label:'≥220',points:3}]},
     {id:'hr',type:'radio',def:2,label:'Denyut jantung (/menit)',options:[{label:'≤40',points:3},{label:'41–50',points:1},{label:'51–90',points:0},{label:'91–110',points:1},{label:'111–130',points:2},{label:'≥131',points:3}]},
     {id:'avpu',type:'radio',def:0,label:'Kesadaran (ACVPU)',options:[{label:'Alert',points:0},{label:'New Confusion / Voice / Pain / Unresponsive',points:3}]},
     {id:'temp',type:'radio',def:2,label:'Suhu tubuh (°C)',options:[{label:'≤35,0',points:3},{label:'35,1–36,0',points:1},{label:'36,1–38,0',points:0},{label:'38,1–39,0',points:1},{label:'≥39,1',points:2}]}
   ],
-  interpret:t=> t===0 ? {cat:'Risiko sangat rendah (0)',text:'Pemantauan rutin minimal tiap 12 jam.'} : t<=4 ? {cat:'Risiko rendah (1–4)',text:'Pemantauan tiap 4–6 jam; perawat menilai perlunya eskalasi. NICE NG51/NG254: sepsis tidak mungkin bila tidak ada kecurigaan klinis lain.'} : t<=6 ? {cat:'Risiko sedang (5–6)',text:'Reviu segera oleh klinisi berkompeten. Bila curiga sepsis: antibiotik ≤3 jam (≤1 jam bila sepsis probable menurut SSC 2026). Pemantauan minimal tiap jam.'} : {cat:'Risiko tinggi (≥7)',text:'Respons darurat oleh tim senior/kritis; bila curiga sepsis: antibiotik ≤1 jam, kultur, laktat, resusitasi cairan, pertimbangkan HDU/ICU.'}
+  interpret:t=> t===0 ? {cat:'Risiko sangat rendah (0)',text:'Pemantauan rutin minimal tiap 12 jam.'} : t<=4 ? {cat:'Risiko rendah (1–4)',text:'Pemantauan tiap 4–6 jam; perawat menilai perlunya eskalasi. NICE NG51/NG254: sepsis tidak mungkin bila tidak ada kecurigaan klinis lain.'} : t<=6 ? {cat:'Risiko sedang (5–6)',text:'Reviu segera oleh klinisi berkompeten. Bila curiga sepsis: antibiotik ≤3 jam (≤1 jam bila sepsis probable menurut SSC 2026). Pemantauan minimal tiap jam.'} : {cat:'Risiko tinggi (≥7)',text:'Respons darurat oleh tim senior/kritis; bila curiga sepsis: antibiotik ≤1 jam, biakan, laktat, resusitasi cairan, pertimbangkan HDU/ICU.'}
 },
 news2s2:{title:'Skor NEWS2 — Skala SpO2 2',sub:'Gagal napas hiperkapnik (target SpO2 88–92%)',
   fields:[
     {id:'spo2',type:'radio',def:3,label:'Saturasi oksigen — Skala 2 (hanya bila target 88–92% ditetapkan klinisi)',options:[{label:'≤83%',points:3},{label:'84–85%',points:2},{label:'86–87%',points:1},{label:'88–92%, atau ≥93% dengan udara ruangan',points:0},{label:'93–94% dengan O2',points:1},{label:'95–96% dengan O2',points:2},{label:'≥97% dengan O2',points:3}]},
     {id:'o2',type:'checkbox',label:'Menggunakan oksigen tambahan (bukan udara ruangan)',points:2},
-    {id:'rr',type:'radio',def:2,label:'Laju napas (napas/menit)',options:[{label:'≤8',points:3},{label:'9–11',points:1},{label:'12–20',points:0},{label:'21–24',points:2},{label:'≥25',points:3}]},
+    {id:'rr',type:'radio',def:2,label:'Frekuensi napas (napas/menit)',options:[{label:'≤8',points:3},{label:'9–11',points:1},{label:'12–20',points:0},{label:'21–24',points:2},{label:'≥25',points:3}]},
     {id:'sbp',type:'radio',def:3,label:'Tekanan darah sistolik (mmHg)',options:[{label:'≤90',points:3},{label:'91–100',points:2},{label:'101–110',points:1},{label:'111–219',points:0},{label:'≥220',points:3}]},
     {id:'hr',type:'radio',def:2,label:'Denyut jantung (/menit)',options:[{label:'≤40',points:3},{label:'41–50',points:1},{label:'51–90',points:0},{label:'91–110',points:1},{label:'111–130',points:2},{label:'≥131',points:3}]},
     {id:'avpu',type:'radio',def:0,label:'Kesadaran (ACVPU)',options:[{label:'Alert',points:0},{label:'New Confusion / Voice / Pain / Unresponsive',points:3}]},
     {id:'temp',type:'radio',def:2,label:'Suhu tubuh (°C)',options:[{label:'≤35,0',points:3},{label:'35,1–36,0',points:1},{label:'36,1–38,0',points:0},{label:'38,1–39,0',points:1},{label:'≥39,1',points:2}]}
   ],
-  interpret:t=> t===0 ? {cat:'Risiko sangat rendah (0)',text:'Pemantauan rutin minimal tiap 12 jam.'} : t<=4 ? {cat:'Risiko rendah (1–4)',text:'Pemantauan tiap 4–6 jam; perawat menilai perlunya eskalasi. NICE NG51/NG254: sepsis tidak mungkin bila tidak ada kecurigaan klinis lain.'} : t<=6 ? {cat:'Risiko sedang (5–6)',text:'Reviu segera oleh klinisi berkompeten. Bila curiga sepsis: antibiotik ≤3 jam (≤1 jam bila sepsis probable menurut SSC 2026). Pemantauan minimal tiap jam.'} : {cat:'Risiko tinggi (≥7)',text:'Respons darurat oleh tim senior/kritis; bila curiga sepsis: antibiotik ≤1 jam, kultur, laktat, resusitasi cairan, pertimbangkan HDU/ICU.'}
+  interpret:t=> t===0 ? {cat:'Risiko sangat rendah (0)',text:'Pemantauan rutin minimal tiap 12 jam.'} : t<=4 ? {cat:'Risiko rendah (1–4)',text:'Pemantauan tiap 4–6 jam; perawat menilai perlunya eskalasi. NICE NG51/NG254: sepsis tidak mungkin bila tidak ada kecurigaan klinis lain.'} : t<=6 ? {cat:'Risiko sedang (5–6)',text:'Reviu segera oleh klinisi berkompeten. Bila curiga sepsis: antibiotik ≤3 jam (≤1 jam bila sepsis probable menurut SSC 2026). Pemantauan minimal tiap jam.'} : {cat:'Risiko tinggi (≥7)',text:'Respons darurat oleh tim senior/kritis; bila curiga sepsis: antibiotik ≤1 jam, biakan, laktat, resusitasi cairan, pertimbangkan HDU/ICU.'}
 },
 bsi:{title:'Bronchiectasis Severity Index (BSI)',sub:'Chalmers JD dkk. Am J Respir Crit Care Med 2014;189:576–85',
   fields:[
@@ -1334,7 +1344,7 @@ bsi:{title:'Bronchiectasis Severity Index (BSI)',sub:'Chalmers JD dkk. Am J Resp
     {id:'other',type:'checkbox',label:'Kolonisasi mikroorganisme lain',points:1},
     {id:'rad',type:'checkbox',label:'Keterlibatan ≥3 lobus atau bronkiektasis kistik pada HRCT',points:1}
   ],
-  interpret:t=> t<=4 ? {cat:'Ringan (0–4)',text:'Mortalitas 1 tahun 0–2,8%; rawat inap 1 tahun 0–3,4% (mortalitas 4 tahun 0–5,3%). Tatalaksana dasar: fisioterapi dada/bersihan jalan napas, rehabilitasi paru, vaksinasi, terapi penyebab (ERS 2017).'} : t<=8 ? {cat:'Sedang (5–8)',text:'Mortalitas 1 tahun 0,8–4,8%; rawat inap 1 tahun 1,0–7,2% (mortalitas 4 tahun 4–11,3%). Evaluasi kolonisasi, eradikasi P. aeruginosa bila isolasi baru; pertimbangkan antibiotik jangka panjang bila ≥3 eksaserbasi/tahun (ERS 2017).'} : {cat:'Berat (≥9)',text:'Mortalitas 1 tahun 7,6–10,5%; rawat inap 1 tahun 16,7–52,6% (mortalitas 4 tahun 9,9–29,2%). Rujuk ke layanan spesialis, optimalkan terapi jangka panjang (makrolid atau antibiotik inhalasi), dan pertimbangkan evaluasi transplantasi pada kasus terpilih.'}
+  interpret:t=> t<=4 ? {cat:'Ringan (0–4)',text:'Mortalitas 1 tahun 0–2,8%; rawat inap 1 tahun 0–3,4% (mortalitas 4 tahun 0–5,3%). Tata laksana dasar: fisioterapi dada/bersihan saluran napas, rehabilitasi paru, vaksinasi, terapi penyebab (ERS 2017).'} : t<=8 ? {cat:'Sedang (5–8)',text:'Mortalitas 1 tahun 0,8–4,8%; rawat inap 1 tahun 1,0–7,2% (mortalitas 4 tahun 4–11,3%). Evaluasi kolonisasi, eradikasi P. aeruginosa bila isolasi baru; pertimbangkan antibiotik jangka panjang bila ≥3 eksaserbasi/tahun (ERS 2017).'} : {cat:'Berat (≥9)',text:'Mortalitas 1 tahun 7,6–10,5%; rawat inap 1 tahun 16,7–52,6% (mortalitas 4 tahun 9,9–29,2%). Rujuk ke layanan spesialis, optimalkan terapi jangka panjang (makrolid atau antibiotik inhalasi), dan pertimbangkan evaluasi transplantasi pada kasus terpilih.'}
 },
 dic:{title:'Skor ISTH Overt DIC',sub:'Diagnosis DIC pada sepsis (ulang tiap 6–24 jam)',
   fields:[
@@ -1343,7 +1353,7 @@ dic:{title:'Skor ISTH Overt DIC',sub:'Diagnosis DIC pada sepsis (ulang tiap 6–
     {id:'pt',type:'radio',def:0,label:'Pemanjangan PT',options:[{label:'<3 detik',points:0},{label:'3–6 detik',points:1},{label:'>6 detik',points:2}]},
     {id:'fib',type:'radio',def:0,label:'Fibrinogen',options:[{label:'>100 mg/dL',points:0},{label:'≤100 mg/dL',points:1}]}
   ],
-  interpret:t=> t>=5 ? {cat:'Overt DIC (≥5)',text:'Terapi penyebab dasar (OAT adekuat, tatalaksana sepsis). Transfusi berbasis perdarahan: trombosit bila perdarahan dan <50.000 (tanpa perdarahan <10.000–20.000); FFP 10–15 mL/kg bila PT/aPTT >1,5×; kriopresipitat bila fibrinogen <100–150 mg/dL. Profilaksis DVT pada DIC tanpa perdarahan. Ulangi skor tiap 6–24 jam.'} : {cat:'Tidak sesuai overt DIC (<5)',text:'Sugestif non-overt DIC bila ada kelainan; ulangi pemeriksaan tiap 1–2 hari atau 6–24 jam bila klinis memburuk.'}
+  interpret:t=> t>=5 ? {cat:'Overt DIC (≥5)',text:'Terapi penyebab dasar (OAT adekuat, tata laksana sepsis). Transfusi berbasis perdarahan: trombosit bila perdarahan dan <50.000 (tanpa perdarahan <10.000–20.000); FFP 10–15 mL/kg bila PT/aPTT >1,5×; kriopresipitat bila fibrinogen <100–150 mg/dL. Profilaksis DVT pada DIC tanpa perdarahan. Ulangi skor tiap 6–24 jam.'} : {cat:'Tidak sesuai overt DIC (<5)',text:'Sugestif non-overt DIC bila ada kelainan; ulangi pemeriksaan tiap 1–2 hari atau 6–24 jam bila klinis memburuk.'}
 }
 };
 let currentScore = null, scoreState = {};
@@ -1372,7 +1382,7 @@ function updateScoreTotal(){
   const s = SCORES[currentScore];
   const total = Object.values(scoreState).reduce((a,b)=>a+b,0);
   const r = s.interpret(total);
-  let extra='';if(currentScore.startsWith('news2')&&Object.entries(scoreState).some(([k,v])=>k!=='o2'&&v===3))extra+='<div class="mini-note" style="margin-top:8px">⚠️ Ada satu parameter bernilai 3: reviu segera oleh klinisi dalam 30 menit walaupun skor total rendah.</div>';if(currentScore==='wells'){const unstable='<li><b>Bila tidak stabil:</b> resusitasi, oksigenasi sesuai kebutuhan, ekokardiografi bedside, dan pertimbangkan reperfusi emergensi bila sesuai.</li>'; const advice=total<=4?'<li><b>Wells ≤4:</b> lakukan D-dimer sensitivitas tinggi bila sesuai. Bila negatif, emboli paru dapat disingkirkan pada populasi yang sesuai; bila positif, lanjutkan pencitraan CTPA atau V/Q.</li>':'<li><b>Wells &gt;4:</b> lanjutkan pencitraan CTPA atau V/Q; D-dimer tidak digunakan untuk menyingkirkan emboli paru pada kelompok ini.</li>'; extra='<div class="pathway-block"><h4>Saran tatalaksana</h4><ul>'+unstable+advice+'</ul></div>';}document.getElementById('scoreTotalBox').innerHTML = `<b>${total} poin</b>${r.cat}<br>${r.text}${extra}`;
+  let extra='';if(currentScore.startsWith('news2')&&Object.entries(scoreState).some(([k,v])=>k!=='o2'&&v===3))extra+='<div class="mini-note" style="margin-top:8px">⚠️ Ada satu parameter bernilai 3: reviu segera oleh klinisi dalam 30 menit walaupun skor total rendah.</div>';if(currentScore==='wells'){const unstable='<li><b>Bila tidak stabil:</b> resusitasi, oksigenasi sesuai kebutuhan, ekokardiografi bedside, dan pertimbangkan reperfusi emergensi bila sesuai.</li>'; const advice=total<=4?'<li><b>Wells ≤4:</b> lakukan D-dimer sensitivitas tinggi bila sesuai. Bila negatif, emboli paru dapat disingkirkan pada populasi yang sesuai; bila positif, lanjutkan pencitraan CTPA atau V/Q.</li>':'<li><b>Wells &gt;4:</b> lanjutkan pencitraan CTPA atau V/Q; D-dimer tidak digunakan untuk menyingkirkan emboli paru pada kelompok ini.</li>'; extra='<div class="pathway-block"><h4>Saran tata laksana</h4><ul>'+unstable+advice+'</ul></div>';}document.getElementById('scoreTotalBox').innerHTML = `<b>${total} poin</b>${r.cat}<br>${r.text}${extra}`;
 }
 
 // ================= CUSTOM CALCULATORS =================
@@ -1381,71 +1391,15 @@ function openCustom(id){
   document.getElementById('headerSub').textContent = CUSTOM_TITLES[id][1];
   document.getElementById('toolContainer').innerHTML = CUSTOM_BUILDERS[id]();
   openTool();
-  const init={chemodose:()=>updateChemoPlan('cpS'),tbRoEso:calcTBROESO,mediastinum:calcMediastinum,psiport:()=>{window._capAuto='';calcPSI();},tbInt:initTBInt,gagalNapas:initGagalNapas,whoPain:calcVas,mesothelioma:calcMeso,egfrTox:refreshToxGrades,tpt:calcTPT,preopLung:calcPreopLung,asthmaPeak:calcAsthmaPeak,cancerRisk:calcCancerRisk,guptaresp:calcGuptaResp,guptapneu:calcGuptaPneu,recist:initRECIST,peCat:calcPeCat,pleuralInf:calcPleural,copdExac:calcCopdExac,asthmaSev:calcAsthmaSev,sofa2:calcSofa2,cxrRead:cxrBind,peakflow:calcPeakFlow};
-  if(init[id]) init[id]();
+  const init={chemodose:()=>updateChemoPlan('cpS'),tbRoEso:calcTBROESO,mediastinum:calcMediastinum,psiport:()=>{window._capAuto='';calcPSI();calcHapRisk();},tbInt:initTBInt,gagalNapas:initGagalNapas,whoPain:calcVas,mesothelioma:calcMeso,egfrTox:refreshToxGrades,tpt:calcTPT,asthmaPeak:calcAsthmaPeak,cancerRisk:calcCancerRisk,recist:initRECIST,peCat:calcPeCat,pleuralInf:calcPleural,copdExac:calcCopdExac,asthmaSev:calcAsthmaSev,sofa2:calcSofa2,cxrRead:cxrBind,peakflow:calcPeakFlow,kasus:ksMenu,umum:calcUmum};
+  window._hub=''; if(HUBS[id]) hubInit(id); else if(init[id]) init[id]();
 }
 const CUSTOM_TITLES = PFD_DATA["alat"].CUSTOM_TITLES;
 const CUSTOM_BUILDERS = {
-psiport:()=>`
-  <div class="field"><label>Usia (tahun)</label><input type="number" id="psiAge" oninput="calcPSI()" placeholder="mis. 65"></div>
-  <div class="field"><label>Jenis kelamin</label><select id="psiSex" onchange="calcPSI()"><option value="m">Laki-laki</option><option value="f">Perempuan</option></select></div>
-  <div class="score-group">
-    <div class="qlabel"><b>Demografi & komorbiditas</b></div>
-    <label class="score-check"><input type="checkbox" id="psi_nh" onchange="calcPSI()"> Penghuni panti jompo (+10)</label>
-    <label class="score-check"><input type="checkbox" id="psi_neo" onchange="calcPSI()"> Penyakit neoplasma/keganasan (+30)</label>
-    <label class="score-check"><input type="checkbox" id="psi_liver" onchange="calcPSI()"> Penyakit hati (+20)</label>
-    <label class="score-check"><input type="checkbox" id="psi_chf" onchange="calcPSI()"> Gagal jantung kongestif (+10)</label>
-    <label class="score-check"><input type="checkbox" id="psi_cva" onchange="calcPSI()"> Penyakit serebrovaskular (+10)</label>
-    <label class="score-check"><input type="checkbox" id="psi_renal" onchange="calcPSI()"> Penyakit ginjal (+10)</label>
-  </div>
-  <div class="score-group">
-    <div class="qlabel"><b>Pemeriksaan fisis</b></div>
-    <label class="score-check"><input type="checkbox" id="psi_ams" onchange="calcPSI()"> Perubahan status mental (+20)</label>
-    <label class="score-check"><input type="checkbox" id="psi_rr" onchange="calcPSI()"> Laju napas ≥30/menit (+20)</label>
-    <label class="score-check"><input type="checkbox" id="psi_sbp" onchange="calcPSI()"> Tekanan sistolik <90 mmHg (+20)</label>
-    <label class="score-check"><input type="checkbox" id="psi_temp" onchange="calcPSI()"> Suhu <35°C atau ≥40°C (+15)</label>
-    <label class="score-check"><input type="checkbox" id="psi_hr" onchange="calcPSI()"> Nadi ≥125/menit (+10)</label>
-  </div>
-  <div class="score-group">
-    <div class="qlabel"><b>Laboratorium & radiologi</b></div>
-    <label class="score-check"><input type="checkbox" id="psi_ph" onchange="calcPSI()"> pH arteri <7,35 (+30)</label>
-    <label class="score-check"><input type="checkbox" id="psi_bun" onchange="calcPSI()"> BUN ≥30 mg/dL (+20)</label>
-    <label class="score-check"><input type="checkbox" id="psi_na" onchange="calcPSI()"> Natrium <130 mmol/L (+20)</label>
-    <label class="score-check"><input type="checkbox" id="psi_glu" onchange="calcPSI()"> Glukosa ≥250 mg/dL (+10)</label>
-    <label class="score-check"><input type="checkbox" id="psi_hct" onchange="calcPSI()"> Hematokrit <30% (+10)</label>
-    <label class="score-check"><input type="checkbox" id="psi_pao2" onchange="calcPSI()"> PaO2 <60 mmHg atau SpO2 <90% (+10)</label>
-    <label class="score-check"><input type="checkbox" id="psi_eff" onchange="calcPSI()"> Efusi pleura pada foto toraks (+10)</label>
-  </div>
-  ${capExtraHtml()}
-  <div class="score-total" id="psiTotalBox">Isi usia untuk mulai menghitung.</div>
-  ${dxCard('capDx')}
-  <div class="pathway-block"><h4>Tata laksana empiris sesuai kondisi</h4><div id="capTx"></div></div>
-  ${capDurWidget()}
-  <div class="disclaimer">Bobot poin mengikuti PSI/PORT (Fine dkk.). Skor tidak menggantikan penilaian klinis; nilai juga kemungkinan sepsis pada setiap pasien. Kriteria CAP berat dan antibiotik: ATS/IDSA 2019 dengan pembaruan ATS 2025.</div>`,
-light:()=>`
-  <div class="field"><label>Protein cairan pleura (g/dL)</label><input type="number" step="0.1" id="ltPp" oninput="calcLight()"></div>
-  <div class="field"><label>Protein serum (g/dL)</label><input type="number" step="0.1" id="ltPs" oninput="calcLight()"></div>
-  <div class="field"><label>LDH cairan pleura (U/L)</label><input type="number" id="ltLp" oninput="calcLight()"></div>
-  <div class="field"><label>LDH serum (U/L)</label><input type="number" id="ltLs" oninput="calcLight()"></div>
-  <div class="field"><label>Batas atas normal LDH serum (U/L)</label><input type="number" id="ltUln" value="222" oninput="calcLight()"></div>
-  <div class="score-total" id="lightTotalBox">Isi nilai untuk mulai menghitung.</div>
-  <div class="disclaimer">Eksudat bila memenuhi ≥1 dari 3 kriteria. Diferensial eksudatif: keganasan, ARDS, pankreatitis, lupus, TB, kilotoraks, dll. Diferensial transudatif: gagal jantung, sirosis, sindrom nefrotik, hipoalbuminemia, dll.</div>`,
-gold:()=>`
-  <div class="field"><label>Skor mMRC (sesak napas)</label><select id="goldMmrc" onchange="calcGOLD()">
-    <option value="0">0 — sesak hanya saat aktivitas berat</option>
-    <option value="1">1 — sesak saat berjalan cepat/menanjak</option>
-    <option value="2" selected>2 — berjalan lebih lambat dari sebaya karena sesak</option>
-    <option value="3">3 — berhenti untuk bernapas setelah ~100m</option>
-    <option value="4">4 — terlalu sesak untuk keluar rumah / berpakaian</option>
-  </select></div>
-  <div class="field"><label>Skor CAAT™/CAT™ (opsional, setara)</label><input type="number" id="goldCat" oninput="calcGOLD()" placeholder="0–40"></div>
-  <div class="field"><label>Riwayat eksaserbasi dalam 1 tahun terakhir</label><select id="goldExac" onchange="calcGOLD()">
-    <option value="low">Tidak ada eksaserbasi</option>
-    <option value="one">1 kali eksaserbasi sedang tanpa rawat inap</option>
-    <option value="high">≥2 kali sedang, atau ≥1 kali dengan rawat inap</option>
-  </select></div>
-  <div class="score-total" id="goldTotalBox">Pilih parameter di atas.</div>
-  <div class="disclaimer">Hanya untuk pasien PPOK yang sudah terdiagnosis spirometri (VEP1/KVP <0,7); jangan gunakan untuk diagnosis atau pada eksaserbasi akut.</div>`,
+psiport:()=>tabsHtml('pna',[['cap','CAP: PSI/PORT dan CURB-65',capHtml()],
+  ['hap','HAP dan VAP',selField('hapType','Jenis pneumonia nosokomial',[['hap','HAP: awitan ≥48 jam setelah masuk rumah sakit'],['vap','VAP: awitan >48 jam setelah intubasi']],'calcHapRisk')+hapRiskWidget()+dxCard('hapDx')+guidePart('hap')+(GUIDES.hap.warning?`<div class="disclaimer">${GUIDES.hap.warning}</div>`:'')],
+  ['piro','PIRO: CAP di ICU','<p class="tn-note">Infiltrat multilobar, syok, hipoksemia, dan usia diambil dari tab CAP.</p>'+[['piCom','Komorbid: PPOK atau imunokompromis'],['piBac','Bakteremia'],['piAki','Gagal ginjal akut'],['piArds','ARDS']].map(x=>chkField(x[0],x[1],'calcPSI')).join('')+'<div id="piroOut" aria-live="polite"></div>'],
+  ['vak','Vaksinasi pneumokokus',refPart('pcv')]]),
 peakflow:()=>`
   <div class="pathway-block"><h4>Data pasien (Pneumobile)</h4><div class="clinical-grid">${pnmFields('pf','calcPeakFlow',true)}</div></div>
   <div class="pathway-block"><h4>Hasil pengukuran</h4><div class="clinical-grid"><div class="field"><label>Satuan APE</label><select id="pfUnit" onchange="calcPeakFlow()"><option value="lmin">L/menit</option><option value="ls">L/detik</option></select></div><div class="field"><label>APE aktual</label><input type="number" id="pfActual" oninput="calcPeakFlow()"></div><div class="field"><label>APE terbaik pribadi (opsional)</label><input type="number" id="pfBest" oninput="calcPeakFlow()"></div><div class="field"><label>Hasil VEP1 (mL, opsional)</label><input type="number" id="pfFev" oninput="calcPeakFlow()"></div><div class="field"><label>Hasil KVP (mL, opsional)</label><input type="number" id="pfFvc" oninput="calcPeakFlow()"></div></div></div>
@@ -1471,34 +1425,6 @@ peCat:()=>peCatWidget(),
 pleuralInf:()=>pleuralWidget(),
 copdExac:()=>copdExacWidget(),
 asthmaSev:()=>asthmaSevWidget(),
-rox:()=>`
-  <div class="field"><label>SpO2 (%)</label><input type="number" id="roxSpo2" oninput="calcROXstd()"></div>
-  <div class="field"><label>FiO2 (%)</label><input type="number" id="roxFio2" oninput="calcROXstd()"></div>
-  <div class="field"><label>Laju napas (napas/menit)</label><input type="number" id="roxRR" oninput="calcROXstd()"></div>
-  <div class="field"><label>Waktu sejak mulai HFNC</label><select id="roxTime" onchange="calcROXstd()"><option value="2">2 jam</option><option value="6">6 jam</option><option value="12" selected>12 jam</option></select></div>
-  <div class="score-total" id="roxTotalBox">Isi nilai untuk menghitung.</div>
-  <div class="disclaimer">Ambang gagal HFNC (Roca 2019): <2,85 pada 2 jam, <3,47 pada 6 jam, <3,85 pada 12 jam. ≥4,88 → kemungkinan berhasil. Di antaranya → optimalkan & nilai ulang 1–2 jam. Jangan tunda intubasi bila tanda klinis menunjukkan dekompensasi, terlepas dari skor.</div>`,
-spo2fio2:()=>`
-  <div class="field"><label>SpO2 (%)</label><input type="number" id="sfSpo2" oninput="calcSF()"></div>
-  <div class="field"><label>FiO2 (%)</label><input type="number" id="sfFio2" oninput="calcSF()"></div>
-  <div class="score-total" id="sfTotalBox">Isi nilai untuk menghitung.</div>
-  <div class="disclaimer">Rasio S/F 315 ≈ P/F 300; S/F 235 ≈ P/F 200 (Rice 2007). Untuk ARDS non-intubasi: ≤315 pada HFNC ≥30L/menit atau NIV/CPAP dengan PEEP≥5. ARDS intubasi: ringan >235–315, sedang >148–235, berat ≤148.</div>`,
-aagrad:()=>`
-  <div class="field"><label>FiO2 (%)</label><input type="number" id="aaFio2" value="21" oninput="calcAA()"></div>
-  <div class="field"><label>PaCO2 (mmHg)</label><input type="number" id="aaPaco2" oninput="calcAA()"></div>
-  <div class="field"><label>PaO2 (mmHg)</label><input type="number" id="aaPao2" oninput="calcAA()"></div>
-  <div class="field"><label>Usia (tahun, opsional untuk gradien harapan)</label><input type="number" id="aaAge" oninput="calcAA()"></div>
-  <div class="score-total" id="aaTotalBox">Isi nilai untuk menghitung.</div>
-  <div class="disclaimer">Menggunakan tekanan atmosfer 760 mmHg dan tekanan uap air 47 mmHg (formula standar permukaan laut, R=0,8). Gradien A-a yang diharapkan ≈ (usia/4)+4.</div>`,
-abg:()=>`
-  <div class="field"><label>pH</label><input type="number" step="0.01" id="abgPh" oninput="calcABG()"></div>
-  <div class="field"><label>PaCO2 (mmHg)</label><input type="number" id="abgPco2" oninput="calcABG()"></div>
-  <div class="field"><label>HCO3- (mEq/L)</label><input type="number" id="abgHco3" oninput="calcABG()"></div>
-  <div class="field"><label>Natrium (mEq/L, opsional untuk anion gap)</label><input type="number" id="abgNa" oninput="calcABG()"></div>
-  <div class="field"><label>Klorida (mEq/L, opsional untuk anion gap)</label><input type="number" id="abgCl" oninput="calcABG()"></div>
-  <div class="field"><label>Albumin (g/dL, opsional untuk koreksi anion gap)</label><input type="number" step="0.1" id="abgAlb" oninput="calcABG()"></div>
-  <div class="score-total" id="abgTotalBox">Isi pH, PaCO2, dan HCO3 untuk mulai interpretasi.</div>
-  <div class="disclaimer">Interpretasi otomatis bersifat kasar dan tidak menggantikan konteks klinis. Pastikan sampel arteri (bukan vena), tanpa gelembung udara, dianalisis segera.</div>`,
 steroid:()=>`
   <div class="field"><label>Dari steroid</label><select id="stFrom" onchange="calcSteroid()">
     <option value="hydrocortisone">Hidrokortison</option><option value="cortisone">Kortison</option>
@@ -1521,7 +1447,7 @@ fio2adjust:()=>`
   <div class="field"><label>PaCO2 (mmHg, opsional)</label><input type="number" id="fadjPCO2" oninput="calcFiO2Adjust()"></div>
   <div class="field"><label>HCO3− (mmol/L, opsional)</label><input type="number" id="fadjHCO3" oninput="calcFiO2Adjust()"></div>
   <div class="score-total" id="fadjBox">Isi FiO2 dan PaO2 untuk menghitung.</div>
-  <div class="disclaimer">Perkiraan proporsional ini hanya panduan awal dan paling tidak andal pada shunt berat/ARDS. Titrasi terhadap SpO2/PaO2, PEEP, ventilasi, hemodinamik, dan protokol ARDS; FiO2 tidak boleh melebihi 100%.</div>`,
+  <div class="disclaimer">Perkiraan proporsional ini hanya panduan awal dan paling tidak andal pada pirau berat/ARDS. Titrasi terhadap SpO2/PaO2, PEEP, ventilasi, hemodinamik, dan protokol ARDS; FiO2 tidak boleh melebihi 100%.</div>`,
 infusion:()=>`
   <div class="formula-box">Laju (mL/jam) = dosis (mcg/kg/menit) × BB × 60 ÷ konsentrasi (mcg/mL)</div>
   <div class="field"><label>Berat badan (kg)</label><input type="number" id="infWeight" oninput="calcInfusion()"></div>
@@ -1540,7 +1466,7 @@ spirometry:()=>`
   <div class="mini-note">LLN = z-score −1,645 (persentil ke-5). Ambil z-score/LLN dari laporan alat spirometri (GLI 2012 atau GLI Global 2022).</div></div>
   <div class="pathway-block"><h4>Post-BD</h4>
   <div class="clinical-grid"><div class="field"><label>VEP1 post-BD (L)</label><input type="number" step="0.01" id="spFevPost" oninput="calcSpirometry()"></div><div class="field"><label>KVP post-BD (L)</label><input type="number" step="0.01" id="spFvcPost" oninput="calcSpirometry()"></div></div></div>
-  <div class="pathway-block"><h4>Parameter tambahan</h4><div class="clinical-grid"><div class="field"><label>KV (L, opsional untuk air trapping)</label><input type="number" step="0.01" id="spVc" oninput="calcSpirometry()"></div><div class="field"><label>APE pre-BD (L/menit, opsional)</label><input type="number" id="spPefPre" oninput="calcSpirometry()"></div><div class="field"><label>APE post-BD (L/menit, opsional)</label><input type="number" id="spPefPost" oninput="calcSpirometry()"></div><div class="field"><label>KV % prediksi (opsional)</label><input type="number" id="spVcPct" oninput="calcSpirometry()"></div><div class="field"><label>DLCO % prediksi (opsional)</label><input type="number" id="spDlco" oninput="calcSpirometry()"></div></div></div>
+  <div class="pathway-block"><h4>Parameter tambahan</h4><div class="clinical-grid"><div class="field"><label>KV (L, opsional untuk udara terperangkap)</label><input type="number" step="0.01" id="spVc" oninput="calcSpirometry()"></div><div class="field"><label>APE pre-BD (L/menit, opsional)</label><input type="number" id="spPefPre" oninput="calcSpirometry()"></div><div class="field"><label>APE post-BD (L/menit, opsional)</label><input type="number" id="spPefPost" oninput="calcSpirometry()"></div><div class="field"><label>KV % prediksi (opsional)</label><input type="number" id="spVcPct" oninput="calcSpirometry()"></div><div class="field"><label>DLCO % prediksi (opsional)</label><input type="number" id="spDlco" oninput="calcSpirometry()"></div></div></div>
   <div class="score-total" id="spBox">Isi minimal VEP1 dan KVP pre-BD.</div>
   <div class="sp-mini" id="spCurve"></div>
   <div class="disclaimer">Interpretasi fisiologis memakai ERS/ATS 2022 (LLN/z-score). Diagnosis klinis PPOK tetap memakai kriteria GOLD (VEP1/KVP post-BD <0,70) dalam konteks klinis yang sesuai; keduanya ditampilkan terpisah. Spirometri normal tidak menyingkirkan penyakit paru. Restriksi harus dikonfirmasi dengan TLC. Kriteria kualitas: 3 manuver acceptable, 2 reprodusibel (beda ≤150 mL), maksimal 8 kali.</div>`,
@@ -1558,7 +1484,7 @@ chemodose:()=>`
   <div class="disclaimer">Jangan mengeksekusi order kemoterapi dari kalkulator ini saja. Verifikasi protokol, diagnosis, cycle day, batas dosis, fungsi organ, hasil laboratorium, premedikasi, dan pembulatan dosis dengan farmasis onkologi.</div>`,
 fleischner:()=>`
   <div class="warning-note">Hanya untuk nodul insidental pada dewasa ≥35 tahun. Tidak berlaku untuk skrining, pasien dengan kanker aktif, atau imunosupresi.</div>
-  <div class="field"><label>Tipe nodul</label><select id="flType" onchange="calcFleischner()"><option value="solid">Solid</option><option value="ground">Subsolid ground-glass</option><option value="part">Subsolid part-solid</option></select></div>
+  <div class="field"><label>Tipe nodul</label><select id="flType" onchange="calcFleischner()"><option value="solid">Solid</option><option value="ground">Subsolid kaca asahan</option><option value="part">Subsolid part-solid</option></select></div>
   <div class="field"><label>Jumlah</label><select id="flCount" onchange="calcFleischner()"><option value="single">Tunggal</option><option value="multiple">Multipel</option></select></div>
   <div class="field"><label>Ukuran maksimum (mm)</label><input type="number" id="flSize" oninput="calcFleischner()"></div>
   <div class="field"><label>Risiko klinis</label><select id="flRisk" onchange="calcFleischner()"><option value="low">Rendah</option><option value="high">Tinggi</option></select></div>
@@ -1598,25 +1524,21 @@ recist:()=>`
   <div class="pathway-block"><h4>Evaluasi lesi non-target</h4><ul><li><b>CR:</b> semua lesi non-target hilang.</li><li><b>Non-CR/Non-PD:</b> lesi non-target persisten.</li><li><b>PD:</b> lesi non-target baru/progresi yang jelas sesuai evaluasi keseluruhan.</li></ul></div>
   <div class="pathway-block"><h4>Overall Response</h4><div id="recistTx"></div></div>
   <div class="disclaimer">RECIST 1.1 harus diterapkan sesuai protokol pencitraan dan penelitian/klinis yang digunakan. Ukuran baseline, nadir, dan current harus berasal dari pemeriksaan yang comparable.</div>`,
-egfrTox:()=>`<div class="field"><label>1. Pilihan efek samping kemoterapi</label><select id="toxType" onchange="refreshToxGrades()">${Object.entries(TOX).map(([k,x])=>`<option value="${k}">${x.n}</option>`).join('')}</select></div><div class="pathway-block"><h4>2. Grade CTCAE v5.0</h4><div id="toxNums" class="clinical-grid"></div><div class="field"><label>Grade (otomatis dari angka bila diisi; dapat diubah manual)</label><select id="toxGrade" onchange="calcEgfrTox()"></select></div><div id="toxDef" class="mini-note"></div></div><div class="pathway-block"><h4>3. Saran tatalaksana</h4><div class="score-total" id="toxBox"></div></div><div class="disclaimer">Grade mengikuti CTCAE v5.0. Keputusan tunda, reduksi, atau penghentian disesuaikan dengan label obat, regimen, dan protokol institusi.</div>`,
+egfrTox:()=>`<div class="field"><label>1. Pilihan efek samping kemoterapi</label><select id="toxType" onchange="refreshToxGrades()">${Object.entries(TOX).map(([k,x])=>`<option value="${k}">${x.n}</option>`).join('')}</select></div><div class="pathway-block"><h4>2. Grade CTCAE v5.0</h4><div id="toxNums" class="clinical-grid"></div><div class="field"><label>Grade (otomatis dari angka bila diisi; dapat diubah manual)</label><select id="toxGrade" onchange="calcEgfrTox()"></select></div><div id="toxDef" class="mini-note"></div></div><div class="pathway-block"><h4>3. Saran tata laksana</h4><div class="score-total" id="toxBox"></div></div><div class="disclaimer">Grade mengikuti CTCAE v5.0. Keputusan tunda, reduksi, atau penghentian disesuaikan dengan label obat, regimen, dan protokol institusi.</div>`,
 tpt:()=>`
   <div class="field"><label>TB aktif sudah disingkirkan?</label><select id="tptActive" onchange="calcTPT()"><option value="no">Belum</option><option value="yes">Ya</option></select></div>
   <div class="field"><label>Kehamilan</label><select id="tptPreg" onchange="calcTPT()"><option value="no">Tidak</option><option value="yes">Ya</option></select></div>
   <div class="field"><label>Regimen TPT</label><select id="tptReg" onchange="calcTPT()"><option value="6H">6H</option><option value="3RH">3RH</option><option value="3HP">3HP</option><option value="1HP">1HP</option><option value="4R">4R</option><option value="6Lfx">6Lfx (kontak TB MDR/RR)</option></select></div>
   <div class="score-total" id="tptBox"></div>
   <div class="disclaimer">Bila kemudian terbukti TB bakteriologis: hentikan TPT dan mulai regimen OAT. Selesai semua dosis disebut pengobatan lengkap, bukan “sembuh”. Periksa interaksi rifapentine/rifampisin.</div>`,
-  preopLung:()=>`<div class="clinical-grid"><div class="field"><label>PaCO₂ (mmHg)</label><input type="number" id="preopCO2" oninput="calcPreopLung()"></div><div class="field"><label>PaO₂ (mmHg)</label><input type="number" id="preopO2" oninput="calcPreopLung()"></div><div class="field"><label>VEP₁/KVP (%)</label><input type="number" id="preopRatio" oninput="calcPreopLung()"></div><div class="field"><label>Kapasitas vital (%)</label><input type="number" id="preopVC" oninput="calcPreopLung()"></div></div><div class="field"><label>Jenis pembedahan</label><select id="preopSurgery" onchange="calcPreopLung()"><option value="extra">Di luar abdomen dan toraks</option><option value="lower">Abdomen bawah</option><option value="upper">Abdomen atas / toraks tanpa reseksi paru</option><option value="pneum">Pneumonektomi</option><option value="uni">Reseksi paru unilateral</option><option value="bi">Reseksi paru bilateral</option></select></div><div class="score-total" id="preopLungBox">Isi nilai untuk melihat kategori risiko.</div>`,
   asthmaPeak:()=>`<div class="pathway-block"><h4>Data pasien (Pneumobile)</h4><div class="clinical-grid">${pnmFields('ap','calcAsthmaPeak',false)}</div></div><div class="pathway-block"><h4>Pengukuran APE</h4><div class="clinical-grid"><div class="field"><label>Satuan APE</label><select id="apUnit" onchange="calcAsthmaPeak()"><option value="lmin">L/menit</option><option value="ls">L/detik</option></select></div><div class="field"><label>APE pagi</label><input type="number" id="apMorning" oninput="calcAsthmaPeak()"></div><div class="field"><label>APE malam</label><input type="number" id="apNight" oninput="calcAsthmaPeak()"></div><div class="field"><label>APE terbaik pribadi (opsional)</label><input type="number" id="apBest" oninput="calcAsthmaPeak()"></div><div class="field"><label>Kenaikan VEP1/APE pasca-bronkodilator (%)</label><input type="number" id="apPostBD" oninput="calcAsthmaPeak()"></div></div></div><div class="score-group"><div class="qlabel"><b>Kontrol gejala GINA — dalam 4 minggu terakhir</b></div><label class="score-check"><input type="checkbox" id="gcDay" onchange="calcAsthmaPeak()"> Gejala siang &gt;2×/minggu</label><label class="score-check"><input type="checkbox" id="gcNight" onchange="calcAsthmaPeak()"> Terbangun malam karena asma</label><label class="score-check"><input type="checkbox" id="gcReliever" onchange="calcAsthmaPeak()"> Reliever SABA &gt;2×/minggu</label><label class="score-check"><input type="checkbox" id="gcActivity" onchange="calcAsthmaPeak()"> Aktivitas terbatas karena asma</label></div><div class="score-total" id="asthmaPeakBox">Isi APE pagi dan malam.</div><div class="disclaimer">${PNM_NOTE}</div>`,
   cancerRisk:()=>cancerRiskHtml(),
-  guptaresp:()=>`<h3>Gupta Postoperative Respiratory Failure Risk</h3><div class="mini-note">Kalkulator sederhana/edukasi sesuai spesifikasi sumber; bukan replikasi persis model regresi asli.</div><div class="field"><label>Usia (tahun)</label><input type="number" id="grAge" min="18" oninput="calcGuptaResp()"></div><div class="field"><label>ASA Class</label><select id="grASA" onchange="calcGuptaResp()"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div><div class="field"><label>Status fungsional</label><select id="grFunc" onchange="calcGuptaResp()"><option value="independent">Independen</option><option value="partial">Ketergantungan sebagian</option><option value="total">Ketergantungan total</option></select></div><div class="field"><label>PPOK</label><select id="grCOPD" onchange="calcGuptaResp()"><option value="no">Tidak</option><option value="yes">Ya</option></select></div><div class="field"><label>Sepsis</label><select id="grSepsis" onchange="calcGuptaResp()"><option value="no">Tidak</option><option value="yes">Ya</option></select></div><div class="field"><label>Jenis operasi</label><select id="grSurgery" onchange="calcGuptaResp()"><option value="anorectal">Anorektal</option><option value="breast">Payudara</option><option value="endocrine">Endokrin</option><option value="ent">THT</option><option value="general">Umum</option><option value="gynecologic">Ginekologi</option><option value="neurosurgery">Neurosurgery</option><option value="orthopedic">Ortopedi</option><option value="plastic">Plastik</option><option value="thoracic">Toraks</option><option value="urologic">Urologi</option><option value="vascular">Vaskular</option><option value="other">Lainnya</option></select></div><div class="field"><label>Operasi emergensi</label><select id="grEmergency" onchange="calcGuptaResp()"><option value="no">Tidak</option><option value="yes">Ya</option></select></div><div class="score-total" id="guptaRespBox">Isi usia untuk menghitung.</div>`,
   sofa2:()=>sofa2Html(),
-  tbRoEso:()=>`<div class="calc-card"><div class="field"><label>1. Efek samping obat (ESO)</label><select id="tbEsoType" onchange="calcTBROESO()"><option value="qt">Pemanjangan QTcF</option><option value="aki">Gagal ginjal akut</option><option value="k">Hipokalemia</option><option value="liver">Peningkatan fungsi hati</option><option value="optic">Neuritis optik</option><option value="gi">Saluran pencernaan</option><option value="neuropathy">Neuropati perifer</option><option value="depression">Depresi</option><option value="sleep">Gangguan tidur</option><option value="suicide">Percobaan bunuh diri</option><option value="thyroid">Hipotiroidisme</option><option value="skin">Perubahan warna kulit</option><option value="mucocut">Gejala mukokutaneus</option><option value="arth">Atralgia/artritis</option><option value="tendon">Tendinopati</option><option value="heme">Hematologi</option></select></div><div class="field"><label>2. Derajat keparahan</label><select id="tbEsoGrade" onchange="calcTBROESO()"><option value="1">Derajat 1 (ringan)</option><option value="2">Derajat 2 (sedang)</option><option value="3">Derajat 3 (berat)</option><option value="4">Derajat 4 (mengancam nyawa)</option></select></div><div class="mini-note">3. Saran tatalaksana ditampilkan setelah ESO dan derajat dipilih.</div></div><div class="score-total" id="tbEsoBox"></div>`,
+  tbRoEso:()=>`<div class="calc-card"><div class="field"><label>1. Efek samping obat (ESO)</label><select id="tbEsoType" onchange="calcTBROESO()"><option value="qt">Pemanjangan QTcF</option><option value="aki">Gagal ginjal akut</option><option value="k">Hipokalemia</option><option value="liver">Peningkatan fungsi hati</option><option value="optic">Neuritis optik</option><option value="gi">Saluran pencernaan</option><option value="neuropathy">Neuropati perifer</option><option value="depression">Depresi</option><option value="sleep">Gangguan tidur</option><option value="suicide">Percobaan bunuh diri</option><option value="thyroid">Hipotiroidisme</option><option value="skin">Perubahan warna kulit</option><option value="mucocut">Gejala mukokutaneus</option><option value="arth">Atralgia/artritis</option><option value="tendon">Tendinopati</option><option value="heme">Hematologi</option></select></div><div class="field"><label>2. Derajat keparahan</label><select id="tbEsoGrade" onchange="calcTBROESO()"><option value="1">Derajat 1 (ringan)</option><option value="2">Derajat 2 (sedang)</option><option value="3">Derajat 3 (berat)</option><option value="4">Derajat 4 (mengancam nyawa)</option></select></div><div class="mini-note">3. Saran tata laksana ditampilkan setelah ESO dan derajat dipilih.</div></div><div class="score-total" id="tbEsoBox"></div>`,
   cxrRead:()=>cxrToolHtml(),
-  guptapneu:()=>`<h3>Gupta Postoperative Pneumonia Risk</h3><div class="mini-note">Kalkulator sederhana/edukasi sesuai spesifikasi sumber; model asli Gupta menggunakan regresi logistik.</div><div class="field"><label>Usia (tahun)</label><input type="number" id="gpAge" min="18" oninput="calcGuptaPneu()"></div><div class="field"><label>ASA Physical Status</label><select id="gpASA" onchange="calcGuptaPneu()"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div><div class="field"><label>PPOK</label><select id="gpCOPD" onchange="calcGuptaPneu()"><option value="no">Tidak ada</option><option value="yes">Ada</option></select></div><div class="field"><label>Status fungsional</label><select id="gpFunc" onchange="calcGuptaPneu()"><option value="independent">Independen</option><option value="partial">Ketergantungan sebagian</option><option value="total">Ketergantungan total</option></select></div><div class="field"><label>Sepsis preoperatif</label><select id="gpSepsis" onchange="calcGuptaPneu()"><option value="none">Tidak ada</option><option value="sirs">SIRS</option><option value="sepsis">Sepsis</option><option value="septic_shock">Syok septik</option></select></div><div class="field"><label>Merokok 12 bulan terakhir</label><select id="gpSmoker" onchange="calcGuptaPneu()"><option value="no">Tidak</option><option value="yes">Ya</option></select></div><div class="field"><label>Jenis operasi</label><select id="gpSurgery" onchange="calcGuptaPneu()"><option value="anorectal">Anorektal</option><option value="breast">Payudara</option><option value="endocrine">Endokrin</option><option value="ent">THT</option><option value="general">Bedah umum</option><option value="gynecologic">Ginekologi</option><option value="neurosurgery">Neurosurgery</option><option value="orthopedic">Ortopedi</option><option value="plastic">Bedah plastik</option><option value="thoracic">Toraks</option><option value="urologic">Urologi</option><option value="vascular">Vaskular</option><option value="other">Lainnya</option></select></div><div class="score-total" id="guptaPneuBox">Isi usia untuk menghitung.</div>`,
 
 };
 function calcTBMeningitis(){const ids=['tm_sym5','tm_sys','tm_contact','tm_focal','tm_cn','tm_ams','tm_clear','tm_cells','tm_lymph','tm_prot','tm_glu','tm_hydro','tm_meningeal','tm_tuberculoma','tm_infarct','tm_basal','tm_cxr','tm_miliary','tm_extra','tm_afbculture','tm_naat'];const pts={tm_sym5:4,tm_sys:2,tm_contact:2,tm_focal:1,tm_cn:1,tm_ams:1,tm_clear:1,tm_cells:1,tm_lymph:1,tm_prot:1,tm_glu:1,tm_hydro:1,tm_meningeal:2,tm_tuberculoma:2,tm_infarct:1,tm_basal:2,tm_cxr:2,tm_miliary:4,tm_extra:2,tm_afbculture:4,tm_naat:4};let t=ids.reduce((a,id)=>a+(document.getElementById(id)?.checked?pts[id]:0),0),img=document.getElementById('tm_imaging')?.value==='yes';let cat=img?(t>=12?'Kemungkinan besar (probable)':t>=6?'Mungkin (possible)':'Di bawah ambang possible'):(t>=10?'Kemungkinan besar (probable)':t>=6?'Mungkin (possible)':'Di bawah ambang possible');const b=document.getElementById('tbMeningitisBox');if(b)b.innerHTML=`<b>Total ${t} poin</b>${cat}<br>${img?'Ambang CT/MRI: possible 6–11; probable ≥12.':'Tanpa CT/MRI: possible 6–9; probable ≥10.'}`;}
-function calcPreopLung(){const co=parseFloat(document.getElementById('preopCO2')?.value),o2=parseFloat(document.getElementById('preopO2')?.value),r=parseFloat(document.getElementById('preopRatio')?.value),vc=parseFloat(document.getElementById('preopVC')?.value),s=document.getElementById('preopSurgery')?.value,b=document.getElementById('preopLungBox');if(!b)return;if([co,o2,r,vc].some(v=>!Number.isFinite(v))){b.textContent='Isi semua parameter.';return}const agd=co<45&&o2>60?'ringan':co<=50&&o2>=40?'sedang':'berat';const spi=r>55&&vc>60?'ringan':r>=40&&vc>=40?'sedang':'berat';let op='berat';if(s==='extra')op=r>60&&vc>60?'ringan':r>30&&vc>30?'sedang':'berat';if(s==='lower')op=r>60&&vc>60?'ringan':r>60&&vc>35?'sedang':'berat';if(s==='upper')op=r>60&&vc>60?'ringan':r>60&&vc>40?'sedang':'berat';if(s==='uni')op=r>60&&vc>60?'ringan':r>40&&vc>60?'sedang':'berat';if(s==='bi')op=r>60&&vc>75?'ringan':r>50&&vc>60?'sedang':'berat';if(s==='pneum')op=r>60&&vc>45?'ringan':r>60&&vc>35?'sedang':'berat';b.innerHTML=`<b>AGD: risiko ${agd}</b><br>Spirometri/KV: risiko ${spi}<br>Pembedahan: risiko ${op}`;}
 function calcAsthmaPeak(){
   const b=document.getElementById('asthmaPeakBox'); if(!b) return;
   const r=pnmRead('ap'), unit=document.getElementById('apUnit')?.value||'lmin', toL=x=>unit==='ls'?x*60:x;
@@ -1636,7 +1558,7 @@ const dxCard=id=>`<div class="plate-card tn-card dx-card"><div class="tn-h"><h4 
 const optHtml=(a,v)=>a.map(o=>`<option value="${o[0]}"${o[0]===v?' selected':''}>${o[1]}</option>`).join('');
 const selField=(id,l,a,fn,v)=>`<div class="field"><label for="${id}">${l}</label><select id="${id}" onchange="${fn}()">${optHtml(a,v)}</select></div>`;
 const numField=(id,l,fn,ph)=>`<div class="field"><label for="${id}">${l}</label><input type="number" inputmode="decimal" step="any" min="0" id="${id}" oninput="${fn}()"${ph?` placeholder="${ph}"`:''}></div>`;
-const chkField=(id,l,fn)=>`<label class="score-check"><input type="checkbox" id="${id}" onchange="${fn}()"> ${l}</label>`;
+const chkField=(id,l,fn)=>`<label class="score-check"><input type="checkbox" id="${id}" onchange="${fn}()"> <span>${l}</span></label>`;
 
 // ---------- TB terintegrasi ----------
 const TB_PARTS={
@@ -1656,7 +1578,7 @@ tbRenal:()=>`
   <div class="field"><label>Hemodialisis?</label><select id="tbrHd" onchange="calcTBRenal()"><option value="no">Tidak</option><option value="yes">Ya</option></select></div>
   <div class="score-total" id="tbrBox">Isi berat badan dan CrCl.</div>
   <div class="disclaimer">Pada CrCl &lt;30 atau hemodialisis, interval Z/E disesuaikan dan diberikan setelah dialisis pada hari dialisis. Streptomisin dihindari bila memungkinkan karena nefrotoksik.</div>`,
-tbMeningitis:()=>`<div class="mini-note">Skor diagnosis meningitis tuberkulosis berdasarkan kriteria klinis, CSS, pencitraan, dan bukti TB di lokasi lain.</div><div class="score-group"><div class="qlabel"><b>Klinis</b></div><label class="score-check"><input type="checkbox" id="tm_sym5" onchange="calcTBMeningitis()"> Durasi gejala &gt;5 hari (+4)</label><label class="score-check"><input type="checkbox" id="tm_sys" onchange="calcTBMeningitis()"> Gejala sistemik TB (+2)</label><label class="score-check"><input type="checkbox" id="tm_contact" onchange="calcTBMeningitis()"> Kontak erat TB/TST/IGRA positif (+2)</label><label class="score-check"><input type="checkbox" id="tm_focal" onchange="calcTBMeningitis()"> Defisit neurologis fokal (+1)</label><label class="score-check"><input type="checkbox" id="tm_cn" onchange="calcTBMeningitis()"> Paresis saraf kranial (+1)</label><label class="score-check"><input type="checkbox" id="tm_ams" onchange="calcTBMeningitis()"> Gangguan kesadaran (+1)</label></div><div class="score-group"><div class="qlabel"><b>CSS</b></div><label class="score-check"><input type="checkbox" id="tm_clear" onchange="calcTBMeningitis()"> CSS jernih (+1)</label><label class="score-check"><input type="checkbox" id="tm_cells" onchange="calcTBMeningitis()"> 10–500 sel/µL (+1)</label><label class="score-check"><input type="checkbox" id="tm_lymph" onchange="calcTBMeningitis()"> Dominasi limfosit &gt;50% (+1)</label><label class="score-check"><input type="checkbox" id="tm_prot" onchange="calcTBMeningitis()"> Protein CSS &gt;1 g/L (+1)</label><label class="score-check"><input type="checkbox" id="tm_glu" onchange="calcTBMeningitis()"> Rasio glukosa CSS/plasma &lt;50% atau glukosa CSS &lt;2,2 mmol/L (+1)</label></div><div class="score-group"><div class="qlabel"><b>Pencitraan kranial</b></div><label class="score-check"><input type="checkbox" id="tm_hydro" onchange="calcTBMeningitis()"> Hidrosefalus (+1)</label><label class="score-check"><input type="checkbox" id="tm_meningeal" onchange="calcTBMeningitis()"> Penyangatan meningeal basal (+2)</label><label class="score-check"><input type="checkbox" id="tm_tuberculoma" onchange="calcTBMeningitis()"> Tuberkuloma (+2)</label><label class="score-check"><input type="checkbox" id="tm_infarct" onchange="calcTBMeningitis()"> Infark (+1)</label><label class="score-check"><input type="checkbox" id="tm_basal" onchange="calcTBMeningitis()"> Hiperdensitas basal (+2)</label></div><div class="score-group"><div class="qlabel"><b>Bukti TB di lokasi lain</b></div><label class="score-check"><input type="checkbox" id="tm_cxr" onchange="calcTBMeningitis()"> Foto toraks mengarah TB aktif (+2)</label><label class="score-check"><input type="checkbox" id="tm_miliary" onchange="calcTBMeningitis()"> TB milier (+4)</label><label class="score-check"><input type="checkbox" id="tm_extra" onchange="calcTBMeningitis()"> Bukti TB ekstraneural (+2)</label><label class="score-check"><input type="checkbox" id="tm_afbculture" onchange="calcTBMeningitis()"> BTA/kultur MTB positif dari sumber lain (+4)</label><label class="score-check"><input type="checkbox" id="tm_naat" onchange="calcTBMeningitis()"> NAAT positif dari spesimen ekstraneural (+4)</label></div><div class="field"><label>Pencitraan kranial tersedia?</label><select id="tm_imaging" onchange="calcTBMeningitis()"><option value="no">Tidak</option><option value="yes">Ya, CT/MRI</option></select></div><div class="score-total" id="tbMeningitisBox">Isi parameter untuk menghitung.</div><div class="disclaimer">Tanpa CT/MRI: 6–9 = mungkin, ≥10 = kemungkinan besar. Dengan CT/MRI: 6–11 = mungkin, ≥12 = kemungkinan besar.</div>`,
+tbMeningitis:()=>`<div class="mini-note">Skor diagnosis meningitis tuberkulosis berdasarkan kriteria klinis, CSS, pencitraan, dan bukti TB di lokasi lain.</div><div class="score-group"><div class="qlabel"><b>Klinis</b></div><label class="score-check"><input type="checkbox" id="tm_sym5" onchange="calcTBMeningitis()"> Durasi gejala &gt;5 hari (+4)</label><label class="score-check"><input type="checkbox" id="tm_sys" onchange="calcTBMeningitis()"> Gejala sistemik TB (+2)</label><label class="score-check"><input type="checkbox" id="tm_contact" onchange="calcTBMeningitis()"> Kontak erat TB/TST/IGRA positif (+2)</label><label class="score-check"><input type="checkbox" id="tm_focal" onchange="calcTBMeningitis()"> Defisit neurologis fokal (+1)</label><label class="score-check"><input type="checkbox" id="tm_cn" onchange="calcTBMeningitis()"> Paresis saraf kranial (+1)</label><label class="score-check"><input type="checkbox" id="tm_ams" onchange="calcTBMeningitis()"> Gangguan kesadaran (+1)</label></div><div class="score-group"><div class="qlabel"><b>CSS</b></div><label class="score-check"><input type="checkbox" id="tm_clear" onchange="calcTBMeningitis()"> CSS jernih (+1)</label><label class="score-check"><input type="checkbox" id="tm_cells" onchange="calcTBMeningitis()"> 10–500 sel/µL (+1)</label><label class="score-check"><input type="checkbox" id="tm_lymph" onchange="calcTBMeningitis()"> Dominasi limfosit &gt;50% (+1)</label><label class="score-check"><input type="checkbox" id="tm_prot" onchange="calcTBMeningitis()"> Protein CSS &gt;1 g/L (+1)</label><label class="score-check"><input type="checkbox" id="tm_glu" onchange="calcTBMeningitis()"> Rasio glukosa CSS/plasma &lt;50% atau glukosa CSS &lt;2,2 mmol/L (+1)</label></div><div class="score-group"><div class="qlabel"><b>Pencitraan kranial</b></div><label class="score-check"><input type="checkbox" id="tm_hydro" onchange="calcTBMeningitis()"> Hidrosefalus (+1)</label><label class="score-check"><input type="checkbox" id="tm_meningeal" onchange="calcTBMeningitis()"> Penyangatan meningeal basal (+2)</label><label class="score-check"><input type="checkbox" id="tm_tuberculoma" onchange="calcTBMeningitis()"> Tuberkuloma (+2)</label><label class="score-check"><input type="checkbox" id="tm_infarct" onchange="calcTBMeningitis()"> Infark (+1)</label><label class="score-check"><input type="checkbox" id="tm_basal" onchange="calcTBMeningitis()"> Hiperdensitas basal (+2)</label></div><div class="score-group"><div class="qlabel"><b>Bukti TB di lokasi lain</b></div><label class="score-check"><input type="checkbox" id="tm_cxr" onchange="calcTBMeningitis()"> Foto toraks mengarah TB aktif (+2)</label><label class="score-check"><input type="checkbox" id="tm_miliary" onchange="calcTBMeningitis()"> TB milier (+4)</label><label class="score-check"><input type="checkbox" id="tm_extra" onchange="calcTBMeningitis()"> Bukti TB ekstraneural (+2)</label><label class="score-check"><input type="checkbox" id="tm_afbculture" onchange="calcTBMeningitis()"> BTA/biakan MTB positif dari sumber lain (+4)</label><label class="score-check"><input type="checkbox" id="tm_naat" onchange="calcTBMeningitis()"> NAAT positif dari spesimen ekstraneural (+4)</label></div><div class="field"><label>Pencitraan kranial tersedia?</label><select id="tm_imaging" onchange="calcTBMeningitis()"><option value="no">Tidak</option><option value="yes">Ya, CT/MRI</option></select></div><div class="score-total" id="tbMeningitisBox">Isi parameter untuk menghitung.</div><div class="disclaimer">Tanpa CT/MRI: 6–9 = mungkin, ≥10 = kemungkinan besar. Dengan CT/MRI: 6–11 = mungkin, ≥12 = kemungkinan besar.</div>`,
 };
 // Definisi dari Buku Saku Panduan Praktik PPDS Paru FK UIN Jakarta bagian 2; dua terakhir tidak ada di buku saku.
 const TB_CASE={
@@ -1702,13 +1624,15 @@ function tbIntHtml(){
   <div class="pathway-block" id="tbiPlan" aria-live="polite"></div>
   <h3 class="tn-ch tbi-h">Modul terkait</h3><p class="tn-note">Berat badan, CrCl, dan hasil TCM diambil dari data di atas. Modul yang relevan terbuka otomatis.</p>
   ${tbSec('dose','Dosis OAT sensitif obat',TB_PARTS.tbDose())}
-  ${tbSec('ro','TB monoresistan INH dan TB RO',buildMDRAlgorithm()+guideHtml('tbMono')+`<button type="button" class="mini-btn" onclick="openCustom('tbRoEso')">Efek samping obat TB RO</button>`)}
+  ${tbSec('ro','TB monoresistan INH dan TB RO',buildMDRAlgorithm()+guideHtml('tbMono'))}
+  ${tbSec('eso','Efek samping obat TB RO',CUSTOM_BUILDERS.tbRoEso())}
   ${tbSec('renal','Gangguan ginjal',TB_PARTS.tbRenal())}
   ${tbSec('hiv','TB-HIV',guideHtml('tbHiv'))}
   ${tbSec('men','Skor diagnosis meningitis TB',TB_PARTS.tbMeningitis())}
   ${tbSec('ster','Dosis steroid pada TB',TB_PARTS.tbSteroid())}
   ${tbSec('dili','DILI akibat OAT dan reintroduksi',guideHtml('tbDili')+buildTBReintro())}
   ${tbSec('eval','Evaluasi pengobatan',guideHtml('tbEval'))}
+  ${tbSec('tpt','Terapi pencegahan TB (TPT) untuk kontak dan kelompok berisiko',CUSTOM_BUILDERS.tpt())}
   ${tbSec('ref','Rujukan regimen',REFCARDS.tbguide.sections.map(s=>`<h4>${s.h}</h4><ul>${s.items.map(x=>`<li>${x}</li>`).join('')}</ul>`).join(''))}
   ${refLine('Buku Saku Panduan Praktik PPDS Paru FK UIN Jakarta, bagian 2 (tipe kasus dan format diagnosis); WHO consolidated guidelines on tuberculosis, Module 4 (2025). WHO memakai batas putus obat ≥2 bulan berturut-turut.')}`;
 }
@@ -1716,7 +1640,7 @@ function initTBInt(){
   // Isian yang sudah ada di data utama disembunyikan pada modul agar tidak diisi dua kali.
   ['tbW','tbsW','tbrW','tbrCrcl','tbrHd','reintroW'].forEach(id=>{const e=document.getElementById(id);if(e)e.closest('.field').hidden=true;});
   const iw=document.getElementById('irisW'); if(iw) iw.parentElement.hidden=true;
-  window._tbiOpen=''; window._tbiSter=''; calcTBMeningitis(); calcTBInt();
+  window._tbiOpen=''; window._tbiSter=''; calcTBMeningitis(); calcTPT(); calcTBROESO(); calcTBInt();
 }
 function tbiMonth(start,now){ // bulan kalender ke-n sejak TMT
   const a=new Date(start+'T00:00'), b=new Date(now+'T00:00'); if(isNaN(a)||isNaN(b)) return null; if(b<a) return 0;
@@ -1762,7 +1686,7 @@ function calcTBInt(){
   if(steroid) L.push(steroid==='pleuritis'?'Pleuritis TB: steroid tidak rutin; pertimbangkan hanya pada kasus berat terpilih.':'Hitung dosis steroid pada modul Dosis steroid.');
   g('tbiPlan').innerHTML=`<h4>Rencana sesuai kondisi</h4><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul>${W.length?`<div class="calc-warn"><ul>${W.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}`;
   // modul relevan
-  secSync('tbi',{dose:ds,ro:rr||inhR||kase!=='baru',renal:renal,hiv:hiv==='+',men:ep&&org==='mening',ster:!!steroid,dili:stop||alt>=2||hep,eval:oat,ref:false});
+  secSync('tbi',{dose:ds,ro:rr||inhR||kase!=='baru',renal:renal,hiv:hiv==='+',men:ep&&org==='mening',ster:!!steroid,dili:stop||alt>=2||hep,eval:oat,eso:rr&&oat,tpt:false,ref:false});
 }
 
 // ---------- Gagal napas dan ARDS terintegrasi ----------
@@ -1798,13 +1722,16 @@ function gagalNapasHtml(){
   ${sec('niv','NIV dan skor HACOR',`<div class="calc-out" id="gnHacor"></div>${algoPart('niv',[3,4,7,15,8,9,10,12,13])}`)}
   ${sec('ards','Tata laksana ARDS',`<div id="gnVt"></div>${algoPart('ards',[4,9,15,16,11,6])}`)}
   ${sec('ref','ARDS refrakter dan ECMO',ardsWidget()+algoPart('ards',[12,13,14]))}
+  ${sec('o2','Terapi oksigen dan penyapihan',refPart('o2therapy'))}
+  ${sec('fadj','Penyesuaian FiO2',CUSTOM_BUILDERS.fio2adjust())}
+  ${sec('calc','Kalkulator oksigen: CaO2, DO2, durasi tabung, dan konsumsi HFNC',CUSTOM_BUILDERS.o2calc())}
   <div class="disclaimer">Skor tidak menggantikan penilaian klinis. Jangan menunda intubasi bila kondisi memburuk.</div>
   ${refLine('Matthay MA, dkk. Am J Respir Crit Care Med. 2024;209:37–47 (definisi global ARDS). Qadir N, dkk. Am J Respir Crit Care Med. 2024;209:24–36 (ATS 2024). Roca O, dkk. Am J Respir Crit Care Med. 2019;199:1368–76 (ROX). Duan J, dkk. Intensive Care Med. 2017;43:192–9 dan Ann Intensive Care. 2019;9:108 (HACOR hipoksemik dan PPOK). Combes A, dkk. N Engl J Med. 2018;378:1965–75 (EOLIA).')}`;
 }
 function initGagalNapas(){
   window._ards={}; window._gnOpen='';
   ARDS_ITEMS.forEach(([k])=>document.getElementById('ard_'+k).value='todo'); ['ardPplat','ardVt','ardHrs'].forEach(i=>document.getElementById(i).value='');
-  ['ardPF','ardPeep','ardCo2','ardPh'].forEach(i=>document.getElementById(i).parentElement.hidden=true); // disalin dari isian utama
+  ['fadjFiO2','fadjPaO2','fadjPCO2','o2Sa','o2Pa','ardPF','ardPeep','ardCo2','ardPh'].forEach(i=>document.getElementById(i).parentElement.hidden=true); // disalin dari isian utama
   calcGagalNapas();
 }
 function calcGagalNapas(){
@@ -1852,7 +1779,8 @@ function calcGagalNapas(){
   g('gnHacor').innerHTML=hs===null?'Pilih NIV, lalu isi denyut jantung, pH, GCS, PaO2, FiO2, dan frekuensi napas.':`<span class="cat">HACOR ${hs}: ${hs>5?'risiko tinggi gagal NIV':'risiko rendah'}</span><div>Ambang >5, dinilai 1–2 jam setelah mulai NIV. Tabel poin yang dipakai: ${cause==='ppok'?'versi PPOK (Duan 2019)':'versi gagal napas hipoksemik (Duan 2017)'}.</div>`;
   g('gnVt').innerHTML=ar&&ar.note&&sup==='int'?`<div class="calc-out">${ar.note}</div>`:'<p>Isi tinggi badan pada pasien intubasi untuk menghitung volume tidal.</p>';
   const put=(id,x)=>{g(id).value=ok(x)?x:'';}; put('ardPF',Math.round(pf)); put('ardPeep',sup==='int'?peep:NaN); put('ardCo2',co2); put('ardPh',ph); calcArds();
-  secSync('gn',{def:hypox,hfnc:sup==='hfnc'||(sup==='o2'&&hypox&&!hyper&&cause!=='kardio'),niv:sup==='niv'||(sup!=='int'&&(hyper||(hypox&&cause==='kardio'))),ards:ards,ref:ards&&sup==='int'&&pf<150});
+  put('fadjFiO2',fp); put('fadjPaO2',pao2); put('fadjPCO2',co2); calcFiO2Adjust(); put('o2Sa',spo2); put('o2Pa',pao2); put('o2HfFlow',sup==='hfnc'?flow:NaN); put('o2HfFio2',sup==='hfnc'?fp:NaN); calcO2();
+  secSync('gn',{def:hypox,hfnc:sup==='hfnc'||(sup==='o2'&&hypox&&!hyper&&cause!=='kardio'),niv:sup==='niv'||(sup!=='int'&&(hyper||(hypox&&cause==='kardio'))),ards:ards,ref:ards&&sup==='int'&&pf<150,o2:sup==='o2'&&hypox,fadj:ok(fp)&&ok(pao2)&&(pao2<60||pao2>100),calc:false});
 }
 
 // ---------- CAP terintegrasi dengan PSI/PORT ----------
@@ -1862,16 +1790,53 @@ function psiCompute(age,sex,on){
   const total=on.reduce((a,k)=>a+PSI_ITEMS[k][0],sex==='f'?age-10:age);
   return {total,cls:cls1?'I':total<=70?'II':total<=90?'III':total<=130?'IV':'V'};
 }
+function capHtml(){ return `
+  <div class="field"><label>Usia (tahun)</label><input type="number" id="psiAge" oninput="calcPSI()" placeholder="mis. 65"></div>
+  <div class="field"><label>Jenis kelamin</label><select id="psiSex" onchange="calcPSI()"><option value="m">Laki-laki</option><option value="f">Perempuan</option></select></div>
+  <div class="score-group">
+    <div class="qlabel"><b>Demografi & komorbiditas</b></div>
+    <label class="score-check"><input type="checkbox" id="psi_nh" onchange="calcPSI()"> Penghuni panti jompo (+10)</label>
+    <label class="score-check"><input type="checkbox" id="psi_neo" onchange="calcPSI()"> Penyakit neoplasma/keganasan (+30)</label>
+    <label class="score-check"><input type="checkbox" id="psi_liver" onchange="calcPSI()"> Penyakit hati (+20)</label>
+    <label class="score-check"><input type="checkbox" id="psi_chf" onchange="calcPSI()"> Gagal jantung kongestif (+10)</label>
+    <label class="score-check"><input type="checkbox" id="psi_cva" onchange="calcPSI()"> Penyakit serebrovaskular (+10)</label>
+    <label class="score-check"><input type="checkbox" id="psi_renal" onchange="calcPSI()"> Penyakit ginjal (+10)</label>
+  </div>
+  <div class="score-group">
+    <div class="qlabel"><b>Pemeriksaan fisis</b></div>
+    <label class="score-check"><input type="checkbox" id="psi_ams" onchange="calcPSI()"> Perubahan status mental (+20)</label>
+    <label class="score-check"><input type="checkbox" id="psi_rr" onchange="calcPSI()"> Frekuensi napas ≥30/menit (+20)</label>
+    <label class="score-check"><input type="checkbox" id="psi_sbp" onchange="calcPSI()"> Tekanan sistolik <90 mmHg (+20)</label>
+    <label class="score-check"><input type="checkbox" id="psi_temp" onchange="calcPSI()"> Suhu <35°C atau ≥40°C (+15)</label>
+    <label class="score-check"><input type="checkbox" id="psi_hr" onchange="calcPSI()"> Nadi ≥125/menit (+10)</label>
+  </div>
+  <div class="score-group">
+    <div class="qlabel"><b>Laboratorium & radiologi</b></div>
+    <label class="score-check"><input type="checkbox" id="psi_ph" onchange="calcPSI()"> pH arteri <7,35 (+30)</label>
+    <label class="score-check"><input type="checkbox" id="psi_bun" onchange="calcPSI()"> BUN ≥30 mg/dL (+20)</label>
+    <label class="score-check"><input type="checkbox" id="psi_na" onchange="calcPSI()"> Natrium <130 mmol/L (+20)</label>
+    <label class="score-check"><input type="checkbox" id="psi_glu" onchange="calcPSI()"> Glukosa ≥250 mg/dL (+10)</label>
+    <label class="score-check"><input type="checkbox" id="psi_hct" onchange="calcPSI()"> Hematokrit <30% (+10)</label>
+    <label class="score-check"><input type="checkbox" id="psi_pao2" onchange="calcPSI()"> PaO2 <60 mmHg atau SpO2 <90% (+10)</label>
+    <label class="score-check"><input type="checkbox" id="psi_eff" onchange="calcPSI()"> Efusi pleura pada foto toraks (+10)</label>
+  </div>
+  ${capExtraHtml()}
+  <div class="score-total" id="psiTotalBox">Isi usia untuk mulai menghitung.</div>
+  <div class="calc-out" id="capCurb" aria-live="polite"></div>
+  ${dxCard('capDx')}
+  <div class="pathway-block"><h4>Tata laksana empiris sesuai kondisi</h4><div id="capTx"></div></div>
+  ${capDurWidget()}
+  <div class="disclaimer">Bobot poin mengikuti PSI/PORT (Fine dkk.). Skor tidak menggantikan penilaian klinis; nilai juga kemungkinan sepsis pada setiap pasien. Kriteria CAP berat dan antibiotik: ATS/IDSA 2019 dengan pembaruan ATS 2025.</div>`; }
 function capExtraHtml(){
   const f='calcPSI', c=(i,l)=>chkField(i,l,f);
   return `<div class="score-group"><div class="qlabel"><b>Kriteria CAP berat (ATS/IDSA)</b></div><p class="mini-note">Berat bila ada 1 kriteria mayor atau ≥3 kriteria minor. FNp ≥30, perubahan status mental, dan BUN dari isian PSI ikut dihitung sebagai kriteria minor.</p>
   ${c('capShock','Mayor: syok septik yang memerlukan vasopresor')}${c('capVent','Mayor: gagal napas yang memerlukan ventilasi mekanis')}
-  ${c('capPf','Minor: PaO2/FiO2 ≤250')}${c('capMulti','Minor: infiltrat multilobar')}${c('capBun','Minor: BUN ≥20 mg/dL')}${c('capLeuko','Minor: leukosit <4.000/µL')}${c('capPlt','Minor: trombosit <100.000/µL')}${c('capCold','Minor: suhu <36 °C')}${c('capFluid','Minor: hipotensi yang memerlukan resusitasi cairan agresif')}</div>
+  ${c('capPf','Minor: PaO2/FiO2 ≤250')}${c('capMulti','Minor: infiltrat multilobar')}${c('capBun','Minor: BUN ≥20 mg/dL')}${c('capLeuko','Minor: leukosit <4.000/µL')}${c('capPlt','Minor: trombosit <100.000/µL')}${c('capCold','Minor: suhu <36 °C')}${c('capFluid','Minor: hipotensi yang memerlukan resusitasi cairan agresif')}${c('capDbp','CURB-65: tekanan diastolik ≤60 mmHg')}</div>
   <div class="score-group"><div class="qlabel"><b>Faktor pemilih antibiotik</b></div>${c('capComorb','Komorbid lain: penyakit paru kronik, diabetes, alkoholisme, atau asplenia')}${c('capMdr','Risiko MRSA/Pseudomonas: pernah terisolasi, atau rawat inap dan antibiotik parenteral dalam 90 hari')}${c('capVirus','Uji virus respirasi positif')}</div>`;
 }
 function calcPSI(){
   const age=parseFloat(document.getElementById('psiAge').value), box=document.getElementById('psiTotalBox'), dx=document.getElementById('capDx');
-  if(!(age>0)){ box.innerHTML='Isi usia untuk mulai menghitung.'; dx.value='Isi usia untuk menyusun diagnosis.'; document.getElementById('capTx').innerHTML='<p>Isi usia untuk menampilkan tata laksana.</p>'; return; }
+  if(!(age>0)){ box.innerHTML='Isi usia untuk mulai menghitung.'; dx.value='Isi usia untuk menyusun diagnosis.'; document.getElementById('capTx').innerHTML='<p>Isi usia untuk menampilkan tata laksana.</p>'; document.getElementById('capCurb').textContent='CURB-65 dihitung setelah usia diisi.'; document.getElementById('piroOut').innerHTML='<div class="calc-out">Isi usia pada tab CAP untuk menghitung PIRO.</div>'; return; }
   const on=Object.keys(PSI_ITEMS).filter(vChk), r=psiCompute(age,vSel('psiSex'),on);
   const minor=[['psi_rr','FNp ≥30/menit'],['psi_ams','perubahan status mental'],['capPf','PaO2/FiO2 ≤250'],['capMulti','infiltrat multilobar'],['capLeuko','leukopenia'],['capPlt','trombositopenia'],['capCold','hipotermia'],['capFluid','hipotensi']].filter(x=>vChk(x[0])).map(x=>x[1]);
   if(vChk('capBun')||vChk('psi_bun')) minor.push('BUN ≥20 mg/dL');
@@ -1883,7 +1848,11 @@ function calcPSI(){
   const auto=(severe?'insev':['IV','V'].includes(r.cls)||vChk('psi_pao2')?'inns':'out')+'|'+(vChk('capShock')?'shock':vChk('capVent')?'resp':'none');
   if(auto!==window._capAuto){ window._capAuto=auto; const [s,p]=auto.split('|'); document.getElementById('cdSet').value=s; document.getElementById('cdSpec').value=p; }
   calcCapDur();
+  const cu=curb65(age,vChk('psi_ams'),vChk('capBun')||vChk('psi_bun'),vChk('psi_rr'),vChk('psi_sbp')||vChk('capDbp'));
+  document.getElementById('capCurb').innerHTML=`<span class="cat">CURB-65: ${cu} poin</span><div>${cu<2?'Risiko rendah: pertimbangkan rawat jalan.':cu===2?'Risiko sedang: pertimbangkan rawat inap.':'Risiko tinggi: rawat inap dan nilai kebutuhan ICU.'} Dihitung otomatis dari isian di atas; ATS/IDSA lebih menganjurkan PSI.</div>`;
+  document.getElementById('piroOut').innerHTML=scOut(scRead('','piro',{comorbid:vChk('piCom'),age:age>70,bacteremia:vChk('piBac'),multilobar:vChk('capMulti'),shock:vChk('capShock'),hypoxemia:vChk('capPf')||vChk('psi_pao2'),aki:vChk('piAki'),ards:vChk('piArds')}));
 }
+const curb65=(age,conf,urea,rr,bp)=>[conf,urea,rr,bp,age>=65].filter(Boolean).length;
 function renderCapTx(){
   const o=document.getElementById('capTx'); if(!o||!(parseFloat(document.getElementById('psiAge').value)>0)) return;
   const set=vSel('cdSet'), sev=set==='insev'||vSel('cdSpec')!=='none', com=['capComorb','psi_chf','psi_liver','psi_renal','psi_neo'].some(vChk);
@@ -2010,30 +1979,6 @@ function calcCancerRisk(){
   b.innerHTML=`<b>${t} poin: ${c}</b><div class="cr-g" aria-hidden="true"><i style="left:${(t-9)/19*100}%"></i></div><div class="cr-gl" aria-hidden="true"><span>≤11 rendah</span><span>12–16 menengah</span><span>≥17 tinggi</span></div>${tx}${hi.length?`<br>Faktor yang paling menyumbang: ${hi.join(', ')}.`:''}<br>Bila sudah ada batuk darah, penurunan berat badan, atau kelainan foto toraks: lakukan pemeriksaan diagnostik, bukan skrining.`;
 }
 
-function calcGuptaResp(){const age=parseInt(document.getElementById('grAge')?.value),asa=parseInt(document.getElementById('grASA')?.value||1),fn=document.getElementById('grFunc')?.value,copd=document.getElementById('grCOPD')?.value,sepsis=document.getElementById('grSepsis')?.value,surg=document.getElementById('grSurgery')?.value,em=document.getElementById('grEmergency')?.value,b=document.getElementById('guptaRespBox');if(!b)return;if(!Number.isFinite(age)||age<18){b.textContent='Masukkan usia yang valid (≥18 tahun).';return}let score=0;if(age>=65)score++;if(age>=75)score++;if(asa===3)score++;if(asa>=4)score+=2;if(fn==='partial')score++;if(fn==='total')score+=2;if(copd==='yes')score++;if(sepsis==='yes')score+=2;if(em==='yes')score++;score+=({anorectal:0,breast:0,endocrine:0,ent:1,general:1,gynecologic:1,neurosurgery:2,orthopedic:1,plastic:1,thoracic:3,urologic:1,vascular:2,other:1}[surg]||0);const risk=score<=2?'~0,1%':score<=4?'~0,3%':score<=6?'~0,7%':score<=8?'~1,4%':score<=10?'~2,8%':score<=12?'~5,4%':score<=14?'~9,9%':score<=16?'~17,2%':score<=18?'~28,0%':score<=20?'~42,0%':'~58,0% atau lebih';b.innerHTML=`<b>Total skor: ${score}</b><br>Estimasi risiko gagal napas: ${risk}`;}
-function calcGuptaPneu(){const age=parseInt(document.getElementById('gpAge')?.value),asa=parseInt(document.getElementById('gpASA')?.value||1),copd=document.getElementById('gpCOPD')?.value,fn=document.getElementById('gpFunc')?.value,sepsis=document.getElementById('gpSepsis')?.value,smoke=document.getElementById('gpSmoker')?.value,surg=document.getElementById('gpSurgery')?.value,b=document.getElementById('guptaPneuBox');if(!b)return;if(!Number.isFinite(age)||age<18){b.textContent='Masukkan usia yang valid (18–120 tahun).';return}let score=0;if(age>=50&&age<60)score++;else if(age>=60&&age<70)score+=2;else if(age>=70&&age<80)score+=3;else if(age>=80)score+=4;if(asa===2)score++;else if(asa===3)score+=2;else if(asa===4)score+=3;else if(asa===5)score+=4;if(copd==='yes')score+=2;if(fn==='partial')score+=2;else if(fn==='total')score+=4;if(sepsis==='sirs')score+=2;else if(sepsis==='sepsis')score+=3;else if(sepsis==='septic_shock')score+=5;if(smoke==='yes')score++;score+=({anorectal:0,breast:0,endocrine:0,ent:1,general:1,gynecologic:1,neurosurgery:2,orthopedic:1,plastic:0,thoracic:4,urologic:1,vascular:2,other:1}[surg]||0);const risk=score<=2?'<0,5%':score<=5?'0,5–1,5%':score<=8?'1,5–3,0%':score<=11?'3,0–5,5%':score<=14?'5,5–9,0%':score<=17?'9,0–15,0%':'>15,0%';b.innerHTML=`<b>Total skor: ${score}</b><br>Estimasi risiko pneumonia pascaoperasi: ${risk}`;}
-function calcLight(){
-  const pp=parseFloat(document.getElementById('ltPp').value), ps=parseFloat(document.getElementById('ltPs').value);
-  const lp=parseFloat(document.getElementById('ltLp').value), ls=parseFloat(document.getElementById('ltLs').value);
-  const uln=parseFloat(document.getElementById('ltUln').value)||222;
-  const box=document.getElementById('lightTotalBox');
-  if(!pp||!ps||!lp||!ls){ box.innerHTML='Isi nilai untuk mulai menghitung.'; return; }
-  const r1=pp/ps, r2=lp/ls, r3=lp>(2/3*uln);
-  const isExudate = r1>0.5 || r2>0.6 || r3;
-  box.innerHTML = `<b>${isExudate?'Eksudat':'Transudat'}</b>Protein pleura/serum: ${r1.toFixed(2)} (${r1>0.5?'positif':'negatif'})<br>LDH pleura/serum: ${r2.toFixed(2)} (${r2>0.6?'positif':'negatif'})<br>LDH pleura > 2/3 ULN: ${r3?'positif':'negatif'}`;
-}
-function calcGOLD(){
-  const mmrc = parseInt(document.getElementById('goldMmrc').value);
-  const cat = parseFloat(document.getElementById('goldCat').value);
-  const exac = document.getElementById('goldExac').value;
-  const box = document.getElementById('goldTotalBox');
-  const highSymptom = mmrc>=2 || (cat && cat>=10);
-  let group, tx;
-  if(exac==='high'||exac==='one'){ group='E'; tx='GOLD 2027: grup E kini mencakup ≥1 eksaserbasi sedang atau ≥1 rawat inap dalam 1 tahun terakhir. Terapi awal LABA+LAMA. Pertimbangkan LABA+LAMA+ICS bila eosinofil darah ≥300/µL. Penggunaan LABA+ICS pada PPOK tidak dianjurkan; bila ada indikasi ICS, pilih LABA+LAMA+ICS.'; }
-  else if(!highSymptom){ group='A'; tx='LAMA untuk semua pasien grup A (GOLD 2027); bronkodilator kerja pendek bila LAMA tidak tersedia/terjangkau.'; }
-  else { group='B'; tx='LABA + LAMA sebagai terapi awal; monoterapi inhaler dapat dipertimbangkan bila kepatuhan menjadi perhatian.'; }
-  box.innerHTML = `<b>Grup ${group}</b>${tx}<br><br>Untuk semua grup: edukasi, berhenti merokok, vaksinasi sesuai usia, hindari paparan polusi/asap. Rujuk pulmonolog bila grup B/E dengan gejala sulit dikontrol atau eksaserbasi sering.<div class="calc-ref">Rujukan: GOLD 2027 Report (Gambar terapi awal; perubahan definisi grup E).</div>`;
-}
 
 // ---------- Persamaan prediksi Pneumobile (RSP 2014) ----------
 function pnmPred(sex,age,ht){
@@ -2068,15 +2013,6 @@ function calcPeakFlow(){
   if(fev>0&&fvc>0) out.push(`VEP1/KVP (hasil ukur) = ${(fev/fvc*100).toFixed(0)}%`);
   box.innerHTML=out.join('<br>');
 }
-function calcROXstd(){
-  const spo2=parseFloat(document.getElementById('roxSpo2').value), fio2=parseFloat(document.getElementById('roxFio2').value), rr=parseFloat(document.getElementById('roxRR').value);
-  const box=document.getElementById('roxTotalBox');
-  if(!spo2||!fio2||!rr){ box.innerHTML='Isi nilai untuk menghitung.'; return; }
-  const rox = (spo2/(fio2/100))/rr;
-  const hr=document.getElementById('roxTime')?.value||'12', thr={2:2.85,6:3.47,12:3.85}[hr];
-  let cat = rox>=4.88 ? 'Favorable (≥4,88) — HFNC kemungkinan berhasil, lanjutkan.' : rox>=thr ? `Intermediate — di atas ambang gagal ${hr} jam (${String(thr).replace('.',',')}); optimalkan pengaturan, nilai ulang 1–2 jam.` : `Unfavorable — di bawah ambang ${hr} jam (<${String(thr).replace('.',',')}); risiko gagal HFNC tinggi, pertimbangkan intubasi dini.`;
-  box.innerHTML = `<b>ROX ${rox.toFixed(2)}</b>${cat}`;
-}
 function calcO2(){
   const v=id=>parseFloat(document.getElementById(id)?.value), box=document.getElementById('o2Box'), out=[];
   const hb=v('o2Hb'),sa=v('o2Sa'),pa=v('o2Pa'),co=v('o2CO');
@@ -2086,42 +2022,6 @@ function calcO2(){
   const hf=v('o2HfFlow'),fi=v('o2HfFio2');
   if(hf&&fi){ const c=hf*((fi/100)-0.209)/0.791; out.push(`Konsumsi O2 murni HFNC: <b>${Math.max(0,c).toFixed(1)} L/menit</b> (≈${(Math.max(0,c)*60).toFixed(0)} L/jam)`); }
   box.innerHTML=out.length?out.join('<br>'):'Isi kelompok nilai mana pun untuk menghitung.';
-}
-function calcSF(){
-  const spo2=parseFloat(document.getElementById('sfSpo2').value), fio2=parseFloat(document.getElementById('sfFio2').value);
-  const box=document.getElementById('sfTotalBox');
-  if(!spo2||!fio2){ box.innerHTML='Isi nilai untuk menghitung.'; return; }
-  const sf = spo2/(fio2/100);
-  let cat = sf>315?'Setara P/F >300 — fungsi paru relatif baik.': sf>235?'ARDS ringan (setara P/F ~200–300).': sf>148?'ARDS sedang (setara P/F ~100–200).':'ARDS berat (setara P/F ≤100).';
-  box.innerHTML = `<b>S/F ${sf.toFixed(0)}</b>${cat}`;
-}
-function calcAA(){
-  const fio2=parseFloat(document.getElementById('aaFio2').value)||21, paco2=parseFloat(document.getElementById('aaPaco2').value), pao2=parseFloat(document.getElementById('aaPao2').value), age=parseFloat(document.getElementById('aaAge').value);
-  const box=document.getElementById('aaTotalBox');
-  if(!paco2||!pao2){ box.innerHTML='Isi nilai untuk menghitung.'; return; }
-  const pAO2 = (fio2/100)*(760-47) - (paco2/0.8);
-  const gradient = pAO2 - pao2;
-  const expected = age ? (age/4)+4 : null;
-  box.innerHTML = `<b>Gradien A-a: ${gradient.toFixed(0)} mmHg</b>PAO2 hitung: ${pAO2.toFixed(0)} mmHg.${expected?`<br>Gradien harapan untuk usia ini: ~${expected.toFixed(0)} mmHg.`:''}<br>${expected && gradient>expected*1.5 ? 'Gradien meningkat — pertimbangkan shunt/V-Q mismatch/difusi terganggu.' : 'Interpretasikan bersama konteks klinis.'}`;
-}
-function calcABG(){
-  const ph=parseFloat(document.getElementById('abgPh').value), pco2=parseFloat(document.getElementById('abgPco2').value), hco3=parseFloat(document.getElementById('abgHco3').value);
-  const na=parseFloat(document.getElementById('abgNa').value), cl=parseFloat(document.getElementById('abgCl').value), alb=parseFloat(document.getElementById('abgAlb').value);
-  const box=document.getElementById('abgTotalBox');
-  if(!ph||!pco2||!hco3){ box.innerHTML='Isi pH, PaCO2, dan HCO3 untuk mulai interpretasi.'; return; }
-  let primary;
-  const acidemia = ph<7.35, alkalemia = ph>7.45;
-  if(acidemia){ primary = pco2>45 ? 'Asidosis respiratorik' : (hco3<22 ? 'Asidosis metabolik' : 'Asidosis campuran/tidak jelas'); }
-  else if(alkalemia){ primary = pco2<35 ? 'Alkalosis respiratorik' : (hco3>26 ? 'Alkalosis metabolik' : 'Alkalosis campuran/tidak jelas'); }
-  else { primary = 'pH normal — kemungkinan gangguan asam-basa terkompensasi penuh atau tidak ada gangguan.'; }
-  let agHtml = '';
-  if(na && cl){
-    let ag = na - cl - hco3;
-    let agNote = '';
-    if(alb){ const corrAg = ag + 2.5*(4-alb); agNote = ` (terkoreksi albumin: ${corrAg.toFixed(1)})`; }
-    agHtml = `<br>Anion gap: ${ag.toFixed(1)} mEq/L${agNote} — ${ag>12?'meningkat (pertimbangkan asidosis metabolik gap tinggi: ketoasidosis, laktat, toksin, uremia)':'normal'}.`;
-  }
-  box.innerHTML = `<b>${primary}</b>pH ${ph}, PaCO2 ${pco2}, HCO3 ${hco3}.${agHtml}<br>Interpretasi otomatis ini kasar — nilai kompensasi dan konteks klinis secara menyeluruh.`;
 }
 const STEROID_TABLE = {hydrocortisone:20,cortisone:25,prednisone:5,methylprednisolone:4,dexamethasone:0.75,betamethasone:0.6,triamcinolone:4};
 const STEROID_LABELS = {hydrocortisone:'Hidrokortison',cortisone:'Kortison',prednisone:'Prednison/Prednisolon',methylprednisolone:'Metilprednisolon',dexamethasone:'Deksametason',betamethasone:'Betametason',triamcinolone:'Triamsinolon'};
@@ -2207,7 +2107,7 @@ function calcSpirometry(){
     if(obs!==null&&gold!==obs) clin.push('Catatan: hasil LLN (ERS/ATS) dan rasio tetap GOLD berbeda. Rasio tetap cenderung overdiagnosis pada lansia dan underdiagnosis pada usia muda; interpretasikan dengan klinis.'); }
   else clin.push('Kriteria GOLD memakai nilai post-BD; isi VEP1 dan KVP post-BD.');
   // 4. Lain-lain
-  if(vc&&vc>0) other.push(`Air trapping ((KV−KVP)/KV): ${((vc-fvcPre)/vc*100).toFixed(1)}%.`);
+  if(vc&&vc>0) other.push(`Udara terperangkap ((KV−KVP)/KV): ${((vc-fvcPre)/vc*100).toFixed(1)}%.`);
   if(pefPre&&pefPost){ const pr=(pefPost-pefPre)/pefPre*100; other.push(`Kenaikan APE ${pr.toFixed(1)}%.`); }
   if(dl) other.push(`DLCO ${dl}% prediksi: ${dl>=80?'normal (nilai dengan LLN bila tersedia)':dl>60?'penurunan ringan':dl>=40?'penurunan sedang':'penurunan berat'}.`);
   if(fevPred){ const pct=fevPre/fevPred*100; other.push(`Referensi lama (ATS/ERS 2005, PDPI): VEP1 pre-BD ${pct.toFixed(0)}% prediksi${fvcPred?`, KVP ${(fvcPre/fvcPred*100).toFixed(0)}% prediksi`:''}. Ambang persentase tetap (80%) tidak dipakai untuk interpretasi utama.`); }
@@ -2232,14 +2132,14 @@ function calcFleischner(){
   if(!size){box.innerHTML='Isi ukuran nodul.';return;}
   let rec='';
   if(type==='solid'){
-    if(count==='single') rec=size<6?(risk==='low'?'Tidak perlu follow-up rutin.':'CT 12 bulan dapat dipertimbangkan.'):(size<=8?'CT 6–12 bulan, lalu pertimbangkan CT 18–24 bulan.':'Pertimbangkan CT sekitar 3 bulan, PET/CT, dan/atau sampling jaringan.');
-    else rec=size<6?(risk==='low'?'Tidak perlu follow-up rutin.':'Pertimbangkan CT 12 bulan.'):(size<=8?'CT 3–6 bulan, lalu CT 18–24 bulan.':'CT 3–6 bulan; kelola berdasarkan nodul paling mencurigakan, pertimbangkan PET/biopsi.');
+    if(count==='single') rec=size<6?(risk==='low'?'Tidak perlu pemantauan rutin.':'CT 12 bulan dapat dipertimbangkan.'):(size<=8?'CT 6–12 bulan, lalu pertimbangkan CT 18–24 bulan.':'Pertimbangkan CT sekitar 3 bulan, PET/CT, dan/atau sampling jaringan.');
+    else rec=size<6?(risk==='low'?'Tidak perlu pemantauan rutin.':'Pertimbangkan CT 12 bulan.'):(size<=8?'CT 3–6 bulan, lalu CT 18–24 bulan.':'CT 3–6 bulan; kelola berdasarkan nodul paling mencurigakan, pertimbangkan PET/biopsi.');
   } else if(count==='multiple'){
     rec=size<6?'CT 3–6 bulan; bila stabil pertimbangkan CT pada 2 dan 4 tahun pada pasien terpilih.':'CT 3–6 bulan; tata laksana berikutnya berdasarkan nodul paling mencurigakan.';
   } else if(type==='ground'){
-    rec=size<6?'Tidak perlu follow-up rutin; pertimbangkan CT 2 dan 4 tahun bila morfologi mencurigakan/berisiko.':'CT 6–12 bulan untuk memastikan persistensi, lalu CT setiap 2 tahun sampai total 5 tahun.';
+    rec=size<6?'Tidak perlu pemantauan rutin; pertimbangkan CT 2 dan 4 tahun bila morfologi mencurigakan/berisiko.':'CT 6–12 bulan untuk memastikan persistensi, lalu CT setiap 2 tahun sampai total 5 tahun.';
   } else {
-    rec=size<6?'Tidak perlu follow-up rutin.':solid<6?'CT 3–6 bulan untuk memastikan persistensi; bila komponen solid tetap <6 mm, CT tahunan selama 5 tahun.':'Komponen solid ≥6 mm: sangat mencurigakan; evaluasi diagnostik lebih lanjut (CT dekat, PET/CT sesuai ukuran, biopsi/reseksi).';
+    rec=size<6?'Tidak perlu pemantauan rutin.':solid<6?'CT 3–6 bulan untuk memastikan persistensi; bila komponen solid tetap <6 mm, CT tahunan selama 5 tahun.':'Komponen solid ≥6 mm: sangat mencurigakan; evaluasi diagnostik lebih lanjut (CT dekat, PET/CT sesuai ukuran, biopsi/reseksi).';
   }
   box.innerHTML=`<b>Rekomendasi Fleischner</b>${rec}`;
 }
@@ -2322,7 +2222,7 @@ function calcRECIST(){
 }
 
 const TOX={
- rash:{n:'Ruam/dermatitis akneiform',nums:[['Luas permukaan tubuh terkena (%)',v=>v<10?1:v<=30?2:3]],g:{1:'Papul/pustul <10% luas permukaan tubuh (LPT) ± pruritus/nyeri tekan.',2:'10–30% LPT ± gejala; dampak psikososial; membatasi ADL instrumental.',3:'>30% LPT; membatasi perawatan diri; superinfeksi lokal perlu antibiotik oral.',4:'Luas berapa pun dengan superinfeksi luas perlu antibiotik IV; mengancam jiwa.'},tx:{1:'Lanjutkan dosis. Hidrokortison 1% atau klindamisin 1% topikal, pelembap, tabir surya.',2:'Lanjutkan dosis; tambahkan doksisiklin 100 mg 2×/hari atau minosiklin 100 mg/hari oral; nilai ulang dalam 2 minggu.',3:'Tunda obat sampai ≤grade 2 (umumnya ≤2 minggu), lanjutkan dengan dosis diturunkan; antibiotik oral; kultur bila superinfeksi.',4:'Hentikan obat; rawat inap, antibiotik IV, konsultasi dermatologi.'}},
+ rash:{n:'Ruam/dermatitis akneiform',nums:[['Luas permukaan tubuh terkena (%)',v=>v<10?1:v<=30?2:3]],g:{1:'Papul/pustul <10% luas permukaan tubuh (LPT) ± pruritus/nyeri tekan.',2:'10–30% LPT ± gejala; dampak psikososial; membatasi ADL instrumental.',3:'>30% LPT; membatasi perawatan diri; superinfeksi lokal perlu antibiotik oral.',4:'Luas berapa pun dengan superinfeksi luas perlu antibiotik IV; mengancam jiwa.'},tx:{1:'Lanjutkan dosis. Hidrokortison 1% atau klindamisin 1% topikal, pelembap, tabir surya.',2:'Lanjutkan dosis; tambahkan doksisiklin 100 mg 2×/hari atau minosiklin 100 mg/hari oral; nilai ulang dalam 2 minggu.',3:'Tunda obat sampai ≤grade 2 (umumnya ≤2 minggu), lanjutkan dengan dosis diturunkan; antibiotik oral; biakan bila superinfeksi.',4:'Hentikan obat; rawat inap, antibiotik IV, konsultasi dermatologi.'}},
  diarrhea:{n:'Diare',nums:[['Frekuensi BAB di atas baseline (kali/24 jam)',v=>v<4?1:v<=6?2:3]],g:{1:'<4 kali/24 jam di atas baseline.',2:'4–6 kali/24 jam di atas baseline; membatasi ADL instrumental.',3:'≥7 kali/24 jam; inkontinensia; perlu rawat inap; membatasi perawatan diri.',4:'Mengancam jiwa; perlu intervensi segera.'},tx:{1:'Loperamid 4 mg lalu 2 mg tiap BAB cair (maks. 16 mg/hari); hidrasi oral; diet rendah residu.',2:'Seperti grade 1 + periksa elektrolit/ginjal; tunda obat bila menetap >48 jam meski loperamid.',3:'Tunda obat sampai ≤grade 1; rehidrasi IV, koreksi elektrolit, singkirkan infeksi (C. difficile); lanjutkan dengan dosis diturunkan.',4:'Hentikan obat; rawat intensif, cairan IV, evaluasi infeksi/kolitis.'}},
  vomiting:{n:'Muntah',nums:[['Episode muntah (kali/24 jam)',v=>v<=2?1:v<=5?2:3]],g:{1:'1–2 episode/24 jam (terpisah 5 menit).',2:'3–5 episode/24 jam.',3:'≥6 episode/24 jam; perlu NGT, nutrisi parenteral, atau rawat inap.',4:'Mengancam jiwa.'},tx:{1:'Antiemetik sesuai risiko emetogenik regimen (5-HT3 antagonis ± deksametason ± NK1 antagonis).',2:'Optimalkan antiemetik; cek elektrolit dan hidrasi.',3:'Rawat, cairan IV, koreksi elektrolit; tinjau profilaksis siklus berikutnya.',4:'Perawatan intensif.'}},
  stomatitis:{n:'Stomatitis/mukositis oral',nums:[],g:{1:'Asimtomatik atau gejala ringan; tidak perlu intervensi.',2:'Nyeri sedang atau ulkus tanpa mengganggu asupan oral; perlu modifikasi diet.',3:'Nyeri berat; mengganggu asupan oral.',4:'Mengancam jiwa; perlu intervensi segera.'},tx:{1:'Higiene mulut, kumur salin/bikarbonat; lanjutkan dosis.',2:'Analgesik topikal, kortikosteroid topikal; tunda bila tidak membaik.',3:'Tunda obat sampai ≤grade 1; analgesik sistemik, nutrisi; lanjut dengan dosis diturunkan.',4:'Hentikan obat; rawat dan dukungan nutrisi.'}},
@@ -2500,8 +2400,8 @@ curb65:{title:'CURB-65',sub:'Derajat keparahan pneumonia komunitas',cat:'Infeksi
         branches:[
           {k:'Skor 0–1',on:b===0,steps:[T('Pertimbangkan rawat jalan','Bila tidak hipoksemia, komorbid stabil, dapat minum obat oral, dan dukungan sosial memadai.'),T('Antibiotik oral sesuai pedoman','Kontrol klinis 48–72 jam.')]},
           {k:'Skor 2',on:b===1,steps:[T('Rawat inap singkat atau rawat jalan dengan pengawasan ketat','Antibiotik sesuai pedoman CAP rawat inap non-berat.')]},
-          {k:'Skor 3–5',on:b===2,steps:[T('Rawat inap, CAP berat','Kultur darah dan sputum sebelum antibiotik tanpa menunda terapi.'),T('Nilai kebutuhan ICU','Skor 4–5 atau kriteria severe CAP ATS/IDSA (1 mayor atau ≥3 minor).','refer')]}],
-        post:[T('Evaluasi 48–72 jam','Stabilitas klinis, hasil kultur, de-eskalasi; alihkan ke oral bila stabil.')]}};
+          {k:'Skor 3–5',on:b===2,steps:[T('Rawat inap, CAP berat','Biakan darah dan dahak sebelum antibiotik tanpa menunda terapi.'),T('Nilai kebutuhan ICU','Skor 4–5 atau kriteria severe CAP ATS/IDSA (1 mayor atau ≥3 minor).','refer')]}],
+        post:[T('Evaluasi 48–72 jam','Stabilitas klinis, hasil biakan, de-eskalasi; alihkan ke oral bila stabil.')]}};
   },
   refs:['Lim WS, van der Eerden MM, Laing R, dkk. Defining community acquired pneumonia severity on presentation to hospital. Thorax. 2003;58:377–82.','Metlay JP, Waterer GW, Long AC, dkk. Diagnosis and treatment of adults with community-acquired pneumonia. ATS/IDSA. Am J Respir Crit Care Med. 2019;200:e45–67.'],
   pitfalls:['ATS/IDSA 2019 lebih menyarankan PSI untuk keputusan rawat jalan/inap; CURB-65 tidak dipakai sendiri untuk menentukan ICU.','Tidak divalidasi untuk HAP/VAP, imunokompromais berat, atau pneumonia aspirasi.','Skor rendah tidak menyingkirkan hipoksemia, sepsis, atau efusi parapneumonik.','Satuan ureum lab Indonesia sering mg/dL; pilih satuan yang benar sebelum membaca skor.']},
@@ -2567,7 +2467,7 @@ geneva:{title:'Skor Geneva Revisi',sub:'Probabilitas pra-uji PE tanpa item subje
   refs:['Le Gal G, Righini M, Roy PM, dkk. Prediction of pulmonary embolism in the emergency department: the revised Geneva score. Ann Intern Med. 2006;144:165–71.','Konstantinides SV dkk. 2019 ESC Guidelines for acute pulmonary embolism. Eur Heart J. 2020;41:543–603.'],
   pitfalls:['Hanya untuk pasien stabil.','Lebih objektif daripada Wells, tetapi tetap harus dikombinasikan dengan D-dimer atau pencitraan.']},
 
-light:{title:'Kriteria Light',sub:'Eksudat vs transudat dan efusi komplikata',cat:'Intervensi & Gawat Napas',kw:'light efusi pleura eksudat transudat ldh protein empiema parapneumonik',
+light:{title:'Kriteria Light',sub:'Eksudat vs transudat dan efusi komplikata',cat:'Intervensi & Gawat Napas',kw:'light efusi pleura eksudat transudat ldh protein empiem parapneumonik',
   fields:[
     {type:'h',label:'Kriteria Light'},
     {id:'pp',type:'num',label:'Protein cairan pleura',units:U.prot},
@@ -2592,12 +2492,12 @@ light:{title:'Kriteria Light',sub:'Eksudat vs transudat dan efusi komplikata',ca
     if(exu&&grad>1.2) warn.push(`Gradien albumin serum−pleura ${fmt(grad,1)} g/dL (>1,2): curigai transudat yang salah klasifikasi (mis. gagal jantung dengan diuretik).`);
     const missing=[r1,r2,r3].filter(x=>!Number.isFinite(x)).length; if(missing) warn.push(`${missing} dari 3 kriteria belum dapat dihitung.`);
     const lv=comp?'high':exu?'moderate':'low';
-    return {score:exu?'Eksudat':'Transudat',unit:'',label:comp?'Efusi parapneumonik komplikata / empiema':exu?'Memenuhi ≥1 kriteria Light':'Tidak memenuhi kriteria Light',level:lv,
+    return {score:exu?'Eksudat':'Transudat',unit:'',label:comp?'Efusi parapneumonik komplikata / empiem':exu?'Memenuhi ≥1 kriteria Light':'Tidak memenuhi kriteria Light',level:lv,
       met:crit.filter(x=>x[1]).map(x=>x[0]).concat(v.ph<7.2?[`pH ${fmt(v.ph,2)} (<7,2)`]:[],v.glu<60?[`Glukosa ${fmt(v.glu,0)} mg/dL (<60)`]:[],v.look==='pus'?['Pus makroskopis']:[]),warn,
       tree:{pre:[T('Konfirmasi efusi dan lokasi pungsi','USG toraks untuk memandu pungsi di segitiga aman.','test')],
         branches:[{k:'Transudat',on:!exu,steps:[T('Cari penyebab sistemik','Gagal jantung, sirosis, sindrom nefrotik, hipoalbuminemia.'),T('Terapi penyakit dasar','Torakosentesis terapeutik bila sesak.')]},
-          {k:'Eksudat',on:exu&&!comp,steps:[T('Lengkapi analisis','Hitung jenis sel, glukosa, pH, ADA, sitologi, Gram dan kultur, TCM bila curiga TB.','test'),T('Limfosit dominan dengan ADA tinggi','Curigai TB pleura; pertimbangkan biopsi pleura.')]},
-          {k:'Komplikata/empiema',on:comp,steps:[T('Drainase dengan selang dada','pH <7,2, glukosa <60 mg/dL, pus, atau Gram/kultur positif.','refer'),T('Antibiotik sesuai pola kuman','Lihat Tutorial chest tube untuk teknik pemasangan.')]}],
+          {k:'Eksudat',on:exu&&!comp,steps:[T('Lengkapi analisis','Hitung jenis sel, glukosa, pH, ADA, sitologi, Gram dan biakan, TCM bila curiga TB.','test'),T('Limfosit dominan dengan ADA tinggi','Curigai TB pleura; pertimbangkan biopsi pleura.')]},
+          {k:'Komplikata/empiem',on:comp,steps:[T('Drainase dengan selang dada','pH <7,2, glukosa <60 mg/dL, pus, atau Gram/biakan positif.','refer'),T('Antibiotik sesuai pola kuman','Lihat Tutorial Selang Dada untuk teknik pemasangan.')]}],
         post:[T('Efusi eksudatif tak terdiagnosis','Setelah 2 kali sitologi negatif: biopsi pleura tertutup atau torakoskopi medis.','refer')]}};
   },
   refs:['Light RW, Macgregor MI, Luchsinger PC, Ball WC. Pleural effusions: the diagnostic separation of transudates and exudates. Ann Intern Med. 1972;77:507–13.','Roberts ME, Rahman NM, Maskell NA, dkk. British Thoracic Society guideline for pleural disease. Thorax. 2023;78(Suppl 3):s1–42.'],
@@ -2674,7 +2574,7 @@ rox:{title:'Indeks ROX',sub:'Prediksi keberhasilan HFNC',cat:'Intervensi & Gawat
   refs:['Roca O, Caralt B, Messika J, dkk. An index combining respiratory rate and oxygenation to predict outcome of nasal high-flow therapy. Am J Respir Crit Care Med. 2019;199:1368–76.'],
   pitfalls:['Divalidasi pada pneumonia dengan HFNC; tidak untuk gagal napas hiperkapnik PPOK.','Gunakan nilai stabil, bukan saat pasien batuk atau bergerak.']},
 
-aaGrad:{title:'Gradien A-a O2',sub:'PAO2, gradien, dan mekanisme hipoksemia',cat:'Intervensi & Gawat Napas',kw:'aa a-a aado2 gradien alveolar arterial pao2 pao2 hipoksemia shunt hipoventilasi',
+aaGrad:{title:'Gradien A-a O2',sub:'PAO2, gradien, dan mekanisme hipoksemia',cat:'Intervensi & Gawat Napas',kw:'aa a-a aado2 gradien alveolar arterial pao2 pao2 hipoksemia pirau hipoventilasi',
   fields:[
     {id:'fio2',type:'num',label:'FiO2',units:U.fio2},
     {id:'pao2',type:'num',label:'PaO2',units:U.mmhg},
@@ -2692,7 +2592,7 @@ aaGrad:{title:'Gradien A-a O2',sub:'PAO2, gradien, dan mekanisme hipoksemia',cat
       met:[`PAO2 = FiO2 × (${pb} − 47) − PaCO2/0,8`,v.pao2<60?`Hipoksemia: PaO2 ${fmt(v.pao2,0)} mmHg`:null].filter(Boolean),warn:v.fio2>.5?['Pada FiO2 tinggi gradien membesar secara fisiologis; tafsirkan hati-hati.']:[],
       tree:{pre:[T('Ada hipoksemia?','PaO2 <60 mmHg atau SpO2 rendah.','test')],
         branches:[{k:'Gradien normal',on:!high,steps:[T('Hipoventilasi atau FiO2 inspirasi rendah','PaCO2 tinggi: depresi napas, neuromuskular, obesitas, PPOK berat; atau ketinggian.')]},
-          {k:'Gradien meningkat',on:high,steps:[T('V/Q mismatch, shunt, atau gangguan difusi','Pneumonia, edema, emboli paru, ARDS, PPOK.'),T('Uji respons oksigen','Membaik dengan O2: V/Q mismatch atau difusi; refrakter: shunt.','test')]}],post:[]}};
+          {k:'Gradien meningkat',on:high,steps:[T('ketidakseimbangan V/Q, pirau, atau gangguan difusi','Pneumonia, edema, emboli paru, ARDS, PPOK.'),T('Uji respons oksigen','Membaik dengan O2: ketidakseimbangan V/Q atau difusi; refrakter: pirau.','test')]}],post:[]}};
   },
   refs:['Panduan OSCE & CBD Integrasi Pulmonologi. Station 1: contoh perhitungan AaDO2.','West JB, Luks AM. West’s respiratory physiology: the essentials. 11th ed. Philadelphia: Wolters Kluwer; 2021.'],
   pitfalls:['Gradien normal naik dengan usia dan FiO2.','Rumus memakai RQ 0,8 dan tekanan uap air 47 mmHg; sesuaikan tekanan atmosfer di dataran tinggi.']},
@@ -2774,19 +2674,19 @@ goldAbe:{title:'GOLD PPOK: derajat & grup ABE',sub:'Spirometri, gejala, eksaserb
   compute(v){
     if(!Number.isFinite(v.ratio)&&!Number.isFinite(v.cat)&&v.mmrc==null) return null;
     const obs=v.ratio<.7, g=v.fev>=80?1:v.fev>=50?2:v.fev>=30?3:Number.isFinite(v.fev)?4:null;
-    const E=(v.mod>=2)||(v.hosp>=1), sym=(+v.mmrc>=2)||(v.cat>=10), grp=E?'E':sym?'B':'A';
+    const E=(v.mod>=1)||(v.hosp>=1), sym=(+v.mmrc>=2)||(v.cat>=10), grp=E?'E':sym?'B':'A';
     const warn=[]; if(Number.isFinite(v.ratio)&&!obs) warn.push('VEP1/KVP ≥0,70: diagnosis PPOK belum terkonfirmasi secara spirometri.');
     const ics=grp==='E'&&v.eos>=300;
     return {score:grp,unit:g?`GOLD ${g}`:'',label:`Grup ${grp}${g?`, obstruksi GOLD ${g}`:''}`,level:grp==='A'?'low':grp==='B'?'moderate':g===4?'critical':'high',
       met:[obs?`VEP1/KVP ${fmt(v.ratio,2)} (<0,70)`:null,g?`VEP1 ${fmt(v.fev,0)}% prediksi`:null,sym?`Gejala tinggi (mMRC ${v.mmrc??'–'}, CAT ${fmt(v.cat,0)})`:null,E?`Eksaserbasi: ${fmt(v.mod,0)} sedang, ${fmt(v.hosp,0)} rawat inap`:null,v.eos>=300?`Eosinofil ${fmt(v.eos,0)}/µL (≥300)`:null].filter(Boolean),warn,
       tree:{pre:[T('Konfirmasi spirometri pasca-BD','VEP1/KVP <0,70; singkirkan TB, bronkiektasis, pneumokoniosis, keganasan dengan foto toraks.','test')],
-        branches:[{k:'Grup A',on:grp==='A',steps:[T('Satu bronkodilator','Lebih disukai kerja lama (mis. LAMA tiotropium).')]},
+        branches:[{k:'Grup A',on:grp==='A',steps:[T('LAMA','Mis. tiotropium; bronkodilator kerja singkat bila LAMA tidak tersedia.')]},
           {k:'Grup B',on:grp==='B',steps:[T('LABA + LAMA','Mis. indakaterol/glikopironium, tiotropium/olodaterol, umeklidinium/vilanterol.')]},
           {k:'Grup E',on:grp==='E',steps:[T('LABA + LAMA'),T(ics?'Tambahkan ICS (terapi tripel)':'Pertimbangkan ICS bila eosinofil ≥300/µL',ics?'Eosinofil ≥300/µL.':'ICS tidak rutin pada eosinofil rendah.')]}],
         post:[T('Untuk semua grup','UBM, vaksinasi (influenza, pneumokokus, COVID-19, RSV, Tdap, zoster), rehabilitasi paru, teknik inhaler, pelega SABA bila perlu; nilai LTOT bila hipoksemia kronik berat.')]}};
   },
-  refs:['Global Initiative for Chronic Obstructive Lung Disease. Global strategy for the diagnosis, management, and prevention of COPD: 2026 report.','Panduan OSCE & CBD Integrasi Pulmonologi. Station 4: PPOK etiotipe P.'],
-  pitfalls:['Rasio tetap 0,70 dapat overdiagnosis pada lansia; pertimbangkan LLN.','Grup ditentukan riwayat eksaserbasi setahun terakhir, bukan derajat GOLD 1–4.','ICS tidak untuk grup A/B dan kurang bermanfaat bila eosinofil <100/µL.']},
+  refs:['Global Initiative for Chronic Obstructive Lung Disease. Global strategy for the diagnosis, management, and prevention of COPD: 2027 report.','Panduan OSCE & CBD Integrasi Pulmonologi. Station 4: PPOK etiotipe P.'],
+  pitfalls:['Rasio tetap 0,70 dapat overdiagnosis pada lansia; pertimbangkan LLN.','Grup E sejak GOLD 2026: minimal satu eksaserbasi sedang atau berat dalam setahun, bukan derajat GOLD 1–4.','ICS tidak untuk grup A/B dan kurang bermanfaat bila eosinofil <100/µL.']},
 
 stopBang:{title:'STOP-BANG',sub:'Skrining obstructive sleep apnea',cat:'Penyakit Saluran Napas Kecil',kw:'stop bang stopbang osa sleep apnea mendengkur preoperatif',
   fields:[
@@ -2811,10 +2711,459 @@ stopBang:{title:'STOP-BANG',sub:'Skrining obstructive sleep apnea',cat:'Penyakit
   refs:['Chung F, Abdullah HR, Liao P. STOP-Bang questionnaire: a practical approach to screen for obstructive sleep apnea. Chest. 2016;149:631–8.'],
   pitfalls:['Alat skrining dengan sensitivitas tinggi dan spesifisitas rendah, bukan diagnosis.','Lingkar leher diukur setinggi kartilago tiroid.']}
 };
+const UMUM_HTML={"egfr": "      <div class=\"field\"><label for=\"egAge\">Usia (tahun)</label><input type=\"number\" id=\"egAge\" placeholder=\"mis. 58\"></div><div class=\"field\"><label for=\"egW\">Berat badan (kg)</label><input type=\"number\" id=\"egW\" placeholder=\"mis. 60\"></div><div class=\"field\"><label for=\"egCr\">Kreatinin serum (mg/dL)</label><input type=\"number\" step=\"0.01\" id=\"egCr\" placeholder=\"mis. 0.9\"></div><div class=\"field\"><label for=\"egSex\">Jenis kelamin</label><select id=\"egSex\"><option value=\"m\">Laki-laki</option><option value=\"f\">Perempuan</option></select></div><div class=\"field\"><label for=\"egMeasured\">CCT/CrCl ukur (mL/menit, opsional)</label><input type=\"number\" step=\"0.1\" id=\"egMeasured\" placeholder=\"mis. hasil urin 24 jam\"></div><div class=\"field\"><label for=\"egAki\">Gagal ginjal akut / kreatinin tidak stabil?</label><select id=\"egAki\"><option value=\"no\">Tidak</option><option value=\"yes\">Ya</option></select></div><div class=\"inline-result\" id=\"egfrResult\" style=\"display:none;\"></div>", "qtc": "      <div class=\"field\"><label for=\"qtcFormula\">Formula</label><select id=\"qtcFormula\"><option value=\"bazett\">Bazett</option><option value=\"fridericia\">Fridericia</option><option value=\"framingham\">Framingham</option><option value=\"hodges\">Hodges</option><option value=\"rautaharju\">Rautaharju</option></select></div><div class=\"field\"><label for=\"qtcQTMode\">Interval QT</label><select id=\"qtcQTMode\" onchange=\"toggleQTInput()\"><option value=\"ms\">Masukkan nilai QT (ms)</option><option value=\"boxes\">Gunakan jumlah kotak ECG</option></select></div><div class=\"field\" id=\"qtcMsField\"><label for=\"qtcQT\">QT terukur (ms)</label><input type=\"number\" id=\"qtcQT\" placeholder=\"mis. 400\"></div><div class=\"field\" id=\"qtcBoxField\" style=\"display:none\"><label for=\"qtcBoxes\">Jumlah kotak kecil QT</label><input type=\"number\" step=\"0.1\" min=\"0\" id=\"qtcBoxes\" placeholder=\"1 kotak kecil = 40 ms pada 25 mm/detik\"><div class=\"field-hint\">Pada kecepatan 25 mm/detik: 1 kotak kecil = 40 ms; 1 kotak besar = 200 ms.</div></div><div class=\"field\"><label for=\"qtcHR\">Laju jantung (denyut/menit)</label><input type=\"number\" id=\"qtcHR\" placeholder=\"mis. 75\"></div><div class=\"field\"><label for=\"qtcSex\">Jenis kelamin (untuk ambang interpretasi)</label><select id=\"qtcSex\"><option value=\"m\">Laki-laki</option><option value=\"f\">Perempuan</option></select></div><div class=\"inline-result\" id=\"qtcResult\" style=\"display:none;\"></div><div class=\"disclaimer\">Pastikan pengukuran QT tidak keliru mencakup gelombang U — jika ya, ukur ulang. QT memanjang: pertimbangkan kelainan elektrolit (hipokalemia, hipomagnesemia, hipokalsemia), penyebab kardiak intrinsik, penyebab sentral, atau obat pemanjang QT. Minimalkan obat pemanjang QT pada pasien dengan QT sudah panjang.</div>", "alc": "      <div class=\"field\"><label for=\"alcWBC\">Hitung leukosit (per 1000/µL — mis. isi 8,4 untuk 8.400)</label><input type=\"number\" step=\"0.01\" id=\"alcWBC\" placeholder=\"mis. 8.4\"></div><div class=\"field\"><label for=\"alcPct\">Persentase limfosit (%)</label><input type=\"number\" step=\"0.1\" id=\"alcPct\" placeholder=\"mis. 20\"></div><div class=\"inline-result\" id=\"alcResultBox\" style=\"display:none;\"></div><div class=\"disclaimer\">ALC dapat digunakan sebagai penanda pengganti kasar untuk memprediksi CD4 pada setting sumber daya terbatas (ALC rendah berkorelasi kasar dengan CD4 rendah), tetapi tidak menggantikan pemeriksaan CD4 langsung. Pada konteks COVID-19, limfopenia dapat menjadi prediktor keparahan infeksi. Pertimbangkan HIV tidak terdiagnosis pada limfopenia tanpa penyebab jelas.</div>"};
+// ================= MODUL TERPADU: satu isian, modul terkait terbuka otomatis =================
+// Setiap modul: {p:prefiks id, intake, mods:[[id,judul,isi]], calc, tabs, hide, init, refs, note}
+const HUBS={}, hubEl=id=>document.getElementById(id), liHtml=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const abbr=(id,en,s)=>`${id} (<i>${en}</i>, ${s})`;
+// baris tab umum; p = awalan id panel
+const tabsHtml=(p,mods)=>`<div class="hub-tabs" role="tablist" aria-label="Bagian modul">${mods.map(([id,t],i)=>`<button type="button" role="tab" class="seg-btn" id="${p}T_${id}" aria-controls="${p}S_${id}" aria-selected="${!i}" tabindex="${i?-1:0}" onclick="window._hubPick=1;tabShow('${p}','${id}',1)">${t}<span class="hub-dot" id="${p}B_${id}" hidden> · relevan</span></button>`).join('')}</div>${mods.map(([id,t,b],i)=>`<section role="tabpanel" class="pathway-block tbi-sec" id="${p}S_${id}" aria-labelledby="${p}T_${id}"${i?' hidden':''}>${b}</section>`).join('')}`;
+function hubHtml(key){
+  const h=HUBS[key], p=h.p, mods=h.mods('hubRun');
+  const box=`<div id="${p}Err"></div><div class="score-total" id="${p}Box" aria-live="polite"></div>${dxCard(p+'Dx')}<div class="pathway-block" id="${p}Plan" aria-live="polite"></div>`;
+  const body=h.tabs?tabsHtml(p,mods)
+    :`<h3 class="tn-ch tbi-h">Modul terkait</h3><p class="tn-note">Modul yang relevan terbuka otomatis dan memakai data di atas.</p>${mods.map(([id,t,b])=>secHtml(p,id,t,b)).join('')}`;
+  return h.intake('hubRun')+box+body+(h.alg?`<button type="button" class="mini-btn" onclick="openAlgo('${h.alg}')">Buka algoritma langkah demi langkah</button>`:'')+(h.note?`<div class="disclaimer">${h.note}</div>`:'')+refLine(h.refs);
+}
+function tabShow(p,id,focus){
+  document.querySelectorAll(`[role=tab][id^="${p}T_"]`).forEach(b=>{ const on=b.id===`${p}T_${id}`; b.setAttribute('aria-selected',on); b.tabIndex=on?0:-1; hubEl(b.getAttribute('aria-controls')).hidden=!on; if(on&&focus) b.focus(); });
+}
+function hubSync(h,rel){
+  if(!h.tabs) return secSync(h.p,rel);
+  Object.entries(rel).forEach(([id,on])=>{ hubEl(h.p+'B_'+id).hidden=!on; });
+  const first=Object.keys(rel).find(k=>rel[k]); if(first&&!window._hubPick) tabShow(h.p,first); // tab pilihan pengguna tidak ditimpa
+}
+function hubInit(key){
+  const h=HUBS[key]; window._hub=key; window['_'+h.p+'Open']=''; window._hubPick=0;
+  (h.hide||[]).forEach(id=>{ const e=hubEl(id); (e.type==='checkbox'?e.closest('label'):e.parentElement).hidden=true; });
+  if(h.init) h.init(); hubRun();
+}
+function hubRun(){
+  const h=HUBS[window._hub]; if(!h||!hubEl(h.p+'Dx')) return;
+  const errs=[], p=h.p, r=h.calc({
+    n:(id,a,b,l)=>{const r=vNum(id,a,b,l); if(r.err) errs.push(r.err); return r.v===null?NaN:r.v;}, s:id=>vSel(id,''), c:vChk,
+    put:(id,v)=>{hubEl(id).value=typeof v==='number'?(Number.isFinite(v)?+v.toFixed(3):''):v;}, tick:(id,v)=>{hubEl(id).checked=!!v;}, show:(id,on)=>{hubEl(id).hidden=!on;}});
+  hubEl(p+'Err').innerHTML=errBox(errs); hubEl(p+'Box').innerHTML=r.box; hubEl(p+'Dx').value=r.dx;
+  hubEl(p+'Plan').innerHTML=`<h4>Rencana sesuai kondisi</h4>${r.plan&&r.plan.length?liHtml(r.plan):'<p>Isi data untuk menampilkan rencana.</p>'}${r.warn&&r.warn.length?`<div class="calc-warn">${liHtml(r.warn)}</div>`:''}`;
+  Object.entries(r.out||{}).forEach(([id,x])=>{hubEl(id).innerHTML=x;});
+  if(h.after) h.after(r);
+  hubSync(h,r.open);
+}
+// widget lama di dalam modul memakai fungsinya sendiri; perubahan apa pun juga menghitung ulang modul
+hubEl('toolContainer').addEventListener('input',e=>{ if(HUBS[window._hub]&&!/^hubRun/.test(e.target.getAttribute('oninput')||e.target.getAttribute('onchange')||'')) hubRun(); });
+hubEl('toolContainer').addEventListener('keydown',e=>{ const t=e.target.closest('.hub-tabs [role=tab]'); if(!t||!/^Arrow(Left|Right)$/.test(e.key)) return; const a=[...t.parentElement.children], n=a[(a.indexOf(t)+(e.key==='ArrowRight'?1:-1)+a.length)%a.length]; n.click(); });
+// ---------- skor dan kalkulator lama sebagai bagian modul ----------
+const scEmbed=(p,id,skip=[])=>SCORES[id].fields.filter(x=>!skip.includes(x.id)).map(x=>x.type==='checkbox'?chkField(`${p}_${x.id}`,`${x.label} (+${x.points})`,'hubRun'):selField(`${p}_${x.id}`,x.label,[['','Belum dinilai'],...x.options.map((o,i)=>[i,`${o.label} (+${o.points})`])],'hubRun')).join('');
+// over: nilai dari isian utama, true/false untuk centang atau poin; undefined berarti belum dinilai
+function scRead(p,id,over={}){
+  let t=0; const miss=[], met=[];
+  SCORES[id].fields.forEach(x=>{ let v=x.id in over?over[x.id]:x.type==='checkbox'?vChk(`${p}_${x.id}`):vSel(`${p}_${x.id}`,'')===''?undefined:x.options[+vSel(`${p}_${x.id}`)].points;
+    if(v===true) v=x.points; if(v===undefined){ miss.push(x.label); return; } if(v){ t+=v; met.push(x.label.split(' (')[0]); } });
+  return {t,miss,met,r:SCORES[id].interpret(t)};
+}
+const scOut=(x,unit='poin')=>`<div class="calc-out"><span class="cat">${fmt(x.t)} ${unit}: ${x.r.cat}</span><div>${x.r.text}</div>${x.miss.length?`<div class="calc-warn">Belum dinilai (dihitung 0): ${x.miss.join('; ')}.</div>`:''}</div>`;
+const cvEmbed=(p,id,skip=[])=>CALCS[id].fields.filter(x=>x.id&&!skip.includes(x.id)).map(x=>{ const i=`${p}_${x.id}`; return x.type==='bool'?chkField(i,x.label,'hubRun'):x.type==='seg'?selField(i,x.label,x.def===null?[['','Belum dinilai'],...x.opts]:x.opts,'hubRun'):`<div class="field"><label for="${i}">${x.label}${x.unit?` (${x.unit})`:''}</label><div class="cx-num"><input type="number" inputmode="decimal" step="any" min="0" id="${i}" oninput="hubRun()">${x.units&&x.units.length>1?`<select class="cx-unit" id="${i}_u" aria-label="Satuan ${x.label}" onchange="hubRun()">${x.units.map((u,k)=>`<option value="${k}">${u.u}</option>`).join('')}</select>`:x.units?`<span class="cx-u">${x.units[0].u}</span>`:''}</div>${x.hint?`<span class="field-hint">${x.hint}</span>`:''}</div>`; }).join('');
+function cvRead(x,p,id,over={}){
+  const v={}; CALCS[id].fields.forEach(f=>{ if(!f.id) return; const i=`${p}_${f.id}`; if(f.id in over) v[f.id]=over[f.id]; else if(f.type==='bool') v[f.id]=x.c(i); else if(f.type==='seg') v[f.id]=x.s(i)||null;
+    else { const n=x.n(i,0,1e6,f.label); const u=f.units&&f.units[+vSel(i+'_u','0')||0]; v[f.id]=u&&Number.isFinite(n)?u.f(n):n; if(f.units===U.ratio&&v[f.id]>1.5) v[f.id]=n/100; } /* 58 pada satuan rasio berarti 58% */ });
+  return v;
+}
+const cvOut=r=>r?`<div class="calc-out"><span class="cat">${[r.score,r.unit].filter(Boolean).join(' ')}: ${r.label}</span>${r.note?`<div>${r.note}</div>`:''}${r.met.length?liHtml(r.met):''}${r.warn.length?`<div class="calc-warn">${r.warn.join(' ')}</div>`:''}${(b=>b?`<b>${b.k}</b>${liHtml(b.steps.map(s=>s.t+(s.d?`: ${s.d}`:'')))}`:'')(r.tree.branches.find(b=>b.on))}</div>`:'<div class="calc-out">Isi data untuk menghitung.</div>';
+const refPart=id=>REFCARDS[id].sections.map(s=>`<h4>${s.h}</h4>${liHtml(s.items)}`).join('');
+const guidePart=(id,ks)=>GUIDES[id].steps.filter((_,i)=>!ks||ks.includes(i)).map(s=>`<h4>${s.h.replace(/^\d+\. /,'')}</h4>${liHtml(s.items)}`).join('');
+const blk=(h,b)=>`<div class="pathway-block"><h4>${h}</h4>${b}</div>`, grid=(...a)=>`<div class="clinical-grid">${a.join('')}</div>`, ok=Number.isFinite;
+const SIDES=[['','Belum diisi'],['kanan','Kanan'],['kiri','Kiri'],['bilateral','Bilateral']], YN=[['','Belum dinilai'],['no','Tidak'],['yes','Ya']];
+const mMRC=[['','Belum dinilai'],['0','0: sesak hanya saat aktivitas berat'],['1','1: sesak saat berjalan cepat atau menanjak'],['2','2: berjalan lebih lambat daripada sebaya atau harus berhenti saat berjalan biasa'],['3','3: berhenti untuk bernapas setelah sekitar 100 m atau beberapa menit'],['4','4: terlalu sesak untuk keluar rumah atau saat berpakaian']];
+
+// ---------- 1. Penyakit pleura ----------
+HUBS.pleura={alg:'efusi',p:'ple',hide:['plPh','plGlu','plLdh','plPus','plGram'],
+  intake:f=>blk('1. Klinis dan makroskopis',grid(selField('pleSide','Sisi efusi',SIDES,f),selField('pleCtx','Dugaan penyebab klinis',[['','Belum jelas'],['chf','Gagal jantung'],['sir','Sirosis hati'],['nef','Sindrom nefrotik'],['pneu','Pneumonia atau infeksi paru'],['tb','Tuberkulosis'],['ca','Keganasan'],['oth','Penyebab lain']],f),selField('pleLook','Tampilan cairan',[['','Belum dipungsi'],['jernih','Jernih atau serosa'],['keruh','Keruh'],['pus','Pus'],['darah','Hemoragik'],['susu','Seperti susu']],f)))+
+    blk('2. Kriteria Light',grid(cvEmbed('ple','light',['glu','ph','look'])))+
+    blk('3. Analisis cairan pleura lain',grid(numField('plePh','pH cairan pleura',f,'mis. 7,25'),`<div>${cvEmbed('ple','light',['pp','sp','pl','sl','uln','sa','pa','ph','look'])}</div>`,numField('pleLim','Limfosit (%)',f),numField('pleAda','ADA (U/L)',f),numField('pleTg','Trigliserida (mg/dL)',f),selField('pleSit','Sitologi',[['','Belum ada hasil'],['neg','Negatif'],['pos','Sel ganas positif']],f),selField('pleTcm','TCM atau biakan TB cairan/jaringan pleura',[['','Belum ada hasil'],['neg','Negatif'],['pos','Positif']],f))+chkField('pleGram','Pewarnaan Gram atau biakan bakteri cairan pleura positif',f)),
+  mods:()=>[['light','Hasil kriteria Light','<div id="pleLight"></div>'],['trans','Transudat',algoPart('efusi',[7,4])],['inf','Infeksi pleura: stratifikasi dan drainase (BTS 2023)',pleuralWidget()+algoPart('efusi',[11,16,12])],['tb','Pleuritis tuberkulosis',liHtml(['Dugaan kuat: eksudat dominan limfosit dengan ADA tinggi (ambang yang lazim ≥40 U/L); sesuaikan dengan prevalensi TB dan metode laboratorium.','Upayakan konfirmasi bakteriologis: TCM dan biakan dahak, cairan pleura, serta biopsi pleura bila memungkinkan.','ADA juga dapat tinggi pada empiem, limfoma, dan pleuritis reumatoid.'])+'<button type="button" class="mini-btn" onclick="openCustom(\'tbInt\')">Buka TB Terintegrasi</button>'],['ca','Efusi pleura ganas dan kilotoraks',algoPart('efusi',[13,14])],['und','Efusi eksudatif tanpa diagnosis',algoPart('efusi',[15,8])]],
+  calc(x){
+    const ph=x.n('plePh',6,8,'pH'), look=x.s('pleLook'), v=cvRead(x,'ple','light',{ph,look}), L=CALCS.light.compute(v), ctx=x.s('pleCtx'), side=x.s('pleSide'), lim=x.n('pleLim',0,100,'Limfosit'), ada=x.n('pleAda',0,1000,'ADA'), tg=x.n('pleTg',0,5000,'Trigliserida'), pus=look==='pus', gram=x.c('pleGram');
+    x.put('plPh',ph); x.put('plGlu',v.glu); x.put('plLdh',v.pl); x.tick('plPus',pus); x.tick('plGram',gram); calcPleural();
+    const exu=L&&L.score==='Eksudat', tran=L&&!exu, grad=v.sa-v.pa, pseudo=exu&&grad>1.2, ca=x.s('pleSit')==='pos', tbP=x.s('pleTcm')==='pos', tbS=!tbP&&ada>=40&&!(lim<50)&&!pus, chy=tg>110;
+    const lowPh=ph<=7.2||(!ok(ph)&&v.glu<60), inf=pus||gram||(lowPh&&!ca&&(ctx==='pneu'||!['tb','ca'].includes(ctx))), para=!inf&&ctx==='pneu';
+    const T=[]; if(pus) T.push('empiem'); else if(gram) T.push('infeksi pleura terbukti (Gram/biakan positif)'); else if(inf) T.push('dugaan infeksi pleura dengan risiko tinggi'+(ok(ph)?` (pH ${fmt(ph,2)})`:'')); else if(para) T.push('efusi parapneumonik'+(ph<7.4?' risiko intermediat':''));
+    if(ca) T.push('efusi pleura ganas'); if(tbP) T.push('pleuritis tuberkulosis terkonfirmasi bakteriologis'); else if(tbS) T.push('diduga pleuritis tuberkulosis'); if(chy) T.push('kilotoraks');
+    if(!T.length&&(tran||pseudo)) { const c={chf:'gagal jantung',sir:'sirosis hati',nef:'sindrom nefrotik'}[ctx]; if(c) T.push('akibat '+c); }
+    const jen=pseudo?'eksudatif menurut Light, kemungkinan transudat (gradien albumin >1,2 g/dL)':exu?'eksudatif':tran?'transudatif':'', any=L||pus||gram||ca||tbP||ok(ph)||ok(v.glu)||chy;
+    const plan=[], warn=[]; if(!any) plan.push('Torakosentesis diagnostik dengan panduan ultrasonografi, kecuali efusi bilateral dengan penyebab transudat yang jelas.','Kirim protein, LDH, glukosa, pH, hitung jenis sel, sitologi, dan biakan; tambahkan ADA dan TCM bila TB mungkin.');
+    if(inf) plan.push('Selang dada bila cairan dapat diakses dengan aman, antibiotik sesuai pola kuman, dan nilai kebutuhan terapi intrapleura. Rincian ada pada modul infeksi pleura.'); else if(para) plan.push('Antibiotik sesuai pneumonia; ikuti stratifikasi pH, LDH, dan ultrasonografi pada modul infeksi pleura.');
+    if(tran&&!T.some(t=>/empiem|infeksi/.test(t))) plan.push('Obati penyakit dasar; torakosentesis terapeutik bila sesak.'); if(pseudo) plan.push('Nilai kembali kemungkinan gagal jantung dengan diuretik sebelum mengejar penyebab eksudat.');
+    if(ca) plan.push('Efusi ganas: torakosentesis untuk menilai pengembangan paru, lalu pilih pleurodesis atau kateter pleura menetap sesuai pengembangan paru dan preferensi pasien.'); if(tbP) plan.push('Mulai OAT sesuai TB ekstraparu.'); else if(tbS) plan.push('Kejar konfirmasi TB; di wilayah prevalensi tinggi OAT dapat dimulai berdasarkan keputusan klinis.'); if(chy) plan.push('Kilotoraks: cari limfoma, trauma, atau pascabedah; atur diet rendah lemak rantai panjang.');
+    if(exu&&!T.length) plan.push('Eksudat belum terdiagnosis: CT toraks kontras dan pertimbangkan biopsi pleura atau torakoskopi bila sitologi negatif.');
+    if(ph<7.2&&(tbP||tbS||ca)) warn.push('pH rendah juga dapat terjadi pada TB pleura dan keganasan; jangan menyimpulkan empiem hanya dari pH.'); if(L&&L.warn.length) warn.push(...L.warn.filter(w=>/belum dapat/.test(w)));
+    return {box:any?`<b>${T.length?T[0][0].toUpperCase()+T[0].slice(1):exu?'Eksudat':tran?'Transudat':'Data belum lengkap'}</b>${jen?'Efusi '+jen+'.':'Kriteria Light belum dapat dihitung.'}`:'Isi hasil analisis cairan pleura untuk mulai menilai.',
+      dx:any||side?`Efusi pleura${side?' '+side:''}${jen?' '+jen:''}${T.length?`${T[0].startsWith('akibat')?' ':', '}${T.join(', ')}`:any?', penyebab belum ditegakkan':', belum dipungsi'}`:'Isi data untuk menyusun diagnosis.',plan,warn,
+      out:{pleLight:cvOut(L).replace(/<b>(Komplikata|Eksudat|Transudat)[\s\S]*$/,'</div>')},open:{light:!!L,trans:!!(tran||pseudo),inf:inf||para,tb:tbP||tbS||ctx==='tb',ca:ca||chy||ctx==='ca',und:exu&&!T.length}};
+  },
+  note:'Skor dan kriteria tidak menggantikan penilaian klinis. Batas atas LDH mengikuti laboratorium setempat; pH diukur dengan analisator gas darah.',
+  refs:'Roberts ME, dkk. British Thoracic Society Guideline for pleural disease. Thorax. 2023;78(Suppl 3):s1–42. Light RW, dkk. Ann Intern Med. 1972;77:507–13.'};
+
+// ---------- 2. Pneumotoraks dan komplikasi selang dada ----------
+HUBS.ptx={alg:'pneumotoraks',p:'ptx',
+  intake:f=>blk('1. Penilaian awal',grid(selField('ptxSide','Sisi',SIDES,f),selField('ptxType','Jenis',[['psp','Spontan primer'],['ssp','Spontan sekunder (ada penyakit paru)'],['iat','Iatrogenik'],['tra','Traumatik']],f),selField('ptxSym','Gejala',[['min','Tidak ada atau minimal'],['sig','Bermakna (nyeri atau sesak mengganggu)']],f),selField('ptxSize','Ukuran memungkinkan intervensi (≥2 cm di lateral atau apeks pada foto toraks, atau aman pada CT/USG)',YN,f))+
+    chkField('ptxTens','Tension: gangguan hemodinamik, distres napas berat, atau deviasi trakea',f)+'<p class="calc-sub">Karakteristik risiko tinggi (BTS 2023)</p>'+chkField('ptxHyp','Hipoksia bermakna',f)+chkField('ptxBil','Pneumotoraks bilateral',f)+chkField('ptxAge','Usia ≥50 tahun dengan riwayat merokok bermakna',f)+chkField('ptxHem','Hemopneumotoraks',f))+
+    blk('2. Selang dada',grid(selField('ptxIcd','Selang dada sudah terpasang?',[['no','Belum'],['yes','Sudah']],f),`<div id="ptxDayW">${numField('ptxDay','Hari sejak pemasangan',f)}</div>`,`<div id="ptxExpW">${selField('ptxExp','Paru mengembang pada foto toraks',YN,f)}</div>`,`<div id="ptxUndW">${selField('ptxUnd','Undulasi pada sekat air',YN,f)}</div>`,`<div id="ptxBubW">${selField('ptxBub','Gelembung menetap',YN,f)}</div>`)+`<div id="ptxRepW">${chkField('ptxRepe','Sesak, batuk, atau hipoksemia baru dalam 24 jam setelah paru mengembang',f)}</div>`),
+  mods:()=>[['tens','Dekompresi segera',algoPart('pneumotoraks',[3])],['cons','Tata laksana konservatif dan ambulatori',algoPart('pneumotoraks',[10,11,12])],['int','Aspirasi jarum dan selang dada',algoPart('pneumotoraks',[14,4,6])],['icd','Paru tidak mengembang setelah selang dada','<div class="calc-out" id="ptxIcdOut"></div>'+refPart('icdNoExpansion')],['repe','Edema reekspansi paru (<i>re-expansion pulmonary edema</i>, REPE)',liHtml(['Faktor risiko: kolaps >3 hari, pneumotoraks luas, usia muda, dan suction dini.','Beri oksigen, posisikan sisi sakit di atas, hentikan suction, dan pantau ketat. CPAP atau NIV hanya bila selang dada berfungsi.','Hindari diuretik berlebihan karena pasien dapat hipovolemik.'])],['bed','Rujukan bedah dan pencegahan berulang',algoPart('pneumotoraks',[7])]],
+  calc(x){
+    const type=x.s('ptxType'), side=x.s('ptxSide'), sig=x.s('ptxSym')==='sig', size=x.s('ptxSize'), tens=x.c('ptxTens'), icd=x.s('ptxIcd')==='yes', risk=[['ptxHyp','hipoksia bermakna'],['ptxBil','bilateral'],['ptxAge','usia ≥50 tahun dan riwayat merokok'],['ptxHem','hemopneumotoraks']].filter(a=>x.c(a[0])).map(a=>a[1]); if(type==='ssp') risk.push('penyakit paru dasar');
+    ['ptxDayW','ptxExpW','ptxUndW','ptxBubW','ptxRepW'].forEach(i=>x.show(i,icd));
+    const day=x.n('ptxDay',0,120,'Hari pemasangan'), exp=x.s('ptxExp'), und=x.s('ptxUnd'), bub=x.s('ptxBub'), repe=icd&&x.c('ptxRepe');
+    const name={psp:'spontan primer',ssp:'spontan sekunder',iat:'iatrogenik',tra:'traumatik'}[type], plan=[], warn=[]; let prob='', act='';
+    if(tens) warn.push('Dekompresi segera tanpa menunggu foto toraks, lalu pasang selang dada.');
+    if(!icd){
+      if(tens) act='Dekompresi segera';
+      else if(type==='tra') act='Selang dada pada sebagian besar kasus traumatik; ikuti ATLS';
+      else if(risk.length&&sig) act=size==='no'?'Risiko tinggi tetapi belum aman untuk intervensi':'Selang dada';
+      else if(!sig) act=risk.length?'Konservatif dengan rawat inap':'Konservatif';
+      else act=size==='no'?'Konservatif, CT bila perlu':'Konservatif, alat ambulatori, atau aspirasi jarum sesuai prioritas pasien';
+      if(!tens) plan.push(...({'Selang dada':[`Ada karakteristik risiko tinggi (${risk.join(', ')}): pasang selang dada berdiameter kecil dengan panduan USG.`],'Konservatif':['Gejala minimal: tata laksana konservatif tanpa memandang ukuran, dengan edukasi tanda bahaya.'],'Konservatif dengan rawat inap':['Gejala minimal tetapi ada risiko tinggi: rawat inap, oksigen sesuai kebutuhan, dan foto ulang.'],'Risiko tinggi tetapi belum aman untuk intervensi':['Rawat inap; lakukan CT toraks untuk menentukan akses aman sebelum selang dada.']}[act]||[act+'.']));
+      if(sig&&size==='') warn.push('Ukuran untuk intervensi belum dinilai.');
+      plan.push('Berhenti merokok; tunda terbang sampai resolusi terbukti pada foto toraks dan jangan menyelam kecuali sudah menjalani tata laksana definitif.');
+    } else {
+      if(repe) prob='diduga REPE'; else if(exp==='no') prob=und==='no'?'paru belum mengembang, diduga masalah mekanis selang':bub==='yes'?'paru belum mengembang dengan kebocoran udara':bub==='no'&&und==='yes'?'paru belum mengembang tanpa kebocoran, diduga paru terjerat atau obstruksi bronkus':'paru belum mengembang'; else if(exp==='yes') prob=bub==='yes'?'paru mengembang, masih ada kebocoran udara':'paru mengembang';
+      if(bub==='yes'&&day>=5) prob+=' persisten';
+      if(repe) plan.push('Tangani sebagai REPE: oksigen, hentikan suction, pantau ketat, dan pertimbangkan dukungan ventilasi.');
+      if(exp==='no'&&und==='no') plan.push('Periksa tekukan, sumbatan, sambungan, lubang samping, dan posisi selang; ulangi foto toraks atau USG.');
+      if(bub==='yes') plan.push(day>=5?'Kebocoran udara persisten: diskusikan dengan bedah toraks; pilihan meliputi VATS, pleurodesis, <i>blood patch</i>, atau katup endobronkus pada pasien yang tidak layak bedah.':'Kebocoran udara: periksa kebocoran sambungan, lanjutkan drainase, dan nilai ulang tiap hari.');
+      if(exp==='no'&&und==='yes'&&bub==='no') plan.push('CT toraks untuk paru terjerat; bronkoskopi bila dicurigai obstruksi bronkus.');
+      if(exp==='yes'&&bub==='no') plan.push('Paru mengembang tanpa kebocoran: pertimbangkan pelepasan selang dada sesuai protokol, lalu foto ulang.'); if(!prob) plan.push('Isi pengembangan paru, undulasi, dan gelembung untuk menilai fungsi selang dada.');
+    }
+    const T=`Pneumotoraks ${name}${side?' '+side:''}${tens?' dengan tension':''}`;
+    return {box:`<b>${icd?(prob?prob[0].toUpperCase()+prob.slice(1):'Nilai fungsi selang dada'):act}</b>${risk.length?'Risiko tinggi: '+risk.join(', ')+'.':'Tidak ada karakteristik risiko tinggi yang ditandai.'}`,dx:`${T}, ${sig?'gejala bermakna':'gejala minimal'}${risk.length?`, risiko tinggi (${risk.join(', ')})`:''}${icd?`, terpasang selang dada${ok(day)?` hari ke-${day}`:''}${prob?`, ${prob}`:''}`:''}`,plan,warn,
+      out:{ptxIcdOut:prob?prob[0].toUpperCase()+prob.slice(1)+'.':'Isi bagian 2 setelah selang dada terpasang.'},open:{tens,cons:!icd&&!tens&&/Konservatif/.test(act),int:!icd&&(tens||/Selang|aspirasi/.test(act)),icd:icd&&(exp==='no'||bub==='yes'),repe,bed:icd&&bub==='yes'&&day>=5}};
+  },
+  note:'Alur BTS 2023 berlaku untuk pneumotoraks spontan. Pneumotoraks traumatik mengikuti ATLS.',
+  refs:'Roberts ME, dkk. British Thoracic Society Guideline for pleural disease. Thorax. 2023;78(Suppl 3):s1–42.'};
+
+// ---------- 3. Emboli paru ----------
+HUBS.pe={alg:'pe',p:'emb',tabs:1,hide:['peScore','peRV','peBio','peHemo','peSym','peSubseg'],
+  intake:f=>blk('1. Data pasien',grid(numField('embAge','Usia (tahun)',f),numField('embHr','Denyut jantung (/menit)',f),numField('embSbp','Tekanan darah sistolik (mmHg)',f),numField('embSp','SpO2 (%)',f),selField('embHemo','Hemodinamik',[['normal','Stabil'],['transient','Hipotensi sementara atau berulang'],['persist','Hipotensi persisten dengan syok kardiogenik'],['refract','Syok refrakter atau henti jantung']],f)))+
+    blk('2. Faktor klinis',[['embAlt','PE adalah diagnosis paling mungkin'],['embDvt','Tanda klinis DVT: edema tungkai dan nyeri palpasi vena dalam'],['embPain','Nyeri tungkai bawah unilateral'],['embPalp','Nyeri palpasi vena dalam tungkai dan edema unilateral'],['embPrev','Riwayat DVT atau PE'],['embSurg','Operasi dengan anestesi umum dalam 4 minggu'],['embFrac','Fraktur tungkai bawah dalam 1 bulan'],['embImm','Imobilisasi ≥3 hari'],['embHemop','Hemoptisis'],['embCa','Keganasan aktif'],['embCard','Gagal jantung atau penyakit paru kronik']].map(a=>chkField(a[0],a[1],f)).join(''))+
+    blk('3. Hasil pemeriksaan',grid(numField('embDd','D-dimer (µg/L FEU)',f),selField('embCt','CTPA atau V/Q',[['','Belum dilakukan'],['pos','Emboli paru'],['sub','Emboli paru subsegmental saja'],['inc','Emboli paru, temuan insidental tanpa gejala'],['neg','Tidak ada emboli paru']],f),selField('embRv','Disfungsi ventrikel kanan (CT RV/LV >0,9 atau ekokardiografi)',YN,f),selField('embBio','Troponin atau BNP/NT-proBNP meningkat',YN,f))),
+  mods:()=>[['pre','Skor pra-uji','<h4>Kriteria Wells</h4><div id="embWells"></div><h4>Skor Geneva revisi</h4><div id="embGen"></div>'+algoPart('pe',[10,12])],['tx','Diagnosis dan tata laksana',algoPart('pe',[3,4,5,7,6])],['cls','Klasifikasi risiko','<div class="calc-out" id="embEsc"></div>'+peCatWidget()+algoPart('pe',[15,16,17])]],
+  calc(x){
+    const c=x.c, age=x.n('embAge',15,110,'Usia'), hr=x.n('embHr',20,250,'Denyut jantung'), sbp=x.n('embSbp',30,280,'Tekanan sistolik'), sp=x.n('embSp',40,100,'SpO2'), hemo=x.s('embHemo'), un=hemo!=='normal', dd=x.n('embDd',0,100000,'D-dimer'), ct=x.s('embCt'), rv=x.s('embRv')||'unknown', bio=x.s('embBio')||'unknown';
+    const anyC=['embAlt','embDvt','embPain','embPalp','embPrev','embSurg','embFrac','embImm','embHemop','embCa'].some(c), W=CALCS.wellsPe.compute({unstable:false,dvt:c('embDvt'),alt:c('embAlt'),hr,imm:c('embImm')||c('embSurg'),prev:c('embPrev'),hemo:c('embHemop'),ca:c('embCa'),age}), G=CALCS.geneva.compute({age,prev:c('embPrev'),surg:c('embSurg')||c('embFrac'),ca:c('embCa'),pain:c('embPain'),hemo:c('embHemop'),hr,palp:c('embPalp')});
+    const conf=['pos','sub','inc'].includes(ct), sp6=[[age>80,'usia >80 tahun'],[c('embCa'),'keganasan'],[c('embCard'),'penyakit kardiopulmoner kronik'],[hr>=110,'denyut jantung ≥110/menit'],[sbp<100,'tekanan sistolik <100 mmHg'],[sp<90,'SpO2 <90%']], sPesi=sp6.filter(a=>a[0]).length, full=[age,hr,sbp,sp].every(ok), sKnown=full||sPesi>0;
+    x.put('peHemo',hemo); x.put('peRV',rv); x.put('peBio',bio); x.put('peSym',ct==='inc'?'asym':'sym'); x.put('peSubseg',ct==='sub'?'yes':ct==='pos'?'no':'unknown'); x.put('peScore',!sKnown?'unknown':sPesi?'high':'low'); calcPeCat();
+    const cut=age>50?age*10:500, likely=W&&W.label.startsWith('PE mungkin'), ddNeg=dd<cut, escOk=un||sKnown, esc=un?'tinggi':rv==='yes'&&bio==='yes'?'menengah-tinggi':sPesi||rv==='yes'||bio==='yes'?'menengah-rendah':'rendah', cat=(hubEl('peCatOut').querySelector('.cat')||{}).textContent||'', cOk=/^Kategori/.test(cat);
+    const plan=[], warn=[]; let head='';
+    if(un&&!conf) { head='Dugaan emboli paru risiko tinggi'; warn.push('Pasien tidak stabil: jangan memakai Wells, Geneva, atau D-dimer. Lakukan CTPA segera atau ekokardiografi di sisi tempat tidur.'); }
+    else if(conf) head=`Emboli paru, ESC 2019 risiko ${escOk?esc:'belum dapat ditentukan'}`;
+    else if(ct==='neg') head='Emboli paru tidak terbukti pada pencitraan';
+    else if(W&&!likely&&ddNeg) head='Emboli paru dapat disingkirkan'; else if(W) head=likely?'Emboli paru mungkin: lanjutkan pencitraan':ok(dd)?'D-dimer positif: lanjutkan pencitraan':'Emboli paru tidak mungkin: periksa D-dimer'; else head='Isi denyut jantung atau faktor klinis untuk mulai menilai.';
+    if(conf||un) plan.push(un?'Mulai heparin tidak terfraksi bila tidak ada kontraindikasi, aktifkan tim respons emboli paru, dan putuskan reperfusi sesuai kategori.':'Mulai antikoagulan: DOAC atau LMWH bila tidak ada kontraindikasi.'); 
+    if(conf&&!un) plan.push(esc==='menengah-tinggi'?'Pantau ketat; reperfusi penyelamatan bila hemodinamik memburuk. Trombolisis sistemik rutin tidak dianjurkan.':esc==='rendah'&&escOk?'Pertimbangkan pulang dini bila kriteria Hestia dan dukungan sosial memadai.':'Rawat inap dan lengkapi penilaian ventrikel kanan serta troponin.','Tentukan durasi antikoagulan minimal 3 bulan, lalu nilai perpanjangan sesuai faktor risiko.');
+    if(!conf&&!un&&W&&ct!=='neg') plan.push(likely?'CTPA langsung; mulai antikoagulan empiris bila pencitraan tertunda dan risiko perdarahan rendah.':!ok(dd)?`Periksa D-dimer sensitivitas tinggi; ambang untuk pasien ini ${fmt(cut,0)} µg/L FEU.`:ddNeg?'Cari diagnosis alternatif dan edukasi tanda bahaya.':`D-dimer ${fmt(dd,0)} µg/L FEU melewati ambang ${fmt(cut,0)}: lakukan CTPA.`);
+    if(G&&W&&!conf&&(G.level==='high')!==likely) warn.push('Hasil Wells dan Geneva berbeda. Pakai satu skor secara konsisten; bila probabilitas dinilai tinggi, lanjutkan pencitraan.');
+    if(ok(dd)&&likely&&!conf) warn.push('D-dimer tidak dipakai untuk menyingkirkan emboli paru pada probabilitas tinggi.'); if(conf&&!full&&!un) warn.push('Data sPESI belum lengkap: isi usia, denyut jantung, tekanan sistolik, dan SpO2.');
+    const skor=[W?`Wells ${W.score}`:'',G?`Geneva revisi ${G.score}`:''].filter(Boolean).join(', ');
+    return {box:`<b>${head}</b>${conf?`${cOk?cat+' (AHA/ACC 2026). ':''}sPESI ${sPesi}${full?'':' (sementara)'}.`:skor}`,dx:conf?`Emboli paru${ct==='sub'?' subsegmental':ct==='inc'?' insidental':''}, risiko ${escOk?esc:'belum dapat ditentukan'} (ESC 2019)${cOk?`, ${cat.toLowerCase().replace(/kategori (.*)/,(_,k)=>'kategori '+k.toUpperCase())} (AHA/ACC 2026)`:''}, sPESI ${sPesi}`:un?'Dugaan emboli paru dengan hemodinamik tidak stabil':W||anyC?`${ct==='neg'?'Emboli paru tidak terbukti pada pencitraan':head.startsWith('Emboli paru dapat')?'Emboli paru disingkirkan':'Dugaan emboli paru'} (${skor}${ok(dd)?`, D-dimer ${fmt(dd,0)} µg/L FEU`:''})`:'Isi data untuk menyusun diagnosis.',plan,warn,
+      out:{embWells:un?'<div class="calc-out">Tidak berlaku pada pasien tidak stabil.</div>':cvOut(W),embGen:un?'<div class="calc-out">Tidak berlaku pada pasien tidak stabil.</div>':cvOut(G),embEsc:`<span class="cat">ESC 2019: risiko ${conf||un?(escOk?esc:'belum dapat ditentukan'):'ditentukan setelah emboli paru terkonfirmasi'}</span><div>sPESI ${sPesi}${sPesi?`: ${sp6.filter(a=>a[0]).map(a=>a[1]).join(', ')}`:''}. ESC dan AHA/ACC adalah dua sistem terpisah.</div>`},open:{pre:!conf&&!un,tx:un||(likely&&!conf),cls:conf}};
+  },
+  note:'Skor pra-uji hanya untuk pasien dengan hemodinamik stabil dan tidak tervalidasi pada kehamilan.',
+  refs:'Konstantinides SV, dkk. 2019 ESC Guidelines for acute pulmonary embolism. Eur Heart J. 2020;41:543–603. 2026 AHA/ACC Guideline for acute pulmonary embolism. Circulation. 2026. doi:10.1161/CIR.0000000000001415. Wells PS, dkk. Thromb Haemost. 2000;83:416–20. Le Gal G, dkk. Ann Intern Med. 2006;144:165–71.'};
+
+// ---------- 5. Analisis gas darah dan mekanisme hipoksemia ----------
+// d: [gangguan utama, gangguan tambahan]; kompensasi memakai rumus klinis standar
+function acidBase(ph,c,h){
+  if(![ph,c,h].every(ok)) return null; const A=[], up=c-40, low=ph<7.35, high=ph>7.45; let main='', exp='';
+  const met=()=>{ const e=1.5*h+8; main='asidosis metabolik'; exp=`PaCO2 harapan ${fmt(e-2,0)}–${fmt(e+2,0)} mmHg (Winter)`; if(c>e+2) A.push('asidosis respiratorik'); if(c<e-2) A.push('alkalosis respiratorik'); };
+  const alk=()=>{ const e=40+.7*(h-24); main='alkalosis metabolik'; exp=`PaCO2 harapan ${fmt(e-5,0)}–${fmt(Math.min(e+5,55),0)} mmHg`; if(c>Math.max(e+5,55)) A.push('asidosis respiratorik'); if(c<e-5) A.push('alkalosis respiratorik'); };
+  const res=()=>{ const a=24+.1*up, k=24+.35*up; exp=`HCO3 harapan ${fmt(a,0)} (akut) sampai ${fmt(k,0)} mmol/L (kronik)`; if(h<a-3){main='asidosis respiratorik'; A.push('asidosis metabolik');} else if(h>k+4){main='asidosis respiratorik'; A.push('alkalosis metabolik');} else main='asidosis respiratorik '+(!low?'kronik terkompensasi':h<=a+2?'akut':'akut pada kronik'); };
+  const rak=()=>{ const d=-up, a=24-.2*d, k=24-.5*d; exp=`HCO3 harapan ${fmt(a,0)} (akut) sampai ${fmt(k,0)} mmol/L (kronik)`; if(h<k-3){main='alkalosis respiratorik'; A.push('asidosis metabolik');} else if(h>a+3){main='alkalosis respiratorik'; A.push('alkalosis metabolik');} else main='alkalosis respiratorik '+(!high?'kronik terkompensasi':h>=a-2?'akut':'kronik'); };
+  if(low) h<22?met():c>45?res():main='asidemia dengan data tidak konsisten'; else if(high) h>26?alk():c<35?rak():main='alkalemia dengan data tidak konsisten';
+  else if(c>45&&h>26) ph<7.4?res():alk(); else if(c<35&&h<22) ph>=7.4?rak():met(); else if(c>45||c<35||h<22||h>26) main='gangguan asam basa ringan atau campuran'; else main='keseimbangan asam basa normal';
+  return {main,add:A,exp};
+}
+HUBS.abg={p:'ag',
+  intake:f=>blk('1. Asam basa',grid(numField('agPh','pH',f,'mis. 7,32'),numField('agCo2','PaCO2 (mmHg)',f),numField('agH','HCO3− (mmol/L)',f)))+blk('2. Oksigenasi',grid(numField('agO2','PaO2 (mmHg)',f),numField('agFi','FiO2 (%)',f,'udara ruang 21'),numField('agAge','Usia (tahun)',f),numField('agAtm','Tekanan atmosfer (mmHg, opsional)',f,'760')))+blk('3. Celah anion (opsional)',grid(numField('agNa','Natrium (mmol/L)',f),numField('agCl','Klorida (mmol/L)',f),numField('agAlb','Albumin (g/dL)',f),numField('agLac','Laktat (mmol/L)',f))),
+  mods:()=>[['ab','Langkah asam basa','<div id="agAb"></div>'],['ag','Celah anion dan rasio delta','<div id="agAg"></div>'],['aa','Gradien A-a dan mekanisme hipoksemia','<div id="agAa"></div>'],['res','Penyebab gangguan respiratorik',liHtml(['Asidosis respiratorik: PPOK, asma berat, depresi pusat napas, neuromuskular, dinding dada, dan obesitas.','Alkalosis respiratorik: hipoksemia, emboli paru, sepsis, nyeri, cemas, kehamilan, dan penyakit hati.'])],['met','Penyebab gangguan metabolik',liHtml(['Asidosis dengan celah anion tinggi: laktat, ketoasidosis, uremia, dan toksin.','Asidosis dengan celah anion normal: diare, asidosis tubulus ginjal, dan pemberian salin berlebih.','Alkalosis: muntah, diuretik, hipokalemia, dan pascahiperkapnia.'])]],
+  calc(x){
+    const ph=x.n('agPh',6.5,7.9,'pH'), c=x.n('agCo2',8,200,'PaCO2'), h=x.n('agH',2,70,'HCO3'), o=x.n('agO2',15,700,'PaO2'), f=x.n('agFi',21,100,'FiO2 (%)'), age=x.n('agAge',1,110,'Usia'), atm=x.n('agAtm',300,800,'Tekanan atmosfer'), na=x.n('agNa',90,200,'Natrium'), cl=x.n('agCl',50,160,'Klorida'), alb=x.n('agAlb',.5,6,'Albumin'), lac=x.n('agLac',0,30,'Laktat');
+    const B=acidBase(ph,c,h), warn=[], hx=ok(ph)&&ok(c)?.0307*c*Math.pow(10,ph-6.1):NaN; if(ok(hx)&&ok(h)&&Math.abs(hx-h)>4) warn.push(`Data tidak konsisten: pH dan PaCO2 memberi HCO3 ${fmt(hx,0)} mmol/L, bukan ${fmt(h,0)}. Periksa ulang angka.`);
+    const ag=na-cl-h, agc=ok(alb)?ag+2.5*(4-alb):ag, hi=agc>12, dr=hi&&h<24?(agc-12)/(24-h):NaN;
+    const A=[o,f,c].every(ok)?CALCS.aaGrad.compute({fio2:f/100,pao2:o,paco2:c,age,patm:atm}):null, pf=o/(f/100), hyp=o<60, gHigh=A&&A.label==='Gradien meningkat';
+    const mech=!A?'':hyp||pf<300?(gHigh?(c>45?'hipoventilasi disertai V/Q <i>mismatch</i>, pirau, atau gangguan difusi':'V/Q <i>mismatch</i>, pirau, atau gangguan difusi'):c>45?'hipoventilasi alveolar':'FiO2 inspirasi rendah atau ketinggian'):'';
+    const M=B?[B.main,...B.add]:[], txt=M.join(' disertai '), res=/respiratorik/.test(txt), met=/metabolik/.test(txt), agT=hi&&/asidosis metabolik/.test(txt)?' dengan celah anion tinggi':'';
+    const plan=[]; if(ph<7.35&&c>45) plan.push('Nilai kerja napas dan kesadaran; pertimbangkan NIV pada PPOK bila pH ≤7,35 dan PaCO2 ≥45 mmHg.'); if(hi&&met) plan.push('Celah anion tinggi: periksa laktat, keton, ureum, kreatinin, dan riwayat toksin.'); if(hyp) plan.push('Hipoksemia: titrasi oksigen ke target 92–96%, atau 88–92% bila berisiko hiperkapnia.'); if(gHigh&&hyp) plan.push('Gradien A-a meningkat: cari pneumonia, edema paru, emboli paru, atau ARDS dengan foto toraks dan pemeriksaan sesuai klinis.'); if(B&&!plan.length) plan.push('Tafsirkan bersama klinis dan bandingkan dengan AGD sebelumnya.');
+    if(f>50&&A) warn.push('Pada FiO2 tinggi gradien A-a membesar secara fisiologis; pakai P/F untuk menilai oksigenasi.'); if(lac>2) warn.push(`Laktat ${fmt(lac)} mmol/L meningkat: nilai hipoperfusi.`);
+    const hT=hyp?`hipoksemia${o<40?' berat':''} (PaO2 ${fmt(o,0)} mmHg${ok(pf)?`, P/F ${fmt(pf,0)}`:''})`:'', Cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+    return {box:B||A?`<b>${Cap(txt||'Oksigenasi')}${agT}</b>${[hT?Cap(hT):'',A?`Gradien A-a ${A.score} mmHg (${gHigh?'meningkat':'normal'})`:''].filter(Boolean).join(' · ')}`:'Isi pH, PaCO2, dan HCO3, atau PaO2 dan FiO2.',
+      dx:B||hT?Cap([txt+agT,hT,mech&&hT?`mekanisme: ${mech.replace(/<\/?i>/g,'')}`:''].filter(Boolean).join(', ')):'Isi data untuk menyusun interpretasi.',plan,warn,
+      out:{agAb:B?liHtml([`pH ${fmt(ph,2)}: ${ph<7.35?'asidemia':ph>7.45?'alkalemia':'normal'}.`,`Gangguan utama: ${B.main}.`,B.exp?`Kompensasi: ${B.exp}.`:'Kompensasi tidak dinilai.',B.add.length?`Gangguan tambahan: ${B.add.join(', ')}.`:'Tidak ada gangguan tambahan dari kompensasi.']):'<p>Isi pH, PaCO2, dan HCO3.</p>',
+        agAg:ok(ag)?liHtml([`Celah anion ${fmt(ag)} mmol/L${ok(alb)?`; terkoreksi albumin ${fmt(agc)} mmol/L`:' (isi albumin untuk koreksi)'}: ${hi?'tinggi':'tidak tinggi'}.`,ok(dr)?`Rasio delta ${fmt(dr)}: ${dr<.4?'asidosis metabolik celah anion normal lebih dominan':dr<=.8?'campuran celah anion tinggi dan normal':dr<=2?'sesuai asidosis metabolik celah anion tinggi murni':'curigai alkalosis metabolik atau HCO3 awal yang tinggi'}.`:'Rasio delta dihitung bila celah anion tinggi dan HCO3 <24.']):'<p>Isi natrium, klorida, dan HCO3.</p>',agAa:cvOut(A)+(mech?`<p><b>Mekanisme yang mungkin:</b> ${mech}.</p>`:'')},open:{ab:!!B,ag:ok(ag),aa:!!A,res,met}};
+  },
+  note:'Pastikan sampel arteri, tanpa gelembung udara, dan segera dianalisis. Rumus kompensasi adalah perkiraan; gangguan rangkap tiga perlu penilaian klinis.',
+  refs:'Berend K, de Vries APJ, Gans ROB. Physiological approach to assessment of acid-base disturbances. N Engl J Med. 2014;371:1434–45. West JB, Luks AM. West’s respiratory physiology. 11th ed. Philadelphia: Wolters Kluwer; 2021.'};
+
+// ---------- 6. Risiko pulmonal perioperatif ----------
+const guptaRespScore=o=>(o.age>=65)+(o.age>=75)+(o.asa===3?1:o.asa>=4?2:0)+o.fn+(o.copd?1:0)+(['sepsis','septic_shock'].includes(o.sep)?2:0)+(o.em?1:0)+({anorectal:0,breast:0,endocrine:0,neurosurgery:2,thoracic:3,vascular:2}[o.surg]??1);
+const guptaPneuScore=o=>(o.age>=80?4:o.age>=70?3:o.age>=60?2:o.age>=50?1:0)+Math.max(0,o.asa-1)+(o.copd?2:0)+o.fn*2+({none:0,sirs:2,sepsis:3,septic_shock:5}[o.sep])+(o.smoke?1:0)+({anorectal:0,breast:0,endocrine:0,plastic:0,neurosurgery:2,thoracic:4,vascular:2}[o.surg]??1);
+const stepTxt=(v,a)=>(a.find(z=>v<=z[0])||a[a.length-1])[1];
+const guptaRespRisk=s=>stepTxt(s,[[2,'~0,1%'],[4,'~0,3%'],[6,'~0,7%'],[8,'~1,4%'],[10,'~2,8%'],[12,'~5,4%'],[14,'~9,9%'],[1e9,'~17% atau lebih']]), guptaPneuRisk=s=>stepTxt(s,[[2,'<0,5%'],[5,'0,5–1,5%'],[8,'1,5–3,0%'],[11,'3,0–5,5%'],[14,'5,5–9,0%'],[17,'9,0–15,0%'],[1e9,'>15,0%']]);
+// kategori faal paru praoperasi dari [VEP1/KVP ringan, KV ringan, VEP1/KVP sedang, KV sedang]
+const PREOP_OP={extra:['di luar abdomen dan toraks',60,60,30,30],lower:['abdomen bawah',60,60,60,35],upper:['abdomen atas atau toraks tanpa reseksi paru',60,60,60,40],uni:['reseksi paru unilateral',60,60,40,60],bi:['reseksi paru bilateral',60,75,50,60],pneum:['pneumonektomi',60,45,60,35]};
+const preopOp=(s,r,vc)=>{const a=PREOP_OP[s]; return r>a[1]&&vc>a[2]?'ringan':r>a[3]&&vc>a[4]?'sedang':'berat';};
+HUBS.periop={p:'po',
+  intake:f=>blk('1. Pasien',grid(numField('poAge','Usia (tahun)',f),selField('poAsa','Kelas ASA',[1,2,3,4,5].map(i=>[i,i]),f),selField('poFn','Status fungsional',[[0,'Mandiri'],[1,'Ketergantungan sebagian'],[2,'Ketergantungan total']],f),selField('poSep','Sepsis praoperasi',[['none','Tidak ada'],['sirs','SIRS'],['sepsis','Sepsis'],['septic_shock','Syok septik']],f),numField('poSp','SpO2 udara ruang (%)',f),numField('poHb','Hemoglobin (g/dL)',f))+chkField('poCopd','PPOK',f)+chkField('poSmoke','Merokok dalam 12 bulan terakhir',f)+chkField('poInf','Infeksi respirasi dalam 1 bulan terakhir',f))+
+    blk('2. Operasi',grid(selField('poSurg','Jenis operasi',[['general','Bedah umum'],['anorectal','Anorektal'],['breast','Payudara'],['endocrine','Endokrin'],['ent','THT'],['gynecologic','Ginekologi'],['neurosurgery','Bedah saraf'],['orthopedic','Ortopedi'],['plastic','Bedah plastik'],['thoracic','Toraks'],['urologic','Urologi'],['vascular','Vaskular'],['other','Lainnya']],f),selField('poInc','Lokasi insisi',[['','Belum diisi'],[0,'Perifer'],[15,'Abdomen atas'],[24,'Intratoraks']],f),selField('poDur','Perkiraan durasi',[['','Belum diisi'],[0,'≤2 jam'],[16,'>2–3 jam'],[23,'>3 jam']],f),selField('poOp','Kelompok untuk penilaian faal paru',Object.entries(PREOP_OP).map(([k,a])=>[k,a[0][0].toUpperCase()+a[0].slice(1)]),f))+chkField('poEm','Prosedur emergensi',f))+
+    blk('3. Uji faal paru dan AGD (bila ada)',grid(numField('poR','VEP1/KVP (%)',f),numField('poVc','Kapasitas vital (% prediksi)',f),numField('poCo2','PaCO2 (mmHg)',f),numField('poO2','PaO2 (mmHg)',f))),
+  mods:()=>[['ar','Skor ARISCAT','<div id="poAr"></div>'],['pf','Risiko operasi berdasarkan faal paru','<div id="poPf"></div>'],['gu','Gagal napas dan pneumonia pascaoperasi (Gupta, versi sederhana)','<div id="poGu"></div>'+refPart('guptapneu')],['op','Optimalisasi perioperatif',liHtml(['Berhenti merokok sesegera mungkin; makin lama jeda sebelum operasi makin baik.','Optimalkan bronkodilator pada asma dan PPOK; tunda operasi elektif bila ada infeksi respirasi atau eksaserbasi.','Latihan otot inspirasi, latihan napas dalam, dan edukasi batuk efektif.','Intraoperasi: volume tidal 6–8 mL/kg berat badan prediksi, PEEP, dan pulihkan blokade neuromuskular sepenuhnya.','Pascaoperasi: analgesia hemat opioid, mobilisasi dini, higiene mulut, dan posisi kepala 30–45°.'])]],
+  calc(x){
+    const o={age:x.n('poAge',18,110,'Usia'),asa:+x.s('poAsa'),fn:+x.s('poFn'),sep:x.s('poSep'),surg:x.s('poSurg'),copd:x.c('poCopd'),smoke:x.c('poSmoke'),em:x.c('poEm')}, sp=x.n('poSp',40,100,'SpO2'), hb=x.n('poHb',3,25,'Hemoglobin'), inc=x.s('poInc'), dur=x.s('poDur');
+    const A=scRead('','ariscat',{age:ok(o.age)?(o.age>80?16:o.age>50?3:0):undefined,spo2:ok(sp)?(sp<=90?24:sp<=95?8:0):undefined,infeksi:x.c('poInf'),anemia:ok(hb)?hb<=10:undefined,insisi:inc===''?undefined:+inc,durasi:dur===''?undefined:+dur,emergensi:o.em}), full=!A.miss.length;
+    const r=x.n('poR',10,100,'VEP1/KVP'), vc=x.n('poVc',5,160,'Kapasitas vital'), co=x.n('poCo2',10,150,'PaCO2'), o2=x.n('poO2',20,300,'PaO2'), sv=[r,vc].every(ok), pf=[];
+    const agd=ok(co)&&ok(o2)?(co<45&&o2>60?'ringan':co<=50&&o2>=40?'sedang':'berat'):'', spi=sv?(r>55&&vc>60?'ringan':r>=40&&vc>=40?'sedang':'berat'):'', op=sv?preopOp(x.s('poOp'),r,vc):''; if(agd) pf.push(`AGD: risiko ${agd}`); if(sv) pf.push(`Spirometri: risiko ${spi}`,`Pembedahan ${PREOP_OP[x.s('poOp')][0]}: risiko ${op}`);
+    const g1=ok(o.age)?guptaRespScore(o):NaN, g2=ok(o.age)?guptaPneuScore(o):NaN, lung=['uni','bi','pneum'].includes(x.s('poOp')), warn=[], plan=[];
+    if(ok(o.age)){ plan.push(A.r.text); if(!full) warn.push(`ARISCAT sementara: ${A.miss.join(', ')} belum diisi.`); if([agd,spi,op].includes('berat')) plan.push('Faal paru risiko berat: diskusikan tujuan, pilihan teknik, dan rencana ICU bersama bedah dan anestesi.'); if(x.c('poInf')&&!o.em) plan.push('Infeksi respirasi baru: tunda operasi elektif bila memungkinkan.'); }
+    if(lung) warn.push('Reseksi paru: tentukan kelayakan dengan VEP1 dan DLCO prediksi pascaoperasi (ppo) serta uji latih, tidak hanya dengan tabel ini.');
+    const kat=A.r.cat.replace('Risiko ','').replace(/ \(.*/,'');
+    return {box:ok(o.age)?`<b>ARISCAT ${A.t}${full?'':' (sementara)'}: risiko ${kat}</b>${pf.join(' · ')}`:'Isi usia untuk mulai menilai.',dx:ok(o.age)?`Risiko komplikasi paru pascaoperasi ${kat} (ARISCAT ${A.t}${full?'':', data belum lengkap'})${op?`, risiko berdasarkan faal paru ${op} untuk ${PREOP_OP[x.s('poOp')][0]}`:''}, ASA ${o.asa}`:'Isi usia untuk menyusun kesimpulan.',plan,warn,
+      out:{poAr:scOut(A),poPf:pf.length?liHtml(pf):'<p>Isi VEP1/KVP dan kapasitas vital, atau PaCO2 dan PaO2.</p>',poGu:ok(g1)?`<div class="calc-out"><b>Gagal napas:</b> skor ${g1}, estimasi ${guptaRespRisk(g1)}<br><b>Pneumonia:</b> skor ${g2}, estimasi ${guptaPneuRisk(g2)}<div class="calc-warn">Versi sederhana untuk edukasi, bukan model regresi asli Gupta. Jangan dipakai sebagai angka risiko individual.</div></div>`:'<p>Isi usia.</p>'},open:{ar:ok(o.age),pf:!!pf.length||lung,gu:o.sep!=='none'||o.asa>=4,op:A.t>=26}};
+  },
+  note:'ARISCAT dikembangkan pada bedah nonjantung. Skor membantu perencanaan, bukan alasan tunggal untuk membatalkan operasi.',
+  refs:'Canet J, dkk. Prediction of postoperative pulmonary complications in a population-based surgical cohort. Anesthesiology. 2010;113:1338–50. Gupta H, dkk. Chest. 2011;140:1207–15 (gagal napas). Gupta H, dkk. Mayo Clin Proc. 2013;88:1241–9 (pneumonia).'};
+
+// ---------- 7. Asma ----------
+const cap1=s=>s?s[0].toUpperCase()+s.slice(1):s, catOf=id=>((hubEl(id)||{querySelector(){}}).querySelector('.cat')||{}).textContent||'';
+HUBS.asma={alg:'asma',p:'as2',tabs:1,hide:['pfSex','pfAge','pfHt','pfUnit','pfBest','apSex','apAge','apHt','gcDay','gcNight','gcReliever','gcActivity'],
+  intake:f=>blk('1. Data pasien',grid(selField('as2Sex','Jenis kelamin',[['m','Laki-laki'],['f','Perempuan']],f),numField('as2Age','Usia (tahun)',f),numField('as2Ht','Tinggi badan (cm)',f),selField('as2St','Kondisi saat ini',[['st','Stabil, kontrol rutin'],['ex','Eksaserbasi akut']],f)))+
+    blk('2. Kontrol gejala 4 minggu terakhir (GINA)',chkField('as2Day','Gejala siang >2 kali/minggu',f)+chkField('as2Night','Terbangun malam karena asma',f)+chkField('as2Rel','Pelega SABA >2 kali/minggu',f)+chkField('as2Act','Aktivitas terbatas karena asma',f)+grid(selField('as2M','Skala sesak mMRC',mMRC,f),numField('as2Ex','Eksaserbasi dengan kortikosteroid oral dalam 12 bulan (kali)',f),selField('as2Step','Terapi pengontrol saat ini',[['','Belum diisi'],['0','Tanpa ICS'],['1','Langkah 1–2'],['3','Langkah 3'],['4','Langkah 4'],['5','Langkah 5']],f))),
+  mods:()=>[['ctl','Kontrol gejala','<div id="as2Ctl"></div><h4>Pilihan pengontrol dewasa dan remaja ≥12 tahun (jalur 1, dianjurkan GINA)</h4>'+liHtml(['Langkah 1–2: ICS dosis rendah-formoterol bila perlu.','Langkah 3: ICS-formoterol dosis rendah sebagai pengontrol sekaligus pelega (MART).','Langkah 4: ICS-formoterol dosis sedang (MART).','Langkah 5: tambahkan LAMA, nilai fenotipe, dan rujuk untuk terapi biologik.','SABA saja tanpa ICS tidak dianjurkan.'])],['ak','Eksaserbasi akut',asthmaSevWidget()+algoPart('asma',[3,13,6,9,10,5])],['pf','Pemantauan APE',CUSTOM_BUILDERS.asthmaPeak()+'<h4>Zona APE saat ini</h4>'+CUSTOM_BUILDERS.peakflow()]],
+  calc(x){
+    [['Sex',x.s('as2Sex')],['Age',vSel('as2Age','')],['Ht',vSel('as2Ht','')]].forEach(([k,v])=>['pf','ap','asPnm'].forEach(p=>x.put(p+k,v))); x.put('pfUnit',vSel('apUnit')); x.put('pfBest',vSel('apBest',''));
+    [['gcDay','as2Day'],['gcNight','as2Night'],['gcReliever','as2Rel'],['gcActivity','as2Act']].forEach(([a,b])=>x.tick(a,x.c(b))); calcAsthmaPeak(); calcPeakFlow(); calcAsthmaSev();
+    x.n('as2Age',5,110,'Usia'); x.n('as2Ht',100,220,'Tinggi badan'); const q=['as2Day','as2Night','as2Rel','as2Act'].filter(x.c).length, ctl=!q?'terkontrol baik':q<=2?'terkontrol sebagian':'tidak terkontrol', m=x.s('as2M'), ex=x.n('as2Ex',0,50,'Eksaserbasi'), step=x.s('as2Step'), akut=x.s('as2St')==='ex', sev=catOf('asOut');
+    const am=x.n('apMorning',0,1000,'APE pagi'), pm=x.n('apNight',0,1000,'APE malam'), va=am>0&&pm>0?Math.abs(pm-am)/((pm+am)/2)*100:NaN, plan=[], warn=[], sevK=sev&&!/Belum/.test(sev);
+    if(akut){ plan.push(sevK?`Eksaserbasi ${sev.toLowerCase()}: ikuti terapi awal pada tab Eksaserbasi akut dan nilai ulang dalam 1 jam.`:'Isi tab Eksaserbasi akut untuk menentukan derajat.','Sebelum pulang: terapi berisi ICS, rencana aksi tertulis, dan kontrol 2–7 hari.'); }
+    else { plan.push(q?'Sebelum menaikkan langkah terapi, periksa teknik inhaler, kepatuhan, pajanan, dan komorbid.':'Bila terkontrol baik ≥3 bulan dan risiko eksaserbasi rendah, pertimbangkan menurunkan langkah terapi.'); if(q&&step&&step!=='5') plan.push('Bila faktor di atas sudah diatasi dan gejala menetap, naikkan satu langkah pengontrol.'); }
+    if(step==='0') warn.push('Pasien belum memakai ICS: mulai terapi berisi ICS. SABA saja meningkatkan risiko eksaserbasi berat.'); if(ex>=1) warn.push('Riwayat eksaserbasi dalam 12 bulan adalah faktor risiko kejadian berikutnya, walaupun gejala terkontrol.'); if(ex>1||step==='5') plan.push('Rujuk ahli paru: eksaserbasi berulang atau kebutuhan terapi langkah 5.');
+    if(va>10) plan.push('Variabilitas diurnal APE >10% mendukung asma bila dihitung sebagai rerata 1–2 minggu.'); if(+m>=2&&!q) warn.push('mMRC ≥2 tetapi gejala asma terkontrol: cari penyebab sesak lain, misalnya PPOK, obesitas, jantung, atau ILD.');
+    const h=akut?`Asma eksaserbasi akut${sevK?` derajat ${sev.toLowerCase()}`:''}`:`Asma ${ctl}`;
+    return {box:`<b>${h}</b>${akut?'Kontrol sebelum serangan: '+ctl:`${q}/4 kriteria GINA`}${m?` · mMRC ${m}`:''}`,dx:`${h}${akut?`, kontrol sebelumnya ${ctl}`:''}${m?`, mMRC ${m}`:''}${ok(va)?`, variabilitas APE ${fmt(va)}%`:''}${ex>=1?`, ${ex} eksaserbasi dalam 12 bulan`:''}${step?`, terapi pengontrol ${step==='0'?'belum memakai ICS':'langkah '+(step==='1'?'1–2':step)}`:''}`,plan,warn,
+      out:{as2Ctl:`<div class="calc-out"><span class="cat">${cap1(ctl)} (${q}/4)</span><div>0 = terkontrol baik, 1–2 = terkontrol sebagian, 3–4 = tidak terkontrol. mMRC menilai beban sesak dan bukan bagian dari kriteria kontrol GINA.</div></div>`},open:{ctl:!akut,ak:akut,pf:!akut&&(ok(va)||x.n('pfActual',0,1000,'APE')>0)}};
+  },
+  note:'Diagnosis asma memerlukan gejala khas dan bukti hambatan arus udara yang bervariasi. Derajat berat asma ditentukan setelah beberapa bulan terapi.',
+  refs:'Global Initiative for Asthma. Global strategy for asthma management and prevention, 2026. Skala mMRC: Mahler DA, Wells CK. Chest. 1988;93:580–6.'};
+
+// ---------- 8. PPOK ----------
+HUBS.ppok={alg:'ppok',p:'pp2',tabs:1,
+  intake:f=>blk('1. Diagnosis dan gejala',grid(cvEmbed('pp2','goldAbe',['cat','mmrc']),selField('pp2M','Skala sesak mMRC',mMRC,f),selField('pp2St','Kondisi saat ini',[['st','Stabil'],['ex','Eksaserbasi akut']],f))),
+  mods:()=>[['st','Stabil: CAT dan grup ABE','<h4>Uji penilaian PPOK (<i>COPD Assessment Test</i>, CAT)</h4>'+grid(scEmbed('pp2c','cat'))+'<div id="pp2Cat"></div><h4>Derajat GOLD dan grup ABE</h4><div id="pp2Abe"></div>'],['ex','Eksaserbasi akut',copdExacWidget()],['tx','Tata laksana eksaserbasi',algoPart('ppok',[3,4,6,9,12,11,13,5])]],
+  calc(x){
+    const C=scRead('pp2c','cat'), cat=C.miss.length?NaN:C.t, m=x.s('pp2M'), v=cvRead(x,'pp2','goldAbe',{cat,mmrc:m===''?null:m}), G=CALCS.goldAbe.compute(v), akut=x.s('pp2St')==='ex', sev=catOf('cxOut'), sevK=sev&&!/Belum/.test(sev), plan=[], warn=G?[...G.warn]:[];
+    const no=v.ratio>=.7, sym=m!==''||ok(cat), hist=ok(v.mod)||ok(v.hosp), grp=G&&!no&&(hist||G.score==='E')&&(sym||G.score==='E')?G.score:'', gd=G&&G.unit&&!no?G.unit:'';
+    if(G&&!grp&&!no) warn.push('Isi gejala (mMRC atau CAT) dan jumlah eksaserbasi agar grup dapat ditentukan.');
+    if(grp==='A') plan.push('Grup A: LAMA; bronkodilator kerja singkat bila LAMA tidak tersedia.'); if(grp==='B') plan.push('Grup B: LABA + LAMA.'); if(grp==='E') plan.push(v.eos>=300?'Grup E dengan eosinofil ≥300/µL: LABA + LAMA + ICS.':'Grup E: LABA + LAMA; pertimbangkan ICS bila eosinofil ≥300/µL.');
+    if(akut) plan.unshift(sevK?`Eksaserbasi ${sev.toLowerCase()}: ikuti tindakan pada tab Eksaserbasi akut.`:'Isi tab Eksaserbasi akut untuk menentukan derajat Rome.','Singkirkan pneumonia, emboli paru, gagal jantung, dan pneumotoraks.'); if(G) plan.push('Berhenti merokok, vaksinasi, rehabilitasi paru, dan periksa teknik inhaler pada setiap kunjungan.');
+    const id=`PPOK${gd?` ${gd}`:''}${grp?` grup ${grp}`:''}`, det=[ok(v.fev)?`VEP1 ${fmt(v.fev,0)}% prediksi`:'',m?`mMRC ${m}`:'',ok(cat)?`CAT ${cat}`:'',ok(v.eos)?`eosinofil ${fmt(v.eos,0)}/µL`:''].filter(Boolean).join(', ');
+    return {box:G||akut?`<b>${no?'Kriteria spirometri PPOK belum terpenuhi':akut?`Eksaserbasi PPOK${sevK?` ${sev.toLowerCase()}`:''}`:id}</b>${det}`:'Isi spirometri pascabronkodilator dan gejala.',dx:no?'Sesak kronik, VEP1/KVP pascabronkodilator ≥0,70: PPOK belum terkonfirmasi':G||akut?`${akut?`PPOK eksaserbasi akut${sevK?` derajat ${sev.toLowerCase()}`:''}${gd||grp?` pada ${id}`:''}`:`${id}, stabil`}${det?` (${det})`:''}`:'Isi data untuk menyusun diagnosis.',plan,warn,
+      out:{pp2Cat:C.miss.length===8?'<div class="calc-out">Isi kedelapan butir CAT.</div>':scOut(C),pp2Abe:cvOut(G)},open:{st:!akut,ex:akut,tx:akut&&sevK}};
+  },
+  init:calcCopdExac,
+  note:'Grup ABE hanya untuk PPOK yang sudah terkonfirmasi spirometri dan dinilai saat stabil.',
+  refs:'Global Initiative for Chronic Obstructive Lung Disease. 2027 report. Celli BR, dkk. An updated definition and severity classification of COPD exacerbations: the Rome proposal. Am J Respir Crit Care Med. 2021;204:1251–8. Jones PW, dkk. Eur Respir J. 2009;34:648–54 (CAT).'};
+
+// ---------- 10. Sepsis dan kegawatan infeksi ----------
+const sofaTotal=()=>{const m=/total: (\d+)/.exec(hubEl('s2Box').textContent); return m?+m[1]:NaN;};
+HUBS.sepsis={p:'sep',hide:['s2Gcs','s2Pao2','s2Fio2','s2Spo2','s2Map','s2Bili','s2BiliU','s2Cr','s2CrU','s2Plt'],
+  intake:f=>blk('1. Dugaan infeksi',grid(selField('sepSrc','Sumber infeksi',[['','Belum ada dugaan infeksi'],['paru','Paru atau saluran napas bawah'],['tb','Tuberkulosis'],['pleura','Empiem'],['uro','Saluran kemih'],['abd','Intraabdomen'],['kulit','Kulit dan jaringan lunak'],['kateter','Kateter pembuluh darah'],['unk','Belum diketahui']],f),numField('sepAge','Usia (tahun)',f)))+
+    blk('2. Tanda vital',grid(numField('sepRr','Frekuensi napas (/menit)',f),numField('sepSp','SpO2 (%)',f),selField('sepO2','Oksigen',[['air','Udara ruang'],['o2','Dengan oksigen']],f),selField('sepSc','Skala SpO2 NEWS2',[['1','Skala 1'],['2','Skala 2 (target 88–92%)']],f),numField('sepSbp','Tekanan sistolik (mmHg)',f),numField('sepDbp','Tekanan diastolik (mmHg)',f),numField('sepHr','Denyut jantung (/menit)',f),numField('sepT','Suhu (°C)',f),numField('sepGcs','GCS (3–15)',f)))+
+    blk('3. Laboratorium dan perfusi',grid(numField('sepLac','Laktat (mmol/L)',f),numField('sepPao2','PaO2 (mmHg)',f),numField('sepFi','FiO2 (%)',f),numField('sepPlt','Trombosit (×10³/µL)',f),numField('sepBil','Bilirubin total (mg/dL)',f),numField('sepCr','Kreatinin (mg/dL)',f),numField('sepPt','Pemanjangan PT (detik)',f),selField('sepDd','D-dimer/FDP',[['','Belum diperiksa'],['0','Tidak meningkat'],['2','Meningkat sedang'],['3','Meningkat tinggi']],f),numField('sepFib','Fibrinogen (mg/dL)',f),numField('sepBand','Netrofil batang (%)',f))+chkField('sepVas','Memerlukan vasopresor untuk MAP ≥65 mmHg setelah resusitasi cairan',f)+chkField('sepTerm','Penyakit terminal (harapan hidup <30 hari)',f)+chkField('sepNh','Penghuni panti atau rumah perawatan',f)),
+  mods:()=>[['news','Skrining: NEWS2','<div id="sepNews"></div>'],['sofa','Disfungsi organ: SOFA-2',sofa2Html()],['tx','Tata laksana (SSC 2026)',guidePart('sepsis',[0,1,2,3])],['meds','Prognosis di IGD: MEDS','<div id="sepMeds"></div>'],['dic','Koagulasi: ISTH overt DIC','<div id="sepDic"></div>'+guidePart('sepsis',[5])],['tb','Sepsis TB',guidePart('sepsis',[4])]],
+  calc(x){
+    const age=x.n('sepAge',14,110,'Usia'), rr=x.n('sepRr',4,80,'Frekuensi napas'), sp=x.n('sepSp',40,100,'SpO2'), sbp=x.n('sepSbp',30,280,'Tekanan sistolik'), dbp=x.n('sepDbp',15,180,'Tekanan diastolik'), hr=x.n('sepHr',20,250,'Denyut jantung'), t=x.n('sepT',28,43,'Suhu'), gcs=x.n('sepGcs',3,15,'GCS'), lac=x.n('sepLac',0,30,'Laktat'), pa=x.n('sepPao2',15,700,'PaO2'), fi=x.n('sepFi',21,100,'FiO2 (%)'), pl=x.n('sepPlt',1,2000,'Trombosit'), bil=x.n('sepBil',0,60,'Bilirubin'), cr=x.n('sepCr',.1,25,'Kreatinin'), pt=x.n('sepPt',0,120,'PT'), fib=x.n('sepFib',10,1500,'Fibrinogen'), band=x.n('sepBand',0,90,'Netrofil batang');
+    const src=x.s('sepSrc'), vas=x.c('sepVas'), map=ok(sbp)&&ok(dbp)?(sbp+2*dbp)/3:NaN;
+    x.put('s2Gcs',gcs); x.put('s2Pao2',pa); x.put('s2Fio2',ok(fi)?fi:x.s('sepO2')==='air'?21:NaN); x.put('s2Spo2',sp); x.put('s2Map',map); x.put('s2Bili',bil); x.put('s2BiliU','mg'); x.put('s2Cr',cr); x.put('s2CrU','mg'); x.put('s2Plt',pl); calcSofa2();
+    const N=CALCS.news2.compute({sc:x.s('sepSc'),rr,spo2:sp,o2:x.s('sepO2'),sbp,hr,avpu:gcs<15?'cvpu':'a',t}), S=sofaTotal(), D=CALCS.dic.compute({under:!!src,plt:pl,dd:x.s('sepDd')||null,pt,fib:fib/100}), shock=!!src&&vas&&lac>2, dys=S>=2, sepsis=!!src&&(dys||shock);
+    const M=scRead('','meds',{terminal:x.c('sepTerm'),tachypnea:ok(rr)||ok(sp)?rr>20||sp<90:undefined,shock,platelet:ok(pl)?pl<150:undefined,bands:ok(band)?band>5:undefined,age:ok(age)?age>65:undefined,lrti:src==='paru'||src==='tb',nursing:x.c('sepNh'),mental:ok(gcs)?gcs<15:undefined});
+    const any=[rr,sp,sbp,hr,t,gcs,lac,pl,bil,cr].some(ok)||vas, st=shock?'syok septik':sepsis?'sepsis':src&&N&&N.score>=5?'kemungkinan sepsis (disfungsi organ belum lengkap dinilai)':src?'infeksi tanpa bukti disfungsi organ pada data saat ini':'', plan=[], warn=[];
+    if(!src&&N&&N.score>=5) warn.push('NEWS2 ≥5: cari sumber infeksi dan nilai disfungsi organ.'); if(src&&!ok(lac)) warn.push('Laktat belum diisi.'); if(vas&&!ok(lac)) warn.push('Syok septik memerlukan vasopresor dan laktat >2 mmol/L setelah resusitasi cairan.'); if(map<65&&!vas) warn.push(`MAP ${fmt(map,0)} mmHg: mulai resusitasi dan siapkan norepinefrin.`);
+    if(shock||sepsis) plan.push('Ambil biakan, lalu berikan antimikroba dalam ≤1 jam.'); else if(/kemungkinan/.test(st)) plan.push('Nilai cepat penyebab; berikan antimikroba dalam ≤3 jam bila dugaan infeksi menetap.');
+    if(shock||map<65||lac>2) plan.push('Kristaloid seimbang ≥30 mL/kg dalam 3 jam pertama, dipandu waktu pengisian kapiler dan laktat.'); if(shock) plan.push('Norepinefrin dengan target MAP 65 mmHg (60–65 mmHg pada usia ≥65 tahun) dan hidrokortison 200 mg/hari.'); if(src==='tb') plan.push('Sepsis TB: mulai OAT segera bila dugaan kuat atau terkonfirmasi.'); if(src==='pleura') plan.push('Empiem: kendalikan sumber dengan selang dada.'); if(D&&D.score>=5) plan.push('Overt DIC: atasi penyebab; transfusi hanya bila ada perdarahan atau rencana tindakan.'); if(sepsis) plan.push('Kendalikan sumber infeksi dan pindahkan ke ICU bila perlu dukungan organ.');
+    return {box:any?`<b>${cap1(st||'Belum ada dugaan infeksi')}</b>${[N?`NEWS2 ${N.score}`:'',ok(S)&&/:/.test(hubEl('s2Box').textContent)?`SOFA-2 ${S}`:'',ok(map)?`MAP ${fmt(map,0)} mmHg`:'',ok(lac)?`laktat ${fmt(lac)} mmol/L`:''].filter(Boolean).join(' · ')}`:'Isi tanda vital untuk memulai skrining.',
+      dx:any&&src?`${cap1(st)}, sumber ${hubEl('sepSrc').selectedOptions[0].textContent.toLowerCase()} (${[N?`NEWS2 ${N.score}`:'',`SOFA-2 ${S}`,ok(lac)?`laktat ${fmt(lac)} mmol/L`:'',D?`ISTH ${D.score}${D.score>=5?' overt DIC':''}`:'',`MEDS ${M.t}${M.miss.length?' sementara':''}`].filter(Boolean).join('; ')})`:'Isi sumber infeksi dan tanda vital untuk menyusun diagnosis.',plan,warn,
+      out:{sepNews:cvOut(N),sepMeds:scOut(M),sepDic:cvOut(D)},open:{news:!!N,sofa:!!src&&any,tx:sepsis||/kemungkinan/.test(st),meds:false,dic:!!D,tb:src==='tb'}};
+  },
+  note:'Sepsis = infeksi dengan kenaikan SOFA ≥2 dari nilai awal. Bila nilai awal tidak diketahui, aplikasi menganggapnya 0. SOFA-2 masih memerlukan validasi lokal.',
+  refs:'Surviving Sepsis Campaign 2026. Singer M, dkk. JAMA. 2016;315:801–10 (Sepsis-3). Ranzani OT, dkk. JAMA. 2025 (SOFA-2). Shapiro NI, dkk. Crit Care Med. 2003;31:670–5 (MEDS). Taylor FB Jr, dkk. Thromb Haemost. 2001;86:1327–30 (ISTH).'};
+Object.keys(HUBS).forEach(k=>{CUSTOM_BUILDERS[k]=()=>hubHtml(k);});
+
+// ---------- Penunjang umum: ALC, CrCl, QTc ----------
+const UMUM_VIEWS=['alc','egfr','qtc'];
+CUSTOM_BUILDERS.umum=()=>UMUM_VIEWS.map(v=>`<div class="pathway-block tbi-sec"><h4>${headers[v][0]}</h4>${UMUM_HTML[v]}</div>`).join('')+dxCard('umDx');
+function calcUmum(){
+  const val=i=>parseFloat(vSel(i,'')), L=[], run=(on,fn,out,f)=>{ const o=hubEl(out); if(!on){o.style.display='none';return;} fn(); L.push(f(o.querySelector('b').textContent)); };
+  run(val('alcWBC')>0&&val('alcPct')>0,calcALC,'alcResultBox',t=>t);
+  run(val('egAge')>0&&val('egW')>0&&val('egCr')>0,calcEGFR,'egfrResult',t=>`CrCl ${t} (Cockcroft–Gault)`);
+  run(val('qtcHR')>0&&(vSel('qtcQTMode')==='boxes'?val('qtcBoxes'):val('qtcQT'))>0,calcQTc,'qtcResult',t=>`${t} (${hubEl('qtcFormula').selectedOptions[0].textContent})`);
+  hubEl('umDx').value=L.join('; ')||'Isi data untuk menyusun ringkasan.';
+}
+hubEl('toolContainer').addEventListener('input',()=>{ if(hubEl('umDx')) calcUmum(); });
+
+// ---------- ILD ----------
+const HR_F=[['hrHc','Sarang tawon (<i>honeycombing</i>)'],['hrTb','Bronkiektasis traksi'],['hrRet','Retikulasi'],['hrGgo','Opasitas kaca asahan luas atau dominan'],['hrCons','Konsolidasi'],['hrMos','Atenuasi mosaik atau tanda tiga densitas'],['hrAir','Udara terperangkap pada fase ekspirasi'],['hrCl','Mikronodul sentrilobular berbatas tidak tegas'],['hrTib','Pola pohon tumbuh (<i>tree-in-bud</i>)'],['hrPl','Mikronodul perilimfatik'],['hrRan','Mikronodul acak (<i>random</i>)'],['hrCy','Kista berdinding tipis'],['hrCrz','Pola garis keras (<i>crazy-paving</i>)'],['hrSs','Subpleura relatif bebas (<i>subpleural sparing</i>)'],['hrPq','Plakat pleura'],['hrEf','Efusi pleura dan penebalan septum interlobular halus']];
+// o: himpunan temuan, cc: atas|bawah|difus|tengah, ax: perifer|sentral|difus
+function hrctRead(o,cc,ax){
+  const fib=o.hrHc||o.hrTb||o.hrRet, sad=o.hrMos||o.hrAir||o.hrCl, alt=o.hrCons||o.hrMos||o.hrAir||o.hrCl||o.hrTib||o.hrPl||o.hrRan||o.hrCy||o.hrCrz||o.hrGgo||o.hrSs||cc==='atas'||ax==='sentral', L=[], add=(n,w)=>L.push([n,w]);
+  let uip='';
+  if(fib) uip=alt?'alternatif':cc==='bawah'&&ax==='perifer'?(o.hrHc?'UIP':o.hrTb?'probable UIP':'indeterminate'):'indeterminate';
+  if(uip==='UIP') add('Pola UIP','sarang tawon, dominan subpleura dan basal, tanpa tanda diagnosis lain'); if(uip==='probable UIP') add('Pola <i>probable UIP</i>','retikulasi dengan bronkiektasis traksi, dominan subpleura dan basal, tanpa sarang tawon'); if(uip==='indeterminate') add('Pola <i>indeterminate for UIP</i>','fibrosis tanpa distribusi atau ciri yang khas');
+  if(fib&&sad) add('Pneumonitis hipersensitif (HP) fibrotik','fibrosis disertai tanda penyakit saluran napas kecil'); else if(!fib&&sad&&(o.hrGgo||o.hrCl)&&!o.hrTib) add('HP nonfibrotik','opasitas kaca asahan atau mikronodul sentrilobular dengan udara terperangkap');
+  if(o.hrPq&&fib) add('Asbestosis','fibrosis dengan plakat pleura; tanyakan pajanan asbes');
+  if((o.hrGgo||o.hrRet)&&!o.hrHc&&(o.hrSs||(o.hrGgo&&cc==='bawah'&&!sad))) add('Pneumoni interstisial nonspesifik (NSIP)','opasitas kaca asahan atau retikulasi basal; subpleura relatif bebas; cari penyakit jaringan ikat');
+  if(o.hrCons) add('<i>Organizing pneumonia</i>, pneumoni eosinofilik kronik, infeksi, atau keganasan',ax==='perifer'?'konsolidasi perifer':'konsolidasi');
+  if(o.hrPl) add(cc==='atas'||ax==='sentral'?'Sarkoidosis atau silikosis':'Sarkoidosis, silikosis, atau karsinomatosis limfangitik','mikronodul perilimfatik'); if(o.hrRan) add('TB milier, metastasis hematogen, atau jamur','mikronodul acak'); if(o.hrTib) add('Infeksi saluran napas kecil (TB endobronkus, NTM) atau aspirasi','pola pohon tumbuh');
+  if(o.hrCy) add(cc==='atas'?'Histiositosis sel Langerhans paru':'Limfangioleiomiomatosis atau pneumoni interstisial limfositik','kista berdinding tipis'); if(o.hrCrz) add('Proteinosis alveolar, perdarahan alveolar, infeksi pneumosistis, atau edema','pola garis keras'); if(o.hrEf) add('Edema paru atau karsinomatosis limfangitik','penebalan septum dan efusi');
+  if(o.hrGgo&&!fib&&!sad&&!o.hrCrz&&!L.length) add('Infeksi, perdarahan alveolar, edema, atau ILD akut','opasitas kaca asahan tanpa fibrosis');
+  const hp=fib&&sad?(cc==='atas'||(cc==='bawah'&&ax==='perifer'&&o.hrHc)||ax==='sentral'?'compatible':'typical'):!fib&&sad?(o.hrGgo||o.hrCl?(o.hrMos||o.hrAir)&&(o.hrGgo||o.hrMos)&&o.hrCl||(o.hrGgo&&o.hrAir)||(o.hrMos&&o.hrCl)?'typical':'compatible':'compatible'):'indeterminate';
+  return {fib,uip,hp,list:L};
+}
+// Skor GAP (Ley 2012): stadium dan mortalitas 1, 2, 3 tahun
+function gapScore(sex,age,fvc,dlco,no){
+  if(![age,fvc].every(ok)||(!ok(dlco)&&!no)) return null;
+  const s=(sex==='m'?1:0)+(age>65?2:age>60?1:0)+(fvc<50?2:fvc<=75?1:0)+(no?3:dlco<=35?2:dlco<=55?1:0), i=s<=3?0:s<=5?1:2;
+  return {s,st:['I','II','III'][i],m:[[5.6,10.9,16.3],[16.2,29.9,42.1],[39.2,62.1,76.8]][i]};
+}
+// Kriteria PPF ATS/ERS/JRS/ALAT 2022: ≥2 dari 3 domain dalam 1 tahun
+function ppfCrit(o){
+  const dF=o.f0-o.f1, dD=o.d0-o.d1, fis=dF>=5||dD>=10, n=[o.sym,fis,o.rad].filter(Boolean).length, inYr=!(o.mo>12);
+  return {dF,dD,fis,n,met:n>=2&&inYr&&o.ruled,inYr};
+}
+// Keyakinan diagnosis HP (ATS/JRS/ALAT 2020): baris pemeriksaan × pola HRCT × pajanan
+const HP_CONF={none:['Sedang','Rendah','Rendah','Belum tersingkir','Belum tersingkir','Belum tersingkir'],bal:['Tinggi','Sedang','Sedang','Rendah','Rendah','Belum tersingkir'],balind:['Definit','Tinggi','Sedang','Sedang','Rendah','Belum tersingkir'],prob:['Definit','Tinggi','Tinggi','Sedang','Sedang','Rendah'],typ:['Definit','Definit','Definit','Definit','Definit','Tinggi']};
+const hpConf=(hr,exp,lab)=>HP_CONF[lab][{typical:0,compatible:2,indeterminate:4}[hr]+(exp?0:1)];
+const AF_NAME={nin:'nintedanib',pir:'pirfenidon',ner:'nerandomilast'};
+function afPlan(o){ // o: drug, alt, sx, diar, cp, gfr, preg, bleed, mo, ind, inh, fluv
+  const L=[], W=[], D=o.drug; if(!D) return {L,W,stop:false};
+  let stop=false; const S=t=>{stop=true;W.push(t);};
+  if(D==='nin'){ L.push('Dosis 150 mg dua kali sehari bersama makanan; 100 mg dua kali sehari bila tidak toleran atau Child-Pugh A.','Periksa ALT, AST, dan bilirubin sebelum mulai, berkala dalam 3 bulan pertama, lalu sesuai klinis.','Diare: hidrasi dan loperamid sejak awal; turunkan dosis atau hentikan sementara bila menetap.'); if(['b','c'].includes(o.cp)) S('Child-Pugh B atau C: nintedanib tidak dianjurkan.'); if(o.preg) S('Kehamilan: nintedanib tidak boleh diberikan. Uji kehamilan sebelum terapi dan kontrasepsi sampai ≥3 bulan setelah dosis terakhir.'); if(o.bleed) W.push('Antikoagulan atau risiko perdarahan: gunakan hanya bila manfaat melebihi risiko dan pantau ketat.'); if(o.ind) W.push('Penginduksi P-gp/CYP3A4 seperti rifampisin menurunkan kadar nintedanib: hindari.');
+    if(o.alt>5||(o.alt>3&&o.sx)) S('ALT/AST >5 kali, atau >3 kali dengan gejala hati: hentikan nintedanib.'); else if(o.alt>3) W.push('ALT/AST >3 sampai 5 kali tanpa gejala: hentikan sementara atau turunkan ke 100 mg dua kali sehari.'); }
+  if(D==='pir'){ L.push('Titrasi: 267 mg tiga kali sehari (hari 1–7), 534 mg tiga kali sehari (hari 8–14), lalu 801 mg tiga kali sehari bersama makanan.','Periksa ALT, AST, dan bilirubin sebelum mulai, tiap bulan selama 6 bulan, lalu tiap 3 bulan.','Pakai tabir surya SPF ≥50 dan hindari pajanan sinar matahari; ulangi titrasi bila terapi terhenti ≥14 hari.'); if(o.cp==='c') S('Child-Pugh C: pirfenidon tidak dianjurkan.'); if(o.gfr<15) S('Gagal ginjal dengan dialisis: pirfenidon tidak dianjurkan.'); if(o.inh) W.push('Fluvoksamin sebaiknya dihindari; siprofloksasin 750 mg dua kali sehari memerlukan pengurangan dosis pirfenidon.');
+    if(o.alt>5||(o.alt>3&&o.sx)) S('ALT/AST >5 kali, atau >3 kali dengan gejala atau hiperbilirubinemia: hentikan pirfenidon permanen.'); else if(o.alt>3) W.push('ALT/AST >3 sampai 5 kali tanpa gejala: singkirkan penyebab lain, turunkan atau hentikan sementara, dan ulangi pemeriksaan.'); }
+  if(D==='ner'){ L.push('Dosis 18 mg dua kali sehari; 9 mg dua kali sehari bila tidak toleran, kecuali bila dipakai bersama pirfenidon.','Pantau berat badan, diare, dan suasana hati atau depresi.','Verifikasi izin edar dan ketersediaan di Indonesia sebelum meresepkan.'); if(o.cp==='c') S('Child-Pugh C: nerandomilast tidak dianjurkan.'); if(o.gfr<15) S('eGFR <15 mL/menit: nerandomilast tidak dianjurkan.'); if(o.preg) S('Kehamilan: risiko kehilangan janin; jangan berikan tanpa penilaian spesialis.'); if(o.inh) W.push('Penghambat kuat CYP3A: turunkan ke 9 mg dua kali sehari.'); if(o.ind) W.push('Penginduksi kuat CYP3A: hindari.'); }
+  if(o.diar) W.push(D==='pir'?'Diare: singkirkan infeksi, pastikan obat diminum bersama makanan, dan pertimbangkan penurunan dosis.':'Diare: rehidrasi, loperamid, dan penyesuaian dosis bila menetap.');
+  return {L,W,stop};
+}
+HUBS.ild={p:'il',tabs:1,
+  intake:f=>blk('1. Klinis',grid(selField('ilSex','Jenis kelamin',[['m','Laki-laki'],['f','Perempuan']],f),numField('ilAge','Usia (tahun)',f),selField('ilOn','Awitan',[['kr','Kronik (>3 bulan)'],['sub','Subakut (4–12 minggu)'],['ak','Akut (<4 minggu)']],f),selField('ilM','Skala sesak mMRC',mMRC,f))+chkField('ilExp','Pajanan antigen organik (burung, jamur, jerami, pelembap udara) atau IgG spesifik positif',f)+chkField('ilDust','Pajanan debu anorganik (silika, asbes, batu bara, logam)',f)+chkField('ilCtd','Tanda penyakit jaringan ikat atau autoantibodi bermakna',f)+chkField('ilDrug','Obat atau radiasi yang berpotensi menyebabkan ILD',f)+chkField('ilSmk','Perokok atau bekas perokok',f)+chkField('ilFam','Riwayat fibrosis paru dalam keluarga',f))+
+    blk('2. Faal paru',grid(numField('ilF','FVC (% prediksi)',f),numField('ilD','DLCO (% prediksi)',f)))+chkField('ilDn','DLCO tidak dapat dilakukan karena sesak berat',f),
+  mods:f=>[['hr','Baca HRCT',`<p class="tn-note">Urutan baca: kualitas gambar, pola dominan, letak dalam lobulus, sebaran paru, tanda fibrosis, lalu cocokkan dengan klinis.</p>`+grid(selField('hrQ','Langkah 1. Kualitas HRCT',[['ok','Irisan ≤1,5 mm, inspirasi penuh, terlentang'],['pr','Memadai, tetapi tanpa telungkup atau ekspirasi'],['bad','Tidak memadai']],f),selField('hrDom','Langkah 2. Pola dominan',[['','Belum dinilai'],['ret','Retikular'],['nod','Mikronodular'],['hi','Atenuasi tinggi: kaca asahan atau konsolidasi'],['lo','Atenuasi rendah: kista, emfisema, sarang tawon']],f),selField('hrCc','Langkah 3a. Sebaran atas-bawah',[['','Belum dinilai'],['atas','Dominan atas'],['tengah','Dominan tengah'],['bawah','Dominan bawah'],['difus','Difus']],f),selField('hrAx','Langkah 3b. Sebaran aksial',[['','Belum dinilai'],['perifer','Perifer atau subpleura'],['sentral','Sentral atau peribronkovaskular'],['difus','Difus']],f))+'<p class="calc-sub">Langkah 4. Temuan yang terlihat</p>'+HR_F.map(a=>chkField(a[0],a[1],f)).join('')+'<div id="hrOut"></div><details><summary>Panduan pola dan letak</summary>'+liHtml(['<b>Retikular:</b> penebalan septum halus mengarah ke edema; noduler ke limfangitik atau sarkoidosis; ireguler ke fibrosis.','<b>Mikronodul:</b> sentrilobular tidak menyentuh pleura; perilimfatik menyentuh pleura, fisura, dan berkas bronkovaskular; acak tersebar merata.','<b>Atas:</b> pneumokoniosis, penyakit terkait rokok, histiositosis sel Langerhans, HP, dan sarkoidosis.','<b>Bawah:</b> UIP, aspirasi, dan edema.','<b>Sentral:</b> sarkoidosis dan edema. <b>Perifer:</b> UIP, <i>organizing pneumonia</i>, dan pneumoni eosinofilik kronik.','<b>Sarang tawon</b> adalah kista subpleura berdinding tebal yang bertumpuk; bedakan dari emfisema paraseptal dan bronkiektasis traksi.','Ulangi posisi telungkup bila opasitas basal mungkin hanya atelektasis dependen, dan ekspirasi bila HP dipertimbangkan.'])+'</details>'],
+    ['dx','Alur diagnosis',grid(selField('ilAlt','Penyebab yang diketahui',[['','Belum lengkap dinilai'],['no','Sudah dicari, tidak ditemukan'],['yes','Ditemukan']],f),selField('ilHp','Pemeriksaan untuk HP',[['none','Tanpa limfositosis BAL dan tanpa histopatologi'],['bal','Limfositosis BAL tanpa histopatologi'],['balind','Limfositosis BAL dan histopatologi indeterminate'],['prob','Histopatologi probable HP'],['typ','Histopatologi khas HP']],f),selField('ilMdd','Diagnosis kerja hasil diskusi multidisiplin',[['','Belum ada'],['ipf','Fibrosis paru idiopatik (IPF)'],['hp','HP fibrotik'],['hpn','HP nonfibrotik'],['ctd','ILD terkait penyakit jaringan ikat'],['nsip','NSIP idiopatik'],['sar','Sarkoidosis fibrotik'],['pno','Pneumokoniosis'],['drug','ILD lantar obat'],['un','ILD fibrotik tak terklasifikasi']],f))+'<div id="ilDxOut"></div>'],
+    ['gap','GAP untuk IPF','<div id="ilGap"></div>'],
+    ['ppf','Fibrosis paru progresif',grid(numField('ppMo','Jarak kedua pemeriksaan (bulan)',f),numField('ppF0','FVC awal (% prediksi)',f),numField('ppD0','DLCO awal terkoreksi Hb (% prediksi)',f))+'<p class="tn-note">FVC dan DLCO sekarang diambil dari data di atas.</p>'+chkField('ppSym','Gejala respirasi memburuk',f)+chkField('ppRad','Fibrosis bertambah pada HRCT: traksi, kaca asahan baru dengan traksi, retikulasi, sarang tawon, atau kehilangan volume',f)+chkField('ppRul','Penyebab lain sudah disingkirkan (infeksi, gagal jantung, emboli paru, obat)',f)+'<div id="ppOut"></div>'],
+    ['af','Antifibrotik',grid(selField('afD','Obat',[['','Belum dipilih'],['nin','Nintedanib'],['pir','Pirfenidon'],['ner','Nerandomilast']],f),numField('afAlt','ALT/AST tertinggi (kali batas atas normal)',f),selField('afCp','Fungsi hati',[['n','Tanpa sirosis'],['a','Child-Pugh A'],['b','Child-Pugh B'],['c','Child-Pugh C']],f),numField('afGfr','eGFR (mL/menit)',f))+chkField('afSx','Gejala hepatitis atau hiperbilirubinemia',f)+chkField('afDi','Diare',f)+chkField('afPr','Hamil atau mungkin hamil',f)+chkField('afBl','Antikoagulan atau risiko perdarahan',f)+chkField('afIn','Penghambat kuat CYP (ketokonazol, klaritromisin, fluvoksamin, siprofloksasin)',f)+chkField('afRi','Penginduksi enzim (rifampisin, karbamazepin, fenitoin)',f)+'<div id="afOut"></div>'],
+    ['ae','Eksaserbasi akut dan perawatan penunjang','<h4>Kriteria eksaserbasi akut IPF (2016)</h4>'+liHtml(['Diagnosis IPF sudah ada atau ditegakkan bersamaan.','Sesak memburuk akut, umumnya <1 bulan.','CT: opasitas kaca asahan atau konsolidasi bilateral baru di atas pola UIP.','Tidak sepenuhnya dijelaskan oleh gagal jantung atau kelebihan cairan.'])+'<h4>Penunjang</h4>'+liHtml(['Rehabilitasi paru, vaksinasi, berhenti merokok, dan oksigen bila hipoksemia saat istirahat.','Nilai hipertensi pulmoner, OSA, kanker paru, dan refluks yang bergejala. Obat antasam dan bedah antirefluks tidak dianjurkan hanya untuk memperbaiki luaran IPF.','Rujuk dini untuk transplantasi paru dan perawatan paliatif sesuai kebutuhan.'])]],
+  calc(x){
+    const age=x.n('ilAge',10,110,'Usia'), fvc=x.n('ilF',10,160,'FVC'), dl=x.n('ilD',5,160,'DLCO'), no=x.c('ilDn'), sex=x.s('ilSex'), cc=x.s('hrCc'), ax=x.s('hrAx'), o=Object.fromEntries(HR_F.map(a=>[a[0],x.c(a[0])])), seen=Object.values(o).some(Boolean), bad=x.s('hrQ')==='bad', H=hrctRead(o,cc,ax), m=x.s('ilMdd'), alt=x.s('ilAlt'), c=x.c;
+    const G=gapScore(sex,age,fvc,dl,no), P=ppfCrit({f0:x.n('ppF0',10,160,'FVC awal'),f1:fvc,d0:x.n('ppD0',5,160,'DLCO awal'),d1:dl,sym:c('ppSym'),rad:c('ppRad'),ruled:c('ppRul'),mo:x.n('ppMo',0,120,'Jarak pemeriksaan')}), hp=seen&&!bad?hpConf(H.hp,c('ilExp'),x.s('ilHp')):'';
+    const A=afPlan({drug:x.s('afD'),alt:x.n('afAlt',0,200,'ALT/AST'),sx:c('afSx'),diar:c('afDi'),cp:x.s('afCp'),gfr:x.n('afGfr',0,200,'eGFR'),preg:c('afPr'),bleed:c('afBl'),ind:c('afRi'),inh:c('afIn')});
+    const NM={ipf:'fibrosis paru idiopatik (IPF)',hp:'pneumonitis hipersensitif fibrotik',hpn:'pneumonitis hipersensitif nonfibrotik',ctd:'ILD terkait penyakit jaringan ikat',nsip:'NSIP idiopatik',sar:'sarkoidosis fibrotik',pno:'pneumokoniosis',drug:'ILD lantar obat',un:'ILD fibrotik tak terklasifikasi'}, uipT={UIP:'pola UIP','probable UIP':'pola probable UIP',indeterminate:'pola indeterminate for UIP',alternatif:'pola mengarah ke diagnosis selain IPF'}[H.uip]||'', cue=[c('ilExp')&&'HP',c('ilDust')&&'pneumokoniosis',c('ilCtd')&&'ILD terkait penyakit jaringan ikat',c('ilDrug')&&'ILD lantar obat atau radiasi'].filter(Boolean);
+    const plan=[], warn=[], ipfOk=['UIP','probable UIP'].includes(H.uip)&&alt==='no'&&!cue.length;
+    if(bad) warn.push('Kualitas HRCT tidak memadai: ulangi sebelum menetapkan pola.');
+    if(!m){ if(cue.length) plan.push(`Ada petunjuk ke arah ${cue.join(', ')}: lengkapi pemeriksaan penyebab sebelum menyebut IPF.`); if(alt!=='no') plan.push('Cari penyebab: riwayat pajanan dan obat, ANA, RF, anti-CCP, panel miositis dan sklerosis sistemik, serta IgG spesifik bila ada pajanan.');
+      if(ipfOk) plan.push(`${H.uip==='UIP'?'Pola UIP':'Pola probable UIP'} tanpa penyebab lain: IPF dapat ditegakkan melalui diskusi multidisiplin. Biopsi paru tidak diperlukan pada konteks klinis yang sesuai.`); else if(seen&&['indeterminate','alternatif'].includes(H.uip)) plan.push('Diskusi multidisiplin; pertimbangkan BAL dengan hitung jenis sel. Biopsi (kriobiopsi di pusat berpengalaman atau bedah) hanya bila hasilnya mengubah tata laksana dan risikonya dapat diterima.'); }
+    if(m==='ipf'){ plan.push('IPF: tawarkan antifibrotik dan rujuk dini untuk penilaian transplantasi bila memenuhi syarat.'); if(cue.length) warn.push(`IPF memerlukan penyingkiran penyebab lain, tetapi ada petunjuk ${cue.join(', ')}.`); if(P.met) warn.push('Kriteria PPF hanya untuk ILD selain IPF.'); }
+    const ppf=P.met&&m!=='ipf'; if(ppf) plan.push('PPF: optimalkan terapi penyebab, lalu pertimbangkan nintedanib (saran bersyarat ATS/ERS/JRS/ALAT 2022). Nerandomilast menunjukkan manfaat pada uji 2025; sesuaikan dengan ketersediaan.'); else if(P.n>=2&&m!=='ipf') warn.push(!P.inYr?'Kriteria PPF harus terpenuhi dalam 1 tahun.':'Dua domain PPF terpenuhi: singkirkan penyebab lain sebelum menetapkan PPF.');
+    if(m==='hp'||m==='hpn') plan.push('HP: hentikan pajanan. Pertimbangkan kortikosteroid atau imunosupresan pada penyakit bergejala dengan inflamasi.'); if(m==='ctd') plan.push('ILD terkait penyakit jaringan ikat: tata laksana bersama reumatologi.'); if(m==='pno'||c('ilDust')) plan.push('Pajanan debu: lengkapi penilaian pada modul Paru Kerja.');
+    if(x.s('ilOn')==='ak') warn.push('Awitan akut: singkirkan infeksi, edema, perdarahan alveolar, dan eksaserbasi akut.'); if(A.stop) warn.push(...A.W);
+    const D=[m?cap1(NM[m]):seen?`Penyakit paru interstisial (ILD) ${H.fib?'fibrotik':'nonfibrotik'}, penyebab belum ditegakkan`:'Dugaan ILD', seen&&uipT?`HRCT ${uipT}`:'', ppf?'memenuhi kriteria PPF':'', ok(fvc)?`FVC ${fmt(fvc,0)}% prediksi`:'', ok(dl)?`DLCO ${fmt(dl,0)}% prediksi`:no?'DLCO tidak dapat dilakukan':'', m==='ipf'&&G?`GAP ${G.s} stadium ${G.st}`:'', x.s('ilM')?`mMRC ${x.s('ilM')}`:'', x.s('afD')?`dalam rencana terapi ${AF_NAME[x.s('afD')]}`:''].filter(Boolean), any=seen||m||ok(fvc)||cue.length;
+    return {box:any?`<b>${D[0]}</b>${D.slice(1).join(' · ')}`:'Isi data klinis, lalu buka tab Baca HRCT.',dx:any?D.join(', '):'Isi data untuk menyusun diagnosis.',plan,warn,
+      out:{hrOut:`<div class="calc-out">${!seen?'Centang temuan untuk melihat pola.':`<span class="cat">${H.fib?'Ada tanda fibrosis':'Tanpa tanda fibrosis'}${H.uip?`; kategori UIP: ${H.uip}`:''}</span>${H.list.length?`<b>Pola yang sesuai</b><ul>${H.list.map(a=>`<li>${a[0]}: ${a[1]}.</li>`).join('')}</ul>`:'<div>Temuan tidak khas; bahas dengan radiolog.</div>'}${!cc||!ax?'<div class="calc-warn">Isi sebaran paru agar kategori lebih tepat.</div>':''}`}</div>`,
+        ilDxOut:liHtml([`Langkah 1. Pastikan ILD: singkirkan gagal jantung, infeksi, dan keganasan. ${seen?'HRCT sudah dinilai.':'HRCT belum dinilai.'}`,`Langkah 2. Cari penyebab. ${cue.length?'Petunjuk: '+cue.join(', ')+'.':'Belum ada petunjuk yang ditandai.'}`,`Langkah 3. Cocokkan pola HRCT. ${uipT?cap1(uipT)+'.':'Belum ada pola fibrotik.'}`,`Langkah 4. Keyakinan HP: ${hp?hp.toLowerCase()+' (pola HRCT '+H.hp+')':'isi HRCT'}.`,'Langkah 5. Diskusi multidisiplin; pertimbangkan BAL atau biopsi bila diagnosis belum meyakinkan.','Langkah 6. Pantau gejala, FVC, dan DLCO tiap 3–6 bulan; ulangi HRCT bila memburuk.'])+'<p class="tn-note">Klasifikasi ERS/ATS 2025 membagi pola menjadi interstisial (fibrotik atau nonfibrotik) dan pengisian alveol, memasukkan penyebab sekunder, menambah <i>bronchiolocentric interstitial pneumonia</i>, serta mengganti istilah AIP menjadi DAD idiopatik dan DIP menjadi <i>alveolar macrophage pneumonia</i>.</p>',
+        ilGap:G?`<div class="calc-out"><span class="cat">GAP ${G.s} dari 8: stadium ${G.st}</span><div>Perkiraan mortalitas 1, 2, dan 3 tahun: ${G.m.map(v=>fmt(v)+'%').join(', ')}.</div>${m&&m!=='ipf'?'<div class="calc-warn">Skor GAP dikembangkan untuk IPF. Untuk ILD lain gunakan ILD-GAP.</div>':''}</div>`:'<div class="calc-out">Isi usia, FVC, dan DLCO pada data di atas.</div>',
+        ppOut:`<div class="calc-out"><span class="cat">${m==='ipf'?'Tidak berlaku untuk IPF':ppf?'Memenuhi kriteria PPF':'Kriteria PPF belum terpenuhi'} (${P.n}/3 domain)</span>${liHtml([`Gejala memburuk: ${c('ppSym')?'ya':'tidak'}`,`Fisiologis: ${P.fis?'ya':'tidak'}${ok(P.dF)?`; FVC turun ${fmt(P.dF)} poin (ambang ≥5)`:''}${ok(P.dD)?`; DLCO turun ${fmt(P.dD)} poin (ambang ≥10)`:''}`,`Radiologis: ${c('ppRad')?'ya':'tidak'}`])}</div>`,
+        afOut:x.s('afD')?`<div class="calc-out"><span class="cat">${A.stop?'Hentikan atau jangan mulai':A.W.length?'Perlu penyesuaian':'Dapat dilanjutkan dengan pemantauan'}: ${AF_NAME[x.s('afD')]}</span>${liHtml(A.L)}${A.W.length?`<div class="calc-warn">${liHtml(A.W)}</div>`:''}</div>`:'<div class="calc-out">Pilih obat untuk melihat dosis dan pemantauan.</div>'},
+      open:{hr:seen,dx:!!cue.length||alt!=='',gap:m==='ipf',ppf:P.n>0&&m!=='ipf',af:m==='ipf'||ppf||!!x.s('afD'),ae:x.s('ilOn')==='ak'}};
+  },
+  note:'Diagnosis ILD ditetapkan melalui diskusi multidisiplin. Pola yang ditampilkan adalah kemungkinan berdasarkan temuan yang dicentang, bukan hasil pembacaan radiolog.',
+  refs:'Raghu G, dkk. Am J Respir Crit Care Med. 2022;205:e18–47 (IPF dan PPF). Raghu G, dkk. Am J Respir Crit Care Med. 2020;202:e36–69 (HP). Ryerson CJ, dkk. Eur Respir J. 2025;66(6) (klasifikasi ERS/ATS). Ley B, dkk. Ann Intern Med. 2012;156:684–91 (GAP). Collard HR, dkk. Am J Respir Crit Care Med. 2016;194:265–75. Informasi produk nintedanib, pirfenidon, dan nerandomilast (FDA). Panduan lengkap ILD dan HRCT; Imunologi dan Interstitial Lung Disease.'};
+
+// ---------- Paru kerja ----------
+const PK_AGEN=[['','Belum diisi'],['silika','Silika: tambang, pemecah batu, keramik, <i>sandblasting</i>'],['batubara','Batu bara: tambang bawah tanah atau terbuka'],['asbes','Asbes: semen atap, insulasi, galangan kapal, rem'],['logam','Logam: las, berilium, kobalt, aluminium, besi'],['hmw','Alergen berat molekul tinggi: tepung, lateks, hewan, enzim'],['lmw','Bahan kimia berat molekul rendah: isosianat, resin, solder, garam platina'],['iritan','Gas atau asap iritan: klorin, amonia, sulfur dioksida'],['organik','Debu organik: kapas, jerami, jamur, unggas'],['lain','Lainnya']].map(a=>[a[0],a[1].replace(/<\/?i>/g,'')]);
+const PK_L=['Diagnosis klinis sudah tegak','Ada pajanan di tempat kerja','Pajanan terbukti dapat menyebabkan penyakit ini','Besar pajanan cukup (intensitas, lama, dan masa laten)','Faktor individu tidak lebih berperan','Faktor di luar pekerjaan tidak lebih berperan'];
+const ILO_PF=['0/-','0/0','0/1','1/0','1/1','1/2','2/1','2/2','2/3','3/2','3/3','3/+'], ILO_SH=[['p','p: bulat ≤1,5 mm'],['q','q: bulat >1,5–3 mm'],['r','r: bulat >3–10 mm'],['s','s: ireguler ≤1,5 mm'],['t','t: ireguler >1,5–3 mm'],['u','u: ireguler >3–10 mm']];
+const ILO_SY={aa:'aorta aterosklerotik',at:'penebalan pleura apikal bermakna',ax:'penyatuan opasitas kecil',bu:'bula',ca:'keganasan toraks selain mesotelioma',cg:'nodul nonpneumokoniosis berkalsifikasi',cn:'kalsifikasi pada opasitas kecil',co:'kelainan ukuran atau bentuk jantung',cp:'kor pulmonal',cv:'kavitas',di:'distorsi struktur intratoraks',ef:'efusi pleura',em:'emfisema',es:'kalsifikasi kulit telur pada KGB',fr:'fraktur iga',hi:'pembesaran KGB hilus atau mediastinum',ho:'paru sarang lebah',id:'batas diafragma tidak tegas',ih:'batas jantung tidak tegas',kl:'garis Kerley',me:'mesotelioma',pa:'atelektasis pelat',pb:'pita parenkim',pi:'penebalan fisura interlobar',px:'pneumotoraks',ra:'atelektasis bulat',rp:'pneumokoniosis reumatoid',tb:'tuberkulosis',od:'penyakit lain'};
+function iloRead(q,z,s1,s2,big){ // z: subkategori 6 zona atau null; zona ≥3 subkategori lebih rendah diabaikan
+  if(q==='4') return {bad:true}; const v=z.filter(k=>k!==null); if(!v.length) return null;
+  const mx=Math.max(...v), used=v.filter(k=>mx-k<3), avg=Math.round(used.reduce((a,b)=>a+b,0)/used.length), cat=avg<3?0:avg<6?1:avg<9?2:3;
+  return {pf:ILO_PF[avg],cat,skip:v.length-used.length,sh:cat?`${s1}/${s2}`:'',big:big||'0',pos:cat>=1||!!big};
+}
+// kesimpulan 7 langkah: '' belum, y ya, n tidak
+function pakConclude(a){ if(a[0]==='n') return 'Diagnosis klinis belum tegak'; if(a.slice(1,4).includes('n')) return 'Bukan penyakit akibat kerja'; if(a.every(x=>x==='y')) return 'Penyakit akibat kerja'; if(a.slice(0,4).every(x=>x==='y')&&a.slice(4).includes('n')) return 'Penyakit diperberat pekerjaan atau penyebab campuran'; return 'Belum dapat disimpulkan'; }
+HUBS.pakerja={p:'pk',tabs:1,
+  intake:f=>blk('1. Riwayat pekerjaan dan pajanan',grid(...[['pkJob','Pekerjaan dan tugas utama'],['pkOrg','Perusahaan atau jenis industri'],['pkAg','Agen lain atau rincian pajanan'],['pkPast','Pekerjaan sebelumnya (jenis dan tahun)'],['pkOut','Pajanan di luar kerja (hobi, rumah, sampingan)']].map(a=>`<div class="field"><label for="${a[0]}">${a[1]}</label><input type="text" id="${a[0]}" oninput="${f}()"></div>`),selField('pkAgen','Kelompok pajanan utama',PK_AGEN,f),numField('pkYr','Lama kerja dengan pajanan (tahun)',f),numField('pkHr','Lama pajanan per hari (jam)',f),numField('pkLat','Jarak sejak pajanan pertama (tahun)',f),selField('pkApd','Pemakaian respirator',[['','Belum diisi'],['no','Tidak pernah'],['some','Kadang atau tidak sesuai'],['yes','Selalu dan sesuai']],f),selField('pkVent','Ventilasi tempat kerja',[['','Belum diisi'],['buruk','Buruk'],['cukup','Cukup'],['baik','Baik, ada penghisap lokal']],f),numField('pkPy','Merokok (bungkus-tahun)',f))+chkField('pkCo','Rekan kerja mengalami keluhan serupa',f)+chkField('pkMeas','Ada pengukuran pajanan yang melewati nilai ambang batas',f))+
+    blk('2. Diagnosis klinis',grid(selField('pkDis','Diagnosis penyakit paru',[['','Belum ditegakkan'],['asma','Asma'],['pneumo','Pneumokoniosis'],['ppok','PPOK'],['hp','Pneumonitis hipersensitif'],['ca','Kanker paru'],['meso','Mesotelioma'],['tb','TB paru (silikotuberkulosis bila ada silikosis)'],['lain','Penyakit paru lain']],f),selField('pkM','Skala sesak mMRC',mMRC,f),numField('pkF','FVC (% prediksi)',f),numField('pkV','FEV1 (% prediksi)',f))),
+  mods:f=>[['al','7 langkah diagnosis',PK_L.map((l,i)=>selField('pk'+(i+1),`${i+1}. ${l}`,[['','Belum dinilai'],['y','Ya'],['n','Tidak']],f)).join('')+'<div id="pkAl"></div>'+`<details><summary>Rincian tiap langkah</summary>${guidePart('ppak')}</details>`],
+    ['oa','Asma kerja','<p class="calc-sub">Lima pertanyaan kunci</p>'+chkField('oaNew','Asma baru, kambuh, atau memburuk setelah mulai bekerja',f)+chkField('oaOff','Gejala membaik pada hari libur atau cuti',f)+chkField('oaPre','Sudah menderita asma sebelum bekerja di tempat ini',f)+chkField('oaRin','Rinitis atau konjungtivitis saat bekerja',f)+chkField('oaSens','Ada bahan penyensitisasi yang dikenal di tempat kerja',f)+chkField('oaAcc','Satu kali pajanan iritan kadar tinggi, gejala muncul ≤24 jam dan menetap ≥3 bulan, tanpa penyakit paru sebelumnya',f)+grid(selField('oaPef','APE serial ≥4 kali/hari selama ±4 minggu (2 minggu kerja, 2 minggu libur)',[['','Belum dilakukan'],['pos','Pola memburuk saat kerja'],['neg','Tidak ada perbedaan']],f),selField('oaIgE','Uji tusuk kulit atau IgE spesifik',[['','Belum dilakukan'],['pos','Positif'],['neg','Negatif']],f),selField('oaSic','Uji provokasi spesifik',[['','Tidak dilakukan'],['pos','Positif (FEV1 turun ≥15%)'],['neg','Negatif']],f),selField('oaBhr','Reversibilitas atau hiperresponsivitas bronkus',[['','Belum dilakukan'],['pos','Positif'],['neg','Negatif saat masih bekerja']],f))+'<div id="oaOut"></div>'],
+    ['ilo','Pneumokoniosis dan ILO',grid(selField('ilQ','Kualitas foto',[['1','1: baik'],['2','2: dapat diterima, tanpa cacat teknis yang mengganggu'],['3','3: ada cacat teknis, masih dapat diklasifikasi'],['4','4: tidak dapat diklasifikasi']],f),selField('ilS1','Bentuk utama',ILO_SH,f),selField('ilS2','Bentuk kedua',ILO_SH,f),selField('ilBig','Opasitas besar',[['','0: tidak ada'],['A','A: total >10–50 mm'],['B','B: total >50 mm, tidak melebihi luas zona kanan atas'],['C','C: melebihi luas zona kanan atas']],f))+'<p class="calc-sub">Kerapatan (<i>profusion</i>) tiap zona</p>'+grid(...['Kanan atas','Kanan tengah','Kanan bawah','Kiri atas','Kiri tengah','Kiri bawah'].map((l,i)=>selField('ilZ'+i,l,[['','Belum dinilai'],...ILO_PF.map((p,k)=>[k,p])],f)))+'<p class="calc-sub">Pleura</p>'+grid(selField('ilPq','Plakat pleura',[['','Tidak ada'],['tanpa kalsifikasi','Ada, tanpa kalsifikasi'],['dengan kalsifikasi','Ada, dengan kalsifikasi']],f),selField('ilPs','Sisi',[['kanan','Kanan'],['kiri','Kiri'],['bilateral','Bilateral']],f),selField('ilPw','Lebar pada proyeksi tepi',[['','Tidak dinilai'],['a','a: 3–5 mm'],['b','b: >5–10 mm'],['c','c: >10 mm']],f),selField('ilPe','Panjang',[['','Tidak dinilai'],['1','1: sampai 1/4 dinding lateral'],['2','2: >1/4 sampai 1/2'],['3','3: >1/2']],f))+chkField('ilDpt','Penebalan pleura difus dengan sudut kostofrenikus tumpul',f)+`<details><summary>Simbol ILO</summary>${Object.entries(ILO_SY).map(([k,l])=>chkField('sy_'+k,`<b>${k}</b>: ${l}`,f)).join('')}</details><div id="ilOut"></div>`],
+    ['rw','Riwayat pajanan siap salin',dxCard('pkRw').replace('Resume Diagnosis Klinis','Riwayat Pajanan')],
+    ['pv','Tindak lanjut dan pencegahan',guidePart('ppakPrev',[1,2,3,4])+'<h4>Dasar penilaian gangguan</h4>'+liHtml(['Nilai mMRC, FVC, FEV1, DLCO, dan uji latih (VO2max) setelah terapi optimal.','Bedakan gangguan fungsi (dinilai dokter) dari kecacatan (kemampuan memenuhi tuntutan pekerjaan).','Ikuti ketentuan pelaporan dan jaminan kecelakaan kerja yang berlaku.'])]],
+  calc(x){
+    const c=x.c, d=x.s('pkDis'), ag=x.s('pkAgen'), agT=ag?PK_AGEN.find(a=>a[0]===ag)[1].split(':')[0].toLowerCase():'', yr=x.n('pkYr',0,70,'Lama kerja'), hr=x.n('pkHr',0,24,'Jam pajanan'), lat=x.n('pkLat',0,80,'Jarak sejak pajanan'), py=x.n('pkPy',0,300,'Bungkus-tahun'), fvc=x.n('pkF',10,160,'FVC'), fev=x.n('pkV',10,160,'FEV1'), S=[1,2,3,4,5,6].map(i=>x.s('pk'+i)), done=S.some(Boolean), K=done?pakConclude(S):'', plan=[], warn=[];
+    const rads=c('oaAcc'), ev=[x.s('oaPef')==='pos'&&'APE serial mendukung',x.s('oaIgE')==='pos'&&'sensitisasi terbukti',x.s('oaSic')==='pos'&&'uji provokasi spesifik positif'].filter(Boolean), q=c('oaNew')||c('oaOff'), dxA=x.s('oaBhr')==='pos'||d==='asma';
+    let oa=''; if(rads) oa=dxA?'Asma kerja lantar iritan (RADS)':'Dugaan RADS, perlu bukti hiperresponsivitas bronkus'; else if(x.s('oaSic')==='pos'||(dxA&&q&&!c('oaPre')&&ev.length)) oa=`Asma kerja akibat sensitisasi${ag==='hmw'?' (berat molekul tinggi)':ag==='lmw'?' (berat molekul rendah)':''}`; else if(c('oaPre')&&(q||x.s('oaPef')==='pos')) oa='Asma diperberat pekerjaan (work-exacerbated asthma)'; else if(q) oa='Dugaan asma kerja, belum terkonfirmasi';
+    const z=[0,1,2,3,4,5].map(i=>{const v=x.s('ilZ'+i);return v===''?null:+v;}), I=iloRead(x.s('ilQ'),z,x.s('ilS1'),x.s('ilS2'),x.s('ilBig')), sy=Object.keys(ILO_SY).filter(k=>c('sy_'+k)), pq=x.s('ilPq'), pl=pq?`plakat pleura ${x.s('ilPs')} ${pq}${x.s('ilPw')||x.s('ilPe')?` (${[x.s('ilPw')&&'lebar '+x.s('ilPw'),x.s('ilPe')&&'panjang '+x.s('ilPe')].filter(Boolean).join(', ')})`:''}`:'';
+    const ilo=I&&!I.bad?`ILO ${[`kerapatan ${I.pf}`,I.sh,I.big!=='0'?`opasitas besar ${I.big}`:'',pl,c('ilDpt')?'penebalan pleura difus':'',sy.length?'simbol '+sy.join(', '):''].filter(Boolean).join('; ')}`:pl?`ILO ${pl}`:'';
+    const pn=I&&I.pos?({silika:'silikosis',batubara:'pneumokoniosis batu bara',asbes:'asbestosis',logam:'pneumokoniosis akibat debu logam'}[ag]||'pneumokoniosis')+(I.big!=='0'?' dengan fibrosis masif progresif':''):'';
+    if(I&&I.bad) warn.push('Kualitas 4: ulangi foto toraks, jangan diklasifikasi.'); if(I&&I.pos&&!ag) warn.push('Opasitas ILO tidak khas untuk pneumokoniosis tanpa riwayat pajanan.'); if(pn&&ag!=='logam'&&lat<10) warn.push('Masa laten <10 tahun: pertimbangkan pajanan sangat tinggi (bentuk akut atau dipercepat) atau diagnosis lain seperti TB dan sarkoidosis.');
+    if(ag==='silika') plan.push('Pajanan silika atau silikosis meningkatkan risiko TB: skrining gejala, TCM bila dicurigai, dan pertimbangkan TPT setelah TB aktif disingkirkan.'); if(ag==='asbes') plan.push('Pajanan asbes: anjurkan berhenti merokok dan waspadai kanker paru serta mesotelioma.');
+    if(pn) plan.push('Hentikan atau kurangi pajanan, konfirmasi dengan HRCT bila meragukan, dan pantau faal paru berkala.'); if(/^Asma kerja akibat/.test(oa)) plan.push('Hindari pajanan penyebab sepenuhnya sedini mungkin; mengurangi pajanan adalah pilihan kedua. Terapi asma mengikuti GINA.'); if(/RADS|diperberat/.test(oa)) plan.push('Kendalikan pajanan iritan; pekerja umumnya dapat kembali bekerja bila lingkungan aman dan asma terkontrol.'); if(/^Dugaan asma/.test(oa)) plan.push('Lakukan spirometri, uji provokasi, dan APE serial selagi pasien masih bekerja.'); if(x.s('oaBhr')==='neg'&&q) plan.push('Hiperresponsivitas negatif selagi masih terpajan membuat asma kerja kurang mungkin.');
+    if(K==='Belum dapat disimpulkan') plan.push('Lengkapi langkah yang belum dinilai; minta data lingkungan kerja atau lakukan kunjungan kerja.'); if(K==='Penyakit akibat kerja') plan.push('Laporkan sesuai ketentuan, beri rekomendasi kerja, dan lakukan pengendalian pajanan bagi rekan kerja.'); if(py>=20) warn.push('Riwayat merokok bermakna: nilai kontribusinya pada langkah 5.');
+    const dn={asma:'asma',pneumo:'pneumokoniosis',ppok:'PPOK',hp:'pneumonitis hipersensitif',ca:'kanker paru',meso:'mesotelioma',tb:'TB paru',lain:'penyakit paru'}[d]||'', name=d==='asma'&&oa&&!/^Dugaan asma/.test(oa)?oa:(d==='pneumo'||!d)&&pn?cap1(pn):dn?cap1(dn):oa||'', agS=agT?`pajanan ${agT}${ok(yr)?` ${fmt(yr)} tahun`:''}`:'', any=name||done||ag;
+    const t=i=>vSel(i,'').trim(), txt=(l,v)=>v?`${l}: ${v}`:'', sel=i=>x.s(i)?hubEl(i).selectedOptions[0].textContent:'';
+    const rw=['RIWAYAT PAJANAN KERJA',txt('Pekerjaan dan tugas',t('pkJob')),txt('Industri',t('pkOrg')),txt('Pajanan utama',sel('pkAgen')),txt('Rincian pajanan',t('pkAg')),ok(yr)?`Lama kerja terpajan: ${fmt(yr)} tahun${ok(hr)?`, ${fmt(hr)} jam/hari`:''}`:'',ok(lat)?`Jarak sejak pajanan pertama: ${fmt(lat)} tahun`:'',txt('Respirator',sel('pkApd').toLowerCase()),txt('Ventilasi',sel('pkVent').toLowerCase()),c('pkMeas')?'Pengukuran pajanan melewati nilai ambang batas':'',c('pkCo')?'Rekan kerja mengalami keluhan serupa':'',txt('Pekerjaan sebelumnya',t('pkPast')),txt('Pajanan di luar kerja',t('pkOut')),ok(py)?`Merokok: ${fmt(py)} bungkus-tahun`:'',c('oaOff')?'Gejala membaik pada hari libur':''].filter(Boolean);
+    return {box:any?`<b>${K||name||'Riwayat pajanan tercatat'}</b>${[K?name:'',agS,ilo].filter(Boolean).join(' · ')}`:'Isi riwayat pajanan dan diagnosis klinis.',dx:any?[name||'Diagnosis klinis belum ditegakkan',agS,K?K.toLowerCase():'atribusi pekerjaan belum dinilai',ilo,ok(fvc)?`FVC ${fmt(fvc,0)}% prediksi`:'',ok(fev)?`FEV1 ${fmt(fev,0)}% prediksi`:'',x.s('pkM')?`mMRC ${x.s('pkM')}`:''].filter(Boolean).join(', '):'Isi data untuk menyusun diagnosis.',plan,warn,
+      out:{pkAl:`<div class="calc-out"><span class="cat">7. Kesimpulan: ${K||'isi langkah 1 sampai 6'}</span></div>`,oaOut:`<div class="calc-out"><span class="cat">${oa||'Belum ada petunjuk asma kerja'}</span>${ev.length?liHtml(ev.map(cap1)):''}</div>`,ilOut:`<div class="calc-out"><span class="cat">${I&&I.bad?'Foto tidak dapat diklasifikasi':ilo||'Isi kerapatan zona paru'}</span>${I&&!I.bad?`<div>Kategori ${I.cat}${I.cat?'':' (negatif)'}${I.skip?`; ${I.skip} zona diabaikan karena ≥3 subkategori lebih rendah`:''}. ${pn?cap1(pn)+' bila sesuai dengan pajanan.':''}</div>`:''}</div>`},open:{al:done||!!d,oa:d==='asma'||!!oa||['hmw','lmw','iritan'].includes(ag),ilo:d==='pneumo'||['silika','batubara','asbes','logam'].includes(ag),rw:false,pv:K==='Penyakit akibat kerja'},rw};
+  },
+  after(r){ hubEl('pkRw').value=r.rw.length>1?r.rw.join('\n'):'Isi riwayat pekerjaan dan pajanan.'; },
+  note:'Klasifikasi ILO dibuat untuk epidemiologi dan surveilans dengan membandingkan foto standar ILO; hasil di sini tidak menggantikan pembaca terlatih. Kerapatan akhir dihitung sebagai rerata zona yang dipakai; sesuaikan dengan foto standar.',
+  refs:'International Labour Organization. Guidelines for the use of the ILO International Classification of Radiographs of Pneumoconioses. Revised edition 2022. Geneva: ILO; 2022. Tarlo SM, dkk. Chest. 2008;134(3 Suppl):1S–41S (asma kerja). Imunologi dan Interstitial Lung Disease (tujuh langkah, asma kerja, pneumokoniosis).'};
+['ild','pakerja'].forEach(k=>{CUSTOM_BUILDERS[k]=()=>hubHtml(k);});
+
+// ---------- Latihan kasus ----------
+const KASUS=PFD_DATA["kasus"].KASUS;
+let ks=null; // {k, i, ans:[indeks], ord:[urutan pilihan tiap langkah]}
+const ksBest=()=>LS.get('pfdKasus',{}), ksMax=k=>k.st.length*2, ksPts=()=>ks.ans.reduce((a,x,i)=>a+ks.k.st[i].opts[x][1],0);
+CUSTOM_BUILDERS.kasus=()=>'<div id="ksBox"></div>';
+function ksMenu(){
+  ks=null; const b=ksBest(), n=KASUS.filter(k=>k.id in b).length;
+  hubEl('ksBox').innerHTML=`<p class="tn-note">Pilih pasien, tentukan langkah, lalu lihat umpan baliknya. Langkah terbaik bernilai 2, langkah yang masih dapat diterima bernilai 1. ${n} dari ${KASUS.length} kasus sudah dikerjakan; skor terbaik hanya tersimpan di perangkat ini.</p><div class="ks-list">${KASUS.map(k=>`<button type="button" class="ks-card" onclick="ksOpen('${k.id}')"><span class="pill badge-prussian">${k.kat}</span><b>${k.t}</b><span>${k.id in b?`Skor terbaik ${b[k.id]}/${ksMax(k)}`:'Belum dikerjakan'}</span></button>`).join('')}</div><div class="disclaimer">Pasien pada latihan ini rekaan untuk belajar, bukan data pasien nyata.</div>`;
+}
+function ksOpen(id){
+  const k=KASUS.find(x=>x.id===id);
+  ks={k,i:0,ans:[],ord:k.st.map(s=>{const a=s.opts.map((_,i)=>i); for(let i=a.length-1;i;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a;})}; ksShow();
+}
+function ksShow(){
+  const {k,i,ans,ord}=ks, s=k.st[i], done=ans.length>i;
+  hubEl('ksBox').innerHTML=`<button type="button" class="algo-prev" onclick="ksMenu()">‹ Semua kasus</button><div class="pathway-block"><h4>${k.t}</h4><p>${k.intro}</p>${k.st.slice(0,i+1).filter(x=>x.info).map(x=>`<p class="ks-info">${x.info}</p>`).join('')}</div>
+  <div class="pathway-block"><p class="algo-stepnum">Langkah ${i+1} dari ${k.st.length} · skor ${ksPts()}</p><h4 id="ksQ" tabindex="-1">${s.q}</h4><div class="ks-opts">${ord[i].map(j=>{const o=s.opts[j], cls=!done?'':o[1]===2?' ok':ans[i]===j?(o[1]?' mid':' no'):''; return `<button type="button" class="ks-opt${cls}"${done?' disabled':''} onclick="ksPick(${j})">${o[0]}${done?`<small>${o[1]===2?'Langkah terbaik. ':ans[i]===j?(o[1]?'Dapat diterima, bukan yang terbaik. ':'Kurang tepat. '):''}${o[2]}</small>`:''}</button>`;}).join('')}</div>${done?`<button type="button" class="btn-primary" id="ksNext" onclick="ksNext()">${i+1<k.st.length?'Langkah berikutnya':'Lihat hasil'}</button>`:''}</div><p class="ks-sr" role="status">${done?`${s.opts[ans[i]][1]} poin. ${s.opts[ans[i]][2]}`:''}</p>`;
+  hubEl(done?'ksNext':'ksQ').focus({preventScroll:done});
+}
+function ksPick(j){ if(ks.ans.length===ks.i){ ks.ans.push(j); ksShow(); } }
+function ksNext(){
+  if(++ks.i<ks.k.st.length) return ksShow();
+  const {k,ans}=ks, p=ksPts(), m=ksMax(k), b=ksBest(); if(!(b[k.id]>=p)){ b[k.id]=p; LS.set('pfdKasus',b); }
+  hubEl('ksBox').innerHTML=`<div class="score-total" id="ksEnd" tabindex="-1"><b>Skor ${p} dari ${m}</b>${p/m>=.8?'Sangat baik.':p/m>=.6?'Cukup baik; tinjau langkah yang terlewat.':'Perlu diulang; baca kembali materi terkait.'}</div><div class="pathway-block"><h4>Ringkasan langkah</h4><ol>${k.st.map((s,i)=>`<li>${s.q}<br><b>${s.opts[ans[i]][1]}/2</b>: ${s.opts[ans[i]][0]}${s.opts[ans[i]][1]<2?`<br>Langkah terbaik: ${s.opts.find(o=>o[1]===2)[0]}`:''}</li>`).join('')}</ol><p><b>Pesan utama:</b> ${k.pearl}</p></div><div class="calc-actions"><button type="button" class="btn-primary" onclick="ksOpen('${k.id}')">Ulangi kasus</button><button type="button" class="mini-btn" onclick="ksMenu()">Pilih kasus lain</button><button type="button" class="mini-btn" onclick="runTool('${k.tool}')">Buka ${TOOLS[k.tool].label}</button></div>`;
+  hubEl('ksEnd').focus();
+}
+
+// ---------- Daftar singkatan: setiap alat mendefinisikan singkatan yang dipakainya sebelum isi ----------
+// pola: padanan Indonesia (istilah Inggris, SINGKATAN)
+const SINGKATAN=PFD_DATA["singkatan"];
+function singkatanHtml(text){
+  const a=Object.entries(SINGKATAN).filter(([k])=>new RegExp(`(^|[^A-Za-z0-9])${k.replace(/[/+]/g,'\\$&')}(?![A-Za-z0-9])`).test(text));
+  return a.length?`<details class="sg-box"><summary>Singkatan di halaman ini (${a.length})</summary><ul>${a.map(([k,[id,en]])=>`<li>${id}${en?` (<i>${en}</i>, ${k})`:` (${k})`}</li>`).join('')}</ul></details>`:'';
+}
+
 // legacy entries replaced by the new engine, so search and favourites point to one tool
-const CALC_REPLACES={wells:'wellsPe',geneva:'geneva',light:'light',rox:'gagalNapas',aagrad:'aaGrad',spo2fio2:'gagalNapas',news2:'news2',news2s2:'news2',dic:'dic',gold:'goldAbe',stopbang:'stopBang',
-  tbguide:'tbInt',tbDose:'tbInt',tbHiv:'tbInt',tbRenal:'tbInt',tbMono:'tbInt',tbEval:'tbInt',tbSteroid:'tbInt',tbMeningitis:'tbInt',tbDili:'tbInt',capGuide:'psiport',capDur:'psiport',oncEmergency:'tnm',
-  ards:'gagalNapas',berlin:'gagalNapas',pfArds:'gagalNapas',hfnc:'gagalNapas',niv:'gagalNapas',hacor:'gagalNapas'};
+const CALC_REPLACES={wells:'pe',geneva:'pe',light:'pleura',rox:'gagalNapas',aagrad:'abg',spo2fio2:'gagalNapas',news2:'sepsis',news2s2:'sepsis',dic:'sepsis',gold:'ppok',stopbang:'stopBang',tbguide:'tbInt',tbDose:'tbInt',tbHiv:'tbInt',tbRenal:'tbInt',tbMono:'tbInt',tbEval:'tbInt',tbSteroid:'tbInt',tbMeningitis:'tbInt',tbDili:'tbInt',capGuide:'psiport',capDur:'psiport',oncEmergency:'tnm',ards:'gagalNapas',berlin:'gagalNapas',pfArds:'gagalNapas',hfnc:'gagalNapas',niv:'gagalNapas',hacor:'gagalNapas',efusi:'pleura',pleuralInf:'pleura',pneumotoraks:'ptx',icdNoExpansion:'ptx',peCat:'pe',wellsPe:'pe',o2therapy:'gagalNapas',fio2adjust:'gagalNapas',o2calc:'gagalNapas',aaGrad:'abg',ariscat:'periop',preopLung:'periop',guptaresp:'periop',guptapneu:'periop',asthmaSev:'asma',asthmaPeak:'asma',peakflow:'asma',copdExac:'ppok',cat:'ppok',goldAbe:'ppok',curb65:'psiport',hap:'psiport',piro:'psiport',pcv:'psiport',tpt:'tbInt',tbRoEso:'tbInt',meds:'sepsis',sofa2:'sepsis',cxrAlgo:'cxrRead',alc:'umum',egfr:'umum',qtc:'umum',ppokWork:'pakerja',ppakPrev:'pakerja'};
 const KW=PFD_DATA["alat"].KW;
 {
   // register new calculators in the existing tool list
@@ -3082,7 +3431,7 @@ function toggleTheme(){
   em:[
     {t:'Informed consent 1: pungsi pleura',d:'Jelaskan tujuan mengeluarkan cairan rongga pleura dengan bius lokal. Bila keluar nanah, dilanjutkan pemasangan selang dada; bila bukan nanah, dialirkan dengan selang infus. Jelaskan komplikasi dan minta tanda tangan IC.',m:'lines',x:'idle'},
     {t:'Persiapan dan lokasi pungsi',d:'Alat tambahan: infus set, botol sampel, dan penampung cairan. Lokasi: segitiga aman, linea aksilaris anterior ICS 5, tandai dengan spidol.',k:TRI,m:'lines tri pt',x:'idle'},
-    {t:'Proof pungsi',d:'Asepsis-antisepsis, duk steril, anestesi lidokain sambil aspirasi. Nilai hasil aspirasi: cairan keruh kekuningan atau pus.',say:'Karena hasilnya nanah, diagnosisnya empiema toraks kanan, dilanjutkan pemasangan ICD.',k:NVB,m:'pt asep drape',x:'proof'},
+    {t:'Proof pungsi',d:'Asepsis-antisepsis, duk steril, anestesi lidokain sambil aspirasi. Nilai hasil aspirasi: cairan keruh kekuningan atau pus.',say:'Karena hasilnya nanah, diagnosisnya empiem toraks kanan, dilanjutkan pemasangan ICD.',k:NVB,m:'pt asep drape',x:'proof'},
     {t:'Informed consent 2 dan persiapan ICD',d:'Jelaskan prosedur pemasangan ICD dan komplikasinya, minta tanda tangan IC. Siapkan ICD No. 24, silk 1.0, SCT dengan botol air, dan botol sampel. Lokasi sama dengan pungsi; ulangi asepsis-antisepsis, duk steril, dan anestesi lidokain sambil aspirasi (pus).',m:'pt asep drape',x:'lido'},
     CUT,CLAMP,
     {t:'Insersi selang ICD No. 24',d:'Masukkan selang tegak lurus, lalu dorong ke arah atas-belakang sampai batas kulit ±10 cm.',k:'Pedoman BTS: ujung selang diarahkan ke basal untuk cairan dan ke apikal untuk udara.',m:'pt drape',x:'tube'},
@@ -3094,7 +3443,7 @@ function toggleTheme(){
   const WSD_TXT={'':'Belum tersambung ke sistem salir.','on':'Tersambung: undulasi mengikuti napas menandakan selang paten.','on air':'Undulasi dan gelembung: udara pleura keluar melalui segel.','on pus':'Undulasi dan produksi pus tertampung di botol penampung.'};
   const SYS={
     '1b':['1 botol','Satu botol berfungsi sebagai segel air sekaligus penampung. Ujung pipa terendam ±2 cm; bila cairan bertambah, kedalaman segel ikut naik sehingga tahanan meningkat. Cocok untuk pneumotoraks dengan sedikit cairan.'],
-    '2b':['2 botol','Botol pertama menampung cairan, botol kedua menjadi segel air 2 cm. Kedalaman segel tetap walau produksi cairan banyak, sehingga lebih sesuai untuk efusi atau empiema produktif.'],
+    '2b':['2 botol','Botol pertama menampung cairan, botol kedua menjadi segel air 2 cm. Kedalaman segel tetap walau produksi cairan banyak, sehingga lebih sesuai untuk efusi atau empiem produktif.'],
     '3b':['3 botol','Ditambah botol pengatur hisap: kedalaman pipa udara di botol ketiga (umumnya 10–20 cm) membatasi tekanan negatif. Gelembung halus terus-menerus di botol ketiga berarti hisap bekerja; gelembung di botol segel berarti kebocoran udara. Hisap tidak rutin; bila dipakai, tekanan rendah −10 s.d. −20 cmH2O.'],
     'dry':['Katup kering','Katup satu arah mekanik (mis. Sinapi) menggantikan segel air: tidak perlu diisi air dan tetap aman bila terguling, sehingga mendukung mobilisasi. Undulasi dinilai dari indikator atau selang, bukan dari kolom air.'],
     'dig':['Hisap digital','Unit hisap portabel teregulasi (mis. Medela Thopaz+, ATMOS S 201 Thorax) menjaga tekanan intrapleural target dan mengukur kebocoran udara (mL/menit) secara digital, membantu keputusan pencabutan selang dan mobilisasi dini.']
@@ -3140,7 +3489,7 @@ function toggleTheme(){
     $('plB').textContent=PLB[s.x]||'';
     $('cttWsdTxt').textContent=WSD_TXT[s.w||'']||'';
     const hide=quiz&&!shown;
-    $('cttStep').innerHTML=`<div class="st-top"><span class="pill badge-prussian up">Langkah ${i+1}</span><span class="st-sc">${sc==='pn'?'Tension pneumotoraks':'Empiema toraks'}</span></div>`+
+    $('cttStep').innerHTML=`<div class="st-top"><span class="pill badge-prussian up">Langkah ${i+1}</span><span class="st-sc">${sc==='pn'?'Tension pneumotoraks':'Empiem toraks'}</span></div>`+
       (hide?`<h3>Langkah ${i+1}: apa yang Anda lakukan?</h3><p>Sebutkan tindakan, alat, dan titik kritis langkah ini berdasarkan gambar, lalu cocokkan jawaban Anda.</p><button type="button" class="btn-carmine" id="cttReveal">Tampilkan jawaban</button>`:
       `<h3>${i+1}. ${s.t}</h3><p>${s.d}</p>`+(s.say?`<div class="ctt-say">“${s.say}”</div>`:'')+(s.k?`<div class="ctt-key${s.warn?' warn':''}">${s.warn?IC_W:IC_I}<span><b>${s.warn?'Peringatan':'Mutiara klinis'}:</b> ${s.k}</span></div>`:''));
     $('cttCount').textContent=`Langkah ${i+1} / ${S.length}`;

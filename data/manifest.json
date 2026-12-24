@@ -1,11 +1,13 @@
 {
-  "version": "2026-12-23b",
+  "version": "2026-12-24",
   "files": [
     "onkologi",
     "algoritma",
     "panduan",
     "referensi",
     "alat",
-    "foto-toraks"
+    "foto-toraks",
+    "kasus",
+    "singkatan"
   ]
 }

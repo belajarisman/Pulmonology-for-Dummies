@@ -1,0 +1,390 @@
+{
+ "AGD": [
+  "analisis gas darah",
+  "arterial blood gas"
+ ],
+ "ADA": [
+  "adenosin deaminase",
+  "adenosine deaminase"
+ ],
+ "ALC": [
+  "hitung limfosit absolut",
+  "absolute lymphocyte count"
+ ],
+ "ALT": [
+  "alanin aminotransferase",
+  "alanine aminotransferase"
+ ],
+ "APE": [
+  "arus puncak ekspirasi",
+  "peak expiratory flow"
+ ],
+ "ARDS": [
+  "sindrom gawat napas akut",
+  "acute respiratory distress syndrome"
+ ],
+ "ARV": [
+  "antiretroviral",
+  "antiretroviral"
+ ],
+ "AST": [
+  "aspartat aminotransferase",
+  "aspartate aminotransferase"
+ ],
+ "BAE": [
+  "embolisasi arteri bronkus",
+  "bronchial artery embolization"
+ ],
+ "BAL": [
+  "kurasan bronkoalveolar",
+  "bronchoalveolar lavage"
+ ],
+ "BiPAP": [
+  "tekanan positif saluran napas dua tingkat",
+  "bilevel positive airway pressure"
+ ],
+ "BSI": [
+  "indeks keparahan bronkiektasis",
+  "bronchiectasis severity index"
+ ],
+ "BTA": [
+  "bakteri tahan asam",
+  "acid-fast bacilli"
+ ],
+ "BUN": [
+  "nitrogen urea darah",
+  "blood urea nitrogen"
+ ],
+ "CAO": [
+  "obstruksi saluran napas sentral",
+  "central airway obstruction"
+ ],
+ "CAP": [
+  "pneumonia komunitas",
+  "community-acquired pneumonia"
+ ],
+ "CAT": [
+  "uji penilaian PPOK",
+  "COPD assessment test"
+ ],
+ "CPAP": [
+  "tekanan positif saluran napas kontinu",
+  "continuous positive airway pressure"
+ ],
+ "CRP": [
+  "protein C-reaktif",
+  "C-reactive protein"
+ ],
+ "CTEPH": [
+  "hipertensi pulmoner tromboemboli kronik",
+  "chronic thromboembolic pulmonary hypertension"
+ ],
+ "CTPA": [
+  "angiografi paru dengan tomografi terkomputasi",
+  "computed tomography pulmonary angiography"
+ ],
+ "CTR": [
+  "rasio kardiotoraks",
+  "cardiothoracic ratio"
+ ],
+ "CrCl": [
+  "klirens kreatinin",
+  "creatinine clearance"
+ ],
+ "DIC": [
+  "koagulasi intravaskular luas",
+  "disseminated intravascular coagulation"
+ ],
+ "DILI": [
+  "cedera hati lantar obat",
+  "drug-induced liver injury"
+ ],
+ "DLCO": [
+  "kapasitas difusi paru terhadap karbon monoksida",
+  "diffusing capacity of the lungs for carbon monoxide"
+ ],
+ "DOAC": [
+  "antikoagulan oral langsung",
+  "direct oral anticoagulant"
+ ],
+ "DVT": [
+  "trombosis vena dalam",
+  "deep vein thrombosis"
+ ],
+ "EBUS": [
+  "ultrasonografi endobronkus",
+  "endobronchial ultrasound"
+ ],
+ "ECMO": [
+  "oksigenasi membran luar tubuh",
+  "extracorporeal membrane oxygenation"
+ ],
+ "EGFR": [
+  "reseptor faktor pertumbuhan epidermal",
+  "epidermal growth factor receptor"
+ ],
+ "EPAP": [
+  "tekanan positif ekspirasi saluran napas",
+  "expiratory positive airway pressure"
+ ],
+ "ESO": [
+  "efek samping obat",
+  ""
+ ],
+ "FEV1": [
+  "volume ekspirasi paksa detik pertama",
+  "forced expiratory volume in 1 second"
+ ],
+ "FVC": [
+  "kapasitas vital paksa",
+  "forced vital capacity"
+ ],
+ "FiO2": [
+  "fraksi oksigen inspirasi",
+  "fraction of inspired oxygen"
+ ],
+ "FNp": [
+  "frekuensi napas",
+  ""
+ ],
+ "GCS": [
+  "skala koma Glasgow",
+  "Glasgow coma scale"
+ ],
+ "GGO": [
+  "opasitas kaca asahan",
+  "ground-glass opacity"
+ ],
+ "HAP": [
+  "pneumonia nosokomial atau rumah sakit",
+  "hospital-acquired pneumonia"
+ ],
+ "HFNC": [
+  "kanula hidung arus tinggi",
+  "high-flow nasal cannula"
+ ],
+ "HP": [
+  "pneumonitis hipersensitif",
+  "hypersensitivity pneumonitis"
+ ],
+ "HRCT": [
+  "tomografi terkomputasi resolusi tinggi",
+  "high-resolution computed tomography"
+ ],
+ "ICD": [
+  "selang dada",
+  "intercostal chest drain"
+ ],
+ "ICS": [
+  "kortikosteroid inhalasi",
+  "inhaled corticosteroid"
+ ],
+ "ICU": [
+  "unit perawatan intensif",
+  "intensive care unit"
+ ],
+ "ILD": [
+  "penyakit paru interstisial",
+  "interstitial lung disease"
+ ],
+ "ILO": [
+  "organisasi buruh internasional",
+  "International Labour Organization"
+ ],
+ "IPAP": [
+  "tekanan positif inspirasi saluran napas",
+  "inspiratory positive airway pressure"
+ ],
+ "IPC": [
+  "kateter pleura menetap",
+  "indwelling pleural catheter"
+ ],
+ "IPF": [
+  "fibrosis paru idiopatik",
+  "idiopathic pulmonary fibrosis"
+ ],
+ "IRIS": [
+  "sindrom inflamasi pulih imun",
+  "immune reconstitution inflammatory syndrome"
+ ],
+ "KGB": [
+  "kelenjar getah bening",
+  "lymph node"
+ ],
+ "KPKBSK": [
+  "kanker paru jenis karsinoma bukan sel kecil",
+  "non-small cell lung cancer"
+ ],
+ "KPKSK": [
+  "kanker paru jenis karsinoma sel kecil",
+  "small cell lung cancer"
+ ],
+ "KVP": [
+  "kapasitas vital paksa",
+  "forced vital capacity"
+ ],
+ "LABA": [
+  "agonis beta-2 kerja lama",
+  "long-acting beta2-agonist"
+ ],
+ "LAMA": [
+  "antikolinergik kerja lama",
+  "long-acting muscarinic antagonist"
+ ],
+ "LDH": [
+  "laktat dehidrogenase",
+  "lactate dehydrogenase"
+ ],
+ "LMWH": [
+  "heparin berat molekul rendah",
+  "low-molecular-weight heparin"
+ ],
+ "MAP": [
+  "tekanan arteri rerata",
+  "mean arterial pressure"
+ ],
+ "MRSA": [
+  "Staphylococcus aureus resisten metisilin",
+  "methicillin-resistant Staphylococcus aureus"
+ ],
+ "MSCC": [
+  "kompresi medula spinalis metastatik",
+  "metastatic spinal cord compression"
+ ],
+ "NIV": [
+  "ventilasi noninvasif",
+  "noninvasive ventilation"
+ ],
+ "NSIP": [
+  "pneumoni interstisial nonspesifik",
+  "nonspecific interstitial pneumonia"
+ ],
+ "OAT": [
+  "obat antituberkulosis",
+  "antituberculosis drugs"
+ ],
+ "OSA": [
+  "apnea tidur obstruktif",
+  "obstructive sleep apnea"
+ ],
+ "PAH": [
+  "hipertensi arteri pulmoner",
+  "pulmonary arterial hypertension"
+ ],
+ "PAK": [
+  "penyakit akibat kerja",
+  "occupational disease"
+ ],
+ "PE": [
+  "emboli paru",
+  "pulmonary embolism"
+ ],
+ "PEEP": [
+  "tekanan positif akhir ekspirasi",
+  "positive end-expiratory pressure"
+ ],
+ "PH": [
+  "hipertensi pulmoner",
+  "pulmonary hypertension"
+ ],
+ "PPF": [
+  "fibrosis paru progresif",
+  "progressive pulmonary fibrosis"
+ ],
+ "PPOK": [
+  "penyakit paru obstruktif kronik",
+  "chronic obstructive pulmonary disease"
+ ],
+ "PSI": [
+  "indeks keparahan pneumonia",
+  "pneumonia severity index"
+ ],
+ "PSP": [
+  "pneumotoraks spontan primer",
+  "primary spontaneous pneumothorax"
+ ],
+ "P/F": [
+  "rasio PaO2 terhadap FiO2",
+  "PaO2/FiO2 ratio"
+ ],
+ "RECIST": [
+  "kriteria evaluasi respons tumor padat",
+  "response evaluation criteria in solid tumors"
+ ],
+ "REPE": [
+  "edema reekspansi paru",
+  "re-expansion pulmonary edema"
+ ],
+ "RV": [
+  "ventrikel kanan",
+  "right ventricle"
+ ],
+ "S/F": [
+  "rasio SpO2 terhadap FiO2",
+  "SpO2/FiO2 ratio"
+ ],
+ "SABA": [
+  "agonis beta-2 kerja singkat",
+  "short-acting beta2-agonist"
+ ],
+ "SOFA": [
+  "penilaian kegagalan organ sekuensial",
+  "sequential organ failure assessment"
+ ],
+ "SSP": [
+  "pneumotoraks spontan sekunder",
+  "secondary spontaneous pneumothorax"
+ ],
+ "TCM": [
+  "tes cepat molekuler",
+  "rapid molecular test"
+ ],
+ "TKI": [
+  "penghambat tirosin kinase",
+  "tyrosine kinase inhibitor"
+ ],
+ "TPT": [
+  "terapi pencegahan tuberkulosis",
+  "tuberculosis preventive treatment"
+ ],
+ "UBM": [
+  "upaya berhenti merokok",
+  "smoking cessation"
+ ],
+ "UIP": [
+  "pneumoni interstisial biasa",
+  "usual interstitial pneumonia"
+ ],
+ "USG": [
+  "ultrasonografi",
+  "ultrasonography"
+ ],
+ "VAP": [
+  "pneumonia terkait ventilator",
+  "ventilator-associated pneumonia"
+ ],
+ "VAS": [
+  "skala analog visual",
+  "visual analog scale"
+ ],
+ "VATS": [
+  "torakoskopi berbantuan video",
+  "video-assisted thoracoscopic surgery"
+ ],
+ "VEP1": [
+  "volume ekspirasi paksa detik pertama",
+  "forced expiratory volume in 1 second"
+ ],
+ "V/Q": [
+  "ventilasi/perfusi",
+  "ventilation/perfusion"
+ ],
+ "WSD": [
+  "salir sekat air",
+  "water-sealed drainage"
+ ],
+ "mMRC": [
+  "skala sesak modified Medical Research Council",
+  "modified Medical Research Council dyspnea scale"
+ ]
+}

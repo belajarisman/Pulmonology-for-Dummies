@@ -4,8 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pulmonology for Dummies</title>
-<meta name="claude:search" content="Situs belajar pulmonologi berbahasa Indonesia dengan halaman pembuka beranimasi paru bernapas, kumpulan kalkulator dan algoritma klinis, termasuk tutorial animasi pemasangan chest tube (ICD/WSD) di segitiga aman dan tutorial spirometri dengan kurva yang terhubung ke kalkulator interpretasi, serta tutorial bronkoskopi yang menelusuri segmen bronkus langkah demi langkah: staging TNM kanker paru edisi 9 dengan kerangka terapi, skor pneumonia, emboli paru, ARDS, asma, PPOK, tuberkulosis, dan faal paru. Pengguna mencari alat, mengisi parameter, dan melihat hasil besar beserta saran tata laksana. Tampilan bergaya plat anatomi dengan pita biru prusia, aksen merah karmin, dan ilustrasi paru.">
+<meta name="claude:search" content="Situs belajar pulmonologi berbahasa Indonesia dengan halaman pembuka beranimasi paru bernapas, kumpulan kalkulator dan algoritma klinis, termasuk tutorial animasi pemasangan selang dada (ICD/WSD) di segitiga aman dan tutorial spirometri dengan kurva yang terhubung ke kalkulator interpretasi, serta tutorial bronkoskopi yang menelusuri segmen bronkus langkah demi langkah: staging TNM kanker paru edisi 9 dengan kerangka terapi, skor pneumonia, emboli paru, ARDS, asma, PPOK, tuberkulosis, dan faal paru. Pengguna mencari alat, mengisi parameter, dan melihat hasil besar beserta saran tata laksana. Tampilan bergaya plat anatomi dengan pita biru prusia, aksen merah karmin, dan ilustrasi paru.">
 <link rel="stylesheet" href="css/app.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="theme-color" content="#0b4f8a">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,600;7..72,700;7..72,800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 
@@ -122,7 +126,7 @@
         <div><span class="pill badge-carmine up">Simulasi Prosedural</span>
         <h2 class="pg-title">Pemasangan Selang Dada, Langkah demi Langkah</h2>
         <p class="pg-sub">Visualisasi anatomis pemasangan selang dada (<i>chest tube</i>) dan salir sekat air (<i>water sealed drainage</i>, WSD): lapisan sela iga, berkas vena-arteri-nervus (V-A-N), posisi pasien, dan sistem botol, sesuai pedoman British Thoracic Society (BTS) 2023 dan ATLS edisi 10.<sup>1–3</sup></p>
-        <div class="seg-row ctt-sc" role="group" aria-label="Pilih skenario"><button type="button" class="seg-btn" id="cttScPn" aria-pressed="true" data-sc="pn">Skenario: Tension Pneumotoraks</button><button type="button" class="seg-btn" id="cttScEm" aria-pressed="false" data-sc="em">Skenario: Empiema Toraks</button></div></div>
+        <div class="seg-row ctt-sc" role="group" aria-label="Pilih skenario"><button type="button" class="seg-btn" id="cttScPn" aria-pressed="true" data-sc="pn">Skenario: Tension Pneumotoraks</button><button type="button" class="seg-btn" id="cttScEm" aria-pressed="false" data-sc="em">Skenario: Empiem Toraks</button></div></div>
         <button type="button" class="btn-ghost" onclick="navTop('home')">← Beranda</button>
       </div>
 
@@ -349,7 +353,7 @@
         <div class="plate-card tn-card ctt-ts">
           <h4>Troubleshooting selang dada: undulasi hilang atau gelembung menetap</h4>
           <div class="tbl-wrap"><table class="ref-table ctt-tbl"><thead><tr><th>Penyebab</th><th>Tanda</th><th>Tindak lanjut bertahap</th></tr></thead><tbody>
-            <tr><td><b>Sumbatan selang</b> (bekuan darah, fibrin, pus)</td><td>Undulasi dan aliran berhenti mendadak; tampak bekuan di selang</td><td>Telusuri selang dari luka ke botol → pijat/<i>milking</i> selang dari arah pasien ke botol secara lembut → bilas steril NaCl 0,9% 20–50 mL (rutin pada empiema dengan selang kecil) → bila tetap buntu, ganti selang. Jangan menghisap kuat atau mendorong bekuan ke arah pasien.<sup>1,2</sup></td></tr>
+            <tr><td><b>Sumbatan selang</b> (bekuan darah, fibrin, pus)</td><td>Undulasi dan aliran berhenti mendadak; tampak bekuan di selang</td><td>Telusuri selang dari luka ke botol → pijat/<i>milking</i> selang dari arah pasien ke botol secara lembut → bilas steril NaCl 0,9% 20–50 mL (rutin pada empiem dengan selang kecil) → bila tetap buntu, ganti selang. Jangan menghisap kuat atau mendorong bekuan ke arah pasien.<sup>1,2</sup></td></tr>
             <tr><td><b>Kinking</b> (selang tertekuk/tertindih)</td><td>Undulasi hilang terutama saat pasien berbaring miring</td><td>Manuver: luruskan selang → putar selang searah sumbunya agar lengkung terlepas → atur ulang jalur selang di atas kasur (tidak terjepit badan/rel tempat tidur) → fiksasi ulang dengan plester model <i>omega/mesentery</i> agar tidak menekuk di tempat keluar kulit.<sup>2</sup></td></tr>
             <tr><td><b>Lengkung menggantung</b> (<i>dependent loop</i>) berisi cairan</td><td>Kolom cairan diam di lengkung selang, tekanan balik ke rongga pleura</td><td>Angkat selang agar cairan mengalir ke botol → susun selang lurus atau melingkar horizontal di kasur → botol selalu di bawah dada (±100 cm di bawah toraks).<sup>2</sup></td></tr>
             <tr><td><b>Sumbatan bronkus</b> (sumbat mukus, atelektasis)</td><td>Undulasi berkurang, paru tidak mengembang pada foto toraks, suara napas menghilang</td><td>Fisioterapi dada dan batuk efektif → nebulisasi/mukolitik → bronkoskopi bilasan (<i>bronchial toilet</i>) bila menetap.<sup>1</sup></td></tr>
@@ -656,7 +660,7 @@
     <section class="view" id="view-tnm">
       <div class="pg-head">
         <div><span class="pill badge-carmine up">Onkologi Toraks Terpadu</span>
-        <h2 class="pg-title">Staging Kanker Paru TNM IASLC Edisi 9 &amp; Tatalaksana NCCN v2.2027</h2>
+        <h2 class="pg-title">Staging Kanker Paru TNM IASLC Edisi 9 &amp; Tata laksana NCCN v2.2027</h2>
         <p class="pg-sub">Pembaruan utama edisi 9: N2 dibagi menjadi N2a (satu stasiun) dan N2b (multistasiun), M1c dibagi menjadi M1c1 (satu sistem organ) dan M1c2 (multisistem).<sup>2</sup></p></div>
         <button type="button" class="btn-ghost" onclick="navTop('home')">← Beranda</button>
       </div>
@@ -678,7 +682,7 @@
           <select id="lungHistology" class="clin-select" onchange="renderTNM()"><option value="unknown">Belum tegak jenis</option><option value="adeno">Adenokarsinoma / nonskuamosa (KPKBSK)</option><option value="squamous">Karsinoma sel skuamosa (KPKBSK)</option><option value="othernsclc">KPKBSK tipe lain / NOS</option><option value="sclc">Karsinoma sel kecil (KPKSK)</option></select>
           <div id="sclcExtentField" style="display:none;margin-top:10px"><label class="clin-label" for="sclcExtent">Klasifikasi klinis KPKSK</label><select id="sclcExtent" class="clin-select" onchange="renderTNM()"><option value="unknown">Belum ditentukan</option><option value="limited">Tahap terbatas (limited-stage)</option><option value="extensive">Tahap luas (extensive-stage)</option></select></div>
         </div>
-        <p class="tn-note">Kanker paru jenis karsinoma bukan sel kecil (<i>non-small cell lung cancer</i>, KPKBSK) dan kanker paru jenis karsinoma sel kecil (<i>small cell lung cancer</i>, KPKSK) memakai alur tata kelola terpisah; tentukan histologi sebelum memilih terapi.<sup>1</sup> Pada KPKSK, TNM dipakai bersama klasifikasi tahap terbatas/tahap luas.</p>
+        <p class="tn-note">Kanker paru jenis karsinoma bukan sel kecil (<i>non-small cell lung cancer</i>, KPKBSK) dan kanker paru jenis karsinoma sel kecil (<i>small cell lung cancer</i>, KPKSK) memakai alur tata laksana terpisah; tentukan histologi sebelum memilih terapi.<sup>1</sup> Pada KPKSK, TNM dipakai bersama klasifikasi tahap terbatas/tahap luas.</p>
       </div>
 
       <div class="plate-card tn-card">
@@ -780,98 +784,13 @@
       <button class="btn-primary" onclick="calcBMI()">Hitung IMT</button>
       <div class="inline-result" id="bmiResult" style="display:none;"></div>
     </section>
-        <section class="view" id="view-egfr">
-      <div class="field">
-        <label>Usia (tahun)</label>
-        <input type="number" id="egAge" placeholder="mis. 58">
-      </div>
-      <div class="field">
-        <label>Berat badan (kg)</label>
-        <input type="number" id="egW" placeholder="mis. 60">
-      </div>
-      <div class="field">
-        <label>Kreatinin serum (mg/dL)</label>
-        <input type="number" step="0.01" id="egCr" placeholder="mis. 0.9">
-      </div>
-      <div class="field">
-        <label>Jenis kelamin</label>
-        <select id="egSex">
-          <option value="m">Laki-laki</option>
-          <option value="f">Perempuan</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>CCT/CrCl ukur (mL/menit, opsional)</label>
-        <input type="number" step="0.1" id="egMeasured" placeholder="mis. hasil urin 24 jam">
-      </div>
-      <div class="field">
-        <label>Gagal ginjal akut / kreatinin tidak stabil?</label>
-        <select id="egAki"><option value="no">Tidak</option><option value="yes">Ya</option></select>
-      </div>
-      <button class="btn-primary" onclick="calcEGFR()">Hitung klirens kreatinin</button>
-      <div class="inline-result" id="egfrResult" style="display:none;"></div>
-    </section>
-        <section class="view" id="view-qtc">
-      <div class="field">
-        <label>Formula</label>
-        <select id="qtcFormula">
-          <option value="bazett">Bazett</option>
-          <option value="fridericia">Fridericia</option>
-          <option value="framingham">Framingham</option>
-          <option value="hodges">Hodges</option>
-          <option value="rautaharju">Rautaharju</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Interval QT</label>
-        <select id="qtcQTMode" onchange="toggleQTInput()">
-          <option value="ms">Masukkan nilai QT (ms)</option>
-          <option value="boxes">Gunakan jumlah kotak ECG</option>
-        </select>
-      </div>
-      <div class="field" id="qtcMsField">
-        <label>QT terukur (ms)</label>
-        <input type="number" id="qtcQT" placeholder="mis. 400">
-      </div>
-      <div class="field" id="qtcBoxField" style="display:none">
-        <label>Jumlah kotak kecil QT</label>
-        <input type="number" step="0.1" min="0" id="qtcBoxes" placeholder="1 kotak kecil = 40 ms pada 25 mm/detik">
-        <div class="field-hint">Pada kecepatan 25 mm/detik: 1 kotak kecil = 40 ms; 1 kotak besar = 200 ms.</div>
-      </div>
-      <div class="field">
-        <label>Laju jantung (denyut/menit)</label>
-        <input type="number" id="qtcHR" placeholder="mis. 75">
-      </div>
-      <div class="field">
-        <label>Jenis kelamin (untuk ambang interpretasi)</label>
-        <select id="qtcSex">
-          <option value="m">Laki-laki</option>
-          <option value="f">Perempuan</option>
-        </select>
-      </div>
-      <button class="btn-primary" onclick="calcQTc()">Hitung QTc</button>
-      <div class="inline-result" id="qtcResult" style="display:none;"></div>
-      <div class="disclaimer">Pastikan pengukuran QT tidak keliru mencakup gelombang U — jika ya, ukur ulang. QT memanjang: pertimbangkan kelainan elektrolit (hipokalemia, hipomagnesemia, hipokalsemia), penyebab kardiak intrinsik, penyebab sentral, atau obat pemanjang QT. Minimalkan obat pemanjang QT pada pasien dengan QT sudah panjang.</div>
-    </section>
-        <section class="view" id="view-alc">
-      <div class="field">
-        <label>Hitung leukosit (per 1000/µL — mis. isi 8,4 untuk 8.400)</label>
-        <input type="number" step="0.01" id="alcWBC" placeholder="mis. 8.4">
-      </div>
-      <div class="field">
-        <label>Persentase limfosit (%)</label>
-        <input type="number" step="0.1" id="alcPct" placeholder="mis. 20">
-      </div>
-      <button class="btn-primary" onclick="calcALC()">Hitung ALC</button>
-      <div class="inline-result" id="alcResultBox" style="display:none;"></div>
-      <div class="disclaimer">ALC dapat digunakan sebagai penanda pengganti kasar untuk memprediksi CD4 pada setting sumber daya terbatas (ALC rendah berkorelasi kasar dengan CD4 rendah), tetapi tidak menggantikan pemeriksaan CD4 langsung. Pada konteks COVID-19, limfopenia dapat menjadi prediktor keparahan infeksi. Pertimbangkan HIV tidak terdiagnosis pada limfopenia tanpa penyebab jelas.</div>
-    </section>
         <aside class="ws-res" id="wsRes" aria-label="Hasil, alur tata laksana, dan referensi"></aside>
       </div>
     </div>
   </div>
   <footer class="app-ft">
     <p><b>Pulmonology for Dummies</b> — Kalkulator, Staging &amp; Algoritma Klinis Paru</p>
+    <p id="pwaInfo" hidden><button type="button" class="mini-btn" id="pwaBtn" hidden>Pasang di perangkat ini</button> <span id="pwaTxt"></span></p>
     <p>Disusun oleh <b>Isman Setiawan</b> • Referensi edukasi &amp; dukungan keputusan klinis. Selalu verifikasi dengan penilaian klinis dan pedoman institusi setempat.</p>
     <p>Pertanyaan fikih seputar kesehatan: <a href="https://hpt.muhammadiyah.or.id/" target="_blank" rel="noopener">Tanya ChatHPT</a> (Majelis Tarjih dan Tajdid PP Muhammadiyah, situs luar). Jawaban AI di sana bukan fatwa atau putusan resmi.</p>
   </footer>

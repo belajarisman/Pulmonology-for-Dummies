@@ -16,6 +16,10 @@ data/panduan.json     Panduan (WHO analgesic ladder, HAP, TB-HIV, dll.)
 data/referensi.json   Kartu referensi (adjuvan, SBRT, indeks kemoterapi, dll.)
 data/alat.json        Daftar alat di beranda, kategori, ikon, judul, kata kunci pencarian
 data/foto-toraks.json Skema ceklis dan kalimat normal foto toraks (dipakai juga oleh modul AI)
+data/kasus.json       Kasus latihan: langkah, pilihan, skor, umpan balik
+data/singkatan.json   Daftar singkatan: [padanan Indonesia, istilah Inggris]
+sw.js                 Pemakaian luring (jaringan dulu, cadangan dari perangkat)
+manifest.webmanifest  Nama dan ikon saat dipasang di ponsel (icons/)
 tools/build-single.js Membuat versi satu file (dist/pulmonology-single.html)
 worker/index.js       Menerima formulir masukan, meneruskannya ke GitHub Issues
 wrangler.jsonc        Pengaturan deploy Cloudflare Workers

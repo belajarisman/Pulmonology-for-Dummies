@@ -14,7 +14,7 @@
           "type": "decision",
           "title": "Definisi Global ARDS (2024) terpenuhi?",
           "bullets": [
-            "Faktor risiko + onset akut (≤1 minggu); tidak sepenuhnya dijelaskan oleh edema kardiogenik/kelebihan cairan",
+            "Faktor risiko + awitan akut (≤1 minggu); tidak sepenuhnya dijelaskan oleh edema kardiogenik/kelebihan cairan",
             "Pencitraan: opasitas bilateral pada foto toraks/CT, atau garis B bilateral/konsolidasi pada USG paru",
             "Intubasi: P/F ≤300 atau S/F ≤315 (SpO₂ ≤97%) dengan PEEP ≥5",
             "Non-intubasi: P/F ≤300 atau S/F ≤315 pada HFNC ≥30 L/menit atau NIV/CPAP PEEP ≥5",
@@ -27,7 +27,7 @@
             },
             {
               "label": "Tidak terpenuhi",
-              "end": "Diagnosis ARDS tidak dapat ditegakkan — pertimbangkan diagnosis alternatif (gagal jantung, kelebihan cairan, dll.) dan evaluasi ulang."
+              "end": "Diagnosis ARDS tidak dapat ditegakkan: pertimbangkan diagnosis alternatif (gagal jantung, kelebihan cairan, dll.) dan evaluasi ulang."
             }
           ]
         },
@@ -57,7 +57,7 @@
           "bullets": [
             "Volume tidal rendah: 4–8 mL/kg BB prediksi (target 6)",
             "Tekanan plateau ≤30 cmH2O, driving pressure <15 cmH2O",
-            "ARDS sedang–berat: PEEP lebih tinggi TANPA recruitment maneuver berkepanjangan (ATS 2024: rekomendasi kuat menentang RM ≥35 cmH2O >60 detik)",
+            "ARDS sedang–berat: PEEP lebih tinggi TANPA manuver rekrutmen berkepanjangan (ATS 2024: rekomendasi kuat menentang RM ≥35 cmH2O >60 detik)",
             "Target: SpO2 88–95%, pH 7,30–7,45"
           ],
           "next": 5
@@ -68,11 +68,11 @@
           "desc": "Setelah 12–24 jam ventilasi protektif paru.",
           "options": [
             {
-              "label": "Membaik — P/F meningkat, FiO2 diturunkan",
+              "label": "Membaik: P/F meningkat, FiO2 diturunkan",
               "next": 6
             },
             {
-              "label": "Refrakter — hipoksemia berat menetap (P/F <150)",
+              "label": "Refrakter: hipoksemia berat menetap (P/F <150)",
               "next": 8
             }
           ]
@@ -212,7 +212,7 @@
           "title": "Blokade neuromuskular",
           "bullets": [
             "Infus sisatrakurium hingga 48 jam",
-            "ATS 2024 (kondisional): ARDS sedang-berat dini, P/F ≤100–150 dan <48 jam sejak onset; manfaat terutama dibanding sedasi dalam"
+            "ATS 2024 (kondisional): ARDS sedang-berat dini, P/F ≤100–150 dan <48 jam sejak awitan; manfaat terutama dibanding sedasi dalam"
           ],
           "next": 10
         },
@@ -221,7 +221,7 @@
           "title": "Kortikosteroid",
           "bullets": [
             "Deksametason 20 mg×5 hari lalu 10 mg×5 hari (DEXA-ARDS), atau metilprednisolon 1 mg/kg/hari",
-            "Mulai dalam 14 hari sejak onset ARDS; mulai >14 hari dapat merugikan (ATS 2024)"
+            "Mulai dalam 14 hari sejak awitan ARDS; mulai >14 hari dapat merugikan (ATS 2024)"
           ],
           "next": 10
         }
@@ -243,8 +243,8 @@
           "widget": "copdExacWidget",
           "widgetInit": "calcCopdExac",
           "bullets": [
-            "Ringan: dispnea VAS <5, RR <24, HR <95, SaO2 istirahat ≥92% udara ruang atau O2 biasa (turun ≤3%), CRP <10 mg/L bila tersedia",
-            "Sedang: ≥3 dari: VAS ≥5, RR ≥24, HR ≥95, SpO2 <92% dan/atau turun >3%, CRP ≥10 mg/L",
+            "Ringan: dispnea VAS <5, FNp <24, HR <95, SaO2 istirahat ≥92% udara ruang atau O2 biasa (turun ≤3%), CRP <10 mg/L bila tersedia",
+            "Sedang: ≥3 dari: VAS ≥5, FNp ≥24, HR ≥95, SpO2 <92% dan/atau turun >3%, CRP ≥10 mg/L",
             "Sedang: AGD bila diambil dapat menunjukkan PaO2 70–80 mmHg",
             "Berat: klinis seperti sedang + PaO2 ≤60 mmHg dan/atau hiperkapnia dengan asidosis (PaCO2 >45 mmHg, pH <7,35)",
             "Selalu singkirkan diagnosis banding: pneumonia, emboli paru, gagal jantung, pneumotoraks"
@@ -258,20 +258,20 @@
         },
         "3": {
           "type": "decision",
-          "title": "Hospitalization Indicated?",
+          "title": "Perlu rawat inap?",
           "bullets": [
-            "Gejala berat, RR tinggi, SpO2 <90%",
+            "Gejala berat, FNp tinggi, SpO2 <90%",
             "Gagal napas akut atau tanda fisik baru",
             "Gagal merespons terapi awal",
             "Komorbiditas serius / dukungan rumah tidak memadai"
           ],
           "options": [
             {
-              "label": "Tidak — dapat rawat jalan",
+              "label": "Tidak: dapat rawat jalan",
               "next": 4
             },
             {
-              "label": "Ya — indikasi rawat inap",
+              "label": "Ya: indikasi rawat inap",
               "next": 6
             }
           ]
@@ -290,7 +290,7 @@
         },
         "5": {
           "type": "outcome",
-          "title": "Discharge Planning",
+          "title": "Rencana pulang",
           "bullets": [
             "Stabil dengan obat biasa 12–24 jam",
             "Mulai terapi pemeliharaan bronkodilator kerja panjang sesegera mungkin; tambah ICS ke LABA+LAMA bila ≥1 eksaserbasi sedang/berat dan eosinofil darah tinggi (GOLD 2027)",
@@ -300,7 +300,7 @@
         },
         "6": {
           "type": "action",
-          "title": "ED/Hospital Initial Treatment",
+          "title": "Terapi awal di IGD atau rumah sakit",
           "bullets": [
             "Oksigen terkontrol target SpO2 88–92%",
             "Salbutamol + ipratropium nebulisasi",
@@ -329,7 +329,7 @@
         },
         "8": {
           "type": "decision",
-          "title": "NIV Indicated?",
+          "title": "NIV terindikasi?",
           "bullets": [
             "Asidosis respiratorik / dispnea berat dengan otot aksesori",
             "Kontraindikasi: henti jantung-napas, tidak kooperatif, trauma wajah"
@@ -347,7 +347,7 @@
         },
         "9": {
           "type": "action",
-          "title": "Start NIV (BiPAP)",
+          "title": "Mulai NIV (BiPAP)",
           "bullets": [
             "IPAP 10–12, EPAP 4–5 cmH2O awal",
             "Titrasi IPAP untuk ventilasi, EPAP untuk oksigenasi",
@@ -357,21 +357,21 @@
         },
         "10": {
           "type": "decision",
-          "title": "NIV Response at 1-2h?",
+          "title": "Respons NIV dalam 1–2 jam?",
           "options": [
             {
-              "label": "Baik — pH membaik, RR menurun, nyaman",
+              "label": "Baik: pH membaik, FNp menurun, nyaman",
               "next": 12
             },
             {
-              "label": "Buruk — tidak membaik/memburuk",
+              "label": "Buruk: tidak membaik/memburuk",
               "next": 11
             }
           ]
         },
         "11": {
           "type": "warning",
-          "title": "Intubasi/ICU",
+          "title": "Intubasi dan rawat ICU",
           "bullets": [
             "Gagal NIV, penurunan kesadaran, ketidakstabilan hemodinamik",
             "Tidak mampu melindungi saluran napas / henti napas"
@@ -379,7 +379,7 @@
         },
         "12": {
           "type": "action",
-          "title": "Continue NIV",
+          "title": "Lanjutkan NIV",
           "bullets": [
             "Turunkan IPAP bertahap sesuai toleransi",
             "Transisi ke NIV nokturnal jika perlu"
@@ -388,7 +388,7 @@
         },
         "13": {
           "type": "action",
-          "title": "Medical Therapy (No NIV)",
+          "title": "Terapi medis tanpa NIV",
           "bullets": [
             "Lanjutkan bronkodilator q4–6 jam",
             "Selesaikan kortikosteroid hingga 5 hari, antibiotik total 5 hari bila indikasi (GOLD 2027)",
@@ -422,7 +422,7 @@
               "next": 5
             },
             {
-              "label": "Tidak — pertimbangkan NIV/intubasi",
+              "label": "Tidak: pertimbangkan NIV/intubasi",
               "next": 3
             }
           ]
@@ -469,7 +469,7 @@
           "type": "action",
           "title": "Pemantauan ketat",
           "bullets": [
-            "Laju napas target <25–30/menit",
+            "Frekuensi napas target <25–30/menit",
             "SpO2, kerja napas, kenyamanan pasien",
             "Indeks ROX pada 2, 6, 12 jam"
           ],
@@ -477,8 +477,8 @@
         },
         "8": {
           "type": "decision",
-          "title": "Calculate ROX Index",
-          "desc": "ROX = (SpO2/FiO2) / Laju Napas.",
+          "title": "Hitung indeks ROX",
+          "desc": "ROX = (SpO2/FiO2) / Frekuensi napas.",
           "options": [
             {
               "label": "ROX ≥4,88 pada 2/6 jam (favorable)",
@@ -496,7 +496,7 @@
         },
         "9": {
           "type": "action",
-          "title": "ROX ≥4.88 (Favorable)",
+          "title": "ROX ≥4,88: risiko gagal rendah",
           "bullets": [
             "Risiko intubasi rendah, lanjutkan pengaturan saat ini",
             "Turunkan FiO2 jika SpO2 di atas target"
@@ -515,15 +515,15 @@
         },
         "11": {
           "type": "outcome",
-          "title": "Transition to Conventional O2",
+          "title": "Beralih ke oksigen konvensional",
           "bullets": [
-            "Uji kanula nasal sederhana atau masker",
+            "Uji kanula hidung sederhana atau masker",
             "Pantau ketat, dapat kembali ke HFNC bila perlu"
           ]
         },
         "12": {
           "type": "action",
-          "title": "ROX 3.85-4.88 (Intermediate)",
+          "title": "ROX 3,85–4,88: zona antara",
           "bullets": [
             "Tingkatkan frekuensi pemantauan",
             "Optimalkan pengaturan, ulangi ROX dalam 2 jam"
@@ -532,10 +532,10 @@
         },
         "13": {
           "type": "decision",
-          "title": "Clinical Deterioration?",
+          "title": "Klinis memburuk?",
           "bullets": [
             "Hipoksemia memburuk meski pengaturan maksimal",
-            "RR >35–40/menit, otot aksesori memburuk",
+            "FNp >35–40/menit, otot aksesori memburuk",
             "Ketidakstabilan hemodinamik / status mental berubah"
           ],
           "options": [
@@ -551,7 +551,7 @@
         },
         "14": {
           "type": "warning",
-          "title": "ROX <3.85 (Unfavorable)",
+          "title": "ROX <3,85: risiko gagal tinggi",
           "bullets": [
             "Risiko gagal tinggi, pertimbangkan intubasi dini",
             "Jangan tunda jika memburuk, uji NIV dapat dipertimbangkan"
@@ -601,7 +601,7 @@
         },
         "4": {
           "type": "outcome",
-          "title": "Tatalaksana penyebab",
+          "title": "Tata laksana penyebab",
           "bullets": [
             "Bronkiektasis: optimalkan pengobatan",
             "TB: terapi anti-TB sesuai diagnosis",
@@ -617,7 +617,7 @@
             "Oksigen target SpO2 94–98% (88–92% bila PPOK); akses IV besar ×2",
             "Transfusi PRC dengan target Hb >10 g/dL; koreksi koagulopati, hentikan sementara antikoagulan/antiplatelet",
             "Asam traneksamat 3×500 mg IV (inhalasi 500 mg/8 jam sebagai tambahan pada non-masif)",
-            "Antitusif ringan bila batuk memicu perdarahan; hindari sedasi berat tanpa proteksi airway"
+            "Antitusif ringan bila batuk memicu perdarahan; hindari sedasi berat tanpa proteksi saluran napas"
           ],
           "next": 6
         },
@@ -697,7 +697,7 @@
           "bullets": [
             "Pemantauan ketat 24–48 jam; waspadai perdarahan ulang",
             "Evaluasi penyebab dasar dan risiko kekambuhan; tata laksana penyebab (TB, bronkiektasis, aspergiloma, keganasan)",
-            "Hemoptisis berulang pada kanker lanjut: lihat Staging → Kerangka Tatalaksana → Kegawatan onkologi"
+            "Hemoptisis berulang pada kanker lanjut: lihat Staging → Kerangka Tata laksana → Kegawatan onkologi"
           ]
         },
         "13": {
@@ -706,7 +706,7 @@
           "bullets": [
             "Pertimbangkan embolisasi ulang bila sesuai",
             "Pertimbangkan intervensi bedah (BTKV) bila BAE gagal/refrakter atau tumor terlokalisasi resektabel",
-            "Hemoptisis berulang akibat kanker paru lanjut: lihat Staging → Kerangka Tatalaksana → Kegawatan onkologi (radioterapi paliatif)"
+            "Hemoptisis berulang akibat kanker paru lanjut: lihat Staging → Kerangka Tata laksana → Kegawatan onkologi (radioterapi paliatif)"
           ]
         },
         "14": {
@@ -764,7 +764,7 @@
         },
         "2": {
           "type": "decision",
-          "title": "Type of Gagal napas?",
+          "title": "Tipe gagal napas?",
           "bullets": [
             "Tipe 1 (hipoksemik): PaO2 <60, CO2 normal/rendah",
             "Tipe 2 (hiperkapnia): PaO2 <60 + PaCO2 >45 + pH <7,35",
@@ -816,14 +816,14 @@
         },
         "6": {
           "type": "decision",
-          "title": "Select NIV Mode",
+          "title": "Pilih mode NIV",
           "options": [
             {
-              "label": "CPAP — gagal napas tipe 1 / edema paru kardiogenik",
+              "label": "CPAP: gagal napas tipe 1 / edema paru kardiogenik",
               "next": 7
             },
             {
-              "label": "BiPAP — gagal napas tipe 2 / PPOK / hipoventilasi",
+              "label": "BiPAP: gagal napas tipe 2 / PPOK / hipoventilasi",
               "next": 15
             }
           ]
@@ -841,8 +841,8 @@
           "type": "action",
           "title": "Pilihan antarmuka",
           "bullets": [
-            "Full face mask paling umum",
-            "Nasal mask bila klaustrofobia",
+            "Masker wajah penuh paling umum",
+            "Masker hidung bila klaustrofobia",
             "Helmet untuk penggunaan lama"
           ],
           "next": 9
@@ -852,7 +852,7 @@
           "title": "Titrasi pengaturan",
           "bullets": [
             "IPAP naik untuk ventilasi, EPAP naik untuk oksigenasi",
-            "Target volume tidal 6–8 mL/kg, RR <25"
+            "Target volume tidal 6–8 mL/kg, FNp <25"
           ],
           "next": 10
         },
@@ -867,14 +867,14 @@
         },
         "11": {
           "type": "decision",
-          "title": "Response at 1-2 Hours?",
+          "title": "Respons dalam 1–2 jam?",
           "options": [
             {
-              "label": "Baik — pH membaik, RR menurun, nyaman",
+              "label": "Baik: pH membaik, FNp menurun, nyaman",
               "next": 12
             },
             {
-              "label": "Buruk — pH memburuk, agitasi",
+              "label": "Buruk: pH memburuk, agitasi",
               "next": 14
             }
           ]
@@ -884,7 +884,7 @@
           "title": "Lanjutkan NIV",
           "bullets": [
             "Gunakan selama mungkin 24 jam pertama",
-            "Weaning 48–72 jam saat pH normal"
+            "Penyapihan 48–72 jam saat pH normal"
           ],
           "next": 13
         },
@@ -898,7 +898,7 @@
         },
         "14": {
           "type": "warning",
-          "title": "NIV Failure",
+          "title": "Gagal NIV",
           "bullets": [
             "pH tidak membaik/memburuk setelah 1–2 jam",
             "Penurunan kesadaran, ketidakstabilan hemodinamik"
@@ -923,13 +923,13 @@
       "steps": {
         "1": {
           "type": "start",
-          "title": "Efusi pleura Identified",
+          "title": "Efusi pleura ditemukan",
           "desc": "Foto toraks/CT menunjukkan koleksi cairan pleura.",
           "next": 2
         },
         "2": {
           "type": "action",
-          "title": "Clinical Assessment",
+          "title": "Penilaian klinis",
           "bullets": [
             "Gejala: dispnea, nyeri pleuritik, batuk",
             "Riwayat: gagal jantung, sirosis, keganasan, infeksi"
@@ -938,7 +938,7 @@
         },
         "3": {
           "type": "decision",
-          "title": "Obvious Transudative Cause?",
+          "title": "Penyebab transudat jelas?",
           "bullets": [
             "Efusi bilateral dengan gagal jantung",
             "Sirosis diketahui dengan asites / sindrom nefrotik"
@@ -956,7 +956,7 @@
         },
         "4": {
           "type": "action",
-          "title": "Treat Underlying Cause",
+          "title": "Obati penyakit dasar",
           "bullets": [
             "Optimalkan pengobatan gagal jantung",
             "Diuretik untuk transudat"
@@ -974,16 +974,16 @@
         },
         "5": {
           "type": "action",
-          "title": "Diagnostic Thoracentesis",
+          "title": "Torakosentesis diagnostik",
           "bullets": [
             "Panduan USG wajib (BTS 2023)",
-            "Kirim pH, protein, LDH, glukosa, sitologi, kultur"
+            "Kirim pH, protein, LDH, glukosa, sitologi, biakan"
           ],
           "next": 6
         },
         "6": {
           "type": "decision",
-          "title": "Apply Light's Criteria",
+          "title": "Terapkan kriteria Light",
           "bullets": [
             "Eksudat jika protein pleura/serum >0,5 ATAU LDH pleura/serum >0,6 ATAU LDH pleura >2/3 batas atas normal"
           ],
@@ -1000,16 +1000,16 @@
         },
         "7": {
           "type": "action",
-          "title": "Transudate",
+          "title": "Transudat",
           "bullets": [
             "Umum: gagal jantung, sirosis, nefrotik",
-            "Obati kondisi dasar, torasentesis terapeutik bila simtomatik"
+            "Obati kondisi dasar, torakosentesis terapeutik bila simtomatik"
           ],
           "next": 8
         },
         "8": {
           "type": "outcome",
-          "title": "Discharge & Follow-up",
+          "title": "Pemulangan dan tindak lanjut",
           "bullets": [
             "Ulangi foto toraks 4–6 minggu bila membaik",
             "Rujukan respirasi untuk kasus kompleks"
@@ -1017,9 +1017,9 @@
         },
         "9": {
           "type": "decision",
-          "title": "Exudate - Further Workup",
+          "title": "Eksudat: pemeriksaan lanjutan",
           "bullets": [
-            "Infeksi (parapneumonik, empiema, TB)",
+            "Infeksi (parapneumonik, empiem, TB)",
             "Keganasan, inflamasi (RA, SLE), PE, pankreatitis"
           ],
           "options": [
@@ -1032,16 +1032,16 @@
         "10": {
           "type": "decision",
           "title": "Infeksi pleura: stratifikasi BTS 2023",
-          "desc": "Isi data cairan pleura dan USG. Rekomendasi drain hanya muncul bila cairan dapat diakses dengan aman.",
+          "desc": "Isi data cairan pleura dan USG. Rekomendasi selang dada hanya muncul bila cairan dapat diakses dengan aman.",
           "widget": "pleuralWidget",
           "widgetInit": "calcPleural",
           "options": [
             {
-              "label": "Risiko tinggi atau drain diindikasikan",
+              "label": "Risiko tinggi atau selang dada diindikasikan",
               "next": 11
             },
             {
-              "label": "Risiko intermediate tanpa indikasi drain saat ini",
+              "label": "Risiko intermediat tanpa indikasi selang dada saat ini",
               "next": 16
             },
             {
@@ -1056,9 +1056,9 @@
         },
         "11": {
           "type": "warning",
-          "title": "Efusi parapneumonik kompleks / empiema",
+          "title": "Efusi parapneumonik kompleks atau empiem",
           "bullets": [
-            "Drain interkostal small-bore (≤14F) dengan panduan USG bila cairan dapat diakses aman",
+            "Selang dada berdiameter kecil (≤14F) dengan panduan USG bila cairan dapat diakses aman",
             "Antibiotik IV sesuai pola lokal (cakupan anaerob pada infeksi komunitas)",
             "Bila drainase berhenti tetapi koleksi residual: pertimbangkan tPA 10 mg + DNase 5 mg intrapleura 2×/hari selama 3 hari (BTS 2023); tidak memakai agen tunggal",
             "Gagal terapi medis: rujuk bedah toraks, VATS lebih dipilih daripada torakotomi",
@@ -1070,22 +1070,22 @@
           "type": "action",
           "title": "Risiko rendah (pH ≥7,40)",
           "bullets": [
-            "Tidak ada indikasi drain segera berdasarkan pH",
+            "Tidak ada indikasi selang dada segera berdasarkan pH",
             "Antibiotik sesuai pneumonia",
-            "Nilai ulang klinis; ulangi torasentesis bila demam/infeksi menetap atau efusi bertambah"
+            "Nilai ulang klinis; ulangi torakosentesis bila demam/infeksi menetap atau efusi bertambah"
           ],
           "next": 8
         },
         "13": {
           "type": "decision",
-          "title": "Sitologi/Other Tests",
+          "title": "Sitologi dan pemeriksaan lain",
           "bullets": [
-            "Sitologi positif = maligna",
+            "Sitologi positif = ganas",
             "ADA tinggi = curiga TB, trigliserida >110 = kilotoraks"
           ],
           "options": [
             {
-              "label": "Sitologi positif — maligna",
+              "label": "Sitologi positif: ganas",
               "next": 14
             },
             {
@@ -1100,29 +1100,29 @@
         },
         "14": {
           "type": "action",
-          "title": "Malignant Efusi pleura",
+          "title": "Efusi pleura ganas",
           "bullets": [
-            "Fokus manajemen paliatif",
+            "Fokus tata laksana paliatif",
             "Opsi: aspirasi ulang, IPC, pleurodesis talk"
           ],
           "next": 8
         },
         "15": {
           "type": "action",
-          "title": "Undiagnosed Effusion",
+          "title": "Efusi tanpa diagnosis",
           "bullets": [
-            "CT toraks kontras, ulangi torasentesis",
+            "CT toraks kontras, ulangi torakosentesis",
             "Torakoskopi (VATS/medis), PET-CT bila curiga keganasan okult"
           ],
           "next": 8
         },
         "16": {
           "type": "action",
-          "title": "Risiko intermediate (pH >7,20 dan <7,40)",
+          "title": "Risiko intermediat (pH >7,20 dan <7,40)",
           "bullets": [
             "Antibiotik dan pemantauan ketat",
-            "Ulangi penilaian klinis dan USG; torasentesis ulang bila tidak membaik agar efusi kompleks tidak terlewat",
-            "Pasang drain bila muncul LDH >900 IU/L dengan fitur pendukung, septasi/lokulasi, volume besar, atau demam menetap"
+            "Ulangi penilaian klinis dan USG; torakosentesis ulang bila tidak membaik agar efusi kompleks tidak terlewat",
+            "Pasang selang dada bila muncul LDH >900 IU/L dengan fitur pendukung, septasi/lokulasi, volume besar, atau demam menetap"
           ],
           "next": 8
         }
@@ -1161,8 +1161,8 @@
           "type": "warning",
           "title": "Kecurigaan PE dengan kegagalan kardiopulmoner (AHA/ACC 2026 kategori E)",
           "bullets": [
-            "Resusitasi: oksigen, akses IV, vasopresor (norepinefrin); hindari loading cairan berlebih",
-            "Ekokardiografi bedside: dilatasi/disfungsi RV mendukung PE bila CTPA belum mungkin; CTPA segera bila kondisi memungkinkan",
+            "Resusitasi: oksigen, akses IV, vasopresor (norepinefrin); hindari pemberian cairan cepat berlebih",
+            "Ekokardiografi di sisi tempat tidur: dilatasi/disfungsi RV mendukung PE bila CTPA belum mungkin; CTPA segera bila kondisi memungkinkan",
             "Aktifkan PERT (kelas 1 untuk kategori C–E)",
             "Hindari sedasi dalam dan ventilasi mekanis kecuali benar-benar perlu; bila intubasi, siapkan vasopresor, inotropik, dan VA-ECMO di samping tempat tidur",
             "Mulai antikoagulan (UFH bila reperfusi direncanakan) tanpa menunggu konfirmasi bila tidak ada kontraindikasi"
@@ -1359,27 +1359,27 @@
       }
     },
     "ph": {
-      "title": "Hipertensi Pulmonal",
+      "title": "Hipertensi Pulmoner",
       "start": 1,
       "steps": {
         "1": {
           "type": "start",
           "title": "Diduga hipertensi pulmoner",
-          "desc": "Dispnea, fatigue, sinkop, tanda gagal RV.",
+          "desc": "Dispnea, kelelahan, sinkop, tanda gagal RV.",
           "next": 2
         },
         "2": {
           "type": "action",
-          "title": "Initial Workup",
+          "title": "Pemeriksaan awal",
           "bullets": [
             "EKG, foto toraks, TTE (estimasi PASP)",
-            "BNP/NT-proBNP, PFT + DLCO"
+            "BNP/NT-proBNP, uji faal paru + DLCO"
           ],
           "next": 3
         },
         "3": {
           "type": "decision",
-          "title": "Echo PH Probability?",
+          "title": "Probabilitas PH pada ekokardiografi?",
           "bullets": [
             "Rendah: TRV ≤2,8 m/s tanpa tanda lain",
             "Tinggi: TRV >3,4 m/s atau TRV 2,9–3,4 + tanda lain"
@@ -1397,7 +1397,7 @@
         },
         "4": {
           "type": "outcome",
-          "title": "Low Probability",
+          "title": "Probabilitas rendah",
           "bullets": [
             "PH tidak mungkin bila tanpa tanda lain",
             "Investigasi penyebab gejala lain"
@@ -1405,16 +1405,16 @@
         },
         "5": {
           "type": "action",
-          "title": "Further Testing Required",
+          "title": "Pemeriksaan lanjutan",
           "bullets": [
-            "Scan V/Q untuk singkirkan CTEPH",
+            "Pemindaian V/Q untuk menyingkirkan CTEPH",
             "HRCT, studi tidur, HIV/ANA/LFT"
           ],
           "next": 6
         },
         "6": {
           "type": "decision",
-          "title": "Right Heart Catheterization",
+          "title": "Kateterisasi jantung kanan",
           "bullets": [
             "PH: mPAP >20 mmHg saat istirahat",
             "Pre-kapiler: PAWP ≤15, PVR >2 WU"
@@ -1428,7 +1428,7 @@
         },
         "7": {
           "type": "decision",
-          "title": "Classify PH Group",
+          "title": "Tentukan grup PH",
           "options": [
             {
               "label": "Grup 1: PAH",
@@ -1450,7 +1450,7 @@
         },
         "8": {
           "type": "action",
-          "title": "Group 1: PAH",
+          "title": "Grup 1: PAH",
           "bullets": [
             "Rujuk ke pusat spesialis PH",
             "Tindakan umum: diuretik, O2, antikoagulasi terpilih"
@@ -1459,7 +1459,7 @@
         },
         "9": {
           "type": "action",
-          "title": "Risk Stratification (PAH)",
+          "title": "Stratifikasi risiko PAH",
           "bullets": [
             "Rendah: WHO FC I–II, 6MWD >440m",
             "Tinggi: WHO FC IV, 6MWD <165m, gagal RV"
@@ -1468,7 +1468,7 @@
         },
         "10": {
           "type": "action",
-          "title": "Initial Combination Therapy",
+          "title": "Terapi kombinasi awal",
           "bullets": [
             "Risiko rendah/menengah tanpa komorbid kardiopulmoner: ERA + PDE5i oral (ESC/ERS 2022)",
             "Risiko tinggi: terapi tiga termasuk prostasiklin IV/SC",
@@ -1478,7 +1478,7 @@
         },
         "11": {
           "type": "decision",
-          "title": "Response at 3-6 Months?",
+          "title": "Respons pada 3–6 bulan?",
           "options": [
             {
               "label": "Mencapai status risiko rendah",
@@ -1492,7 +1492,7 @@
         },
         "12": {
           "type": "action",
-          "title": "Escalate Therapy",
+          "title": "Tingkatkan terapi",
           "bullets": [
             "Risiko menengah-rendah: tambahkan selexipag atau ganti PDE5i ke riociguat",
             "Tambahkan sotatercept (activin signaling inhibitor; STELLAR) pada terapi ganda/tiga yang belum mencapai risiko rendah (algoritma WSPH ke-7, 2024)",
@@ -1502,7 +1502,7 @@
         },
         "13": {
           "type": "outcome",
-          "title": "Maintain & Monitor",
+          "title": "Pertahankan dan pantau",
           "bullets": [
             "6MWT dan NT-proBNP tiap 3–6 bulan",
             "Pertimbangkan RHC tahunan"
@@ -1510,7 +1510,7 @@
         },
         "14": {
           "type": "action",
-          "title": "Group 2: Left Heart Disease",
+          "title": "Grup 2: penyakit jantung kiri",
           "bullets": [
             "Optimalkan terapi gagal jantung",
             "Obat spesifik PAH TIDAK direkomendasikan"
@@ -1518,7 +1518,7 @@
         },
         "15": {
           "type": "action",
-          "title": "Group 3: Paru Disease",
+          "title": "Grup 3: penyakit paru",
           "bullets": [
             "Optimalkan pengobatan PPOK/ILD",
             "Terapi oksigen jangka panjang, rehabilitasi paru",
@@ -1535,19 +1535,19 @@
         "1": {
           "type": "start",
           "title": "Diduga pneumotoraks spontan",
-          "desc": "Onset akut nyeri dada, dispnea; foto toraks konfirmasi.",
+          "desc": "Awitan akut nyeri dada, dispnea; foto toraks konfirmasi.",
           "next": 2
         },
         "2": {
           "type": "decision",
-          "title": "Tension Pneumotoraks?",
+          "title": "Tension pneumotoraks?",
           "bullets": [
             "Distres respirasi berat, deviasi trakea",
             "Hipotensi, takikardia, suara napas menghilang"
           ],
           "options": [
             {
-              "label": "Ya — tanda tension pneumotoraks",
+              "label": "Ya: tanda tension pneumotoraks",
               "next": 3
             },
             {
@@ -1558,48 +1558,48 @@
         },
         "3": {
           "type": "warning",
-          "title": "Immediate Decompression",
+          "title": "Dekompresi segera",
           "bullets": [
             "Jangan menunggu foto toraks",
             "Dekompresi jarum dewasa: ICS 4–5 di depan linea midaksilaris (ATLS edisi 10), kanula ≥8 cm; alternatif ICS-2 linea midklavikula",
-            "Segera lanjutkan dengan pemasangan drain/torakostomi"
+            "Segera lanjutkan dengan pemasangan selang dada/torakostomi"
           ],
           "next": 4
         },
         "4": {
           "type": "action",
-          "title": "Dada Drain Insertion",
+          "title": "Pemasangan selang dada",
           "bullets": [
-            "Small bore (10–14Fr) lebih disukai",
+            "Berdiameter kecil (10–14Fr) lebih disukai",
             "Segitiga aman ICS ke-4/5, panduan USG"
           ],
           "next": 5
         },
         "5": {
           "type": "decision",
-          "title": "Resolution at 48h?",
+          "title": "Teratasi dalam 48 jam?",
           "options": [
             {
-              "label": "Membaik — tidak ada kebocoran, paru mengembang",
+              "label": "Membaik: tidak ada kebocoran, paru mengembang",
               "next": 6
             },
             {
-              "label": "Persisten — kebocoran/ekspansi tidak lengkap",
+              "label": "Persisten: kebocoran/ekspansi tidak lengkap",
               "next": 7
             }
           ]
         },
         "6": {
           "type": "action",
-          "title": "Remove Drain & Discharge",
+          "title": "Pelepasan selang dada dan pemulangan",
           "bullets": [
             "Klem 4 jam, ulangi foto toraks",
-            "Pulang dengan safety-net, tindak lanjut 2–4 minggu"
+            "Pulang dengan tanda bahaya dan kapan kembali, tindak lanjut 2–4 minggu"
           ]
         },
         "7": {
           "type": "outcome",
-          "title": "Surgical Referral (VATS)",
+          "title": "Rujukan bedah (VATS)",
           "bullets": [
             "Kebocoran udara persisten >5–7 hari",
             "Pneumotoraks ipsilateral kedua / bilateral"
@@ -1607,7 +1607,7 @@
         },
         "8": {
           "type": "decision",
-          "title": "Primary or Secondary?",
+          "title": "Primer atau sekunder?",
           "bullets": [
             "Primer (PSP): tanpa penyakit paru dasar, usia<50",
             "Sekunder (SSP): penyakit paru diketahui atau usia>50 perokok"
@@ -1625,9 +1625,9 @@
         },
         "9": {
           "type": "decision",
-          "title": "Symptom Severity?",
+          "title": "Derajat gejala?",
           "bullets": [
-            "2023 BTS: gejala memandu manajemen, bukan hanya ukuran"
+            "2023 BTS: gejala memandu tata laksana, bukan hanya ukuran"
           ],
           "options": [
             {
@@ -1635,23 +1635,23 @@
               "next": 10
             },
             {
-              "label": "Gejala signifikan / fitur risiko tinggi",
+              "label": "Gejala bermakna / fitur risiko tinggi",
               "next": 13
             }
           ]
         },
         "10": {
           "type": "action",
-          "title": "Conservative Tata kelola (PSP)",
+          "title": "Tata laksana konservatif (PSP)",
           "bullets": [
-            "Pulang dengan saran safety-net",
+            "Pulang dengan saran tanda bahaya dan kapan kembali",
             "Hindari perjalanan udara sampai teratasi"
           ],
           "next": 11
         },
         "11": {
           "type": "outcome",
-          "title": "Discharge (Conservative)",
+          "title": "Pemulangan setelah tata laksana konservatif",
           "bullets": [
             "Foto toraks dalam 2–4 minggu",
             "Saran berhenti merokok"
@@ -1659,16 +1659,16 @@
         },
         "12": {
           "type": "action",
-          "title": "Ambulatory Tata kelola",
+          "title": "Tata laksana ambulatori",
           "bullets": [
-            "Drain small-bore dengan katup satu arah (Heimlich)",
-            "Review harian sampai teratasi"
+            "Selang dada berdiameter kecil dengan katup satu arah (Heimlich)",
+            "Tinjau setiap hari sampai teratasi"
           ],
           "next": 5
         },
         "13": {
           "type": "action",
-          "title": "Active Intervention Required",
+          "title": "Perlu intervensi aktif",
           "bullets": [
             "Opsi: aspirasi jarum ATAU ICD/CTT"
           ],
@@ -1678,7 +1678,7 @@
               "next": 14
             },
             {
-              "label": "ICD/CTT small-bore ambulatori",
+              "label": "ICD/CTT berdiameter kecil ambulatori",
               "next": 12
             }
           ]
@@ -1694,14 +1694,14 @@
         },
         "15": {
           "type": "decision",
-          "title": "Aspirasi Successful?",
+          "title": "Aspirasi berhasil?",
           "options": [
             {
-              "label": "Berhasil — rim <2cm, gejala teratasi",
+              "label": "Berhasil: rim <2cm, gejala teratasi",
               "next": 11
             },
             {
-              "label": "Gagal — persisten >2cm / kebocoran berlanjut",
+              "label": "Gagal: persisten >2cm / kebocoran berlanjut",
               "next": 4
             }
           ]
@@ -1758,7 +1758,7 @@
           "type": "decision",
           "title": "Nilai ulang dalam 1 jam atau lebih cepat",
           "bullets": [
-            "SpO2, laju napas, otot bantu napas, suara napas, APE",
+            "SpO2, frekuensi napas, otot bantu napas, suara napas, APE",
             "Anak <18 tahun: nilai ulang skor klinis (mis. PRAM)",
             "Beri bronkodilator tambahan bila perlu"
           ],
@@ -1825,8 +1825,8 @@
           "title": "Rawat inap bangsal",
           "bullets": [
             "Lanjutkan bronkodilator terjadwal dan kortikosteroid sistemik",
-            "Pantau SpO2, APE, RR, HR berkala; oksigen target 92–95%",
-            "Eskalasi ke ICU bila mengantuk, bingung, silent chest, atau tanda gagal napas",
+            "Pantau SpO2, APE, FNp, HR berkala; oksigen target 92–95%",
+            "Eskalasi ke ICU bila mengantuk, bingung, dada senyap, atau tanda gagal napas",
             "Rencanakan pemulangan saat kriteria terpenuhi"
           ]
         },
@@ -1834,8 +1834,8 @@
           "type": "warning",
           "title": "Mengancam jiwa akut",
           "bullets": [
-            "Mengantuk, bingung, atau sianosis; silent chest",
-            "GINA 2026: pindahkan ke ICU bila mengantuk, bingung, atau silent chest",
+            "Mengantuk, bingung, atau sianosis; dada senyap",
+            "GINA 2026: pindahkan ke ICU bila mengantuk, bingung, atau dada senyap",
             "Oksigen titrasi 92–95%, SABA + ipratropium, kortikosteroid sistemik",
             "PaCO2 normal atau meningkat pada pasien sesak berat adalah tanda bahaya; siapkan intubasi oleh operator berpengalaman"
           ],
@@ -1866,7 +1866,7 @@
           "title": "Intubasi dan ventilasi mekanis",
           "bullets": [
             "RSI hati-hati (risiko hipotensi dan barotrauma)",
-            "Hiperkapnia permisif, laju napas rendah, waktu ekspirasi diperpanjang",
+            "Hiperkapnia permisif, frekuensi napas rendah, waktu ekspirasi diperpanjang",
             "Pantau auto-PEEP dan tekanan plateau",
             "Sedasi dalam; blokade neuromuskular bila asinkroni berat"
           ],
@@ -1877,7 +1877,7 @@
           "title": "Perawatan ICU",
           "bullets": [
             "Lanjutkan bronkodilator dan kortikosteroid IV",
-            "Weaning bertahap saat bronkospasme membaik",
+            "Penyapihan bertahap saat bronkospasme membaik",
             "Sebelum pulang: rencana aksi tertulis, terapi berisi ICS, kontrol dini"
           ]
         },
@@ -1892,82 +1892,6 @@
             "Budesonid-formoterol dosis tinggi sama efektifnya dengan salbutamol dosis tinggi pada VEP1 >30% prediksi"
           ],
           "next": 4
-        }
-      }
-    },
-    "cxr": {
-      "title": "Pembacaan Foto Toraks Sistematis",
-      "start": 1,
-      "steps": {
-        "1": {
-          "type": "start",
-          "title": "Mulai pembacaan foto toraks",
-          "desc": "Baca secara sistematis agar tidak ada temuan terlewat: informasi pasien → teknik → tulang dan jaringan lunak → pleura → diafragma → trakea → paru → jantung dan mediastinum → kesimpulan. Isian tiap langkah tersimpan dan menyusun laporan otomatis.",
-          "next": 2
-        },
-        "2": {
-          "type": "action",
-          "title": "1. Informasi pasien",
-          "widget": "cxrW_info",
-          "widgetInit": "cxrBind",
-          "next": 3
-        },
-        "3": {
-          "type": "action",
-          "title": "2. Teknik pengambilan foto",
-          "desc": "Nilai orientasi/penanda sisi, proyeksi, rotasi, inspirasi, dan kekerasan sebelum menilai kelainan.",
-          "widget": "cxrW_teknik",
-          "widgetInit": "cxrBind",
-          "next": 4
-        },
-        "4": {
-          "type": "action",
-          "title": "3. Tulang dan jaringan lunak",
-          "widget": "cxrW_tulang",
-          "widgetInit": "cxrBind",
-          "next": 5
-        },
-        "5": {
-          "type": "action",
-          "title": "4. Pleura",
-          "widget": "cxrW_pleura",
-          "widgetInit": "cxrBind",
-          "next": 6
-        },
-        "6": {
-          "type": "action",
-          "title": "5. Diafragma",
-          "widget": "cxrW_diafragma",
-          "widgetInit": "cxrBind",
-          "next": 7
-        },
-        "7": {
-          "type": "action",
-          "title": "6. Trakea",
-          "widget": "cxrW_trakea",
-          "widgetInit": "cxrBind",
-          "next": 8
-        },
-        "8": {
-          "type": "action",
-          "title": "7. Paru",
-          "widget": "cxrW_paru",
-          "widgetInit": "cxrBind",
-          "next": 9
-        },
-        "9": {
-          "type": "action",
-          "title": "8. Jantung dan mediastinum",
-          "widget": "cxrW_jantung",
-          "widgetInit": "cxrBind",
-          "next": 10
-        },
-        "10": {
-          "type": "outcome",
-          "title": "9. Kesimpulan dan laporan",
-          "desc": "Laporan tersusun sesuai template. Salin laporan atau JSON terstruktur (siap untuk integrasi AI).",
-          "widget": "cxrW_report",
-          "widgetInit": "cxrBind"
         }
       }
     }
