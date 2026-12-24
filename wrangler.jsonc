@@ -1,0 +1,9 @@
+{
+  // Harus sama dengan nama Worker di dasbor Cloudflare (bagian depan alamat NAMA.akun.workers.dev)
+  "name": "pulmonology-for-dummies",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./", "binding": "ASSETS" },
+  // Repo penampung masukan, misalnya "nama-akun/nama-repo". Kosong = formulir belum mengirim.
+  "vars": { "GITHUB_REPO": "" }
+}

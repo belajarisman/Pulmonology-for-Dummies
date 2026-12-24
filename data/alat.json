@@ -1,0 +1,653 @@
+{
+  "TOOLS": {
+    "ctt": {
+      "label": "Tutorial Pemasangan Selang Dada",
+      "sub": "Animasi anatomis langkah demi langkah · BTS 2023/ATLS",
+      "action": "openView('ctt')",
+      "isNew": 1
+    },
+    "spiroTut": {
+      "label": "Tutorial Spirometri",
+      "sub": "Animasi posisi pasien, napas, dan kurva · ATS/ERS 2019",
+      "action": "openView('spiro')",
+      "isNew": 1
+    },
+    "bronkoTut": {
+      "label": "Tutorial Bronkoskopi",
+      "sub": "Animasi penelusuran segmen bronkus, OSCE, dan biopsi",
+      "action": "openView('bronko')",
+      "isNew": 1
+    },
+    "tnm": {
+      "label": "Staging Kanker Paru",
+      "sub": "TNM IASLC edisi 9 · klik T/N/M",
+      "action": "openView('tnm')"
+    },
+    "fleischner": {
+      "label": "Nodul Paru Insidental",
+      "sub": "Algoritma lengkap Fleischner Society",
+      "action": "openCustom('fleischner')"
+    },
+    "hemoptisis": {
+      "label": "Hemoptisis",
+      "sub": "Algoritma · masif vs non-masif",
+      "action": "openAlgo('hemoptisis')"
+    },
+    "psiport": {
+      "label": "Pneumonia Komunitas (CAP): PSI/PORT",
+      "sub": "Skor, diagnosis siap salin, antibiotik, durasi, dan steroid",
+      "action": "openCustom('psiport')",
+      "isNew": 1
+    },
+    "meds": {
+      "label": "Skor MEDS — IGD",
+      "sub": "Prediksi mortalitas pada sepsis di IGD",
+      "action": "openScore('meds')"
+    },
+    "piro": {
+      "label": "Skor PIRO — ICU",
+      "sub": "Prediksi mortalitas 28 hari pada CAP berat",
+      "action": "openScore('piro')"
+    },
+    "light": {
+      "label": "Kriteria Light",
+      "sub": "Eksudat vs transudat",
+      "action": "openCustom('light')"
+    },
+    "efusi": {
+      "label": "Efusi Pleura",
+      "sub": "Algoritma diagnosis & tatalaksana",
+      "action": "openAlgo('efusi')"
+    },
+    "icdNoExpansion": {
+      "label": "Paru Tidak Mengembang Pasca ICD/CTT",
+      "sub": "Evaluasi mekanis, kebocoran udara, Paru terjerat, dan REPE",
+      "action": "openRef('icdNoExpansion')"
+    },
+    "news2": {
+      "label": "NEWS2 — Skala SpO2 1",
+      "sub": "Skrining perburukan & sepsis (NICE)",
+      "action": "openScore('news2')"
+    },
+    "news2s2": {
+      "label": "NEWS2 — Skala SpO2 2",
+      "sub": "Gagal napas hiperkapnik, target 88–92%",
+      "action": "openScore('news2s2')"
+    },
+    "bsi": {
+      "label": "Bronchiectasis Severity Index",
+      "sub": "BSI · prognosis mortalitas & rawat inap",
+      "action": "openScore('bsi')"
+    },
+    "dic": {
+      "label": "Skor ISTH Overt DIC",
+      "sub": "DIC pada sepsis, ≥5 = overt",
+      "action": "openScore('dic')"
+    },
+    "sepsis": {
+      "label": "Sepsis & Syok Septik",
+      "sub": "SSC 2026 · sepsis TB · DIC",
+      "action": "openGuide('sepsis')"
+    },
+    "hap": {
+      "label": "Pneumonia Nosokomial (HAP)",
+      "sub": "IDSA/ATS · antibiotik empiris",
+      "action": "openGuide('hap')"
+    },
+    "ppakPrev": {
+      "label": "Penyakit Paru Akibat Kerja",
+      "sub": "PAK, hirarki pengendalian, ISPU, UBM",
+      "action": "openGuide('ppakPrev')"
+    },
+    "o2therapy": {
+      "label": "Terapi Oksigen & Weaning",
+      "sub": "Target SpO2, alat, FiO2, Venturi",
+      "action": "openRef('o2therapy')"
+    },
+    "o2calc": {
+      "label": "Kalkulator Oksigen",
+      "sub": "CaO2, DO2, durasi tabung, HFNC",
+      "action": "openCustom('o2calc')"
+    },
+    "pcv": {
+      "label": "Vaksin Pneumokokus Dewasa",
+      "sub": "CDC/ACIP 2024–2026",
+      "action": "openRef('pcv')"
+    },
+    "cat": {
+      "label": "CAAT™ / COPD Assessment Test (CAT™)",
+      "sub": "Dampak gejala PPOK",
+      "action": "openScore('cat')"
+    },
+    "gold": {
+      "label": "Kriteria GOLD PPOK 2027",
+      "sub": "Klasifikasi grup A/B/E",
+      "action": "openCustom('gold')"
+    },
+    "peakflow": {
+      "label": "Arus Puncak Ekspirasi (Peak Flow)",
+      "sub": "Zona hijau/kuning/merah",
+      "action": "openCustom('peakflow')"
+    },
+    "wells": {
+      "label": "Kriteria Wells (PE)",
+      "sub": "Probabilitas pra-uji PE",
+      "action": "openScore('wells')"
+    },
+    "preopLung": {
+      "label": "Risiko Operasi Berdasarkan Faal Paru",
+      "sub": "AGD, spirometri, dan jenis pembedahan",
+      "action": "openCustom('preopLung')"
+    },
+    "asthmaPeak": {
+      "label": "Variabilitas APE & Kontrol Asma",
+      "sub": "APE pagi/malam dan kontrol gejala GINA",
+      "action": "openCustom('asthmaPeak')"
+    },
+    "cancerRisk": {
+      "label": "Faktor Risiko Kanker",
+      "sub": "Skor 9 pertanyaan, rujukan skrining IASTO",
+      "action": "openCustom('cancerRisk')"
+    },
+    "aagrad": {
+      "label": "Gradien A-a O2",
+      "sub": "Shunting & V/Q mismatch",
+      "action": "openCustom('aagrad')"
+    },
+    "abg": {
+      "label": "Analisis Gas Darah (AGD)",
+      "sub": "pH, Celah anion, kompensasi",
+      "action": "openCustom('abg')"
+    },
+    "fio2adjust": {
+      "label": "Penyesuaian FiO2",
+      "sub": "Estimasi FiO2 baru dari PaO2 aktual dan target",
+      "action": "openCustom('fio2adjust')"
+    },
+    "pneumotoraks": {
+      "label": "Pneumotoraks Spontan",
+      "sub": "Algoritma · tension hingga VATS",
+      "action": "openAlgo('pneumotoraks')"
+    },
+    "ariscat": {
+      "label": "Skor ARISCAT",
+      "sub": "Komplikasi pulmonal pascaoperasi",
+      "action": "openScore('ariscat')"
+    },
+    "guptaresp": {
+      "label": "Risiko Gagal Napas Pascaoperasi (Gupta)",
+      "sub": "Kalkulator edukasi",
+      "action": "openCustom('guptaresp')"
+    },
+    "guptapneu": {
+      "label": "Risiko Pneumoni Pascaoperasi (Gupta)",
+      "sub": "Kalkulator edukasi",
+      "action": "openCustom('guptapneu')"
+    },
+    "stopbang": {
+      "label": "Skor STOP-BANG",
+      "sub": "Skrining OSA",
+      "action": "openScore('stopbang')"
+    },
+    "steroid": {
+      "label": "Konversi Steroid",
+      "sub": "Ekuivalensi dosis glukokortikoid",
+      "action": "openCustom('steroid')"
+    },
+    "infusion": {
+      "label": "Kalkulator Dosis Infus",
+      "sub": "mcg/kg/menit ke mL/jam dan mL/menit",
+      "action": "openCustom('infusion')"
+    },
+    "spirometry": {
+      "label": "Interpretasi Spirometri",
+      "sub": "ERS/ATS 2022 (LLN/z-score) dan kriteria GOLD",
+      "action": "openCustom('spirometry')"
+    },
+    "chemodose": {
+      "label": "Kalkulator Dosis Kemoterapi",
+      "sub": "BSA/Mosteller, mg/m², dan Calvert karboplatin",
+      "action": "openCustom('chemodose')"
+    },
+    "mediastinum": {
+      "label": "Tumor Mediastinum",
+      "sub": "Diagnosis, TNM-9 timus, Masaoka-Koga, dan tata laksana",
+      "action": "openCustom('mediastinum')"
+    },
+    "mesothelioma": {
+      "label": "Mesotelioma Pleura",
+      "sub": "TNM, stadium, resektabilitas, dan terapi",
+      "action": "openCustom('mesothelioma')"
+    },
+    "tbRoEso": {
+      "label": "ESO Obat TB RO",
+      "sub": "Derajat keparahan dan saran tatalaksana",
+      "action": "openCustom('tbRoEso')"
+    },
+    "recist": {
+      "label": "RECIST 1.1",
+      "sub": "Target lesion, respons, dan progresi",
+      "action": "openCustom('recist')"
+    },
+    "egfrTox": {
+      "label": "Efek Samping Kemoterapi",
+      "sub": "Grading CTCAE dan tata laksana",
+      "action": "openCustom('egfrTox')"
+    },
+    "whoPain": {
+      "label": "WHO Analgesic Ladder",
+      "sub": "Slider VAS dan pilihan analgesik",
+      "action": "openCustom('whoPain')"
+    },
+    "tpt": {
+      "label": "Terapi Pencegahan TB (TPT)",
+      "sub": "6H, 3RH, 3HP, 1HP, 4R, 6Lfx",
+      "action": "openCustom('tpt')"
+    },
+    "ppokWork": {
+      "label": "7 Langkah Diagnosis PPAK",
+      "sub": "Penyakit paru akibat kerja",
+      "action": "openGuide('ppak')"
+    },
+    "bmi": {
+      "label": "Indeks Massa Tubuh",
+      "sub": "Kategori WHO Asia-Pasifik",
+      "action": "openView('bmi')"
+    },
+    "egfr": {
+      "label": "Creatinine Clearance (CrCl)",
+      "sub": "Cockcroft–Gault & peringatan penyesuaian dosis",
+      "action": "openView('egfr')"
+    },
+    "qtc": {
+      "label": "Interval QTc",
+      "sub": "5 formula koreksi",
+      "action": "openView('qtc')"
+    },
+    "alc": {
+      "label": "Hitung Limfosit Absolut (ALC)",
+      "sub": "Perkiraan kasar CD4",
+      "action": "openView('alc')"
+    },
+    "asma": {
+      "label": "Eksaserbasi Asma",
+      "sub": "Algoritma · GINA 2026",
+      "action": "openAlgo('asma')"
+    },
+    "ppok": {
+      "label": "Eksaserbasi PPOK",
+      "sub": "Algoritma · GOLD 2027, derajat Rome + AGD",
+      "action": "openAlgo('ppok')"
+    },
+    "peCat": {
+      "label": "Kategori Klinis PE (AHA/ACC 2026)",
+      "sub": "A–E dan subkategori, modifier R",
+      "action": "openCustom('peCat')"
+    },
+    "pleuralInf": {
+      "label": "Infeksi Pleura (BTS 2023)",
+      "sub": "pH, LDH, glukosa, USG, akses aman",
+      "action": "openCustom('pleuralInf')"
+    },
+    "copdExac": {
+      "label": "Derajat Eksaserbasi PPOK",
+      "sub": "Rome + AGD, indikasi NIV/IMV",
+      "action": "openCustom('copdExac')"
+    },
+    "asthmaSev": {
+      "label": "Derajat Eksaserbasi Asma",
+      "sub": "GINA 2026, target oksigen",
+      "action": "openCustom('asthmaSev')"
+    },
+    "pe": {
+      "label": "Emboli Paru",
+      "sub": "Algoritma · AHA/ACC 2026 (A–E) + pembanding ESC 2019",
+      "action": "openAlgo('pe')"
+    },
+    "ph": {
+      "label": "Hipertensi Pulmonal",
+      "sub": "Algoritma · ESC/ERS 2022 & WSPH 2024",
+      "action": "openAlgo('ph')"
+    },
+    "geneva": {
+      "label": "Skor Geneva (Revisi)",
+      "sub": "Probabilitas pra-uji PE",
+      "action": "openScore('geneva')"
+    },
+    "sofa2": {
+      "label": "SOFA-2 Score",
+      "sub": "Kalkulator 6 domain disfungsi organ (JAMA 2025)",
+      "action": "openCustom('sofa2')"
+    },
+    "cxrRead": {
+      "label": "Pembacaan Foto Toraks",
+      "sub": "Ceklis sistematis, CTR, laporan, JSON siap AI",
+      "action": "openCustom('cxrRead')"
+    },
+    "cxrAlgo": {
+      "label": "Algoritma Foto Toraks",
+      "sub": "Langkah demi langkah dari informasi pasien sampai kesimpulan",
+      "action": "openAlgo('cxr')"
+    },
+    "tbInt": {
+      "label": "TB Terintegrasi",
+      "sub": "Diagnosis siap salin, OAT, HIV, ginjal, TB RO, steroid, meningitis, DILI, evaluasi",
+      "action": "openCustom('tbInt')",
+      "isNew": 1
+    },
+    "gagalNapas": {
+      "label": "Gagal Napas dan ARDS",
+      "sub": "Diagnosis siap salin, P/F, S/F, derajat ARDS, HFNC-ROX, NIV-HACOR, dan ventilasi protektif",
+      "action": "openCustom('gagalNapas')",
+      "isNew": 1
+    }
+  },
+  "CATEGORIES": [
+    {
+      "name": "Onkologi",
+      "items": [
+        "tnm",
+        "chemodose",
+        "mediastinum",
+        "mesothelioma",
+        "recist",
+        "egfrTox",
+        "whoPain",
+        "fleischner",
+        "cancerRisk"
+      ]
+    },
+    {
+      "name": "Intervensi & Gawat Napas",
+      "items": [
+        "ctt",
+        "bronkoTut",
+        "efusi",
+        "pleuralInf",
+        "light",
+        "pneumotoraks",
+        "hemoptisis",
+        "icdNoExpansion",
+        "gagalNapas",
+        "fio2adjust",
+        "aaGrad",
+        "abg",
+        "o2therapy",
+        "o2calc",
+        "pe",
+        "peCat",
+        "wellsPe",
+        "geneva",
+        "ariscat",
+        "preopLung",
+        "guptaresp",
+        "guptapneu",
+        "infusion"
+      ]
+    },
+    {
+      "name": "Infeksi",
+      "items": [
+        "psiport",
+        "curb65",
+        "tbInt",
+        "tpt",
+        "tbRoEso",
+        "hap",
+        "pcv",
+        "meds",
+        "piro",
+        "sepsis",
+        "news2",
+        "sofa2",
+        "dic",
+        "alc",
+        "egfr",
+        "qtc",
+        "cxrRead",
+        "cxrAlgo"
+      ]
+    },
+    {
+      "name": "Penyakit Saluran Napas Kecil",
+      "items": [
+        "asma",
+        "asthmaSev",
+        "asthmaPeak",
+        "ppok",
+        "copdExac",
+        "cat",
+        "goldAbe",
+        "bsi",
+        "spiroTut",
+        "spirometry",
+        "peakflow",
+        "stopBang",
+        "bmi"
+      ]
+    },
+    {
+      "name": "Imunologi & ILD",
+      "items": [
+        "ph",
+        "steroid",
+        "spirometry",
+        "cxrRead"
+      ]
+    },
+    {
+      "name": "Paru Kerja & Lingkungan",
+      "items": [
+        "ppokWork",
+        "ppakPrev",
+        "spirometry",
+        "cxrRead"
+      ]
+    }
+  ],
+  "CAT_ICON": {
+    "Onkologi": [
+      "--red",
+      "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/>"
+    ],
+    "Intervensi & Gawat Napas": [
+      "--blue",
+      "<path d=\"M12 4v8M12 12c-1 1-3 1.5-4 1M12 12c1 1 3 1.5 4 1\"/><path d=\"M8.5 6C5 6 3 11 3 15.5 3 18.5 4.5 20 7 20c2.5 0 3.5-1.5 3.5-4V9\"/><path d=\"M15.5 6C19 6 21 11 21 15.5c0 3-1.5 4.5-4 4.5-2.5 0-3.5-1.5-3.5-4V9\"/>"
+    ],
+    "Infeksi": [
+      "--ok",
+      "<circle cx=\"12\" cy=\"12\" r=\"5\"/><path d=\"M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8\"/>"
+    ],
+    "Penyakit Saluran Napas Kecil": [
+      "--blue",
+      "<path d=\"M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7\"/>"
+    ],
+    "Imunologi & ILD": [
+      "--amber",
+      "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M12 6v12M9 9c-2 1-3 4-3 7M15 9c2 1 3 4 3 7M9 12c-1.5.5-2 2-2 3M15 12c1.5.5 2 2 2 3\"/>"
+    ],
+    "Paru Kerja & Lingkungan": [
+      "--amber",
+      "<path d=\"M2 18h20M4 18v-3a8 8 0 0 1 16 0v3M10 8V5h4v3\"/>"
+    ]
+  },
+  "CAT_TAG": {
+    "--red": "badge-carmine",
+    "--ok": "badge-emerald",
+    "--amber": "badge-amber",
+    "--blue": "badge-prussian",
+    "--muted": "badge-prussian"
+  },
+  "CUSTOM_TITLES": {
+    "psiport": [
+      "Pneumonia Komunitas (CAP): PSI/PORT",
+      "Skor, tata laksana, durasi antibiotik, dan steroid"
+    ],
+    "light": [
+      "Kriteria Light",
+      "Eksudat vs transudat cairan pleura"
+    ],
+    "gold": [
+      "Kriteria GOLD PPOK",
+      "Klasifikasi grup A/B/E"
+    ],
+    "peakflow": [
+      "Arus Puncak Ekspirasi",
+      "Prediksi Pneumobile, zona, VEP1/KVP"
+    ],
+    "sofa2": [
+      "SOFA-2 Score",
+      "Disfungsi organ 6 domain (JAMA 2025)"
+    ],
+    "cxrRead": [
+      "Pembacaan Foto Toraks",
+      "Ceklis sistematis, laporan, dan JSON siap AI"
+    ],
+    "rox": [
+      "Indeks ROX",
+      "Prediksi kegagalan HFNC"
+    ],
+    "peCat": [
+      "Kategori Klinis PE",
+      "AHA/ACC 2026"
+    ],
+    "pleuralInf": [
+      "Infeksi Pleura",
+      "BTS 2023"
+    ],
+    "copdExac": [
+      "Derajat Eksaserbasi PPOK",
+      "Rome (GOLD 2027) + AGD"
+    ],
+    "asthmaSev": [
+      "Derajat Eksaserbasi Asma",
+      "GINA 2026"
+    ],
+    "o2calc": [
+      "Kalkulator Oksigen",
+      "CaO2, DO2, durasi tabung, konsumsi O2 HFNC"
+    ],
+    "spo2fio2": [
+      "Rasio SpO2/FiO2",
+      "Estimasi fungsi paru"
+    ],
+    "aagrad": [
+      "Gradien A-a O2",
+      "Shunting & V/Q mismatch"
+    ],
+    "abg": [
+      "Analisis Gas Darah",
+      "Interpretasi dasar AGD"
+    ],
+    "steroid": [
+      "Konversi Steroid",
+      "Ekuivalensi dosis glukokortikoid"
+    ],
+    "fio2adjust": [
+      "Penyesuaian FiO2",
+      "PaO2 aktual menuju target"
+    ],
+    "infusion": [
+      "Kalkulator Dosis Infus",
+      "mcg/kg/menit ke laju pompa"
+    ],
+    "spirometry": [
+      "Interpretasi Spirometri",
+      "VEP1, KVP, respons bronkodilator"
+    ],
+    "chemodose": [
+      "Kalkulator Dosis Kemoterapi",
+      "BSA/Mosteller dan perhitungan AUC Calvert"
+    ],
+    "fleischner": [
+      "Algoritma Nodul Paru",
+      "Fleischner Society 2017"
+    ],
+    "mediastinum": [
+      "Tumor Mediastinum",
+      "Diagnosis, TNM-9 timus, Masaoka-Koga, dan tata laksana"
+    ],
+    "mesothelioma": [
+      "Mesotelioma Pleura",
+      "TNM dan pilihan terapi"
+    ],
+    "recist": [
+      "RECIST 1.1",
+      "Evaluasi respons tumor"
+    ],
+    "tbRoEso": [
+      "ESO Obat TB RO",
+      "Derajat keparahan dan saran tatalaksana"
+    ],
+    "egfrTox": [
+      "Efek Samping Kemoterapi",
+      "CTCAE dan tindakan"
+    ],
+    "tpt": [
+      "Terapi Pencegahan TB",
+      "Pilihan WHO 2024: 6H, 3RH, 3HP, 1HP, 4R, 6Lfx"
+    ],
+    "preopLung": [
+      "Risiko Operasi Berdasarkan Faal Paru",
+      "AGD, spirometri, dan jenis pembedahan"
+    ],
+    "asthmaPeak": [
+      "Variabilitas APE & Kontrol Asma",
+      "Variabilitas diurnal dan kontrol gejala GINA 2026"
+    ],
+    "cancerRisk": [
+      "Faktor Risiko Kanker Paru",
+      "Skor NARU, rujukan skrining IASTO"
+    ],
+    "guptaresp": [
+      "Gupta Postoperative Respiratory Failure Risk",
+      "Kalkulator edukasi"
+    ],
+    "guptapneu": [
+      "Gupta Postoperative Pneumonia Risk",
+      "Kalkulator edukasi"
+    ],
+    "tbInt": [
+      "TB Terintegrasi",
+      "Diagnosis, OAT, dan penyulit dalam satu kalkulator"
+    ],
+    "whoPain": [
+      "WHO Analgesic Ladder",
+      "Geser VAS untuk melihat pilihan analgesik"
+    ],
+    "gagalNapas": [
+      "Gagal Napas dan ARDS",
+      "Oksigenasi, dukungan napas, ROX, HACOR, dan ARDS dalam satu kalkulator"
+    ]
+  },
+  "KW": {
+    "tnm": "tnm staging kanker paru iaslc stadium nsclc sclc kpksk kpkbsk svc kompresi medula hiperkalsemia tls adjuvan perioperatif neoadjuvan penanda hayati mutasi egfr alk ros1 kras kegawatan onkologi",
+    "psiport": "psi port cap pneumonia komunitas antibiotik durasi steroid algoritma",
+    "abg": "agd abg asam basa gas darah",
+    "cat": "cat ppok copd assessment",
+    "bsi": "bsi bronkiektasis",
+    "sofa2": "sofa sepsis organ",
+    "hemoptisis": "hemoptisis batuk darah busroh",
+    "efusi": "efusi pleura",
+    "pneumotoraks": "pneumotoraks wsd icd",
+    "ctt": "chest tube icd wsd ctt segitiga aman",
+    "spiroTut": "spirometri tutorial vep1 kvp fev1 fvc",
+    "spirometry": "spirometri vep1 kvp fev1 fvc bd bronkodilator",
+    "asma": "asma gina eksaserbasi",
+    "ppok": "ppok copd eksaserbasi",
+    "pe": "pe emboli paru",
+    "o2calc": "oksigen o2 tabung do2 cao2",
+    "fleischner": "nodul fleischner",
+    "meds": "meds sepsis",
+    "egfr": "crcl kreatinin cockcroft ginjal",
+    "qtc": "qtc qt ekg",
+    "bmi": "bmi imt",
+    "chemodose": "kemoterapi dosis bsa mosteller calvert auc karboplatin siklus recist rencana siklus",
+    "bronkoTut": "bronkoskopi bronchoscopy osce segmen bronkus nomenklatur biopsi sikatan forseps aspirasi jarum ebus",
+    "tbInt": "tb tbc tuberkulosis oat rhze kdt hiv iris ginjal hemodialisis ro mdr monoresistan inh dili steroid meningitis evaluasi kambuh putus obat gagal",
+    "mediastinum": "mediastinum timoma karsinoma timus masaoka koga tnm limfoma sel germinal seminoma",
+    "cancerRisk": "naru iasto skrining ldct risiko kanker paru",
+    "whoPain": "nyeri vas analgesik opioid morfin who",
+    "gagalNapas": "gagal napas ards berlin global p/f s/f pf sf pao2 fio2 spo2 rox hfnc kaht niv cpap bipap hacor ventilator volume tidal pbw peep pronasi telungkup ecmo intubasi"
+  }
+}
