@@ -5,5 +5,5 @@
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./", "binding": "ASSETS" },
   // Repo penampung masukan, misalnya "nama-akun/nama-repo". Kosong = formulir belum mengirim.
-  "vars": { "GITHUB_REPO": "" }
+  "vars": { "GITHUB_REPO": "belajarisman/Pulmonology-for-Dummies" }
 }
