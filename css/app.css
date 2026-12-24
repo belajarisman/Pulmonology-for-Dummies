@@ -1071,3 +1071,78 @@ select.tl-src{display:none!important}
 #view-usg .sp-vals>div,#view-usg .sp-grid>*{min-width:0}#view-usg .sp-vals{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
 #view-usg .pl-b{white-space:normal;text-align:right}
 .tn-h:has(>.tl-s){flex-wrap:wrap}.tn-h>.tl-s{flex:1 1 100%}
+
+/* pemberitahuan versi baru */
+.upd:not([hidden]){position:fixed;right:16px;bottom:16px;z-index:70;width:min(400px,calc(100vw - 20px));padding:14px 16px;border:1px solid var(--border);border-left:4px solid var(--prussian);border-radius:14px;background:var(--surface);color:var(--text);box-shadow:0 12px 40px rgba(10,20,34,.3)}
+.upd p{margin:0 0 10px;font-size:14px;line-height:1.45}.upd div{display:flex;gap:8px}.upd button{width:auto;min-height:44px;margin:0}
+/* ===== Ponsel dibuka vertikal (web dan aplikasi terpasang). Di atas 700px tampilan tidak berubah. ===== */
+#phone,.tm-panel{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.bnav,#tutSheet,.ph-bar{display:none}
+@media(max-width:700px){
+:root{--bn:calc(58px + env(safe-area-inset-bottom))}
+body{padding-bottom:var(--bn);-webkit-tap-highlight-color:transparent}
+button,label,summary,a{touch-action:manipulation}
+.ph-x,.mnav{display:none}
+/* menu bawah */
+.bnav{position:fixed;inset:auto 0 0;z-index:45;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:var(--bn);padding-bottom:env(safe-area-inset-bottom);background:var(--surface);border-top:1px solid var(--border);box-shadow:0 -4px 16px rgba(10,20,34,.08)}
+.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:var(--text-muted);font:600 12px/1.1 var(--sans);cursor:pointer}
+.bnav svg{width:22px;height:22px}
+.bnav button.active,body:is([data-v=ctt],[data-v=spiro],[data-v=bronko],[data-v=usg]) .bn-tut{color:var(--prussian);box-shadow:inset 0 3px var(--prussian)}
+.bnav button:focus-visible{outline:2px solid var(--prussian);outline-offset:-3px}
+#tutSheet:popover-open{position:fixed;inset:auto 12px calc(var(--bn) + 10px);display:grid;gap:4px;width:auto;margin:0;padding:8px;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:0 12px 40px rgba(10,20,34,.3)}
+#tutSheet button{min-height:48px;padding:0 14px;border:0;border-radius:10px;background:none;color:var(--text);font:600 15px var(--sans);text-align:left}
+#tutSheet button.active{background:var(--prussian-soft);color:var(--prussian)}
+/* bilah hasil dan langkah */
+.ph-bar:not([hidden]){position:fixed;left:10px;right:10px;bottom:calc(var(--bn) + 8px);z-index:46;display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 8px 6px 16px;border:0;border-radius:14px;background:#0b3f6e;color:#fff;font:600 14px/1.3 var(--sans);text-align:left;box-shadow:0 8px 24px rgba(10,20,34,.35)}
+body.tm-open .ph-bar{bottom:calc(10px + env(safe-area-inset-bottom));z-index:60}
+.ph-bar span{flex:1;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#resBar b{flex:none;padding:10px 12px;border-radius:9px;background:rgba(255,255,255,.18)}
+#stepBar{padding:4px}#stepBar span{text-align:center}
+#stepBar button{width:56px;height:44px;border:0;border-radius:10px;background:rgba(255,255,255,.18);color:#fff;font-size:16px}#stepBar button:disabled{opacity:.35}
+.upd:not([hidden]){right:10px;left:10px;width:auto;bottom:calc(var(--bn) + 68px)}
+#tnmStageSummary,.hub-res{scroll-margin-top:72px}
+/* kepala halaman dan alat */
+header.app-hd{padding-top:env(safe-area-inset-top)}.hd-in{height:54px;padding:0 14px}.brand{gap:9px}.brand-ic{width:34px;height:34px;border-radius:10px}.theme-btn{min-width:44px;min-height:44px}
+main{padding:14px 14px 24px}
+.tm-head{align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px 16px}
+.tm-ttl .pill{display:none}.tm-ttl h2{margin:0;font-size:18px;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.tm-ttl p{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm-acts{gap:6px}.tm-acts button{width:44px;min-width:44px;height:44px;min-height:44px;margin:0;padding:0!important;font-size:18px;display:grid;place-items:center}
+.tm-body{padding:14px 14px calc(84px + env(safe-area-inset-bottom))}
+.pg-head{gap:0;margin-bottom:12px}.pg-head>.btn-ghost{display:none}.pg-title{font-size:22px;margin:6px 0 4px}.pg-sub{font-size:13px}
+.ctt-sc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px -14px 0;padding:0 14px 4px}.ctt-sc .seg-btn{flex:none}
+/* beranda: cari dan divisi di atas, lalu ringkasan */
+#view-home:is(.active,.bg){display:flex;flex-direction:column}
+.hm-bar,.hm-cats{order:-1}.hm-bar{margin:0 0 10px;gap:8px}
+.hm-bar:not(:has([aria-pressed=true])) .hm-acts{display:none}
+.hm-cats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px 14px;padding:0 14px 4px}.hm-cats .seg-btn{flex:none;min-height:44px}
+#view-home:is(:has(#toolSearch:not(:placeholder-shown)),:has([data-c=Semua][aria-pressed=false]),:has(#favToggle[aria-pressed=true])) .hm-hero{display:none}
+.hm-hero{padding:16px;gap:14px;margin-bottom:14px}.hm-copy{gap:10px}.hm-hero h2{font-size:22px}
+.hm-badges .badge-carmine,.hm-lead,.hm-chips,.hm-stats,.hm-fig figcaption,.br-info p{display:none}
+.hm-cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0}.hm-cta button{min-height:52px;padding:8px 10px;font-size:13.5px;line-height:1.25;white-space:normal}
+.hm-fig{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:6px 10px;max-width:none;padding:10px}
+.hm-fig .br-chips{grid-template-columns:1fr 1fr;margin:0;align-content:center}.hm-fig :is(.br-info,.br-act){grid-column:1/-1}
+.br-info{min-height:60px;padding:2px}.br-act{margin:0}
+.hm-grid{gap:8px}
+.hm-card{gap:3px;padding:11px 56px 12px 14px}.hm-card h3{font-size:16px;margin:0}.hm-card .go{display:none}
+.hm-card p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+.hm-card .tag{font-size:10.5px;padding:2px 7px}.hm-card .fav{width:44px;height:44px;top:50%;right:6px;transform:translateY(-50%)}
+#view-home:has([data-c=Semua][aria-pressed=false]) .hm-card .tag{display:none}
+/* alur penggunaan terlihat utuh tanpa digeser */
+.flow{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px;margin:0 0 12px;padding:0}
+.flow li{flex-direction:column;justify-content:flex-start;gap:4px;padding:8px 3px;text-align:center}.flow li:not(:last-child)::after{width:6px;height:6px;right:-5px}
+.flow svg{width:18px;height:18px}.flow b{font-size:12px;line-height:1.2}.flow b::before{content:none}.flow span{display:none}
+/* isian: angka berpasangan, huruf 16px agar iPhone tidak memperbesar layar */
+#toolContainer .clinical-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;align-items:end}
+#toolContainer#toolContainer .clinical-grid>*{grid-column:1/-1}#toolContainer#toolContainer .clinical-grid>.field:has(>input[type=number]){grid-column:auto}
+.field label{line-height:1.3}
+:is(.field,.calc-grid,.cx-num,.clinical-grid) :is(input:not([type=checkbox],[type=radio]),select),.clin-input,.clin-select,textarea{font-size:16px!important;min-height:46px}
+.tl-g>.tl:last-child:nth-child(odd){grid-column:1/-1}
+.tn-card{padding:14px;margin-bottom:14px}.tn-h:has(>.tn-code){flex-wrap:nowrap}
+/* tutorial */
+.ctt-bar{padding:12px;margin-bottom:14px}.ctt-ctrl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.ctt-ctrl button{padding-inline:8px;font-size:14px;min-height:44px}.ctt-ctrl .ctt-count{order:-1;grid-column:1/-1;margin:0;text-align:center}
+.ctt-ctrl [id$=Next]{order:-1}.ctt-ctrl [id$=Prev]{order:-1}.ctt-ctrl :is([id*=Quiz],.sp-send){grid-column:1/-1}.sp-send:disabled{display:none}
+.ctt-step{padding:16px}.ctt-plate .pl-t{flex:1;min-width:0}.ctt-plate .pl-b{flex:none;max-width:50%}
+.app-ft{margin-top:12px}
+}

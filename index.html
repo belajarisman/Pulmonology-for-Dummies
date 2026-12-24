@@ -2,7 +2,7 @@
 <html lang="id" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Pulmonology for Dummies</title>
 <meta name="claude:search" content="Situs belajar pulmonologi berbahasa Indonesia dengan halaman pembuka beranimasi paru bernapas, kumpulan kalkulator dan algoritma klinis, termasuk tutorial animasi pemasangan selang dada (ICD/WSD) di segitiga aman dan tutorial spirometri dengan kurva yang terhubung ke kalkulator interpretasi, serta tutorial bronkoskopi yang menelusuri segmen bronkus langkah demi langkah: staging TNM kanker paru edisi 9 dengan kerangka terapi, skor pneumonia, emboli paru, ARDS, asma, PPOK, tuberkulosis, dan faal paru. Pengguna mencari alat, mengisi parameter, dan melihat hasil besar beserta saran tata laksana. Tampilan bergaya plat anatomi dengan pita biru prusia, aksen merah karmin, dan ilustrasi paru.">
 <link rel="stylesheet" href="css/app.css">
@@ -386,9 +386,9 @@
 
       <div class="plate-card ctt-bar">
         <div class="ctt-ctrl">
-          <button type="button" class="btn-ghost" id="spPrev">◀ Fase Sebelumnya</button>
+          <button type="button" class="btn-ghost" id="spPrev"><span>◀<span class="ph-x"> Fase</span> Sebelumnya</span></button>
           <button type="button" class="btn-primary" id="spQuizBtn" aria-pressed="false" title="Kurva pola acak tanpa label; tebak polanya">Uji Diri: Tebak Pola</button>
-          <button type="button" class="btn-ghost" id="spNext">Fase Berikutnya ▶</button>
+          <button type="button" class="btn-ghost" id="spNext"><span><span class="ph-x">Fase </span>Berikutnya ▶</span></button>
           <span class="ctt-count mono" id="spCount"></span>
           <button type="button" class="btn-carmine sp-send" id="spSend">Kirim Hasil Contoh ke Kalkulator Interpretasi →</button>
         </div>
@@ -506,9 +506,9 @@
       </div>
       <div class="plate-card ctt-bar">
         <div class="ctt-ctrl">
-          <button type="button" class="btn-ghost" id="usPrev">◀ Langkah Sebelumnya</button>
+          <button type="button" class="btn-ghost" id="usPrev"><span>◀<span class="ph-x"> Langkah</span> Sebelumnya</span></button>
           <button type="button" class="btn-primary" id="usQuizBtn" aria-pressed="false" title="Citra acak tanpa label; tebak temuannya">Uji Diri: Tebak Temuan</button>
-          <button type="button" class="btn-ghost" id="usNext">Langkah Berikutnya ▶</button>
+          <button type="button" class="btn-ghost" id="usNext"><span><span class="ph-x">Langkah </span>Berikutnya ▶</span></button>
           <span class="ctt-count mono" id="usCount"></span>
           <button type="button" class="btn-carmine sp-send" id="usSend">Buka Kalkulator Terkait →</button>
         </div>
@@ -591,8 +591,8 @@
 
       <div class="plate-card ctt-bar">
         <div class="ctt-ctrl">
-          <button type="button" class="btn-ghost" id="bkPrev">◀ Langkah Sebelumnya</button>
-          <button type="button" class="btn-ghost" id="bkNext">Langkah Berikutnya ▶</button>
+          <button type="button" class="btn-ghost" id="bkPrev"><span>◀<span class="ph-x"> Langkah</span> Sebelumnya</span></button>
+          <button type="button" class="btn-ghost" id="bkNext"><span><span class="ph-x">Langkah </span>Berikutnya ▶</span></button>
           <span class="ctt-count mono" id="bkCount"></span>
         </div>
         <div class="ctt-prog" aria-hidden="true"><i id="bkBar"></i></div>
@@ -842,8 +842,8 @@
           <p id="headerSub">Kalkulator &amp; algoritma klinis</p>
         </div>
         <div class="tm-acts">
-          <button type="button" class="btn-ghost" id="tmFav" aria-pressed="false" onclick="toggleModalFav()">☆ Favorit</button>
-          <button type="button" class="btn-carmine" id="backBtn" onclick="closeTool()">✕ Tutup</button>
+          <button type="button" class="btn-ghost" id="tmFav" aria-pressed="false" aria-label="Favorit" onclick="toggleModalFav()"><span>☆<span class="ph-x"> Favorit</span></span></button>
+          <button type="button" class="btn-carmine" id="backBtn" aria-label="Tutup" onclick="closeTool()"><span>✕<span class="ph-x"> Tutup</span></span></button>
         </div>
       </div>
       <div class="tm-body" id="tmBody">
@@ -862,14 +862,35 @@
       </div>
     </div>
   </div>
+  <!-- Hanya tampil di ponsel (lebar layar 700px ke bawah) -->
+  <nav class="bnav" aria-label="Navigasi bawah (ponsel)">
+    <button type="button" data-top="home" onclick="homeJump('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg>Beranda</button>
+    <button type="button" onclick="homeJump('cari')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Cari</button>
+    <button type="button" data-top="tnm" onclick="navTop('tnm')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>Staging</button>
+    <button type="button" class="bn-tut" popovertarget="tutSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Tutorial</button>
+    <button type="button" onclick="homeJump('fav')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Favorit</button>
+  </nav>
+  <div id="tutSheet" popover aria-label="Pilih tutorial">
+    <button type="button" data-top="ctt" popovertarget="tutSheet" onclick="navTop('ctt')">Pemasangan Selang Dada</button>
+    <button type="button" data-top="spiro" popovertarget="tutSheet" onclick="navTop('spiro')">Spirometri</button>
+    <button type="button" data-top="bronko" popovertarget="tutSheet" onclick="navTop('bronko')">Bronkoskopi</button>
+    <button type="button" data-top="usg" popovertarget="tutSheet" onclick="navTop('usg')">USG Toraks</button>
+  </div>
+  <button type="button" id="resBar" class="ph-bar" hidden><span id="resTxt"></span><b>Lihat hasil</b></button>
+  <div id="stepBar" class="ph-bar" hidden><button type="button" aria-label="Langkah sebelumnya">◀</button><span></span><button type="button" aria-label="Langkah berikutnya">▶</button></div>
   <footer class="app-ft">
     <p><b>Pulmonology for Dummies</b> — Kalkulator, Staging &amp; Algoritma Klinis Paru</p>
     <p id="pwaInfo" hidden><button type="button" class="mini-btn" id="pwaBtn" hidden>Pasang di perangkat ini</button> <span id="pwaTxt"></span></p>
+    <p id="verInfo" hidden><span id="verTxt" role="status"></span> <button type="button" class="mini-btn" id="verBtn">Periksa pembaruan</button></p>
     <p>Disusun oleh <b>Isman Setiawan</b> • Referensi edukasi &amp; dukungan keputusan klinis. Selalu verifikasi dengan penilaian klinis dan pedoman institusi setempat.</p>
     <p>Pertanyaan fikih seputar kesehatan: <a href="https://hpt.muhammadiyah.or.id/" target="_blank" rel="noopener">Tanya ChatHPT</a> (Majelis Tarjih dan Tajdid PP Muhammadiyah, situs luar). Jawaban AI di sana bukan fatwa atau putusan resmi.</p>
   </footer>
 </div>
 
+<div id="updBar" class="upd" role="status" hidden>
+  <p><b>Versi baru sudah siap.</b> Salin dulu hasil yang masih diperlukan, karena isian akan kosong setelah dimuat ulang.</p>
+  <div><button type="button" class="btn-primary" id="updYa">Muat ulang</button><button type="button" class="btn-ghost" id="updNanti">Nanti</button></div>
+</div>
 <script src="js/boot.js"></script>
 </body>
 </html>

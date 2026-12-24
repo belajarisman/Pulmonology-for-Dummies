@@ -19,7 +19,7 @@ data/foto-toraks.json Skema ceklis dan kalimat normal foto toraks (dipakai juga 
 data/kasus.json       Kasus latihan: langkah, pilihan, skor, umpan balik
 data/dosis.json       Dosis antimikroba menurut fungsi ginjal (57 obat, panduan Stanford 2026)
 data/singkatan.json   Daftar singkatan: [padanan Indonesia, istilah Inggris]
-sw.js                 Pemakaian luring (jaringan dulu, cadangan dari perangkat)
+sw.js                 Pemakaian luring dan pembaruan versi (paket berkas utuh)
 manifest.webmanifest  Nama dan ikon saat dipasang di ponsel (icons/)
 tools/build-single.js Membuat versi satu file (dist/pulmonology-single.html)
 worker/index.js       Menerima formulir masukan, meneruskannya ke GitHub Issues

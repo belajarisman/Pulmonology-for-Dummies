@@ -4,7 +4,7 @@
   "version": "2026.12.23",
   "scripts": {
     "start": "npx --yes serve .",
-    "test": "node tests/run-tests.js",
+    "test": "node tests/run-tests.js && node tests/ponsel.js && node tests/luring.js",
     "build:single": "node tools/build-single.js"
   },
   "devDependencies": {
