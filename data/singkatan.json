@@ -634,5 +634,27 @@
  "SIR": [
   "perhimpunan radiologi intervensi",
   "Society of Interventional Radiology"
- ]
+ ],
+ "TC": [
+  "konsentrat trombosit",
+  "thrombocyte concentrate"
+ ],
+ "TTP": [
+  "purpura trombositopenik trombotik",
+  "thrombotic thrombocytopenic purpura"
+ ],
+ "HIT": [
+  "trombositopenia akibat heparin",
+  "heparin-induced thrombocytopenia"
+ ],
+ "ITP": [
+  "trombositopenia imun",
+  "immune thrombocytopenia"
+ ],
+ "MCV": [
+  "volume eritrosit rerata",
+  "mean corpuscular volume"
+ ],
+  "KAD": ["ketoasidosis diabetik", "diabetic ketoacidosis"],
+  "HHS": ["keadaan hiperglikemia hiperosmolar", "hyperosmolar hyperglycemic state"]
 }

@@ -413,8 +413,8 @@
       "action": "openCustom('hrct')"
     },
     "elektrolit": {
-      "label": "Koreksi Elektrolit dan INR",
-      "sub": "Na, K, Cl, Ca, Mg, HCO3, INR, dan penunjang penyakit dalam",
+      "label": "Koreksi dan Kegawatan Penyakit Dalam",
+      "sub": "Elektrolit, transfusi, INR, hipoglikemia, KAD/HHS, dan krisis hipertensi",
       "action": "openCustom('elektrolit')",
       "isNew": 1
     }
@@ -745,8 +745,8 @@
       "Kualitas, pola dominan, sebaran, pola UIP, dan laporan siap salin"
     ],
     "elektrolit": [
-      "Koreksi Elektrolit dan INR",
-      "Na, K, Cl, Ca, Mg, HCO3, INR, dan penunjang penyakit dalam"
+      "Koreksi dan Kegawatan Penyakit Dalam",
+      "Elektrolit, transfusi, INR, hipoglikemia, KAD/HHS, dan krisis hipertensi"
     ]
   },
   "KW": {
@@ -788,7 +788,7 @@
     "abses": "abses paru kavitas aspirasi anaerob drainase",
     "usgTut": "usg ultrasonografi toraks blue garis a b lung sliding pneumotoraks efusi",
     "hrct": "hrct ct scan toraks resolusi tinggi baca pembacaan ild uip nsip hp sarang tawon kaca asahan retikulasi mikronodul kista",
-    "elektrolit": "elektrolit natrium kalium klorida kalsium magnesium bikarbonat inr warfarin pcc vitamin k hiponatremia hipernatremia hipokalemia hiperkalemia nacl kcl meylon osmolalitas fena child pugh ganzoni besi"
+    "elektrolit": "elektrolit natrium kalium klorida kalsium magnesium bikarbonat inr warfarin pcc vitamin k hiponatremia hipernatremia hipokalemia hiperkalemia nacl kcl meylon osmolalitas fena child pugh ganzoni besi anemia transfusi prc hb hemoglobin trombosit tc trombositopenia darah glukosa gula hipoglikemia hiperglikemia kad dka hhs ketoasidosis insulin glukagon hipertensi urgensi emergensi krisis tekanan darah nikardipin labetalol nitrogliserin kaptopril"
   },
   "ALUR": {
     "tnm": [
@@ -1637,7 +1637,7 @@
       ],
       [
         "lab",
-        "Isi hasil lab",
+        "Isi lab dan TD",
         "Cukup yang tersedia"
       ],
       [
