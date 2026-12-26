@@ -614,5 +614,25 @@
  "eFAST": [
   "USG trauma terfokus yang diperluas",
   "extended focused assessment with sonography in trauma"
+ ],
+ "INR": [
+  "rasio normalisasi internasional",
+  "international normalized ratio"
+ ],
+ "PCC": [
+  "konsentrat kompleks protrombin",
+  "prothrombin complex concentrate"
+ ],
+ "FFP": [
+  "plasma beku segar",
+  "fresh frozen plasma"
+ ],
+ "FENa": [
+  "fraksi ekskresi natrium",
+  "fractional excretion of sodium"
+ ],
+ "SIR": [
+  "perhimpunan radiologi intervensi",
+  "Society of Interventional Radiology"
  ]
 }

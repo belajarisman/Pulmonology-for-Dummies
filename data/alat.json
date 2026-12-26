@@ -411,6 +411,12 @@
       "label": "Pembacaan HRCT",
       "sub": "Kualitas, pola dominan, sebaran, pola UIP, dan laporan siap salin",
       "action": "openCustom('hrct')"
+    },
+    "elektrolit": {
+      "label": "Koreksi Elektrolit dan INR",
+      "sub": "Na, K, Cl, Ca, Mg, HCO3, INR, dan penunjang penyakit dalam",
+      "action": "openCustom('elektrolit')",
+      "isNew": 1
     }
   },
   "CATEGORIES": [
@@ -432,6 +438,7 @@
         "cxrRead",
         "hrct",
         "bronkoTut",
+        "elektrolit",
         "kasus"
       ]
     },
@@ -452,6 +459,7 @@
         "usgTut",
         "bronkoTut",
         "cxrRead",
+        "elektrolit",
         "kasus"
       ]
     },
@@ -531,6 +539,7 @@
         "bmi",
         "alc",
         "egfr",
+        "elektrolit",
         "qtc",
         "infusion",
         "steroid"
@@ -734,6 +743,10 @@
     "hrct": [
       "Pembacaan HRCT",
       "Kualitas, pola dominan, sebaran, pola UIP, dan laporan siap salin"
+    ],
+    "elektrolit": [
+      "Koreksi Elektrolit dan INR",
+      "Na, K, Cl, Ca, Mg, HCO3, INR, dan penunjang penyakit dalam"
     ]
   },
   "KW": {
@@ -774,7 +787,8 @@
     "ntm": "ntm mott mac abscessus kansasii xenopi baces mikobakterium nontuberkulosis",
     "abses": "abses paru kavitas aspirasi anaerob drainase",
     "usgTut": "usg ultrasonografi toraks blue garis a b lung sliding pneumotoraks efusi",
-    "hrct": "hrct ct scan toraks resolusi tinggi baca pembacaan ild uip nsip hp sarang tawon kaca asahan retikulasi mikronodul kista"
+    "hrct": "hrct ct scan toraks resolusi tinggi baca pembacaan ild uip nsip hp sarang tawon kaca asahan retikulasi mikronodul kista",
+    "elektrolit": "elektrolit natrium kalium klorida kalsium magnesium bikarbonat inr warfarin pcc vitamin k hiponatremia hipernatremia hipokalemia hiperkalemia nacl kcl meylon osmolalitas fena child pugh ganzoni besi"
   },
   "ALUR": {
     "tnm": [
@@ -1613,6 +1627,28 @@
         "copy",
         "Salin laporan",
         "Kesan disusun otomatis"
+      ]
+    ],
+    "elektrolit": [
+      [
+        "weight",
+        "Berat badan",
+        "Dasar perhitungan dosis"
+      ],
+      [
+        "lab",
+        "Isi hasil lab",
+        "Cukup yang tersedia"
+      ],
+      [
+        "iv",
+        "Baca dosis",
+        "Volume, laju, dan batas aman"
+      ],
+      [
+        "copy",
+        "Salin hasil",
+        "Ringkasan otomatis"
       ]
     ]
   }

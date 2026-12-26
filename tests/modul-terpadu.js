@@ -118,6 +118,24 @@ for(let k=0;k<12;k++) g('usNext').click(); T('USG langkah terakhir','Langkah 11 
 T('Ikon berulang menjadi daftar','ok',icoSet(['Demam','Demam tinggi'])===null&&icoSet(['Ya','Tidak'])===null?'ok':'no');
 // singkatan didefinisikan sebelum isi
 openCustom('ild'); T('Singkatan ILD','penyakit paru interstisial (interstitial lung disease, ILD)',document.querySelector('#toolContainer .sg-box').textContent); openCustom('ph'); T('Singkatan PH','hipertensi pulmoner (pulmonary hypertension, PH)',document.querySelector('#toolContainer .sg-box').textContent); T('Singkatan tidak salah cocok','no',/\(respiratory/.test(singkatanHtml('PEEP 5'))?'yes':'no');
+// koreksi elektrolit, INR, dan penunjang
+{const e='elektrolit', o=i=>g(i).textContent;
+ go(e,{elW:60,elNa:115,elNaS:'ber'}); T('Hiponatremia berat bergejala','NaCl 3% 150 mL',plan('el')); T('Volume NaCl 3% untuk 5 mEq/L','458 mL',o('elNaO')); T('Batas 24 jam','melewati 125 mEq/L',plan('el')); T('Na <120 tanpa risiko: batas 10','10 mEq/L dalam 24 jam',plan('el'));
+ go(e,{elW:60,elNa:115,elK:3}); T('Hipokalemia: batas Na 8','melewati 123 mEq/L',plan('el')); TN('Tanpa gejala: tanpa NaCl 3%','NaCl 3%',plan('el'));
+ go(e,{elW:60,elNa:128,elGlu:600}); T('Hiponatremia hiperglikemia','terkoreksi 140',dx('el')); T('Hiperglikemia: jangan NaCl 3%','jangan memberi NaCl 3%',plan('el'));
+ go(e,{elW:60,elNa:160}); T('Defisit air bebas','5,1 L',o('elNaO')); T('Hipernatremia: air 24 jam dibatasi','2,6 L dalam 24 jam',plan('el'));
+ go(e,{elW:50,elK:2.4}); T('Hipokalemia berat: KCl IV','KCl IV 32 mEq dengan laju maksimal 10 mEq/jam',plan('el')); T('Pengenceran KCl perifer','minimal 800 mL',o('elKO')); g('elAk').value='sen'; hubRun(); T('KCl sentral','maksimal 20 mEq/jam',plan('el'));
+ go(e,{elW:50,elK:3.2}); T('Hipokalemia ringan: oral','KCl oral',plan('el')); TN('Hipokalemia ringan: bukan segera','Segera',plan('el')); go(e,{elK:2.4}); T('Tanpa berat badan','Isi berat badan',plan('el')); TN('Tanpa berat badan: tanpa NaN','NaN',g('toolContainer').textContent);
+ go(e,{elK:6.7,elEkg:true,elGlu:100}); T('Hiperkalemia: kalsium','kalsium glukonas 10% 30 mL',plan('el')); T('Hiperkalemia: D10 bila glukosa rendah','D10% 50 mL/jam',o('elKO')); T('Hiperkalemia berat: dialisis','dialisis',plan('el')); go(e,{elK:5.7}); TN('K 5,7 tanpa insulin','insulin',plan('el'));
+ go(e,{elW:60,elNa:140,elCl:85,elH:34}); T('Defisit klorida','216 mEq',o('elClO')); go(e,{elW:60,elNa:120,elCl:88}); TN('Klorida turun karena air','hipokloremia',dx('el'));
+ go(e,{elW:60,elCa:7,elAlb:2}); T('Ca terkoreksi 8,6','8,6 mg/dL',o('elCaO')); TN('Ca terkoreksi normal','hipokalsemia',dx('el')); go(e,{elW:60,elMg:.9}); T('MgSO4 dibatasi 8 g','MgSO4 8 g',plan('el'));
+ go(e,{elW:60,elH:8,elPh:7.05}); T('Bikarbonat','160–240 mEq',plan('el')); go(e,{elW:60,elH:16,elPh:7.5}); T('HCO3 rendah kompensasi','jangan beri bikarbonat',plan('el'));
+ const w=(i,m={})=>{go(e,{elW:60,elInr:i,elWar:'yes',...m});return plan('el');};
+ T('INR 2,5','sesuai target',w(2.5)); T('INR 3,4','dosis yang sama',w(3.4)); T('INR 4','turunkan dosis mingguan',w(4)); T('INR 6','tanpa vitamin K rutin',w(6)); T('INR 11','vitamin K oral 2,5 mg',w(11)); T('INR 5 perdarahan mayor','2.100 unit',w(5,{elBl:'maj'})); T('PCC dibatasi 100 kg','5000',pccDose(8,130).u); T('PCC INR 3,9 dan 4','25 35',[pccDose(3.9,60).d,pccDose(4,60).d].join(' '));
+ go(e,{elInr:2.8,elPro:'low'}); T('Torakosentesis INR 2,8','memenuhi ambang',plan('el')); go(e,{elInr:2.8,elPro:'high'}); T('Biopsi INR 2,8','melewati ambang',plan('el'));
+ go(e,{elNa:140,elGlu:90,elUr:60,elOs:320,elCr:2,elUNa:20,elUCr:100}); T('Osmolalitas','295 mOsm/kg',o('elOsO')); T('Celah osmolal','25 mOsm/kg: meningkat',o('elOsO')); T('FENa','0,29%',o('elFeO'));
+ go(e,{elW:50,elHb:6.5,elHbT:12,elBil:2.5,elAlb:2.6,elInr:1.8,elAsc:2}); T('Ganzoni','1.160 mg',o('elHbO')); T('Ambang transfusi','PRC satu kantong',o('elHbO')); T('Child-Pugh','Child-Pugh 10: kelas C',o('elCpO'));
+ go(e); TN('Formulir kosong tanpa NaN','NaN',g('toolContainer').textContent);}
 // id lama diarahkan ke modul final
 T('Pengganti berujung ke alat','ok',Object.values(CALC_REPLACES).filter(v=>!TOOLS[v]).join()||'ok');
 }catch(e){R.push('FAIL | '+e.stack);}
