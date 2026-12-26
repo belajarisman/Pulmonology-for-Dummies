@@ -43,10 +43,10 @@ r=tnm('T1b','N0','M0'); T('TNM T1bN0M0','IA2',r.stage||'');
 r=tnm('T1c','N0','M0'); T('TNM T1cN0M0','IA3',r.stage||'');
 r=tnm('Tis','N0','M0'); R.push('INFO | Tis -> '+(r.stage||'none'));
 r=tnm('T2a','N2a','M0',{iiiaR0:'yes',iiiaMM:'yes'}); T('IIIA single-station N2 stage','IIIA',r.stage||''); T('IIIA N2a params visible','block',r.iiia||''); T('IIIA N2a single station path','stasiun tunggal',r.res);
-r=tnm('T1c','N2b','M0'); T('IIIA multistation stage','IIIA',r.stage||''); T('IIIA N2b no surgery','jalur bedah tidak diaktifkan',r.res); TN('IIIA N2b no potentially resectable','Potentially resectable',r.res);
+r=tnm('T1c','N2b','M0'); T('IIIA multistation stage','IIIA',r.stage||''); T('IIIA N2b no surgery','jalur bedah tidak diaktifkan',r.res); TN('IIIA N2b no potentially resectable','Berpotensi resektabel',r.res);
 r=tnm('T2a','N2a','M0',{iiiaBulky:true}); T('IIIA N2a bulky -> nonsurgical','N2 bulky',r.res);
-r=tnm('T2a','N2b','M0'); T('IIIB stage','IIIB',r.stage||''); T('IIIB resect hidden','none',r.wrap||''); TN('IIIB no surgery path','Potentially resectable',r.res); T('IIIB note','jalur bedah tidak diaktifkan secara rutin',r.res);
-r=tnm('T3','N3','M0'); T('IIIC stage','IIIC',r.stage||''); TN('IIIC no surgery','Potentially resectable',r.res);
+r=tnm('T2a','N2b','M0'); T('IIIB stage','IIIB',r.stage||''); T('IIIB resect hidden','none',r.wrap||''); TN('IIIB no surgery path','Berpotensi resektabel',r.res); T('IIIB note','jalur bedah tidak diaktifkan secara rutin',r.res);
+r=tnm('T3','N3','M0'); T('IIIC stage','IIIC',r.stage||''); TN('IIIC no surgery','Berpotensi resektabel',r.res);
 r=tnm('T1a','N0','M1c1'); T('Stage IV','IVB',r.stage||'');
 r=tnm('T2a','N2b','M0',{tnmMode:'pathologic',lungALK:'pos'}); T('pT2aN2b IIIB ALK adjuvant (NCCN 2027)','alektinib adjuvan',r.res);
 r=tnm('T3','N2b','M0',{tnmMode:'pathologic'}); T('pT3N2b IIIB NCCN 2027 note','NCCN NSCLC v2.2027 memasukkan IIIB',r.res);
@@ -65,7 +65,7 @@ T('Spiro normal','dalam batas normal',sp({spFevPre:3.2,spFvcPre:4.0,spZRatio:-0.
 T('Spiro BDR positive','positif (>10%)',sp({spFevPre:2.0,spFvcPre:3.5,spFevPred:3.2,spFvcPred:4.0,spFevPost:2.4,spFvcPost:3.6,spZRatio:-1.9}));
 T('Spiro BDR negative','negatif (≤10%)',sp({spFevPre:2.0,spFvcPre:3.5,spFevPred:3.2,spFvcPred:4.0,spFevPost:2.1,spFvcPost:3.55,spZRatio:-1.9}));
 T('Spiro no LLN -> undetermined','belum dapat ditentukan',sp({spFevPre:2.0,spFvcPre:3.5}));
-T('Spiro FEV1>FVC warning','FEV1 lebih besar dari FVC',sp({spFevPre:4.0,spFvcPre:3.0}));
+T('Spiro VEP1>KVP warning','VEP1 lebih besar dari KVP',sp({spFevPre:4.0,spFvcPre:3.0}));
 // ---- Asthma
 openCustom('asthmaSev');
 const as=(o)=>{setv('asSpeak','sentences');setv('asCons','alert');['asRR','asHR','asSp','asPef'].forEach(i=>setv(i,''));['asAcc','asSilent','asCyan','asAna'].forEach(i=>setv(i,false));setv('asO2','air');Object.entries(o).forEach(([k,v])=>setv(k,v));calcAsthmaSev();return txt('asOut');};

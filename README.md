@@ -16,7 +16,7 @@ data/panduan.json     Panduan (WHO analgesic ladder, HAP, TB-HIV, dll.)
 data/referensi.json   Kartu referensi (SBRT, indeks kemoterapi, dll.)
 data/alat.json        Daftar alat di beranda, kategori, ikon, judul, kata kunci pencarian
 data/foto-toraks.json Skema ceklis dan kalimat normal foto toraks (dipakai juga oleh modul AI)
-data/kasus.json       Kasus latihan: langkah, pilihan, skor, umpan balik
+data/kasus.json       Kasus latihan: langkah, pilihan, skor, umpan balik; ex = suara napas, pk = perkusi, us = USG di empat titik
 data/dosis.json       Dosis antimikroba menurut fungsi ginjal (57 obat, panduan Stanford 2026)
 data/singkatan.json   Daftar singkatan: [padanan Indonesia, istilah Inggris]
 sw.js                 Pemakaian luring dan pembaruan versi (paket berkas utuh)

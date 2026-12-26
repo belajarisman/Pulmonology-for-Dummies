@@ -131,11 +131,11 @@
   "efek samping obat",
   ""
  ],
- "FEV1": [
+ "VEP1": [
   "volume ekspirasi paksa detik pertama",
-  "forced expiratory volume in 1 second"
+  "forced expiratory volume in one second"
  ],
- "FVC": [
+ "KVP": [
   "kapasitas vital paksa",
   "forced vital capacity"
  ],
@@ -460,8 +460,8 @@
   "body mass index, age, cavity, erythrocyte sedimentation rate, and sex"
  ],
  "FACED": [
-  "FEV1, usia, kolonisasi kronik, luas lesi, dan dispne",
-  "FEV1, age, chronic colonisation, extension, and dyspnoea"
+  "VEP1, usia, kolonisasi kronik, luas lesi, dan dispne",
+  "VEP1, age, chronic colonisation, extension, and dyspnoea"
  ],
  "LED": [
   "laju endap darah",
@@ -546,5 +546,73 @@
  "MSSA": [
   "Staphylococcus aureus peka metisilin",
   "methicillin-susceptible Staphylococcus aureus"
+ ],
+ "ICI": [
+  "penghambat titik periksa imun",
+  "immune checkpoint inhibitor"
+ ],
+ "SABR": [
+  "radioterapi ablatif stereotaktik",
+  "stereotactic ablative radiotherapy"
+ ],
+ "AUC": [
+  "area di bawah kurva",
+  "area under the curve"
+ ],
+ "TBNA": [
+  "aspirasi jarum transbronkus",
+  "transbronchial needle aspiration"
+ ],
+ "PCI": [
+  "radiasi kranial profilaksis",
+  "prophylactic cranial irradiation"
+ ],
+ "PS": [
+  "tampilan status",
+  "performance status"
+ ],
+ "G-CSF": [
+  "faktor perangsang koloni granulosit",
+  "granulocyte colony-stimulating factor"
+ ],
+ "SVKS": [
+  "sindrom vena kava superior",
+  "superior vena cava syndrome"
+ ],
+ "BPaLM": [
+  "bedakuilin, pretomanid, linezolid, dan moksifloksasin",
+  ""
+ ],
+ "SIADH": [
+  "sindrom sekresi hormon antidiuretik yang tidak sesuai",
+  "syndrome of inappropriate antidiuretic hormone secretion"
+ ],
+ "MRI": [
+  "pencitraan resonansi magnetik",
+  "magnetic resonance imaging"
+ ],
+ "LCNEC": [
+  "karsinoma neuroendokrin sel besar",
+  "large cell neuroendocrine carcinoma"
+ ],
+ "SRS": [
+  "bedah radiasi stereotaktik",
+  "stereotactic radiosurgery"
+ ],
+ "WBRT": [
+  "radioterapi seluruh otak",
+  "whole-brain radiotherapy"
+ ],
+ "IHK": [
+  "imunohistokimia",
+  "immunohistochemistry"
+ ],
+ "BLUE": [
+  "USG paru di samping tempat tidur pada kegawatan",
+  "bedside lung ultrasound in emergency"
+ ],
+ "eFAST": [
+  "USG trauma terfokus yang diperluas",
+  "extended focused assessment with sonography in trauma"
  ]
 }

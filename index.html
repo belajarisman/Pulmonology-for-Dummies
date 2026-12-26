@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
-<meta name="theme-color" content="#0b4f8a">
+<meta name="theme-color" content="#1e3f66">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Literata:opsz,wght@7..72,600;7..72,700;7..72,800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 
@@ -23,23 +23,22 @@
         <span class="brand-tx"><span class="brand-t">Pulmonology <em>for Dummies</em> <span class="ed badge-prussian">Ed. 2026</span></span><small>Kalkulator, Staging &amp; Algoritma Klinis Paru • Isman Setiawan</small></span>
       </button>
       <nav class="topnav" aria-label="Navigasi utama">
-        <button type="button" class="seg-btn" data-top="home" onclick="navTop('home')">Beranda &amp; Alat</button>
-        <button type="button" class="seg-btn" data-top="tnm" onclick="navTop('tnm')">Staging TNM Ed. 9</button>
-        <button type="button" class="seg-btn" data-top="ctt" onclick="navTop('ctt')">Tutorial Selang Dada</button>
-        <button type="button" class="seg-btn" data-top="spiro" onclick="navTop('spiro')">Tutorial Spirometri</button>
-        <button type="button" class="seg-btn" data-top="bronko" onclick="navTop('bronko')">Tutorial Bronkoskopi</button>
-        <button type="button" class="seg-btn" data-top="usg" onclick="navTop('usg')">Tutorial USG Toraks</button>
+        <button type="button" class="seg-btn" data-top="home" onclick="navTop('home')">Beranda</button>
+        <button type="button" class="seg-btn" data-top="tnm" onclick="navTop('tnm')">Staging TNM</button>
+        <button type="button" class="seg-btn" data-tut popovertarget="tutSheet">Tutorial <span aria-hidden="true">▾</span></button>
+        <button type="button" class="seg-btn" onclick="runTool('kasus')">Latihan Kasus</button>
+        <button type="button" class="seg-btn" onclick="navOpen()">Semua Alat</button>
       </nav>
+      <button type="button" class="hd-find" onclick="navOpen()" aria-label="Cari alat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Cari alat</span><kbd>/</kbd></button>
       <button type="button" class="btn-ghost theme-btn" onclick="toggleTheme()" aria-label="Ganti tema terang/gelap" title="Ganti tema terang/gelap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
     </div>
     <nav class="mnav" aria-label="Navigasi utama (seluler)">
-      <button type="button" class="seg-btn" data-top="home" onclick="navTop('home')">Beranda &amp; Alat</button>
-      <button type="button" class="seg-btn" data-top="tnm" onclick="navTop('tnm')">Staging TNM</button>
-      <button type="button" class="seg-btn" data-top="ctt" onclick="navTop('ctt')">Selang Dada</button>
-      <button type="button" class="seg-btn" data-top="spiro" onclick="navTop('spiro')">Spirometri</button>
-      <button type="button" class="seg-btn" data-top="bronko" onclick="navTop('bronko')">Bronkoskopi</button>
-      <button type="button" class="seg-btn" data-top="usg" onclick="navTop('usg')">USG Toraks</button>
-    </nav>
+        <button type="button" class="seg-btn" data-top="home" onclick="navTop('home')">Beranda</button>
+        <button type="button" class="seg-btn" data-top="tnm" onclick="navTop('tnm')">Staging TNM</button>
+        <button type="button" class="seg-btn" data-tut popovertarget="tutSheet">Tutorial <span aria-hidden="true">▾</span></button>
+        <button type="button" class="seg-btn" onclick="runTool('kasus')">Latihan Kasus</button>
+        <button type="button" class="seg-btn" onclick="navOpen()">Semua Alat</button>
+      </nav>
   </header>
 
   <main>
@@ -47,8 +46,17 @@
     <section class="view active" id="view-home">
       <div class="plate-engraving hm-hero">
         <div class="hm-copy">
-          <div class="hm-badges"><span class="pill badge-carmine up">Tabula Anatomica &amp; Klinis</span><span class="pill badge-prussian">Oleh Isman Setiawan</span></div>
-          <h2>Referensi Klinis, Kalkulator &amp; Algoritma <span class="c-pr">Pulmonologi</span> Terpadu</h2>
+          <div class="hm-badges"><span class="pill badge-asagi up">Tabula Anatomica &amp; Klinis</span><span class="pill badge-prussian">Oleh Isman Setiawan</span></div>
+          <div class="hm-tt"><h2>Referensi Klinis, Kalkulator &amp; Algoritma <span class="c-pr">Pulmonologi</span> Terpadu</h2>
+            <figure class="hm-fig"><button type="button" id="brFig" aria-pressed="false" aria-label="Jeda animasi pohon bronkus" title="Tekan untuk jeda atau putar"><svg viewBox="26 10 188 184" aria-hidden="true">
+              <g id="brLung">
+              <path class="br-o" d="M106 46 C86 44, 54 66, 42 108 C33 139, 34 166, 48 175 C64 184, 92 173, 106 164 Z"/>
+              <path class="br-o" d="M134 46 C154 44, 186 66, 198 108 C207 139, 206 166, 192 175 C176 184, 152 174, 142 162 C136 155, 146 144, 134 136 Z"/>
+              <g id="brTree"></g>
+            </g>
+            <g class="br-tr"><rect x="113" y="14" width="14" height="64" rx="4"/><path d="M114 24h12M114 32h12M114 40h12M114 48h12M114 56h12M114 64h12"/></g>
+            <path id="brDia" class="br-dia" d="M32 184 Q78 164 120 182 Q162 164 208 184"/>
+            </svg></button><figcaption>Fig. I: Arbor bronchialis</figcaption></figure></div>
           <p class="hm-lead">Panduan praktis di samping tempat tidur pasien berbahasa Indonesia untuk residen paru, dokter umum, dan tenaga medis: onkologi toraks, tuberkulosis, asma/PPOK, gawat napas, hingga tutorial prosedur interaktif. Isi diperbarui Desember 2026.</p>
           <div class="hm-chips"><span>TNM IASLC Ed. 9</span><span>NCCN NSCLC v2.2027</span><span>GINA 2026</span><span>GOLD 2027</span><span>ATS 2024–2025</span><span>AHA/ACC PE 2026</span><span>WHO TB 2025</span></div>
           <div class="hm-cta">
@@ -58,38 +66,8 @@
             <button type="button" class="btn-ghost" onclick="runTool('abg')">Analisis Gas Darah</button>
           </div>
         </div>
-        <figure class="hm-fig" id="brFig" data-l="tr">
-          <figcaption><span>Fig. I — Arbor bronchialis</span><span class="c-cm" id="brPhase">Inspirasi: udara masuk</span></figcaption>
-          <svg viewBox="0 0 240 205" role="img" aria-label="Paru dan pohon bronkus yang bernapas 15 kali per menit. Pilih lobus lewat tombol di bawah gambar.">
-            <defs>
-              <clipPath id="brR"><path d="M106 46 C86 44, 54 66, 42 108 C33 139, 34 166, 48 175 C64 184, 92 173, 106 164 Z"/></clipPath>
-              <clipPath id="brL"><path d="M134 46 C154 44, 186 66, 198 108 C207 139, 206 166, 192 175 C176 184, 152 174, 142 162 C136 155, 146 144, 134 136 Z"/></clipPath>
-            </defs>
-            <g id="brLung">
-              <g clip-path="url(#brR)">
-                <path class="br-l" data-br="rul" d="M20 30H115V113Q72 119 20 110Z"/>
-                <path class="br-l" data-br="rml" d="M39 113Q72 119 115 113V182H104Q76 138 39 113Z"/>
-                <path class="br-l" data-br="rll" d="M20 104L39 113Q76 138 104 182V195H20Z"/>
-              </g>
-              <g clip-path="url(#brL)">
-                <path class="br-l" data-br="lul" d="M125 30H220V108Q180 122 142 170H125Z"/>
-                <path class="br-l" data-br="lll" d="M220 108Q180 122 142 170V195H220Z"/>
-              </g>
-              <path class="br-o" d="M106 46 C86 44, 54 66, 42 108 C33 139, 34 166, 48 175 C64 184, 92 173, 106 164 Z"/>
-              <path class="br-o" d="M134 46 C154 44, 186 66, 198 108 C207 139, 206 166, 192 175 C176 184, 152 174, 142 162 C136 155, 146 144, 134 136 Z"/>
-              <g id="brTree"></g>
-            </g>
-            <g data-br="tr" class="br-tr"><rect x="113" y="14" width="14" height="64" rx="4"/><path d="M114 24h12M114 32h12M114 40h12M114 48h12M114 56h12M114 64h12"/></g>
-            <path id="brDia" class="br-dia" d="M32 184 Q78 164 120 182 Q162 164 208 184"/>
-            <text x="14" y="40" class="br-s">Ka</text><text x="216" y="40" class="br-s">Ki</text>
-          </svg>
-          <div class="br-chips" role="group" aria-label="Pilih bagian pohon bronkus"><button type="button" data-br="tr">Trakea</button><button type="button" data-br="rul">Superior kanan</button><button type="button" data-br="rml">Medius</button><button type="button" data-br="rll">Inferior kanan</button><button type="button" data-br="lul">Superior kiri</button><button type="button" data-br="lll">Inferior kiri</button></div>
-          <div class="br-info" id="brInfo"></div>
-          <div class="br-act"><button type="button" class="btn-ghost" id="brPause" onclick="brToggle()">Jeda animasi</button><button type="button" class="btn-ghost" onclick="navTop('bronko')">Telusuri segmen</button></div>
-          <div class="hm-stats" id="homeStats"></div>
-        </figure>
       </div>
-      <div class="hm-bar">
+      <div class="hm-stick"><div class="hm-bar">
         <div class="hm-search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <input id="toolSearch" type="search" class="clin-input" placeholder="Cari kalkulator, skor, atau algoritma (mis. AGD, CURB, P/F, ROX, GOLD, Light, Wells, TNM)…" aria-label="Cari kalkulator" autocomplete="off" oninput="renderHome()">
@@ -99,8 +77,8 @@
           <button type="button" class="btn-ghost" onclick="resetHomeFilters()">Reset</button>
         </div>
       </div>
-      <div class="hm-cats" id="catTabs" role="group" aria-label="Kategori"></div>
-      <div id="homeList" class="hm-grid"></div>
+      <div class="hm-cats" id="catTabs" role="group" aria-label="Divisi"></div></div>
+      <div id="homeList"></div>
       <section class="plate-card tn-card fb" aria-labelledby="fbTitle">
         <h3 class="tn-ch" id="fbTitle">Masukan dan Saran</h3>
         <p class="tn-note">Laporkan kesalahan isi, usulkan kalkulator, atau sampaikan saran. Jangan menulis identitas atau data pasien. Kontak yang Anda isi ikut tersimpan bersama masukan.</p>
@@ -123,7 +101,7 @@
     
 
     <!-- CHEST TUBE TUTORIAL -->
-    <section class="view" id="view-ctt">
+    <section class="view" id="view-ctt" data-dv="int">
       <div class="pg-head">
         <div><span class="pill badge-carmine up">Simulasi Prosedural</span>
         <h2 class="pg-title">Pemasangan Selang Dada, Langkah demi Langkah</h2>
@@ -375,7 +353,7 @@
     </section>
 
     <!-- SPIROMETRY TUTORIAL -->
-    <section class="view" id="view-spiro">
+    <section class="view" id="view-spiro" data-dv="sal">
       <div class="pg-head">
         <div><span class="pill badge-prussian up">Simulasi Faal Paru ATS/ERS</span>
         <h2 class="pg-title">Tutorial Interaktif Manuver Spirometri</h2>
@@ -427,7 +405,7 @@
             <path d="M170,112 V88 C170,76 184,70 206,68" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="4"/>
             <rect x="212" y="62" width="26" height="12" rx="4" fill="#dee2e6" stroke="#6b7480"/>
             <rect x="238" y="58" width="34" height="20" rx="6" fill="#f1f3f5" stroke="#6b7480"/>
-            <rect x="272" y="52" width="78" height="32" rx="8" fill="#0b4f8a"/>
+            <rect x="272" y="52" width="78" height="32" rx="8" fill="#1e3f66"/>
             <rect x="282" y="60" width="40" height="16" rx="3" fill="#a5d8ff"/>
             <path id="spFlow" d="M212,68 H350" stroke="#4dabf7" stroke-width="3" stroke-dasharray="4 10" fill="none" opacity="0"/>
             <text x="311" y="100" text-anchor="middle" class="sm">Spirometer</text>
@@ -459,7 +437,7 @@
             <figure class="plate-engraving ctt-plate"><figcaption><span class="pl-t">Kurva Volume–Waktu (L vs detik)</span><span class="pl-b badge-prussian">FET ≥6 detik</span></figcaption><div class="spg"><svg id="spVT" aria-label="Kurva volume terhadap waktu"></svg></div></figure>
           </div>
           <div class="plate-card sp-par">
-            <div class="tn-h"><h4 class="tn-sh">Parameter Spirometri Simulasi Saat Ini</h4><span class="sp-acc">Kriteria ATS/ERS 2019: BEV ≤5% FVC atau ≤0,100 L; plateau &lt;0,025 L selama ≥1 detik</span></div>
+            <div class="tn-h"><h4 class="tn-sh">Parameter Spirometri Simulasi Saat Ini</h4><span class="sp-acc">Kriteria ATS/ERS 2019: BEV ≤5% KVP atau ≤0,100 L; plateau &lt;0,025 L selama ≥1 detik</span></div>
             <p class="tn-note" id="spPat">Contoh normal</p>
             <div class="sp-vals" id="spVals"></div>
             <div class="sp-quiz" id="spQuiz" hidden></div>
@@ -475,16 +453,16 @@
             <li>Duduk tegak di kursi berlengan tanpa roda, punggung bersandar, kaki menapak lantai, dagu sedikit terangkat agar saluran napas atas lurus.<sup>1</sup></li>
             <li>Mouthpiece di antara gigi, bibir mencucu rapat agar tidak bocor; penjepit hidung (<i>nose clip</i>) menutup kedua lubang hidung.<sup>1</sup></li>
             <li>Inspirasi maksimal: diafragma turun dan mendatar, iga terangkat, paru mencapai kapasitas paru total (<i>total lung capacity</i>, TLC).</li>
-            <li>Ekspirasi paksa: diafragma naik cepat dibantu otot abdomen, paru mengempis menuju volume residu (<i>residual volume</i>, RV). Volume yang keluar adalah kapasitas vital paksa (FVC); yang keluar pada detik pertama adalah volume ekspirasi paksa detik pertama (FEV1).</li>
+            <li>Ekspirasi paksa: diafragma naik cepat dibantu otot abdomen, paru mengempis menuju volume residu (<i>residual volume</i>, RV). Volume yang keluar adalah kapasitas vital paksa (KVP); yang keluar pada detik pertama adalah volume ekspirasi paksa detik pertama (VEP1).</li>
           </ul>
         </div>
         <div class="plate-card tn-card">
           <h4>Kriteria kualitas dan respons bronkodilator</h4>
           <ul>
-            <li><b>Akseptabilitas:</b> mulai tegas tanpa ragu dengan volume ekstrapolasi balik (BEV) ≤5% FVC atau ≤0,100 L; puncak arus tajam di awal; tanpa batuk di detik pertama, penutupan glotis, kebocoran, atau sumbatan mouthpiece; akhir ekspirasi paksa ditandai plateau &lt;0,025 L selama ≥1 detik atau waktu ekspirasi ≥15 detik.<sup>1</sup></li>
-            <li><b>Repeatabilitas:</b> selisih dua nilai FVC tertinggi dan dua nilai FEV1 tertinggi ≤0,150 L (usia &gt;6 tahun), dari minimal 3 manuver yang dapat diterima.<sup>1</sup></li>
+            <li><b>Akseptabilitas:</b> mulai tegas tanpa ragu dengan volume ekstrapolasi balik (BEV) ≤5% KVP atau ≤0,100 L; puncak arus tajam di awal; tanpa batuk di detik pertama, penutupan glotis, kebocoran, atau sumbatan mouthpiece; akhir ekspirasi paksa ditandai plateau &lt;0,025 L selama ≥1 detik atau waktu ekspirasi ≥15 detik.<sup>1</sup></li>
+            <li><b>Repeatabilitas:</b> selisih dua nilai KVP tertinggi dan dua nilai VEP1 tertinggi ≤0,150 L (usia &gt;6 tahun), dari minimal 3 manuver yang dapat diterima.<sup>1</sup></li>
             <li>Umumnya tidak lebih dari 8 manuver paksa pada dewasa dalam satu sesi; bila belum memenuhi kriteria, ulangi di hari lain.<sup>1</sup></li>
-            <li><b>Respons bronkodilator:</b> ulang 10–15 menit setelah salbutamol 400 µg (4 × 100 µg dengan spacer). ERS/ATS 2022: positif bila FEV1 atau FVC naik &gt;10% dari nilai prediksi (kriteria lama: ≥12% dan ≥200 mL).<sup>1,2</sup></li>
+            <li><b>Respons bronkodilator:</b> ulang 10–15 menit setelah salbutamol 400 µg (4 × 100 µg dengan spacer). ERS/ATS 2022: positif bila VEP1 atau KVP naik &gt;10% dari nilai prediksi (kriteria lama: ≥12% dan ≥200 mL).<sup>1,2</sup></li>
           </ul>
         </div>
       </div>
@@ -496,18 +474,18 @@
     </section>
 
     <!-- TUTORIAL USG TORAKS -->
-    <section class="view" id="view-usg">
+    <section class="view" id="view-usg" data-dv="int">
       <div class="pg-head">
         <div><span class="pill badge-prussian up">Simulasi USG Toraks</span>
         <h2 class="pg-title">Tutorial Interaktif Ultrasonografi Toraks</h2>
-        <p class="pg-sub">Letak <i>probe</i>, citra mode B, dan mode M ditampilkan bersama untuk mengenali geseran paru, garis A, garis B, konsolidasi, efusi pleura, dan pneumotoraks.<sup>1–3</sup></p>
+        <p class="pg-sub">Klik titik pemeriksaan pada gambar toraks; citra mode B dan mode M berubah sesuai lokasi dan kasus. Kenali geseran paru, garis A, garis B, konsolidasi, efusi pleura, dan pneumotoraks.<sup>1–3</sup></p>
         <div class="seg-row ctt-sc" role="group" aria-label="Pilih temuan USG"><button type="button" class="seg-btn active" aria-pressed="true" data-p="n">Paru Normal</button><button type="button" class="seg-btn" aria-pressed="false" data-p="ptx">Pneumotoraks</button><button type="button" class="seg-btn" aria-pressed="false" data-p="lp">Titik Paru</button><button type="button" class="seg-btn" aria-pressed="false" data-p="b">Garis B</button><button type="button" class="seg-btn" aria-pressed="false" data-p="kon">Konsolidasi</button><button type="button" class="seg-btn" aria-pressed="false" data-p="ef">Efusi Sederhana</button><button type="button" class="seg-btn" aria-pressed="false" data-p="emp">Efusi Bersepta</button></div></div>
         <button type="button" class="btn-ghost" onclick="navTop('home')">← Beranda</button>
       </div>
       <div class="plate-card ctt-bar">
         <div class="ctt-ctrl">
           <button type="button" class="btn-ghost" id="usPrev"><span>◀<span class="ph-x"> Langkah</span> Sebelumnya</span></button>
-          <button type="button" class="btn-primary" id="usQuizBtn" aria-pressed="false" title="Citra acak tanpa label; tebak temuannya">Uji Diri: Tebak Temuan</button>
+          <button type="button" class="btn-primary" id="usQuizBtn" aria-pressed="false" title="Kasus acak tanpa label; klik titik pemeriksaan lalu tebak kasusnya">Uji Diri: Tebak Kasus</button>
           <button type="button" class="btn-ghost" id="usNext"><span><span class="ph-x">Langkah </span>Berikutnya ▶</span></button>
           <span class="ctt-count mono" id="usCount"></span>
           <button type="button" class="btn-carmine sp-send" id="usSend">Buka Kalkulator Terkait →</button>
@@ -518,19 +496,29 @@
         <div class="sp-left">
           <figure class="plate-engraving ctt-plate">
             <figcaption><span class="pl-t">Letak Probe dan Zona Toraks</span><span class="pl-b badge-prussian" id="usZone"></span></figcaption>
-            <svg id="usFig" viewBox="0 0 320 300" role="img" aria-label="Zona pemeriksaan USG toraks: empat zona tiap sisi dan titik posterolateral">
+            <svg id="usFig" viewBox="0 0 320 300" role="group" aria-label="Pilih titik pemeriksaan USG toraks: empat zona dan satu titik posterolateral di tiap sisi">
               <path d="M126,34 C126,56 120,66 96,74 C62,84 44,96 40,132 L34,292 H286 L280,132 C276,96 258,84 224,74 C200,66 194,56 194,34 Z" fill="var(--skin)" stroke="var(--skin-d)" stroke-width="2"/>
               <path d="M152,98 H168 L166,214 L160,226 L154,214 Z" fill="var(--panel2)" stroke="var(--line)" stroke-width="1.5"/>
               <path d="M150,96 C126,86 100,84 78,92 M170,96 C194,86 220,84 242,92" fill="none" stroke="var(--panel2)" stroke-width="7" stroke-linecap="round"/>
               <g fill="none" stroke="var(--panel2)" stroke-width="6" stroke-linecap="round" opacity=".85"><path d="M150,112 C120,106 84,114 66,134M170,112 C200,106 236,114 254,134"/><path d="M150,134 C120,128 84,136 66,156M170,134 C200,128 236,136 254,156"/><path d="M150,156 C120,150 84,158 66,178M170,156 C200,150 236,158 254,178"/><path d="M150,178 C120,172 84,180 66,200M170,178 C200,172 236,180 254,200"/><path d="M150,200 C120,194 84,202 66,222M170,200 C200,194 236,202 254,222"/><path d="M150,222 C120,216 84,224 66,244M170,222 C200,216 236,224 254,244"/><path d="M150,244 C120,238 84,246 66,266M170,244 C200,238 236,246 254,266"/></g>
+              <g id="usLung"><path class="us-lg rt" d="M140,104 C112,92 84,112 72,150 C62,186 58,220 60,250 C90,236 118,232 142,240 C146,200 146,140 140,104Z"/><path class="us-lg" d="M180,104 C208,92 236,112 248,150 C258,186 262,220 260,250 C236,238 214,234 194,240 C184,226 182,208 190,194 C180,170 178,140 180,104Z"/><g id="usDz"></g></g>
               <path d="M78,96 V292 M242,96 V292" stroke="var(--blue)" stroke-width="1.4" stroke-dasharray="5 5" opacity=".7"/>
-              <g class="uz" data-z="r1"><circle cx="96" cy="124" r="17"/><text x="96" y="129" text-anchor="middle" class="b">1</text></g><g class="uz" data-z="r2"><circle cx="104" cy="196" r="17"/><text x="104" y="201" text-anchor="middle" class="b">2</text></g><g class="uz" data-z="r3"><circle cx="62" cy="150" r="17"/><text x="62" y="155" text-anchor="middle" class="b">3</text></g><g class="uz" data-z="r4"><circle cx="62" cy="214" r="17"/><text x="62" y="219" text-anchor="middle" class="b">4</text></g><g class="uz" data-z="l1"><circle cx="224" cy="124" r="17"/><text x="224" y="129" text-anchor="middle" class="b">1</text></g><g class="uz" data-z="l2"><circle cx="216" cy="196" r="17"/><text x="216" y="201" text-anchor="middle" class="b">2</text></g><g class="uz" data-z="l3"><circle cx="258" cy="150" r="17"/><text x="258" y="155" text-anchor="middle" class="b">3</text></g><g class="uz" data-z="l4"><circle cx="258" cy="214" r="17"/><text x="258" y="219" text-anchor="middle" class="b">4</text></g>
-              <g class="uz" data-z="pl"><circle cx="50" cy="264" r="17"/><text x="50" y="269" text-anchor="middle" class="b">P</text></g>
+              <g class="uz" data-z="r1" role="button" tabindex="0" aria-pressed="false" aria-label="Zona 1 kanan"><circle class="uh" cx="96" cy="124" r="22"/><circle class="ud" cx="96" cy="124" r="16"/><text x="96" y="129" text-anchor="middle" class="b">1</text></g>
+              <g class="uz" data-z="r2" role="button" tabindex="0" aria-pressed="false" aria-label="Zona 2 kanan"><circle class="uh" cx="104" cy="196" r="22"/><circle class="ud" cx="104" cy="196" r="16"/><text x="104" y="201" text-anchor="middle" class="b">2</text></g>
+              <g class="uz" data-z="r3" role="button" tabindex="0" aria-pressed="false" aria-label="Zona 3 kanan"><circle class="uh" cx="62" cy="150" r="22"/><circle class="ud" cx="62" cy="150" r="16"/><text x="62" y="155" text-anchor="middle" class="b">3</text></g>
+              <g class="uz" data-z="r4" role="button" tabindex="0" aria-pressed="false" aria-label="Zona 4 kanan"><circle class="uh" cx="62" cy="214" r="22"/><circle class="ud" cx="62" cy="214" r="16"/><text x="62" y="219" text-anchor="middle" class="b">4</text></g>
+              <g class="uz" data-z="pl" role="button" tabindex="0" aria-pressed="false" aria-label="Posterolateral kanan"><circle class="uh" cx="50" cy="264" r="22"/><circle class="ud" cx="50" cy="264" r="16"/><text x="50" y="269" text-anchor="middle" class="b">P</text></g>
+              <g class="uz" data-z="l1" role="button" tabindex="0" aria-pressed="false" aria-label="Zona 1 kiri"><circle class="uh" cx="224" cy="124" r="22"/><circle class="ud" cx="224" cy="124" r="16"/><text x="224" y="129" text-anchor="middle" class="b">1</text></g>
+              <g class="uz" data-z="l2" role="button" tabindex="0" aria-pressed="false" aria-label="Zona 2 kiri"><circle class="uh" cx="216" cy="196" r="22"/><circle class="ud" cx="216" cy="196" r="16"/><text x="216" y="201" text-anchor="middle" class="b">2</text></g>
+              <g class="uz" data-z="l3" role="button" tabindex="0" aria-pressed="false" aria-label="Zona 3 kiri"><circle class="uh" cx="258" cy="150" r="22"/><circle class="ud" cx="258" cy="150" r="16"/><text x="258" y="155" text-anchor="middle" class="b">3</text></g>
+              <g class="uz" data-z="l4" role="button" tabindex="0" aria-pressed="false" aria-label="Zona 4 kiri"><circle class="uh" cx="258" cy="214" r="22"/><circle class="ud" cx="258" cy="214" r="16"/><text x="258" y="219" text-anchor="middle" class="b">4</text></g>
+              <g class="uz" data-z="pk" role="button" tabindex="0" aria-pressed="false" aria-label="Posterolateral kiri"><circle class="uh" cx="270" cy="264" r="22"/><circle class="ud" cx="270" cy="264" r="16"/><text x="270" y="269" text-anchor="middle" class="b">P</text></g>
               <text x="16" y="28" class="sm b">Kanan</text><text x="304" y="28" text-anchor="end" class="sm b">Kiri</text>
-              <text x="74" y="288" class="sm">P: posterolateral</text>
-              <g id="usProbe" transform="translate(96 124)"><rect x="-8" y="-54" width="16" height="36" rx="6" fill="#0b4f8a" stroke="#fff" stroke-width="1.5"/><rect x="-6" y="-20" width="12" height="7" rx="2" fill="#a5d8ff"/><circle cx="0" cy="-46" r="2.6" fill="#7ee2b8"/><path d="M0,-54 C0,-68 10,-70 16,-78" fill="none" stroke="#0b4f8a" stroke-width="3"/></g>
+              <text x="160" y="292" text-anchor="middle" class="sm">P: posterolateral</text>
+              <g id="usProbe" style="transform:translate(96px,124px)"><g class="us-beam"><path d="M-7,-9 Q0,-4 7,-9"/><path d="M-10,-3 Q0,4 10,-3"/><path d="M-13,3 Q0,12 13,3"/></g><rect x="-8" y="-54" width="16" height="36" rx="6" fill="#1e3f66" stroke="#fff" stroke-width="1.5"/><rect x="-6" y="-20" width="12" height="7" rx="2" fill="#a5d8ff"/><circle cx="0" cy="-46" r="2.6" fill="#7ee2b8"/><path d="M0,-54 C0,-68 10,-70 16,-78" fill="none" stroke="#1e3f66" stroke-width="3"/></g>
             </svg>
             <p id="usZoneTx"></p>
+            <p class="us-seen" id="usSeen" aria-live="polite"></p>
           </figure>
           <div class="plate-card ctt-step" id="usStep" aria-live="polite"></div>
         </div>
@@ -580,7 +568,7 @@
     </section>
 
     <!-- TUTORIAL BRONKOSKOPI -->
-    <section class="view" id="view-bronko">
+    <section class="view" id="view-bronko" data-dv="int">
       <div class="pg-head">
         <div><span class="pill badge-prussian up">Pulmonologi Intervensi</span>
         <h2 class="pg-title">Tutorial Interaktif Bronkoskopi Serat Optik Lentur</h2>
@@ -743,7 +731,7 @@
     </section>
 
     <!-- TNM STAGING -->
-    <section class="view" id="view-tnm">
+    <section class="view" id="view-tnm" data-dv="onk">
       <div class="pg-head">
         <div><span class="pill badge-carmine up">Onkologi Toraks Terpadu</span>
         <h2 class="pg-title">Staging Kanker Paru TNM IASLC Edisi 9 &amp; Tata laksana NCCN v2.2027</h2>
@@ -751,7 +739,8 @@
         <button type="button" class="btn-ghost" onclick="navTop('home')">← Beranda</button>
       </div>
 
-      <div id="tnmFlow"></div>
+      <nav class="toc" id="tnmToc" aria-label="Lompat ke bagian" hidden></nav><div id="tnmFlow"></div>
+      <div class="plate-card tn-card tn-em" id="tnmEm"><h3 class="tn-ch">1. Kegawatan Onkologi</h3></div>
       <div hidden>
         <select id="lungSide" onchange="renderTNM()" aria-hidden="true" tabindex="-1"><option value="right" selected>Paru kanan</option><option value="left">Paru kiri</option></select>
         <select id="tnmMode" onchange="togglePathTNM();renderTNM()" aria-hidden="true" tabindex="-1"><option value="clinical">cTNM</option><option value="pathologic">pTNM</option><option value="yc">ycTNM</option><option value="yp">ypTNM</option></select>
@@ -766,30 +755,30 @@
         <div><span class="clin-label" id="lblMode">Jenis penilaian stage</span><div class="seg-row" role="group" aria-labelledby="lblMode" data-for="tnmMode"><button type="button" class="seg-btn" data-val="clinical" title="Sebelum terapi definitif">cTNM (Klinis)</button><button type="button" class="seg-btn" data-val="pathologic" title="Setelah reseksi/patologi">pTNM (Patologis)</button><button type="button" class="seg-btn" data-val="yc" title="Penilaian ulang setelah terapi tanpa reseksi">ycTNM (Pasca-neoadjuvan)</button><button type="button" class="seg-btn" data-val="yp" title="Penilaian ulang setelah terapi dan reseksi">ypTNM (Patologis pasca-neoadjuvan)</button></div></div>
         <div>
           <label class="clin-label" for="lungHistology">Histologi utama</label>
-          <select id="lungHistology" class="clin-select" onchange="renderTNM()"><option value="unknown">Belum tegak jenis</option><option value="adeno">Adenokarsinoma / nonskuamosa (KPKBSK)</option><option value="squamous">Karsinoma sel skuamosa (KPKBSK)</option><option value="othernsclc">KPKBSK tipe lain / NOS</option><option value="sclc">Karsinoma sel kecil (KPKSK)</option></select>
-          <div id="sclcExtentField" style="display:none;margin-top:10px"><label class="clin-label" for="sclcExtent">Klasifikasi klinis KPKSK</label><select id="sclcExtent" class="clin-select" onchange="renderTNM()"><option value="unknown">Belum ditentukan</option><option value="limited">Tahap terbatas (limited-stage)</option><option value="extensive">Tahap luas (extensive-stage)</option></select></div>
+          <select id="lungHistology" class="clin-select" onchange="renderTNM()"><option value="unknown">Belum tegak jenis</option><option value="adeno">Adenokarsinoma (KPKBSK)</option><option value="squamous">Karsinoma sel skuamosa (KPKBSK)</option><option value="othernsclc">KPKBSK lain (sel besar, adenoskuamosa, NOS)</option><option value="sclc">Karsinoma sel kecil (KPKSK)</option></select>
         </div>
-        <p class="tn-note">Kanker paru jenis karsinoma bukan sel kecil (<i>non-small cell lung cancer</i>, KPKBSK) dan kanker paru jenis karsinoma sel kecil (<i>small cell lung cancer</i>, KPKSK) memakai alur tata laksana terpisah; tentukan histologi sebelum memilih terapi.<sup>1</sup> Pada KPKSK, TNM dipakai bersama klasifikasi tahap terbatas/tahap luas.</p>
+        <p class="tn-note">Kanker paru jenis karsinoma bukan sel kecil (<i>non-small cell lung cancer</i>, KPKBSK) dan kanker paru jenis karsinoma sel kecil (<i>small cell lung cancer</i>, KPKSK) memakai alur tata laksana terpisah; tentukan histologi sebelum memilih terapi.<sup>1</sup> Pada KPKSK, tahap terbatas atau tahap luas tampil bersama hasil TNM.</p>
       </div>
 
       <div class="plate-card tn-card">
-        <div class="tn-h"><h3>1. Checklist Work-up Diagnostik &amp; Modalitas Biopsi per Lokasi Lesi</h3>
-          <select id="lesionSite" class="clin-select tn-site" onchange="showLesionSite()" aria-label="Lokasi lesi pada CT toraks kontras"><option value="">Pilih lokasi lesi pada CT toraks</option><option value="central">Lesi sentral / endobronkial</option><option value="peripheral">Lesi perifer</option><option value="nodes">KGB mediastinum/hilus</option><option value="wall">Lesi menempel dinding dada</option><option value="effusion">Efusi pleura</option><option value="neck">KGB supraklavikula/leher teraba</option></select></div>
+        <div class="tn-h"><h3>2. Checklist Work-up Diagnostik &amp; Biopsi</h3>
+          <select id="lesionSite" class="clin-select tn-site" data-plain onchange="showLesionSite()" aria-label="Lokasi lesi pada CT toraks kontras"><option value="">Pilih lokasi lesi untuk modalitas biopsi</option><option value="central">Lesi sentral / endobronkial</option><option value="peripheral">Lesi perifer</option><option value="nodes">KGB mediastinum/hilus</option><option value="wall">Lesi menempel dinding dada</option><option value="effusion">Efusi pleura</option><option value="neck">KGB supraklavikula/leher teraba</option></select></div>
         <div class="tn-wk">
-          <div class="tn-checks">
-            <label class="score-opt"><input type="checkbox" id="workupCT"> <span>CT toraks dengan kontras sampai suprarenal</span></label>
-            <label class="score-opt"><input type="checkbox" id="workupBrain"> <span>CT kepala dengan kontras (MRI otak bila tersedia)</span></label>
-            <label class="score-opt"><input type="checkbox" id="workupPET"> <span>Pindai tulang (<i>bone scan</i>) atau PET-CT</span></label>
-            <label class="score-opt"><input type="checkbox" id="workupIHC"> <span>Imunohistokimia bila KPKBSK NOS: adeno = TTF-1+, Napsin-A+, p40/p63−</span></label>
-            <label class="score-opt"><input type="checkbox" id="workupMol"> <span>Penanda hayati stage IB–III: minimal EGFR, ALK, RET, dan PD-L1 IHK dari jaringan, sebaiknya MGPT (NCCN v2.2027)</span></label>
-          </div>
+          <ul class="tn-ck">
+            <li><label><input type="checkbox" id="workupCT"> CT toraks kontras sampai adrenal</label></li>
+            <li><label><input type="checkbox" id="workupPET"> FDG-PET/CT</label></li>
+            <li><label><input type="checkbox" id="workupBrain"> MRI otak kontras (CT bila tidak ada)</label></li>
+            <li><label><input type="checkbox" id="workupIHC"> Histopatologi dan imunohistokimia</label></li>
+            <li><label><input type="checkbox" id="workupFn"> Uji faal paru dan DLCO bila kandidat operasi</label></li>
+            <li id="workupMolRow"><label><input type="checkbox" id="workupMol"> <span id="workupMolTx">Penanda hayati sesuai histologi</span></label></li>
+          </ul>
           <div id="lesionSiteBox" class="tn-site-box"><p>Pilih lokasi lesi untuk melihat modalitas diagnostik dan cara fiksasi sampel.</p></div>
         </div>
       </div>
 
       <div class="tn-grid">
         <div class="tn-left">
-          <div class="plate-card tn-card"><div class="tn-h"><h4>Kategori T (tumor primer)</h4><span class="tn-code mono" id="tCode">—</span></div><div class="seg-row" id="tGroup"></div><p class="tn-desc" id="tDesc">Pilih kategori T.</p></div>
+          <div class="plate-card tn-card"><div class="tn-h"><h4>Kategori T (tumor primer)</h4><span class="tn-code mono" id="tCode">—</span></div><div class="tn-size"><label for="tSize">Ukuran terbesar (cm)</label><input id="tSize" class="clin-input" type="number" inputmode="decimal" min="0" max="30" step="0.1" oninput="tFromSize()"><span id="tSizeNote" role="status"></span></div><div class="seg-row" id="tGroup"></div><p class="tn-desc" id="tDesc">Pilih kategori T.</p></div>
           <div class="plate-card tn-card"><div class="tn-h"><h4>Kategori N (kelenjar getah bening regional, edisi 9)</h4><span class="tn-code mono" id="nCode">—</span></div><div class="seg-row" id="nGroup"></div><p class="tn-desc" id="nDesc">Pilih kategori N.</p></div>
           <div class="plate-card tn-card"><div class="tn-h"><h4>Kategori M (metastasis jauh, edisi 9)</h4><span class="tn-code mono" id="mCode">—</span></div><div class="seg-row" id="mGroup"></div><p class="tn-desc" id="mDesc">Pilih kategori M.</p></div>
           <p class="tn-note">Tis N0 M0 = stage 0; T1mi N0 M0 = IA1; M1a/M1b = IVA; M1c1/M1c2 = IVB. TX N0 M0 = karsinoma okult.<sup>2</sup></p>
@@ -797,6 +786,7 @@
         </div>
         <div class="tn-right">
           <div class="plate-engraving tn-stage" id="tnmStageSummary"></div>
+          <div class="plate-card tn-card" id="sclcExtentField" style="display:none"><label class="clin-label" for="sclcExtent">Dapat dicakup aman oleh radioterapi definitif?</label><select id="sclcExtent" class="clin-select" onchange="renderTNM()"><option value="limited">Ya, tahap terbatas</option><option value="extensive">Tidak, tahap luas</option></select></div>
           <div class="plate-card tn-card">
             <div class="tn-h"><h4 class="tn-sh">Resume Diagnosis Klinis</h4><button type="button" class="btn-primary tn-copy" onclick="copyDiagnosis()">Salin Teks</button></div>
             <textarea id="finalDx" class="clin-input tn-dx" readonly aria-label="Resume diagnosis klinis">Pilih T, N, dan M.</textarea>
@@ -806,22 +796,23 @@
       </div>
 
       <div class="plate-card tn-card" id="tnmStatus">
-        <div class="tn-h"><h3>2. Status Klinis &amp; Penanda Hayati</h3><span class="tn-note" id="tnmStatusHint" role="status" style="margin:0"></span></div>
+        <div class="tn-h"><h3>3. Status Klinis &amp; Penanda Hayati</h3><span class="tn-note" id="tnmStatusHint" role="status" style="margin:0"></span></div>
         <div class="tn-stat">
           <div class="tn-w2"><label class="clin-label" for="lungPS">Status tampilan (ECOG PS)</label><select id="lungPS" class="clin-select" onchange="renderTNM()"><option value="0" data-s="Aktivitas penuh">PS 0</option><option value="1" data-s="Gejala ringan, masih bekerja">PS 1</option><option value="2" data-s="Rawat diri, tidak bekerja">PS 2</option><option value="3" data-s="Rawat diri terbatas">PS 3</option><option value="4" data-s="Tergantung penuh">PS 4</option></select></div>
           <div id="resectWrap"><label class="clin-label" for="lungResect">Resektabilitas (tumor)</label><select id="lungResect" class="clin-select" onchange="renderTNM()"><option value="resektabel" data-s="Dapat direseksi kuratif">Resektabel</option><option value="unresektabel" data-s="Tidak dapat direseksi">Tidak resektabel</option></select></div>
           <div id="opField"><label class="clin-label" for="lungOperability">Operabilitas (pasien)</label><select id="lungOperability" class="clin-select" onchange="renderTNM()"><option value="fit" data-s="Risiko rendah">Layak operasi</option><option value="uncertain" data-s="Perlu evaluasi lanjut">Belum pasti</option><option value="unfit" data-s="Risiko tinggi">Tidak layak</option></select></div>
-          <div id="driverField"><label class="clin-label" for="egfrPick">Mutasi EGFR</label><select id="egfrPick" class="clin-select"><option value="unknown">Belum diperiksa</option><option value="none">Negatif / wild-type</option><optgroup label="1. Mutasi umum (klasik, ±80–90%)"><option value="del19">Delesi ekson 19 (ex19del)</option><option value="l858r">Ekson 21 L858R</option></optgroup><optgroup label="2. Mutasi tidak umum (atipik, ±10–15%)"><option value="major">Kelompok mayor: G719X, S768I, L861Q</option><option value="rare">Kelompok jarang per ekson</option></optgroup><optgroup label="3. Kategori lainnya"><option value="ex20fqea">ex20ins A763_Y764insFQEA (αC-helix)</option><option value="ex20">ex20ins near-loop / far-loop</option><option value="compound">Mutasi majemuk (compound)</option><option value="t790m">Resistensi T790M</option><option value="c797">Resistensi pasca-osimertinib (C797X dll.)</option><option value="struct">Perubahan struktural besar</option></optgroup></select></div>
-          <div id="alkField"><label class="clin-label" for="ngsPick">ALK &amp; driver NGS lain</label><select id="ngsPick" class="clin-select"><option value="unknown">Belum diperiksa</option><option value="neg">Tidak ada / wild-type</option><option value="alk">ALK fusi positif</option><option value="ros1">ROS1 fusi</option><option value="braf">BRAF V600E</option><option value="kras">KRAS G12C</option><option value="met">MET ekson 14 skipping</option><option value="ret">RET fusi</option><option value="ntrk">NTRK fusi</option><option value="her2">HER2 (ERBB2) mutasi</option><option value="nrg1">NRG1 fusi</option></select></div>
-          <div id="pdl1Field"><label class="clin-label" for="lungPdl1">Ekspresi PD-L1 (TPS)</label><select id="lungPdl1" class="clin-select" onchange="renderTNM()"><option value="unknown">Belum</option><option value="high">≥50%</option><option value="mid">1–49%</option><option value="zero">&lt;1%</option></select></div>
+          <div id="driverField"><label class="clin-label" for="egfrPick">Mutasi EGFR<span id="egfrOpt" class="tn-opt"></span></label><select id="egfrPick" class="clin-select"><option value="unknown">Belum diperiksa</option><option value="none">Negatif / wild-type</option><optgroup label="1. Mutasi umum (klasik, ±80–90%)"><option value="del19">Delesi ekson 19 (ex19del)</option><option value="l858r">Ekson 21 L858R</option></optgroup><optgroup label="2. Mutasi tidak umum (atipik, ±10–15%)"><option value="major">Kelompok mayor: G719X, S768I, L861Q</option><option value="rare">Kelompok jarang per ekson</option></optgroup><optgroup label="3. Kategori lainnya"><option value="ex20fqea">ex20ins A763_Y764insFQEA (αC-helix)</option><option value="ex20">ex20ins near-loop / far-loop</option><option value="compound">Mutasi majemuk (compound)</option><option value="t790m">Resistensi T790M</option><option value="c797">Resistensi pasca-osimertinib (C797X dll.)</option><option value="struct">Perubahan struktural besar</option></optgroup></select></div>
+          <div id="alkField"><label class="clin-label" for="ngsPick">ALK &amp; driver NGS lain<span id="alkOpt" class="tn-opt"></span></label><select id="ngsPick" class="clin-select"><option value="unknown">Belum diperiksa</option><option value="neg">Tidak ada / wild-type</option><option value="alk">ALK fusi positif</option><option value="ros1">ROS1 fusi</option><option value="braf">BRAF V600E</option><option value="kras">KRAS G12C</option><option value="met">MET ekson 14 skipping</option><option value="ret">RET fusi</option><option value="ntrk">NTRK fusi</option><option value="her2">HER2 (ERBB2) mutasi</option><option value="nrg1">NRG1 fusi</option></select></div>
+          <div id="iciField"><label class="clin-label" for="lungIci">Kandidat imunoterapi (ICI)</label><select id="lungIci" class="clin-select" onchange="renderTNM()"><option value="yes">Ya</option><option value="no" data-s="Mis. autoimun aktif atau imunosupresan">Kontraindikasi</option></select></div>
+          <div id="pdl1Field"><label class="clin-label" for="lungPdl1">Ekspresi PD-L1 (TPS)</label><select id="lungPdl1" class="clin-select" onchange="renderTNM()"><option value="unknown">Belum diperiksa</option><option value="high">≥50%</option><option value="mid">1–49%</option><option value="zero">&lt;1%</option></select></div>
         </div>
         <div id="postOpFields" style="display:none"><div class="tn-stat"><div><label class="clin-label" for="lungMargin">Margin reseksi</label><select id="lungMargin" class="clin-select" onchange="renderTNM()"><option value="r0" data-s="Bebas tumor">R0</option><option value="r1" data-s="Sisa mikroskopik">R1</option><option value="r2" data-s="Sisa makroskopik">R2</option></select></div><div><label class="clin-label" for="lungHighRisk">Faktor risiko patologis</label><select id="lungHighRisk" class="clin-select" onchange="renderTNM()"><option value="no">Tidak ada</option><option value="yes">Ada</option></select></div></div></div>
         <div id="iiiaParams" style="display:none"><p class="clin-label">Penilaian resektabilitas IIIA (N2a/N2b dibaca dari kategori N)</p>
           <div class="tn-checks tn-checks-sm"><label class="score-opt"><input type="checkbox" id="iiiaBulky" onchange="renderTNM()"> <span>N2 bulky (KGB besar/konglomerat)</span></label><label class="score-opt"><input type="checkbox" id="iiiaInvasive" onchange="renderTNM()"> <span>Penyakit mediastinum invasif/ekstranodal</span></label><label class="score-opt"><input type="checkbox" id="iiiaCrit" onchange="renderTNM()"> <span>Keterlibatan struktur kritis</span></label><label class="score-opt"><input type="checkbox" id="iiiaPneum" onchange="renderTNM()"> <span>Butuh pneumonektomi</span></label></div>
           <div class="tn-stat" style="margin-top:12px"><div><label class="clin-label" for="iiiaR0">Kemungkinan reseksi R0</label><select id="iiiaR0" class="clin-select" onchange="renderTNM()"><option value="unknown">Belum dinilai</option><option value="yes" data-s="Menurut tim bedah toraks">Mungkin</option><option value="no">Tidak mungkin</option></select></div><div><label class="clin-label" for="iiiaMM">Terapi multimodal memungkinkan</label><select id="iiiaMM" class="clin-select" onchange="renderTNM()"><option value="unknown">Belum dinilai</option><option value="yes">Ya</option><option value="no">Tidak</option></select></div></div></div>
         <details id="opWrap" class="op-more"><summary>Ceklis dan batas operabilitas</summary>
-          <div class="tn-checks tn-checks-sm"><label class="score-opt"><input type="checkbox" id="opLungFunction"> <span>Faal paru dinilai: FEV<sub>1</sub></span></label><label class="score-opt"><input type="checkbox" id="opDLCO"> <span>DLCO bila diindikasikan</span></label><label class="score-opt"><input type="checkbox" id="opCardio"> <span>Risiko kardiopulmoner dinilai</span></label><label class="score-opt"><input type="checkbox" id="opRisk"> <span>Evaluasi risiko operasi lengkap</span></label></div>
-          <ul class="op-cat"><li data-op="fit"><b>Layak operasi (risiko rendah)</b>: ppoFEV<sub>1</sub> dan ppoDLCO keduanya &gt;60% prediksi; atau 30–60% dengan uji naik tangga &gt;22 m atau <i>shuttle walk</i> &gt;400 m; atau VO<sub>2</sub> puncak &gt;20 mL/kg/menit (&gt;75% prediksi). Perkiraan mortalitas reseksi anatomis &lt;1%.<sup>8</sup></li><li data-op="uncertain"><b>Perlu evaluasi lebih lanjut (risiko sedang)</b>: ppoFEV<sub>1</sub> atau ppoDLCO 30–60% tanpa uji latih; naik tangga &lt;22 m atau <i>shuttle walk</i> &lt;400 m, lanjutkan uji latih kardiopulmoner (CPET); VO<sub>2</sub> puncak 10–20 mL/kg/menit (35–75% prediksi); ThRCRI &gt;1,5 atau kelainan jantung aktif, konsultasi kardiologi.<sup>8</sup></li><li data-op="unfit"><b>Tidak layak operasi (risiko tinggi)</b>: VO<sub>2</sub> puncak &lt;10 mL/kg/menit atau &lt;35% prediksi; mortalitas reseksi anatomis mayor dapat &gt;10%. Pertimbangkan reseksi sublobar/invasif minimal, SBRT, atau terapi nonoperatif.<sup>8</sup></li></ul>
+          <div class="tn-checks tn-checks-sm"><label class="score-opt"><input type="checkbox" id="opLungFunction"> <span>Faal paru dinilai: VEP<sub>1</sub></span></label><label class="score-opt"><input type="checkbox" id="opDLCO"> <span>DLCO bila diindikasikan</span></label><label class="score-opt"><input type="checkbox" id="opCardio"> <span>Risiko kardiopulmoner dinilai</span></label><label class="score-opt"><input type="checkbox" id="opRisk"> <span>Evaluasi risiko operasi lengkap</span></label></div>
+          <ul class="op-cat"><li data-op="fit"><b>Layak operasi (risiko rendah)</b>: ppoVEP<sub>1</sub> dan ppoDLCO keduanya &gt;60% prediksi; atau 30–60% dengan uji naik tangga &gt;22 m atau <i>shuttle walk</i> &gt;400 m; atau VO<sub>2</sub> puncak &gt;20 mL/kg/menit (&gt;75% prediksi). Perkiraan mortalitas reseksi anatomis &lt;1%.<sup>8</sup></li><li data-op="uncertain"><b>Perlu evaluasi lebih lanjut (risiko sedang)</b>: ppoVEP<sub>1</sub> atau ppoDLCO 30–60% tanpa uji latih; naik tangga &lt;22 m atau <i>shuttle walk</i> &lt;400 m, lanjutkan uji latih kardiopulmoner (CPET); VO<sub>2</sub> puncak 10–20 mL/kg/menit (35–75% prediksi); ThRCRI &gt;1,5 atau kelainan jantung aktif, konsultasi kardiologi.<sup>8</sup></li><li data-op="unfit"><b>Tidak layak operasi (risiko tinggi)</b>: VO<sub>2</sub> puncak &lt;10 mL/kg/menit atau &lt;35% prediksi; mortalitas reseksi anatomis mayor dapat &gt;10%. Pertimbangkan reseksi sublobar/invasif minimal, SBRT, atau terapi nonoperatif.<sup>8</sup></li></ul>
           <p class="tn-note"><b>Resektabilitas</b> = tumor dapat direseksi secara teknis dengan tujuan kuratif. <b>Operabilitas</b> = pasien secara fisiologis dapat menjalani operasi. Resektabel ≠ pasti operabel.</p></details>
         <div class="tn-warn" id="penandaHayatiWarning"></div>
       </div>
@@ -837,14 +828,16 @@
     <div class="tm-panel" role="dialog" aria-modal="true" aria-labelledby="headerTitle">
       <div class="tm-head">
         <div class="tm-ttl">
-          <span class="pill badge-prussian up" id="tmBadge">Alat klinis</span>
+          <button type="button" class="pill badge-prussian up" id="tmBadge" onclick="goCat(this.dataset.c)">Alat klinis</button>
           <h2 id="headerTitle" tabindex="-1">Pulmonology for Dummies</h2>
           <p id="headerSub">Kalkulator &amp; algoritma klinis</p>
         </div>
         <div class="tm-acts">
+          <button type="button" class="btn-ghost" aria-label="Alat lain" onclick="navOpen()"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="16.5" r="3"/><path d="m21 21-2.3-2.3"/></svg><span class="ph-x"> Alat lain</span></span></button>
           <button type="button" class="btn-ghost" id="tmFav" aria-pressed="false" aria-label="Favorit" onclick="toggleModalFav()"><span>☆<span class="ph-x"> Favorit</span></span></button>
           <button type="button" class="btn-carmine" id="backBtn" aria-label="Tutup" onclick="closeTool()"><span>✕<span class="ph-x"> Tutup</span></span></button>
         </div>
+        <nav class="toc" id="tmToc" aria-label="Lompat ke bagian" hidden></nav>
       </div>
       <div class="tm-body" id="tmBody">
         <section class="view" id="view-calc">
@@ -859,22 +852,28 @@
       <div id="toolContainer"></div>
     </section>
         <aside class="ws-res" id="wsRes" aria-label="Hasil, alur tata laksana, dan referensi"></aside>
+        <nav class="rel" id="tmRel" aria-label="Alat lain di divisi ini"></nav>
       </div>
     </div>
   </div>
+  <dialog id="navDlg" aria-label="Semua alat">
+    <div class="nv-h"><div class="hm-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="navQ" type="search" class="clin-input" placeholder="Cari alat, mis. AGD, Wells, PSI" aria-label="Cari alat" autocomplete="off"></div><button type="button" class="btn-ghost" onclick="navDlg.close()" aria-label="Tutup daftar alat">✕</button></div>
+    <div class="nv-b" id="navList" tabindex="-1" autofocus></div>
+  </dialog>
   <!-- Hanya tampil di ponsel (lebar layar 700px ke bawah) -->
   <nav class="bnav" aria-label="Navigasi bawah (ponsel)">
     <button type="button" data-top="home" onclick="homeJump('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg>Beranda</button>
-    <button type="button" onclick="homeJump('cari')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Cari</button>
+    <button type="button" onclick="navOpen()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><circle cx="16.5" cy="16.5" r="3"/><path d="m21 21-2.3-2.3"/></svg>Semua Alat</button>
     <button type="button" data-top="tnm" onclick="navTop('tnm')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>Staging</button>
-    <button type="button" class="bn-tut" popovertarget="tutSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Tutorial</button>
+    <button type="button" class="bn-tut" popovertarget="tutSheet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Belajar</button>
     <button type="button" onclick="homeJump('fav')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>Favorit</button>
   </nav>
-  <div id="tutSheet" popover aria-label="Pilih tutorial">
-    <button type="button" data-top="ctt" popovertarget="tutSheet" onclick="navTop('ctt')">Pemasangan Selang Dada</button>
-    <button type="button" data-top="spiro" popovertarget="tutSheet" onclick="navTop('spiro')">Spirometri</button>
-    <button type="button" data-top="bronko" popovertarget="tutSheet" onclick="navTop('bronko')">Bronkoskopi</button>
-    <button type="button" data-top="usg" popovertarget="tutSheet" onclick="navTop('usg')">USG Toraks</button>
+  <div id="tutSheet" popover aria-label="Tutorial dan latihan">
+    <button type="button" data-top="ctt" popovertarget="tutSheet" onclick="navTop('ctt')">Tutorial Pemasangan Selang Dada</button>
+    <button type="button" data-top="spiro" popovertarget="tutSheet" onclick="navTop('spiro')">Tutorial Spirometri</button>
+    <button type="button" data-top="bronko" popovertarget="tutSheet" onclick="navTop('bronko')">Tutorial Bronkoskopi</button>
+    <button type="button" data-top="usg" popovertarget="tutSheet" onclick="navTop('usg')">Tutorial USG Toraks</button>
+    <button type="button" popovertarget="tutSheet" onclick="runTool('kasus')">Latihan Kasus</button>
   </div>
   <button type="button" id="resBar" class="ph-bar" hidden><span id="resTxt"></span><b>Lihat hasil</b></button>
   <div id="stepBar" class="ph-bar" hidden><button type="button" aria-label="Langkah sebelumnya">◀</button><span></span><button type="button" aria-label="Langkah berikutnya">▶</button></div>

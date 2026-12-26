@@ -5,14 +5,14 @@ function T(name,expect,actual){R.push((String(actual).includes(expect)?'PASS':'F
 function TN(name,notexp,actual){R.push((!String(actual).includes(notexp)?'PASS':'FAIL')+' | '+name+' | must NOT contain: '+notexp+' | got: '+String(actual).slice(0,200));}
 try{
 // Pneumobile
-let p=pnmPred('m',24,163); T('Pneumobile pria 24 th 163 cm APE L/s','9.97',p.ape.toFixed(2)); T('Pneumobile pria FEV1 mL',String(Math.round((-4.10074+0.04864*24+0.03947*163+1.4969-0.07433*24)*1000)),Math.round(p.fev1));
+let p=pnmPred('m',24,163); T('Pneumobile pria 24 th 163 cm APE L/s','9.97',p.ape.toFixed(2)); T('Pneumobile pria VEP1 mL',String(Math.round((-4.10074+0.04864*24+0.03947*163+1.4969-0.07433*24)*1000)),Math.round(p.fev1));
 p=pnmPred('f',20,153); T('Pneumobile wanita <21 th flag dewasa false','false',String(p.adult)); T('Pneumobile wanita 20 th APE',(-5.12502+0.09006*20+0.0698*153-0.00145669*400).toFixed(2),p.ape.toFixed(2));
 openCustom('peakflow'); setv('pfSex','m');setv('pfAge','24');setv('pfHt','163');setv('pfUnit','lmin');setv('pfActual','250'); calcPeakFlow();
 T('APE prediksi tampil','APE prediksi: 598 L/menit',txt('pfTotalBox')); T('APE 250 = zona merah','Zona merah',txt('pfTotalBox'));
 setv('pfActual','550'); calcPeakFlow(); T('APE 550 = zona hijau','Zona hijau',txt('pfTotalBox'));
 openCustom('asthmaPeak'); T('Asma APE punya pilihan jenis kelamin','Jenis kelamin',txt('content')+document.body.innerText.slice(0,0)+ (document.getElementById('apSex')?'Jenis kelamin':'')); 
 openCustom('spirometry'); T('Spirometri punya blok Pneumobile','ok',document.getElementById('spnSex')?'ok':'no');
-setv('spnSex','m');setv('spnAge','24');setv('spnHt','163'); pnmFillSpiro(); T('Spirometri FEV1 prediksi terisi otomatis (L)',(pnmPred('m',24,163).fev1/1000).toFixed(2),document.getElementById('spFevPred').value);
+setv('spnSex','m');setv('spnAge','24');setv('spnHt','163'); pnmFillSpiro(); T('Spirometri VEP1 prediksi terisi otomatis (L)',(pnmPred('m',24,163).fev1/1000).toFixed(2),document.getElementById('spFevPred').value);
 // SOFA-2
 openCustom('sofa2'); const s2=o=>{['s2Gcs','s2Pao2','s2Fio2','s2Spo2','s2Map','s2Ne','s2Bili','s2Cr','s2Plt'].forEach(i=>setv(i,''));['s2Del','s2RespCeil','s2Other','s2Mcs','s2VasoCeil','s2Rrt','s2RrtCrit'].forEach(i=>setv(i,false));setv('s2Sup','none');setv('s2Uo','0');setv('s2BiliU','mg');setv('s2CrU','mg');Object.entries(o).forEach(([k,v])=>setv(k,v));calcSofa2();return txt('s2Box');};
 T('SOFA-2 normal = 0','SOFA-2 total: 0Otak',s2({s2Gcs:15,s2Pao2:95,s2Fio2:21,s2Map:85,s2Bili:0.8,s2Cr:0.9,s2Plt:250}));
@@ -54,7 +54,7 @@ const s14=ALGORITHMS.hemoptisis.steps[14]; T('Temuan CTA semua opsi valid','ok',
 // Staging
 openView('tnm'); const tn=(t,n,m,h,d)=>{sel.t=t;sel.n=n;sel.m=m;setv('lungHistology',h||'adeno');setv('lungDriver',d||'unknown');setv('sclcExtent','unknown');renderTNM();return txt('tnmResult');};
 let r=tn('T2a','N0','M0','adeno','none'); TN('Staging tanpa EGFR: kotak klasifikasi EGFR tersembunyi','Klasifikasi konvensional mutasi',r);
-T('Staging: panel kegawatan onkologi ada','Kegawatan onkologi',r); TN('Staging: opsi Hemoptisis kanker di radioterapi dihapus','Hemoptisis akibat kanker paru',[...document.querySelectorAll('#tnmResult option')].map(o=>o.textContent).join('|'));
+T('Staging: kegawatan onkologi di kartu pertama','1. Kegawatan Onkologi',document.querySelector('#view-tnm .plate-card h3').textContent); TN('Staging: opsi Hemoptisis kanker di radioterapi dihapus','Hemoptisis akibat kanker paru',[...document.querySelectorAll('#tnmResult option')].map(o=>o.textContent).join('|'));
 TN('Staging: blok adenokarsinoma dihapus','Adenokarsinoma: Penanda Hayati',document.getElementById('tnmResult').textContent); TN('Staging: blok perioperatif dihapus','Terapi Perioperatif & Adjuvan',document.getElementById('tnmResult').textContent);
 r=tn('T2a','N0','M1c','adeno','egfr'); T('Staging EGFR: kotak klasifikasi EGFR tampil','Klasifikasi konvensional',r);
 setv('oncEmSel','svc'); document.getElementById('oncEmSel').dispatchEvent(new Event('change')); T('Kegawatan SVC memunculkan kerangka','vena kava',txt('oncEmBox').toLowerCase());
@@ -115,8 +115,9 @@ T('CAP 3 kriteria minor = berat','komunitas berat',psi('60',['capPf','capMulti',
 setv('cdSet','inns'); calcCapDur(); calcPSI(); T('Pilihan tempat rawat manual tidak ditimpa','inns',document.getElementById('cdSet').value);
 // TB terintegrasi
 const tb=o=>{openCustom('tbInt');Object.entries(o).forEach(([k,v])=>setv(k,v));calcTBInt();return document.getElementById('tbiDx').value;};
-T('TB dalam pengobatan bulan 1A','TB paru terkonfirmasi bakteriologis (BTA +3; TCM MTB positif, rifampisin sensitif) kasus baru, HIV (-), dalam pengobatan OAT bulan ke-1A (mulai 11/1/2011)',tb({tbiBta:'+3',tbTcm:'rs',tbiHiv:'-',tbiOat:'yes',tbiStart:'2011-01-11',tbiNow:'2011-02-10'}));
-T('TB bulan ke-3 = fase lanjutan','bulan ke-3L',tb({tbiOat:'yes',tbiStart:'2026-01-11',tbiNow:'2026-03-11'})); T('TB klinis kambuh belum OAT','TB paru terdiagnosis klinis kasus kambuh, HIV (?), belum mulai OAT',tb({tbiCase:'kambuh'}));
+T('TB dalam pengobatan bulan 1','TB paru terkonfirmasi bakteriologis (BTA +3; TCM MTB positif, rifampisin sensitif) kasus baru, HIV (-), dalam pengobatan OAT bulan ke-1 (mulai 11/1/2011)',tb({tbiBta:'+3',tbTcm:'rs',tbiHiv:'-',tbiOat:'yes',tbiStart:'2011-01-11',tbiNow:'2011-02-10'}));
+T('TB bulan ke-3 tanpa fase','bulan ke-3 (',tb({tbiOat:'yes',tbiStart:'2026-01-11',tbiNow:'2026-03-11'})); T('TB klinis kambuh belum OAT','TB paru terdiagnosis klinis kasus kambuh, HIV (?), belum mulai OAT',tb({tbiCase:'kambuh'}));
+T('TB tanpa isian fase pengobatan','ok',!document.getElementById('tbiPhase')&&!/fase pengobatan|otomatis \(bulan/i.test(txt('toolContainer'))?'ok':'no');
 T('TB tanggal terbalik diperingatkan','lebih awal daripada TMT',(tb({tbiOat:'yes',tbiStart:'2026-03-11',tbiNow:'2026-03-01'}),txt('tbiPlan')));
 T('TB resistan rifampisin tidak memakai 2RHZE','jangan mulai 2RHZE',(tb({tbTcm:'rr'}),txt('tbiPlan'))); setv('mdrFq','sens');setv('mdrBL','sens');calcMDR();calcTBInt(); T('Pilihan uji kepekaan TB RO bertahan','BPaLM',txt('mdrBox'));
 tb({tbTcm:'rs'}); setv('tbInh','res'); calcTBInt(); T('Monoresistan INH masuk diagnosis','monoresistan INH',document.getElementById('tbiDx').value);
@@ -130,9 +131,13 @@ T('Resume timoma','Timoma tipe B2 mediastinum prevaskular (anterior) pT2N0M0 sta
 // Risiko kanker, beranda, masukan
 T('Batas skor NARU','rendah menengah menengah tinggi',[11,12,16,17].map(x=>crCat(x)[0].replace('Risiko ','')).join(' '));
 openCustom('cancerRisk'); CR_Q.forEach(q=>document.querySelectorAll(`input[name="${q[0]}"]`)[1].click()); T('Skor risiko kanker terisi lengkap','17 poin',txt('cancerRiskBox')+' '+CR_Q.reduce((a,q)=>a+q[2][1][0],0)+' poin');
-T('Tujuh divisi','7',String(CATEGORIES.length)); T('Semua alat punya divisi','ok',Object.keys(TOOLS).every(k=>CATEGORIES.some(c=>c.items.includes(k)))&&CATEGORIES.every(c=>c.items.every(i=>TOOLS[i]))?'ok':'no');
+T('Enam divisi dan Alat Umum','Onkologi|Intervensi & Gawat Napas|Infeksi|Penyakit Saluran Napas Kecil|Imunologi & ILD|Paru Kerja & Lingkungan|Alat Umum',CATEGORIES.map(c=>c.name).join('|')); { const a=CATEGORIES.flatMap(c=>c.items); T('Tiap alat hanya di satu divisi',String(a.length),new Set(a).size); T('Alat Umum memuat tutorial, latihan kasus, foto toraks, dan HRCT','ok',['ctt','bronkoTut','spiroTut','usgTut','kasus','cxrRead','hrct'].every(i=>CATEGORIES[6].items.includes(i))?'ok':'no'); } T('Semua alat punya divisi','ok',Object.keys(TOOLS).every(k=>CATEGORIES.some(c=>c.items.includes(k)))&&CATEGORIES.every(c=>c.items.every(i=>TOOLS[i]))?'ok':'no');
 T('Alat lama menyatu','ok',['oncEmergency','capGuide','capDur','tbDose','tbHiv','tbDili','tbguide'].every(k=>!TOOLS[k])?'ok':'no');
-goHome(); brSelect('rml',true); T('Pohon bronkus menampilkan segmen','B4 lateral',txt('brInfo')); T('Formulir masukan ada','ok',document.getElementById('fbForm')?'ok':'no');
+goHome(); T('Gambar bronkus kecil tanpa pilihan lobus','ok',document.getElementById('brFig')&&!/lobus/i.test(document.querySelector('.hm-hero').textContent)?'ok':'no');
+{ let s=''; Object.keys(TOOLS).forEach(k=>{ runTool(k); s+=document.querySelector('.view.active').textContent; }); goHome(); TN('Tidak ada lagi FVC','FVC',s+document.body.textContent); TN('Tidak ada lagi FEV1','FEV1',s.replace(/₁/g,'1')); T('KVP dan VEP1 dipakai','ok',/KVP/.test(s)&&/VEP1/.test(s)?'ok':'no'); }
+// Navigasi: dialog Semua Alat, pencarian, dan bagian di dalam alat
+navOpen(); T('Semua Alat memuat 7 kelompok','7',String(document.querySelectorAll('#navList details').length)); { const q=document.getElementById('navQ'); q.value='imt'; q.dispatchEvent(new Event('input',{bubbles:true})); T('Cari IMT dari dialog','Indeks Massa Tubuh',document.querySelector('#navList button').textContent); } document.getElementById('navDlg').close();
+openCustom('hrct'); T('Pembacaan HRCT berdiri sendiri','HRCT',txt('toolContainer')); goHome(); T('Formulir masukan ada','ok',document.getElementById('fbForm')?'ok':'no');
 
 const p=document.createElement('pre');p.id='TESTOUT';p.textContent=R.join('\n');document.body.appendChild(p);
 })();

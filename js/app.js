@@ -37,9 +37,26 @@ let sel = { t:null, n:null, m:null };
 
 function buildSeg(containerId, options, key){
   const el = document.getElementById(containerId);
-  el.innerHTML = options.map(o=>`<button type="button" class="seg-btn" data-v="${o}" aria-pressed="false" onclick="pick('${key}','${o}')">${o}</button>`).join('');
+  el.innerHTML = options.map(o=>`<button type="button" class="seg-btn" data-v="${o}" aria-pressed="false" onclick="pick('${key}','${o}')">${o}${T_CM[o]?`<small>${T_CM[o]} cm</small>`:''}</button>`).join('');
+}
+const T_CM={T1a:'≤1',T1b:'>1–≤2',T1c:'>2–≤3',T2a:'>3–≤4',T2b:'>4–≤5',T3:'>5–≤7',T4:'>7'};
+// Batas atas selalu termasuk kategori yang lebih rendah (TNM-9): tepat 4 cm = T2a, 4,1 cm = T2b
+const tOfSize=cm=>!(cm>0)?null:cm<=1?'T1a':cm<=2?'T1b':cm<=3?'T1c':cm<=4?'T2a':cm<=5?'T2b':cm<=7?'T3':'T4';
+const T_RANK=['T1a','T1b','T1c','T2a','T2b','T3','T4'];
+function tFromSize(){
+  const v=parseFloat(document.getElementById('tSize').value), k=tOfSize(v), note=document.getElementById('tSizeNote');
+  if(!k){ note.textContent=''; renderTNM(); return; }
+  const keep=window._tHand&&T_RANK.indexOf(sel.t)>T_RANK.indexOf(k); // T lebih tinggi karena invasi atau nodul terpisah tidak diturunkan oleh ukuran
+  if(!keep){ pick('t',k); window._tHand=false; } else renderTNM();
+  tSizeNote();
+}
+function tSizeNote(){
+  const v=parseFloat(document.getElementById('tSize').value), k=tOfSize(v), note=document.getElementById('tSizeNote'); if(!note) return;
+  const a=T_RANK.indexOf(sel.t), b=T_RANK.indexOf(k);
+  note.textContent=!k||a<0?'':a>b?`Menurut ukuran saja ${k}; ${sel.t} dipertahankan karena invasi atau nodul terpisah.`:a<b?`Ukuran ${String(v).replace('.',',')} cm minimal ${k}; periksa kembali pilihan ${sel.t}.`:`${String(v).replace('.',',')} cm = ${k}${v===4?' (sudah memenuhi batas ≥4 cm untuk terapi perioperatif NCCN)':''}.`;
 }
 buildSeg('tGroup', T_OPTIONS, 't');
+document.getElementById('tGroup').addEventListener('click',()=>{ window._tHand=true; tSizeNote(); });
 buildSeg('nGroup', N_OPTIONS, 'n');
 buildSeg('mGroup', M_OPTIONS, 'm');
 
@@ -93,153 +110,178 @@ function stageOf(t,n,m){
   return null;
 }
 
-const TX_TEXT = PFD_DATA["onkologi"].TX_TEXT;
+// Fase alur NCCN; tiap fase hanya tampil bila ada butir yang berlaku untuk stage dan kondisi pasien
+const NCCN_PHASE=[['eval','Evaluasi sebelum terapi'],['awal','Terapi awal'],['lanjut','Setelah terapi awal'],['pantau','Surveilans dan evaluasi respons'],['prog','Bila progresi atau kambuh']];
+const N_BIO='EGFR, KRAS, ALK, ROS1, BRAF, NTRK1/2/3, MET ekson 14, RET, HER2, dan NRG1';
+const chemoNeo=sq=>sq?'sisplatin + gemsitabin atau dosetaksel; bila tidak layak sisplatin, karboplatin + paklitaksel atau gemsitabin':'sisplatin + pemetreksat; bila tidak layak sisplatin, karboplatin + pemetreksat atau paklitaksel';
+const chemoCrt=sq=>sq?'karboplatin + paklitaksel atau sisplatin + etoposid':'karboplatin atau sisplatin + pemetreksat, karboplatin + paklitaksel, atau sisplatin + etoposid';
 
-function lungTreatmentPlan(stage,histology,mode,resektabel,driver,pdl1,ps,margin,highRisk,intent,operability,sclcExtent){
-  const plan=[], regimens=[]; let driverInfo='';
-  const early=['0','IA1','IA2','IA3','IB'].includes(stage), stageII=['IIA','IIB'].includes(stage), stageIII=['IIIA','IIIB','IIIC'].includes(stage), metastatic=['IVA','IVB'].includes(stage);
-  const op=operability||'fit'; intent=intent||'standard';
-  const alkPos=document.getElementById('lungALK')?.value==='pos', noICI=driver==='egfr'||alkPos;
-  const sub=egfrSubNorm();
-  if(histology==='unknown'){ plan.push('Jenis kanker belum ditegakkan; lengkapi diagnosis histopatologi sebelum menetapkan terapi spesifik.'); return {plan,regimens,driverInfo}; }
+function sclcPlan(c){
+  const {stage,mode,resect,ps,op,t,n,extent}=c, P={eval:[],awal:[],lanjut:[],pantau:[],prog:[]}, regimens=[], post=mode==='pathologic'||mode==='yp';
+  const early=/^T[12]/.test(t||'')&&n==='N0'&&extent==='limited', fit=resect==='resektabel'&&op==='fit';
+  if(!post){
+    P.eval.push('CT toraks–abdomen–pelvis kontras, MRI otak kontras (CT kontras bila MRI tidak dapat dilakukan), dan FDG-PET/CT bila tahap terbatas. Kerjakan paralel dan jangan menunda terapi lebih dari sekitar 1 minggu.');
+    P.eval.push('Penanda hayati tidak rutin; pertimbangkan pada bukan perokok atau perokok ringan, tahap luas atau relaps, dan dilema diagnosis.');
+  }
+  if(early) P.eval.push('<b>T1–2 N0 M0:</b> staging patologis mediastinum (EBUS atau mediastinoskopi) sebelum memutuskan operasi.');
+  if(extent==='limited'){
+    if(early&&post) P.lanjut.push('<b>Patologi pascabedah:</b> R0 N0, kemoterapi adjuvan 4 siklus; N1, kemoterapi adjuvan ± radioterapi mediastinum; N2, kemoterapi dan radioterapi mediastinum; R1/R2, kemoradiasi konkuren.');
+    else if(early&&fit) P.awal.push('<b>Mediastinum negatif dan operabel:</b> lobektomi dengan diseksi atau sampling KGB mediastinum, lalu kemoterapi adjuvan.');
+    else if(early) P.awal.push('<b>Tidak dioperasi:</b> SABR ke tumor primer lalu terapi sistemik, atau kemoradiasi konkuren.');
+    if(!early||!fit&&!post) P.awal.push('<b>Tahap terbatas:</b> platinum + etoposid 4 siklus dengan radioterapi toraks konkuren sejak siklus 1–2 (kategori 1, PS 0–2): 45 Gy dua kali sehari dalam 3 minggu, atau 66–70 Gy sekali sehari. G-CSF tidak dianjurkan selama kemoradiasi konkuren.');
+    if(!post) P.lanjut.push('<b>Tanpa progresi setelah kemoradiasi konkuren:</b> durvalumab 1500 mg tiap 28 hari hingga 24 bulan (kategori 1).');
+    P.lanjut.push('<b>Radiasi kranial profilaksis (PCI) 25 Gy/10 fraksi atau surveilans MRI otak:</b> putuskan bersama pasien; hindari PCI pada PS buruk atau gangguan kognitif. Bila dipilih, PCI diberikan sebelum durvalumab.');
+    regimens.push('cis_etop','sclc_cis60_etop','carbo_etop','sclc_cis25_etop','sclc_durva_consol');
+    P.pantau.push('CT setelah seluruh kemoradiasi konkuren selesai; bila terapi sistemik saja atau sekuensial, CT tiap 2 siklus.');
+  } else {
+    if(c.ici==='no') P.awal.push('<b>Tahap luas, kontraindikasi ICI:</b> karboplatin atau sisplatin + etoposid 4–6 siklus tanpa ICI.');
+    else P.awal.push('<b>Tahap luas:</b> karboplatin AUC 5 + etoposid + atezolizumab, atau karboplatin/sisplatin + etoposid + durvalumab, tiap 21 hari 4 siklus.');
+    P.awal.push('<b>Metastasis otak:</b> bergejala, radioterapi otak dahulu; tanpa gejala, terapi sistemik boleh didahulukan dengan MRI otak tiap 2 siklus.');
+    if(c.ici!=='no') P.lanjut.push('<b>Respons atau penyakit stabil setelah 4 siklus:</b> pemeliharaan atezolizumab atau durvalumab sampai progresi. Lurbinektedin 3,2 mg/m² + atezolizumab dapat dipilih setelah induksi dengan atezolizumab pada ECOG 0–1 tanpa riwayat metastasis otak.');
+    P.lanjut.push('<b>Respons baik dengan sisa penyakit toraks:</b> pertimbangkan radioterapi toraks konsolidasi (mis. 30 Gy/10 fraksi) dan PCI atau surveilans MRI otak.');
+    P.pantau.push('CT tiap 2–3 siklus selama terapi awal.');
+    regimens.push(...(c.ici==='no'?['carbo_etop','cis_etop']:['sclc_carbo_etop_atezo','sclc_carbo_etop_durva','sclc_cis_etop_durva','carbo_etop','cis_etop','sclc_lurbi_atezo']));
+  }
+  P.pantau.push('Setelah terapi selesai: CT tiap 2–6 bulan, lebih sering pada 2 tahun pertama. MRI otak tiap 3–4 bulan pada tahun pertama dan tiap 6 bulan pada tahun kedua, dengan atau tanpa PCI. FDG-PET/CT tidak rutin.');
+  P.prog.push(...nextLine({sclc:true,ps,ici:extent==='extensive'&&c.ici!=='no'?'yes':'no',pat:'',free:''}).list);
+  return {phases:P,regimens,ref:'NCCN Guidelines Small Cell Lung Cancer Version 1.2027 (1 Juli 2026), SCL-1 sampai SCL-8 dan SCL-E.<sup>1</sup>'};
+}
 
-  if(histology==='sclc'){
-    const extent=sclcExtent||'unknown', t12n0=/^T[12]/.test(window._tnmT||'')&&(window._tnmN||'')==='N0';
-    if(window._sclcAuto) plan.push(`<b>Tahap ${extent==='extensive'?'luas':'terbatas'}</b> ditentukan otomatis dari M (NCCN SCLC v1.2027: terbatas = stage I–III M0 yang dapat dicakup aman oleh RT definitif; luas = M1a/b/c atau T3–T4 dengan nodul multipel/volume yang tidak aman dicakup RT). Ubah pada pilihan klasifikasi bila perlu.`);
-    plan.push('Work-up dipercepat dan paralel (jangan menunda terapi >±1 minggu): review patologi, CT toraks-abdomen-pelvis kontras, MRI otak kontras (CT kontras bila MRI tidak dapat), FDG-PET/CT bila perlu; konfirmasi lesi tunggal/ekuivokal yang mengubah stadium; torakosentesis bila efusi.');
-    if(extent==='limited'){
-      if(t12n0){
-        if(resektabel==='resektabel'&&op!=='unfit') plan.push('<b>Stage I–IIA (T1–2 N0 M0):</b> staging patologis mediastinum (EBUS/mediastinoskopi) sebelum reseksi. Bila N0 dan operabel: lobektomi + diseksi/sampling KGB mediastinum (≥3 stasiun N2 dan 1 stasiun N1), lalu kemoterapi adjuvan.');
-        if(mode==='pathologic'||mode==='yp') plan.push('Patologi pascabedah: N1 → kemoterapi adjuvan ± RT mediastinum; N2/N3 → kemoterapi + RT mediastinum (konkuren atau sekuensial); R1/R2 → kemoradiasi konkuren.');
-        if(resektabel!=='resektabel'||op!=='fit') plan.push('Tidak operabel atau menolak operasi: SABR ke tumor primer lalu terapi sistemik adjuvan (terapi sistemik boleh dimulai lebih dahulu bila SABR tertunda).');
+function nsclcPlan(c){
+  const {stage,hist,mode,resect,driver,pdl1,margin,highRisk,intent,op,t,n,m,size,ge4,alk,od}=c, ps=parseInt(c.ps)||0;
+  const P={eval:[],awal:[],lanjut:[],pantau:[],prog:[]}, reg=[];
+  const sq=hist==='squamous', sub=egfrSubNorm(), egfrC=driver==='egfr'&&['del19','l858r'].includes(sub), noDrv=driver!=='egfr'&&alk!=='pos', noICI=!noDrv||c.ici==='no';
+  const post=mode==='pathologic'||mode==='yp', IA=/^IA/.test(stage), II=['IIA','IIB'].includes(stage), III=/^III/.test(stage), IV=/^IV/.test(stage), N0=n==='N0';
+  const canOp=resect==='resektabel'&&op==='fit', rsn=stage==='IIIA'?iiiaReasons(n):[], big=ge4||/^N[12]/.test(n||'');
+  const crt=`Kemoradiasi konkuren definitif 60–70 Gy (2 Gy per fraksi) dengan ${chemoCrt(sq)}; sekuensial bila tidak sanggup konkuren.`;
+  const consol=()=>{ P.lanjut.push(egfrC?'<b>Tanpa progresi setelah kemoradiasi:</b> osimertinib 80 mg per hari sampai progresi (EGFR ekson 19 delesi/L858R; kategori 1 pada stage III).':c.ici==='no'?'<b>Tanpa progresi setelah kemoradiasi:</b> observasi, karena ICI dikontraindikasikan.':`<b>Tanpa progresi setelah kemoradiasi konkuren, PS 0–1:</b> durvalumab konsolidasi hingga 12 bulan (kategori ${II?'2A pada stage II':'1 pada stage III'}).${driver==='unknown'&&!sq?' Periksa EGFR lebih dahulu, karena EGFR ekson 19 delesi/L858R mendapat osimertinib.':''}`);
+    reg.push(...(sq?['carbo_pac','cis_etop']:['carbo_pem','cis75_pem','cis_pem','carbo_pac','cis_etop'])); };
+  // evaluasi
+  if(mode==='yc') P.eval.push('Restaging setelah terapi praoperatif: CT kontras ± FDG-PET/CT untuk menyingkirkan progresi sebelum operasi.');
+  else if(!post&&stage!=='0') P.eval.push(IA?'Uji faal paru, bronkoskopi, dan FDG-PET/CT. Evaluasi patologis KGB mediastinum dipertimbangkan, terutama pada tumor sentral.':stage==='IB'?'Uji faal paru, bronkoskopi, FDG-PET/CT, dan evaluasi patologis KGB mediastinum; MRI otak opsional.':II||stage==='IIIA'?'Uji faal paru, bronkoskopi, FDG-PET/CT, MRI otak kontras, dan evaluasi patologis KGB mediastinum (EBUS/EUS atau mediastinoskopi).':III?'Uji faal paru, FDG-PET/CT, MRI otak kontras, dan konfirmasi patologis KGB N2/N3 (mediastinoskopi, EBUS/EUS, torakoskopi, atau biopsi supraklavikula).':'FDG-PET/CT dan MRI otak kontras; konfirmasi satu lokasi metastasis secara patologis bila memungkinkan.');
+  if(m==='M1a') P.eval.push('Efusi pleura atau perikardium: torakosentesis atau perikardiosentesis; torakoskopi bila sitologi tidak konklusif. Efusi ganas berarti M1a.');
+  if(BIO_STAGES.includes(stage)) P.eval.push(IV?(sq?`<b>Penanda hayati pada karsinoma sel skuamosa:</b> PD-L1 dianjurkan. EGFR, ALK, dan gen lain dapat <b>dipertimbangkan</b>, tidak wajib; dianjurkan bila terdapat komponen adenokarsinoma.`:`<b>Penanda hayati:</b> dianjurkan panel luas (${N_BIO}) dan PD-L1 sebelum terapi lini pertama.`):
+    `<b>Penanda hayati:</b> EGFR, ALK, RET, dan PD-L1 dari jaringan bila terapi perioperatif atau konsolidasi direncanakan.${sq?' Pada stage IB–III, NCCN tidak membedakan histologi; pada karsinoma sel skuamosa kemungkinan positifnya lebih rendah.':''}`);
+  // terapi awal
+  if(stage==='0') P.awal.push('<b>Tis N0 M0 (karsinoma in situ):</b> adenokarsinoma in situ ditangani dengan reseksi sublobar yang bersifat kuratif; karsinoma skuamosa in situ sentral dapat direseksi atau diterapi endobronkus. Tidak ada indikasi terapi adjuvan.');
+  else if(!post&&!IV){
+    if(t==='T1mi') P.awal.push('<b>T1mi:</b> komponen invasif ≤5 mm; reseksi sublobar umumnya memadai.');
+    const surg=IA||stage==='IB'||II||(stage==='IIIA'&&!rsn.length);
+    if(stage==='IIIB'||stage==='IIIC') P.awal.push(`<b>Stage ${stage}:</b> jalur bedah tidak diaktifkan secara rutin. ${crt}`);
+    else if(rsn.length) P.awal.push(`<b>IIIA dengan ${rsn.join(', ')}:</b> jalur bedah tidak diaktifkan. ${crt}`);
+    else if(resect!=='resektabel') P.awal.push(N0&&!III?RT_TEXT.early:`<b>Tidak resektabel:</b> ${crt}`);
+    else if(op==='unfit') P.awal.push(N0&&!III?RT_TEXT.early:`<b>Tidak layak operasi:</b> ${crt}`);
+    else if(op==='uncertain') P.awal.push('<b>Operabilitas belum pasti:</b> lengkapi uji faal paru, DLCO, uji latih, dan penilaian risiko jantung sebelum memilih operasi atau '+(N0&&!III?'SABR.':'kemoradiasi definitif.'));
+    if(surg&&canOp){
+      if(/^T1(mi|a|b)$/.test(t)&&N0) P.awal.push('<b>Operasi:</b> reseksi anatomi dengan evaluasi KGB. Reseksi sublobar sangat dipertimbangkan pada tumor perifer T1a–b N0 (≤2 cm) dengan batas sayatan ≥2 cm atau minimal sebesar nodul.');
+      else if(IA||stage==='IB') P.awal.push('<b>Operasi:</b> reseksi anatomi, umumnya lobektomi, dengan evaluasi minimal satu stasiun N1 dan tiga stasiun N2.');
+      if(II||stage==='IIIA'||big){
+        const neo=egfrC?'osimertinib ± platinum + pemetreksat sebelum operasi; ICI tidak diberikan (tanpa imunoterapi).':noICI?`kemoterapi platinum tanpa imunoterapi: ${chemoNeo(sq)}.`:!big?`tumor <4 cm dan N0, sehingga bila diberikan cukup kemoterapi platinum: ${chemoNeo(sq)}.`:'nivolumab + kemoterapi platinum, pembrolizumab + kemoterapi berbasis sisplatin, atau durvalumab + kemoterapi platinum, lalu ICI yang sama setelah operasi (kategori 1). Pastikan EGFR dan ALK negatif.';
+        if(size===4&&N0) P.awal.push('<b>Ukuran tepat 4 cm:</b> tetap T2a (stage IB), tetapi sudah memenuhi batas ≥4 cm NCCN untuk terapi perioperatif dengan ICI.');
+        P.awal.push(`<b>Berpotensi resektabel, terapi neoadjuvan/perioperatif:</b> ${neo}${driver==='unknown'&&!sq?' <b>EGFR/ALK belum diketahui:</b> periksa sebelum memilih regimen dengan ICI.':''}`);
+        if(/^N2/.test(n)) P.awal.push(`<b>${II?'IIB dengan N2a (T1N2a)':'N2a, stasiun tunggal'}:</b> operasi hanya setelah terapi sistemik, pada pasien bugar dengan N2 stasiun tunggal, tidak bulky (<3 cm), dan cukup lobektomi.`);
+        else P.awal.push('<b>Alternatif:</b> operasi langsung, lalu terapi sistemik adjuvan sesuai pTNM dan penanda hayati.');
+        reg.push(...(sq?['cis_gem','carbo_pac']:['cis75_pem','cis_pem','carbo_pem','carbo_pac']));
       }
-      plan.push('<b>Tahap terbatas tanpa operasi/dengan keterlibatan nodus:</b> platinum–etoposid 4 siklus + RT toraks konkuren (kategori 1, PS 0–2), RT dimulai pada siklus 1–2. Preferred: sisplatin 75 mg/m² H1 + etoposid 100 mg/m² H1–3, sisplatin 60 + etoposid 120, atau karboplatin AUC 5–6 + etoposid 100 bila sisplatin tidak layak.');
-      plan.push('Dosis RT toraks: 45 Gy/30 fraksi (1,5 Gy dua kali sehari, jarak ≥6 jam) preferred; atau 66–70 Gy sekali sehari. IMRT lebih disukai. G-CSF/GM-CSF tidak dianjurkan selama kemoradiasi konkuren.');
-      plan.push('Tanpa progresi setelah kemoradiasi konkuren: <b>durvalumab konsolidasi 1500 mg tiap 28 hari hingga 24 bulan</b> (kategori 1); nilai kontraindikasi ICI. Bila PCI dipilih, berikan sebelum durvalumab.');
-      plan.push('PCI vs MRI surveilans: diskusikan individual (usia ≥60, PS, fungsi kognitif). PCI 25 Gy/10 fraksi; manfaat tidak jelas pada stage patologis I (T1–2a N0). Evaluasi respons setelah seluruh terapi awal selesai.');
-      regimens.push('cis_etop','sclc_cis60_etop','carbo_etop','sclc_cis25_etop','sclc_durva_consol');
-    } else if(extent==='extensive') {
-      plan.push('<b>Tahap luas:</b> terapi sistemik primer. Preferred: karboplatin AUC 5 + etoposid 100 mg/m² H1–3 + atezolizumab 1200 mg, atau karboplatin AUC 5–6 / sisplatin 75–80 + etoposid 80–100 + durvalumab 1500 mg, tiap 21 hari 4 siklus; lalu pemeliharaan atezolizumab (1200 mg/21 hari atau 1680 mg/28 hari) atau durvalumab 1500 mg/28 hari sampai progresi/toksisitas.');
-      plan.push('Pemeliharaan lurbinektedin 3,2 mg/m² + atezolizumab 1200 mg tiap 21 hari: pertimbangkan bila minimal stable disease setelah 4 siklus, ECOG 0–1, tanpa riwayat metastasis otak.');
-      plan.push('Metastasis otak: simptomatik → RT otak sebelum terapi sistemik (deksametason bila edema/kompresi medula); asimtomatik → urutan individual, MRI tiap 2 siklus sampai RT otak. RT toraks konsolidasi (mis. 30 Gy/10 fraksi) pada respons baik dengan residu toraks dan beban ekstratoraks rendah. Evaluasi CT tiap 2–3 siklus.');
-      plan.push('PCI dapat dipertimbangkan bila respons; MRI otak surveilans dianjurkan terlepas dari PCI (PCI 25 Gy/10 fraksi atau 20 Gy/5 fraksi).');
-      regimens.push('sclc_carbo_etop_atezo','sclc_carbo_etop_durva','sclc_cis_etop_durva','carbo_etop','cis_etop','sclc_lurbi_atezo');
-    } else plan.push('Tentukan tahap terbatas atau tahap luas. TNM tetap penting untuk mengidentifikasi T1–2 N0 M0 yang dapat dioperasi atau SABR.');
-    plan.push('<b>Progresi/relaps (PS 0–2):</b> CTFI tidak lagi menjadi dasar tunggal. Preferred: tarlatamab (kategori 1, setelah platinum), uji klinis, irinotekan, lurbinektedin bila belum pernah, ulang platinum doublet ± ICI bila interval bebas penyakit panjang, atau topotekan. Other recommended: CAV, dosetaksel, gemsitabin, nivolumab/pembrolizumab bila belum pernah ICI, etoposid oral, paklitaksel, temozolomid. Progresi hanya SSP: lanjutkan terapi sistemik + RT otak.');
-    if(parseInt(ps)>=3) plan.push('PS 3–4: prioritaskan kontrol gejala, RT paliatif lokal (30 Gy/10, 20 Gy/5, atau 8 Gy/1 fraksi), dan perawatan paliatif.');
-    plan.push('<span style="font-size:12.5px;color:var(--muted)">Rujukan: NCCN Guidelines Small Cell Lung Cancer Version 1.2027 (1 Juli 2026), SCL-1 sampai SCL-8.</span>');
-    return {plan,regimens,driverInfo};
-  }
-
-  if(stage==='0') plan.push('<b>Tis N0 M0 (karsinoma in situ):</b> adenokarsinoma in situ ditangani dengan reseksi sublobar yang bersifat kuratif; karsinoma skuamosa in situ sentral dapat direseksi atau diterapi endobronkus (terapi fotodinamik, brakiterapi, elektrokauter). Tidak ada indikasi terapi adjuvan.');
-  else if(early){
-    if(window._tnmT==='T1mi') plan.push('<b>T1mi (adenokarsinoma invasif minimal):</b> tumor ≤3 cm dengan komponen invasif ≤5 mm; reseksi sublobar umumnya memadai dan tidak ada indikasi terapi adjuvan.');
-    if(resektabel==='resektabel' && op==='fit') plan.push('Stage awal resektabel dan operabel: reseksi anatomi; reseksi sublobar dapat dipertimbangkan pada pasien/tumor terpilih.');
-    else if(resektabel==='resektabel' && op==='uncertain') plan.push('Resektabel secara teknis, tetapi operabilitas belum pasti: lengkapi penilaian fungsi paru, DLCO bila perlu, komorbiditas kardiopulmoner, dan risiko operasi.');
-    else plan.push('Bila tidak operabel: pertimbangkan SBRT/SABR definitif pada kandidat yang sesuai.');
-    if(stage==='IB'){
-      plan.push('Stage IB: kemoterapi adjuvan tidak otomatis. Pertimbangkan berdasarkan pTNM, faktor risiko patologis, dan diskusi multidisiplin.');
-      if((mode==='pathologic'||mode==='yp') && margin==='r0' && highRisk==='yes') regimens.push(histology==='squamous'?'cis_gem':'cis_pem');
-      if(driver==='egfr' && ['del19','l858r'].includes(sub) && (mode==='pathologic'||mode==='yp') && margin==='r0') plan.push('EGFR exon 19 deletion/L858R pascareseksi: osimertinib adjuvan 80 mg PO sekali sehari hingga 3 tahun pada pasien yang memenuhi kriteria indikasi.');
+      if(/^T[34]/.test(t)&&/^N[01]$/.test(n)) P.awal.push('<b>Tumor sulkus superior:</b> MRI vertebra dan pintu toraks, kemoradiasi konkuren praoperatif, lalu operasi. Invasi dinding dada, jalan napas proksimal, atau mediastinum: operasi diutamakan; alternatifnya terapi sistemik atau kemoradiasi praoperatif.');
+      P.lanjut.push('Setelah operasi, pilih pTNM atau ypTNM pada "Jenis penilaian stage" untuk melihat terapi adjuvan.');
     }
-  }
-
-  if(stageII){
-    const n2a=(window._tnmN==='N2a');
-    if(n2a) plan.push('<b>IIB dengan N2a (T1N2a):</b> secara anatomis stage II, tetapi tetap penyakit N2. Konfirmasi N2a secara patologis (EBUS-TBNA/TBNA) dan utamakan terapi sistemik neoadjuvan/perioperatif sebelum reseksi; reseksi langsung tidak dianjurkan.');
-    if(resektabel==='resektabel' && op==='fit'){
-      if(intent==='neoadjuvant'){
-        plan.push('Stage II resektabel: terapi perioperatif/neoadjuvan berbasis platinum'+(noICI?'':' ± imunoterapi')+' dapat dipertimbangkan pada tumor ≥4 cm atau N positif sesuai NCCN.');
-        plan.push('Setelah restaging: bila tetap resektabel, lanjut operasi → ypTNM → terapi adjuvan sesuai hasil patologi, margin, dan penanda hayati.');
-      } else if(mode==='pathologic'||mode==='yp') {
-        plan.push('Setelah reseksi: evaluasi pTNM/ypTNM, margin R0/R1/R2, faktor patologis, dan penanda hayati → tentukan terapi adjuvan.');
-      } else {
-        plan.push(n2a?'Stage II resektabel dengan N2a: terapi perioperatif/neoadjuvan berbasis platinum ± imunoterapi → restaging → reseksi → ypTNM → adjuvan sesuai hasil.':'Stage II resektabel: bahas terapi perioperatif/neoadjuvan berbasis platinum ± imunoterapi pada kandidat; alternatif pada kasus terpilih adalah reseksi langsung → pTNM → terapi adjuvan bila diindikasikan.');
-      }
-      regimens.push(histology==='squamous'?'cis_gem':'cis_pem');
-    } else {
-      plan.push('Stage II non-operabel/unresektabel: terapi definitif berbasis radioterapi ± sistemik sesuai kondisi; jangan menampilkan terapi adjuvan karena tidak ada reseksi kuratif.');
-      if(op!=='fit') regimens.push(histology==='squamous'?'carbo_pac':'carbo_pem');
-    }
-  }
-
-  if(stageIII){
-    plan.push('Stage III: nilai N2a/N2b, N3, T4, bulk penyakit, resektabilitas, dan operabilitas dalam multidisciplinary tumor board.');
-    const nN=window._tnmN||'';
-    if(['IIIB','IIIC'].includes(stage)) plan.push('<b>Stage '+stage+':</b> jalur bedah tidak diaktifkan secara rutin. Arahkan ke terapi definitif multimodal nonbedah (kemoradiasi konkuren lalu konsolidasi). Reseksi hanya pengecualian sangat selektif melalui tumor board (distribusi penyakit, anatomi tumor, keterlibatan mediastinum, kemungkinan R0, kondisi pasien).');
-    if(stage==='IIIA'){ const rs=iiiaReasons(nN);
-      if(rs.length) plan.push('<b>IIIA dengan '+rs.join(', ')+':</b> jalur bedah tidak diaktifkan; arahkan ke kemoradiasi definitif lalu konsolidasi, kecuali tumor board memutuskan lain.');
-      else if((document.getElementById('iiiaR0')?.value||'unknown')==='unknown') plan.push('<b>IIIA:</b> kemungkinan reseksi R0 belum dinilai. Lengkapi staging mediastinum invasif (EBUS-TBNA/mediastinoskopi), nilai bulky/invasif, dan putuskan di tumor board sebelum memilih jalur bedah.');
-      if(nN==='N2a'&&!rs.length) plan.push('N2 stasiun tunggal non-bulky: kandidat terapi perioperatif bila R0 feasible dan pasien operabel.');
-      if(document.getElementById('iiiaPneum')?.checked) plan.push('Bila butuh pneumonektomi setelah terapi induksi, risiko mortalitas lebih tinggi; pertimbangkan alternatif kemoradiasi definitif.');
-      if(parseInt(ps)>=2) plan.push('PS ≥2: toleransi terapi multimodal terbatas; pertimbangkan kemoradiasi sekuensial atau terapi individual.'); }
     if(stage==='IIIA'){
-      if(nN==='N2b') plan.push('<b>IIIA dengan N2b (T1N2b):</b> menurut NCCN v2.2027 (N2 multistasiun, IASLC TNM 9; operasi setelah terapi sistemik hanya untuk N2 terpilih: bugar, satu stasiun, non-bulky, cukup lobektomi), arah utama adalah terapi sistemik ± radioterapi (kemoradiasi konkuren atau sekuensial, lalu imunoterapi konsolidasi). Reseksi hanya pada kasus sangat terseleksi melalui tumor board.');
-      else plan.push('<b>IIIA tanpa N2b</b> (T4N0, T3N1, T4N1, T2–3N2a): menurut NCCN v2.2027, bila resektabel: terapi sistemik neoadjuvan ± imunoterapi atau kemoradiasi → operasi → adjuvan (osimertinib bila EGFR+).');
+      if((document.getElementById('iiiaR0')?.value||'unknown')==='unknown'&&!rsn.length) P.eval.push('<b>IIIA:</b> kemungkinan reseksi R0 belum dinilai; putuskan bersama tim multidisiplin sebelum memilih jalur bedah.');
+      if(document.getElementById('iiiaPneum')?.checked) P.awal.push('Bila butuh pneumonektomi setelah terapi induksi, risiko mortalitas lebih tinggi; pertimbangkan kemoradiasi definitif.');
+      if(ps>=2) P.awal.push('PS ≥2: toleransi terapi multimodal terbatas; pertimbangkan kemoradiasi sekuensial.');
     }
-    if(resektabel==='resektabel' && op==='fit' && !(stage==='IIIA'&&nN==='N2b')){
-      plan.push('Potentially resectable: pertimbangkan terapi perioperatif/neoadjuvan berbasis platinum ± imunoterapi pada kandidat → restaging (ycTNM) → operasi bila tetap resektabel → ypTNM → terapi adjuvan sesuai hasil.');
-    } else if(resektabel==='resektabel' && op!=='fit') {
-      plan.push('Tumor teknis resektabel tetapi operabilitas belum memadai: optimalkan kondisi dan bahas alternatif nonoperatif dalam tumor board.');
+    if(['IIIB','IIIC'].includes(stage)||rsn.length||((III||II)&&!N0&&!canOp&&op!=='uncertain')||(III&&!canOp&&op!=='uncertain')) consol();
+  }
+  // pascareseksi
+  if(post&&!IV&&stage!=='0'){
+    const adjOK=adjEligible(stage,t,n), must=stage==='IIB'||III&&adjOK, pre=mode==='yp';
+    if(margin==='r0'){
+      if(IA) P.lanjut.push('<b>R0 pada stage IA:</b> observasi, tanpa terapi adjuvan.');
+      else if(pre) P.lanjut.push('<b>R0 setelah terapi neoadjuvan:</b> kemoterapi adjuvan tidak diulang bila sudah diberikan sebelum operasi.');
+      else if(must) P.lanjut.push(`<b>R0:</b> kemoterapi adjuvan dianjurkan: ${chemoNeo(sq)}.`);
+      else if(adjOK) P.lanjut.push(highRisk==='yes'?`<b>R0 dengan faktor risiko tinggi:</b> kemoterapi adjuvan dianjurkan: ${chemoNeo(sq)}.`:'<b>R0 tanpa faktor risiko tinggi:</b> kemoterapi adjuvan tidak rutin. Faktor risiko tinggi: diferensiasi buruk, invasi vaskular, reseksi baji, invasi pleura viseral, atau Nx.');
+      if(!pre&&(must||highRisk==='yes'&&adjOK)) reg.push(...(sq?['cis_gem','carbo_pac']:['cis75_pem','cis_pem','carbo_pem']));
+      if(/^N2/.test(n)) P.lanjut.push('<b>N2 risiko tinggi</b> (ekstensi ekstrakapsular, multistasiun, atau sampling KGB tidak memadai): pertimbangkan radioterapi pascabedah 50–54 Gy setelah kemoterapi; tidak dianjurkan pada pN0–1 R0.');
     } else {
-      plan.push('Unresektabel: concurrent chemoradiotherapy definitif bila PS dan fungsi organ memungkinkan.');
-      if(driver==='egfr' && ['del19','l858r'].includes(sub)) plan.push('EGFR exon 19 deletion/L858R: setelah definitive chemoradiotherapy, evaluasi jalur osimertinib sesuai indikasi NCCN/label dan status penyakit.');
-      else plan.push('Bila tidak ada jalur target yang relevan dan pasien memenuhi kriteria: durvalumab konsolidasi setelah CCRT definitif dan tanpa progresi.');
+      const R=margin.toUpperCase();
+      P.lanjut.push(`<b>Margin ${R}:</b> ${IA?'re-reseksi (diutamakan) atau radioterapi.':N0&&['IB','IIA'].includes(stage)?'re-reseksi (diutamakan) ± kemoterapi, atau radioterapi ± kemoterapi.':margin==='r1'?'re-reseksi lalu kemoterapi, atau kemoradiasi sekuensial maupun konkuren.':'re-reseksi lalu kemoterapi, atau kemoradiasi konkuren.'}`);
+      if(!IA) reg.push(...(sq?['carbo_pac','cis_etop']:['carbo_pem','cis75_pem','carbo_pac']));
     }
-    if(histology==='squamous')regimens.push('carbo_pac');else regimens.push('cis_pem','cis75_pem');
+    if(stage==='IIIB'&&adjOK) P.lanjut.push('NCCN NSCLC v2.2027 memasukkan IIIB (T2–T3 N2b; T4 N2) ke kriteria terapi adjuvan. IIIB dengan N3 tidak termasuk.');
+    if(adjOK&&egfrC) P.lanjut.push('<b>EGFR ekson 19 delesi/L858R:</b> osimertinib adjuvan 80 mg per hari hingga 3 tahun, setelah kemoterapi adjuvan atau bila tidak layak platinum (kategori 1); juga setelah osimertinib neoadjuvan. ICI adjuvan tidak dianjurkan.');
+    if(adjOK&&alk==='pos') P.lanjut.push(big?'<b>ALK positif, tumor ≥4 cm atau N positif:</b> alektinib adjuvan 600 mg dua kali sehari selama 2 tahun (kategori 1); alternatif ensartinib setelah kemoterapi adjuvan.':'<b>ALK positif, tumor <4 cm dan N0:</b> belum memenuhi kriteria alektinib adjuvan (≥4 cm atau N positif); ensartinib dapat dipertimbangkan setelah kemoterapi adjuvan.');
+    if(adjOK&&od==='ret'&&stage!=='IIIB') P.lanjut.push('<b>RET fusi:</b> selperkatinib adjuvan pada stage IB–IIIA (kategori 1).');
+    if(adjOK&&noDrv&&od!=='ret'&&c.ici!=='no'&&big) P.lanjut.push(pre?'<b>Tanpa EGFR/ALK:</b> lanjutkan ICI yang sama dengan neoadjuvan (pembrolizumab hingga 39 minggu, durvalumab, atau nivolumab).':`<b>Tanpa EGFR/ALK, ≥4 cm atau N positif:</b> setelah kemoterapi adjuvan, ${pdl1==='zero'?'pembrolizumab hingga 1 tahun dapat dibahas, tetapi manfaat pada PD-L1 <1% belum jelas.':pdl1==='unknown'?'periksa PD-L1: atezolizumab bila ≥1%, atau pembrolizumab hingga 1 tahun.':'atezolizumab atau pembrolizumab hingga 1 tahun (kategori 1).'}${driver==='unknown'?' Pastikan EGFR dan ALK negatif.':''}`);
   }
-
-  if(metastatic){
-    if(driver==='egfr'){
-      if(sub==='ex20') plan.push('EGFR exon 20 insertion: lini pertama preferred adalah amivantamab + carboplatin + pemetreksat (PAPILLON); setelah terapi berbasis platinum: amivantamab monoterapi atau sunvozertinib sesuai ketersediaan/label.');
-      else if(['del19','l858r'].includes(sub)) plan.push('EGFR exon 19 deletion/L858R: preferred first-line mencakup osimertinib, lazertinib + amivantamab, atau platinum (cisplatin/carboplatin) + pemetreksat + osimertinib pada kandidat yang sesuai.');
-      else if(sub==='rare') plan.push('EGFR uncommon sensitizing mutations seperti G719X, L861Q, S768I: afatinib merupakan opsi penting; pilihan lain bergantung pada mutasi spesifik dan pedoman.');
-      else if(sub==='t790m') plan.push('EGFR T790M acquired resistance setelah EGFR-TKI generasi awal: osimertinib 80 mg PO sekali sehari merupakan terapi target utama bila T790M terkonfirmasi dan pasien memenuhi kriteria.');
-      driverInfo='<div class="pathway-block"><b style="font-size:13px;color:var(--muted)">Terapi target sesuai mutasi EGFR</b><div class="mini-note compact-note" style="font-size:13px;color:var(--muted)">EGFR menentukan prioritas terapi target pada kasus yang relevan. Pilihan kemoterapi sistemik tetap tersedia bila diindikasikan.</div></div>';
-    } else if(document.getElementById('lungALK')?.value==='pos') {
-      plan.push('ALK positif (dosis: alektinib 2×600 mg; brigatinib 90 mg/hari 7 hari pertama lalu 180 mg/hari sesuai label FDA/BPOM; lorlatinib 100 mg/hari): lini pertama preferred NCCN adalah alektinib, brigatinib, atau lorlatinib (lorlatinib dengan PFS terpanjang dan aktivitas SSP tinggi, CROWN); ensartinib juga tercantum, sedangkan seritinib dan krizotinib kini kategori 2A. Terapi berikutnya: neladalkib (baru di NCCN 2027) untuk mutasi resistensi ALK G1202R, L1196M, atau gabungan keduanya. Kemoterapi sistemik tetap tersedia bila diindikasikan.');
-    } else if(OTHER_DRIVER_TX[document.getElementById('lungOtherDriver')?.value]) {
-      plan.push(OTHER_DRIVER_TX[document.getElementById('lungOtherDriver').value]);
-    } else if(driver==='unknown') {
-      plan.push('Penanda hayati belum lengkap pada KPKBSK nonskuamosa: NCCN menganjurkan panel NGS luas (EGFR, ALK, ROS1, BRAF, KRAS, MET ex14, RET, NTRK, HER2, NRG1) + PD-L1 sebelum lini pertama; terapi sistemik tidak diblokir bila kondisi klinis mendesak.');
-    } else {
-      if(pdl1==='high') plan.push('Tanpa mutasi/alterasi driver dan PD-L1 ≥50%: pembrolizumab monoterapi dapat dipertimbangkan pada kandidat yang sesuai; platinum-based chemoimmunotherapy juga merupakan pilihan berdasarkan histologi dan kondisi pasien.');
-      else plan.push('Tanpa mutasi/alterasi driver dan PD-L1 <50%/belum tersedia: platinum-based chemoimmunotherapy berbasis histologi merupakan kerangka lini pertama yang sesuai.');
+  // stage IV
+  if(IV){
+    if(m==='M1b') P.awal.push('<b>Metastasis terbatas (umumnya ≤3–5 lokasi), PS 0–2:</b> terapi lokal definitif pada tumor primer dan metastasis (operasi, SABR, atau radioterapi) bersama terapi sistemik setelah restaging.');
+    P.awal.push('<b>Metastasis otak:</b> SRS lebih diutamakan pada jumlah terbatas; WBRT 30 Gy/10 fraksi pada penyakit difus. Nyeri tulang: 8 Gy/1, 20 Gy/5, atau 30 Gy/10 fraksi.');
+    const drv=driver==='egfr'?{del19:'EGFR ekson 19 delesi/L858R',l858r:'EGFR ekson 19 delesi/L858R'}[sub]||'EGFR':'';
+    if(driver==='egfr') P.awal.push(sub==='ex20'?'<b>EGFR ekson 20 insersi:</b> amivantamab + karboplatin + pemetreksat (kategori 1, nonskuamosa).':egfrC?'<b>'+drv+':</b> osimertinib, osimertinib + platinum + pemetreksat (nonskuamosa), atau lazertinib + amivantamab (kategori 1).':sub==='rare'?'<b>EGFR G719X, L861Q, S768I:</b> afatinib atau osimertinib; alternatif erlotinib, gefitinib, atau lazertinib + amivantamab.':sub==='t790m'?'<b>EGFR T790M setelah TKI generasi 1–2:</b> osimertinib 80 mg per hari.':EGFR_SUB_TX[document.getElementById('lungDriverDetail')?.value]||'');
+    else if(alk==='pos') P.awal.push('<b>ALK positif:</b> alektinib 2 × 600 mg, brigatinib 90 mg per hari selama 7 hari lalu 180 mg, lorlatinib 100 mg per hari, atau ensartinib. Seritinib dan krizotinib hanya pada kondisi tertentu.');
+    else if(OTHER_DRIVER_TX[od]) P.awal.push(OTHER_DRIVER_TX[od]);
+    const late=od==='kras'||od==='nrg1', chemoOnly=sq?'karboplatin + paklitaksel, atau sisplatin + gemsitabin':'karboplatin atau sisplatin + pemetreksat, ± bevasizumab bila tidak ada hemoptisis baru';
+    if(noDrv&&(od==='none'||late)){
+      if(ps>=3) P.awal.push(`<b>PS ${ps}:</b> perawatan paliatif terbaik.${ps===3&&c.ici!=='no'?' Atezolizumab tunggal dapat dipertimbangkan pada PS 3.':''}`);
+      else {
+        if(driver==='unknown'&&!sq) P.awal.push('<b>Hasil panel belum ada:</b> tunggu bila klinis memungkinkan. Bila harus segera mulai, beri kemoterapi platinum dan tunda ICI satu siklus.');
+        const io=sq?'karboplatin + paklitaksel atau nab-paklitaksel + pembrolizumab, atau platinum + paklitaksel + cemiplimab':'karboplatin atau sisplatin + pemetreksat + pembrolizumab atau cemiplimab';
+        P.awal.push(c.ici==='no'?`<b>Kontraindikasi ICI:</b> ${chemoOnly}.`:pdl1==='high'?`<b>Tanpa driver, PD-L1 ≥50%:</b> pembrolizumab, atezolizumab, atau cemiplimab tunggal (kategori 1). Kemoimunoterapi diutamakan bila beban penyakit tinggi: ${io}.`:`<b>Tanpa driver, ${pdl1==='mid'?'PD-L1 1–49%':pdl1==='zero'?'PD-L1 <1%':'PD-L1 belum diketahui'}:</b> kemoimunoterapi: ${io}.${pdl1==='mid'?' Pembrolizumab tunggal hanya bila tidak sanggup kombinasi (kategori 2B).':''}`);
+      }
     }
-    regimens.push(histology==='squamous'?'carbo_pac':'carbo_pem');
+    reg.push(...(sq?['carbo_pac','cis_gem']:['carbo_pem','cis75_pem','cis_pem','carbo_pac']));
+    P.lanjut.push(!noDrv||od!=='none'&&!late?'Teruskan terapi target sampai progresi atau toksisitas. Bila driver baru ditemukan saat kemoterapi, selesaikan atau hentikan kemoterapi lalu beralih ke terapi target; waspadai pneumonitis bila TKI dimulai setelah ICI.':`<b>Respons atau stabil setelah 4 siklus (hingga 6 bila toleran):</b> pemeliharaan ${c.ici==='no'?(sq?'gemsitabin (kategori 2B) atau observasi':'pemetreksat ± bevasizumab'):sq?'ICI yang sama':'pembrolizumab atau cemiplimab ± pemetreksat'}${c.ici==='no'?'':'; ICI lini pertama diberikan hingga 2 tahun'}.`);
+    P.pantau.push('CT setelah siklus 2, lalu tiap 2–4 siklus; selama pemeliharaan atau lini lanjutan tiap 6–12 minggu.');
+    P.prog.push(...nextLine({sq,drv:driver==='egfr'?'egfr':alk==='pos'?'alk':od,ps,pdl1,ici:noDrv&&c.ici!=='no'?'yes':c.ici==='no'?'x':'no',pat:''}).list);
+  } else if(stage!=='0'){
+    P.pantau.push((IA||stage==='IB'||II)&&(canOp||post)?'Anamnesis, pemeriksaan fisis, dan CT toraks tiap 6 bulan selama 2–3 tahun, lalu CT dosis rendah tiap tahun.':'Anamnesis, pemeriksaan fisis, dan CT toraks tiap 3–6 bulan selama 3 tahun, tiap 6 bulan selama 2 tahun, lalu CT dosis rendah tiap tahun.');
+    P.pantau.push('FDG-PET/CT dan MRI otak tidak rutin bila tanpa gejala.');
+    P.prog.push('<b>Kambuh lokoregional:</b> FDG-PET/CT dan MRI otak kontras, biopsi, lalu re-reseksi, radioterapi/SABR, atau kemoradiasi konkuren sesuai lokasi.','<b>Kambuh jauh:</b> tata laksana seperti stage IV; periksa panel penanda hayati bila belum lengkap.');
   }
+  if(ps>=3&&!IV) P.awal.push(`PS ${ps}: evaluasi penyebab yang dapat diperbaiki dan tujuan terapi; terapi sistemik sangat individual.`);
+  return {phases:P,regimens:reg,ref:'NCCN Guidelines NSCLC Version 2.2027 (4 Desember 2026): NSCL-2 sampai NSCL-39, NSCL-E, NSCL-J, dan NSCL-K.<sup>7</sup>'};
+}
+function lungTreatmentPlan(c){
+  const r=c.hist==='unknown'?{phases:{eval:['Jenis kanker belum ditegakkan; lengkapi diagnosis histopatologi sebelum menetapkan terapi spesifik.']},regimens:[],ref:''}:c.hist==='sclc'?sclcPlan(c):nsclcPlan(c);
+  r.regimens=[...new Set(r.regimens)]; return r;
+}
+const phasesHtml=r=>NCCN_PHASE.filter(([k])=>r.phases[k]?.filter(Boolean).length).map(([k,h],i)=>`<li class="nc-p"><h4>${h}</h4><ul>${r.phases[k].filter(Boolean).map(x=>`<li>${x}</li>`).join('')}</ul></li>`).join('');
 
-  if(intent==='neoadjuvant'){
-    if(driver==='egfr'&&['del19','l858r'].includes(sub)) plan.push('<b>EGFR exon 19 deletion/L858R:</b> neoadjuvan memakai osimertinib ± kemoterapi platinum; imunoterapi tidak diberikan.');
-    else if(noICI) plan.push('<b>EGFR/ALK positif:</b> neoadjuvan tanpa imunoterapi; kemoterapi platinum dan pilihan inhibitor kinase dibahas di tumor board.');
-    else if(driver==='unknown') plan.push('<b>EGFR/ALK belum diketahui:</b> periksa EGFR, ALK, dan PD-L1 sebelum memilih rejimen neoadjuvan yang mengandung imunoterapi.');
+// Terapi lanjutan NCCN setelah progresi. c: {sclc,sq,drv,ici:'yes'|'no'|'x' (sudah/belum/kontraindikasi),pdl1,ps,pat:'multi'|'lim'|'cns'|'',free}
+const NEXT_DRV=PFD_DATA["onkologi"].LANJUT;
+function nextLine(c){
+  const L=[], reg=[], ps=parseInt(c.ps)||0, any=!c.pat;
+  if(c.sclc){
+    if(ps>=3) return {list:[`<b>PS ${ps}:</b> kontrol gejala, perawatan paliatif, dan radioterapi paliatif pada lokasi bergejala (30 Gy/10, 20 Gy/5, atau 8 Gy/1 fraksi).`],reg};
+    if(c.pat==='cns'||any) L.push('<b>Progresi hanya di otak:</b> lanjutkan terapi sistemik dan beri radioterapi otak (SRS bila jumlah terbatas).');
+    if(c.pat!=='cns'){
+      L.push(`<b>Pilihan utama (PS 0–2):</b> tarlatamab (kategori 1, setelah platinum), uji klinis, irinotekan, lurbinektedin bila belum pernah, atau topotekan oral/IV${c.free==='long'||any?`; ${any?'bila interval bebas penyakit panjang, ':''}ulang platinum doublet${c.ici==='x'?'':' ± ICI'}`:''}.`);
+      L.push(`<b>Pilihan lain:</b> CAV, dosetaksel, gemsitabin, etoposid oral, paklitaksel, atau temozolomid${c.ici==='no'?'; nivolumab atau pembrolizumab karena belum pernah mendapat ICI':''}.`);
+      reg.push('sclc_lurbi','sclc_topo','doce75');
+    }
+    return {list:L,reg};
   }
-  if(!metastatic&&(mode==='pathologic'||mode==='yp')){
-    if(margin==='r0') plan.push('R0: lanjutkan evaluasi pTNM/ypTNM dan indikasi terapi adjuvan berdasarkan stage, penanda hayati, serta faktor patologis.');
-    if(margin==='r1'||margin==='r2') plan.push(`Margin ${margin.toUpperCase()}: bahas reresection bila feasible atau radioterapi/strategi lokal sesuai lokasi, stage, dan tumor board.`);
-    const adjOK=adjEligible(stage,window._tnmT,window._tnmN);
-    if(['IIIB'].includes(stage)&&adjOK) plan.push('NCCN NSCLC v2.2027 memasukkan IIIB (T2–T3 N2b; T4 N2) ke kriteria terapi perioperatif/adjuvan. Stage IIIB dengan N3 tidak termasuk.');
-    if(driver==='egfr' && adjOK && ['del19','l858r'].includes(sub)) plan.push('EGFR ex19del/L858R pascareseksi (NCCN v2.2027, kategori 1; ADAURA): osimertinib adjuvan 80 mg PO sekali sehari selama 3 tahun untuk IB–IIIA dan IIIB (T2–T3 N2b; T4 N2), setelah kemoterapi adjuvan atau bila tidak layak platinum. Juga dapat dilanjutkan bila sudah mendapat osimertinib ± kemoterapi neoadjuvan.');
-    if(document.getElementById('lungALK')?.value==='pos' && adjOK) plan.push('ALK positif pascareseksi (NCCN v2.2027): alektinib adjuvan 600 mg dua kali sehari selama 2 tahun bila tumor ≥4 cm atau N+ (kategori 1; ALINA). Alternatif: ensartinib setelah kemoterapi adjuvan (baru di NCCN 2027).');
-    if(driver==='none' && document.getElementById('lungALK')?.value!=='pos' && adjOK && stage!=='IB') plan.push('Tanpa EGFR/ALK (wajib diperiksa sebelum imunoterapi): setelah kemoterapi adjuvan, untuk tumor ≥4 cm atau N+: atezolizumab bila PD-L1 ≥1% atau pembrolizumab hingga 1 tahun (manfaat pada PD-L1 <1% belum jelas). Bila sudah mendapat kemoimunoterapi neoadjuvan, lanjutkan fase adjuvan regimen yang sama (pembrolizumab hingga 39 minggu, durvalumab, nivolumab). Kontraindikasi PD-1/PD-L1: penyakit autoimun aktif/riwayat atau imunosupresan; manfaat lebih kecil pada driver EGFR, ALK, RET, ROS1.');
-    if(document.getElementById('lungOtherDriver')?.value==='ret' && adjOK && stage!=='IIIB') plan.push('RET fusion pascareseksi IB–IIIA: selpercatinib adjuvan (NCCN v2.2027, kategori 1).');
+  const D=NEXT_DRV[c.drv];
+  if(ps>=3&&!D) return {list:[`<b>PS ${ps}:</b> perawatan paliatif terbaik; radioterapi paliatif bila bergejala.`],reg};
+  if(D) L.push('Biopsi ulang jaringan dan/atau ctDNA untuk mencari mekanisme resistansi dan transformasi menjadi KPKSK.');
+  if(c.pat==='cns'||any) L.push(`<b>Progresi hanya di otak:</b> SRS atau terapi lokal lain, lalu lanjutkan ${D?'terapi target':'terapi sistemik'} yang sama.`);
+  if(c.pat==='lim'||any) L.push(`<b>Progresi terbatas (≤3–5 lokasi):</b> terapi lokal definitif (SABR, operasi, atau ablasi termal), lalu lanjutkan ${D?'terapi target':'terapi sistemik'} yang sama.`);
+  if(c.pat==='multi'||any){
+    if(D) L.push(...D);
+    if(c.ici==='no'&&!D) L.push(`<b>Progresi multipel, belum pernah ICI:</b> nivolumab, ${c.pdl1==='zero'?'':'pembrolizumab (PD-L1 ≥1%), '}atau atezolizumab (kategori 1).`);
+    if(c.ici==='yes'&&!D) L.push('<b>Progresi multipel setelah ICI:</b> jangan mengulang PD-1/PD-L1. Beralih ke kemoterapi lini kedua di bawah.');
+    if(!D||ps<3) L.push(`<b>Kemoterapi lini lanjutan (PS 0–2)</b>, pilih yang belum pernah diberikan: dosetaksel ± ramusirumab, ${c.sq?'':'pemetreksat, '}gemsitabin, atau nab-paklitaksel. Trastuzumab derukstekan bila HER2 IHK 3+${c.sq?'':'; telisotuzumab vedotin bila c-Met tinggi (≥50% sel IHK 3+) dan EGFR <i>wild-type</i>'}.`);
+    L.push('Progresi berikutnya: pilih dari daftar yang sama yang belum dipakai (kemoterapi kategori 2B), atau perawatan paliatif terbaik bila PS 3–4.');
+    reg.push('doce75',...(c.sq?[]:['pem500']),'gem1250');
   }
-  if(stageII||stageIII||mode==='pathologic'||mode==='yp') plan.push('<span style="font-size:12.5px;color:var(--muted)">Rujukan: NCCN Guidelines NSCLC Version 2.2027 (4 Desember 2026), NSCL-8/13/14 dan NSCLC-E; IASLC TNM edisi 9; publikasi uji klinis terkait.</span>');
-  if(parseInt(ps)>=3) plan.push('PS 3–4: evaluasi penyebab reversibel, tujuan terapi, dan manfaat-risiko; terapi sistemik perlu sangat individual dan perawatan suportif diprioritaskan.');
-  return {plan:noICI?plan.map(x=>x.replace(/ ± imunoterapi/g,' tanpa imunoterapi (EGFR/ALK positif)').replace('lalu imunoterapi konsolidasi','lalu konsolidasi sesuai penanda hayati')):plan,regimens:[...new Set(regimens)],driverInfo};
+  return {list:L,reg};
 }
 
 const OTHER_DRIVER_TX=PFD_DATA["onkologi"].OTHER_DRIVER_TX;
 const LUNG_REGIMENS=PFD_DATA["onkologi"].LUNG_REGIMENS;
 
-function filterRegimensForTargetOnly(regimens,stage,hist,driver){
-  // Systemic chemotherapy must remain visible when clinically indicated.
-  // Do not gate the cytotoxic regimen calculator on EGFR/ALK/PD-L1 status.
-  if(!Array.isArray(regimens)) return [];
-  if(hist==='sclc') return regimens;
-  if(['IVA','IVB'].includes(stage)) return regimens;
-  return regimens;
-}
 
 function pickEgfrRx(el){const o=el.closest('.rx-opt'),b=document.getElementById('egfrRxPick');if(!o||!b)return;b.innerHTML=`<b>Terpilih:</b> ${o.querySelector('b').textContent.trim()}: ${o.querySelector('small').textContent}`;}
 function lungTargetBox(stage,hist,driver,intent,mode){
@@ -281,9 +323,10 @@ const CYC_GUIDE={
   io:{t:'Kemoimunoterapi platinum + ICI (KPKBSK)',plan:4,max:4,rek:'4 siklus platinum + ICI tiap 21 hari, lalu pemeliharaan ICI (± pemetreksat pada nonskuamosa).<sup>7</sup>',pel:'pemeliharaan ICI (± pemetreksat pada nonskuamosa) sampai progresi atau toksisitas tidak dapat diterima, umumnya hingga 2 tahun; evaluasi CT tiap 6–12 minggu.<sup>7</sup>'},
   sclcL:{t:'KPKSK tahap terbatas',plan:4,max:4,rek:'4 siklus sisplatin/karboplatin + etoposid tiap 21 hari bersamaan dengan radioterapi toraks sedini mungkin.<sup>1</sup>',pel:'konsolidasi durvalumab bila tanpa progresi pascakemoradiasi; pertimbangkan PCI atau surveilans MRI otak.<sup>1</sup>'},
   sclcE:{t:'KPKSK tahap luas + ICI',plan:4,max:4,rek:'4 siklus platinum + etoposid + atezolizumab/durvalumab tiap 21 hari.<sup>1</sup>',pel:'pemeliharaan atezolizumab/durvalumab (atau lurbinektedin + atezolizumab) sampai progresi atau toksisitas.<sup>1</sup>'},
+  line2:{t:'Terapi lini lanjutan',plan:0,max:0,rek:'Diberikan sampai progresi atau toksisitas. Evaluasi CT tiap 6–12 minggu.<sup>1,7</sup>',pel:''},
   maint:{t:'Pemeliharaan / konsolidasi',plan:0,max:0,rek:'Diberikan sampai progresi atau toksisitas (durvalumab konsolidasi maksimal 24 bulan). Evaluasi CT tiap 6–12 minggu.<sup>1,7</sup>',pel:''}
 };
-function cycGroupOf(key){ return /durva_consol|lurbi/.test(key)?'maint':/_(atezo|durva)$/.test(key)?'sclcE':/^sclc_/.test(key)?'sclcL':'dbl'; }
+function cycGroupOf(key){ return /^(doce75|pem500|sclc_topo|sclc_lurbi)$/.test(key)?'line2':/durva_consol|lurbi/.test(key)?'maint':/_(atezo|durva)$/.test(key)?'sclcE':/^sclc_/.test(key)?'sclcL':'dbl'; }
 function cycEvalPoints(n){ const a=[]; for(let i=2;i<=n;i+=2) a.push(i); if(n&&a[a.length-1]!==n) a.push(n); return a; } // NCCN: CT setelah siklus 2, lalu tiap 2–4 siklus
 function chemoPlanHtml(p,group){
   const g=group||'dbl', opt=(v,l,s)=>`<option value="${v}"${v===s?' selected':''}>${l}</option>`;
@@ -292,11 +335,32 @@ function chemoPlanHtml(p,group){
   <div class="field"><label for="${p}N">Rencana siklus</label><select id="${p}N" onchange="updateChemoPlan('${p}')">${[2,3,4,5,6].map(i=>opt(String(i),i+' siklus','4')).join('')}</select></div>
   <div class="field"><label for="${p}At">CT evaluasi setelah siklus ke-</label><select id="${p}At" onchange="updateChemoPlan('${p}')"></select></div>
   <div class="field"><label for="${p}Re">Hasil CT (RECIST 1.1)</label><select id="${p}Re" onchange="updateChemoPlan('${p}')">${opt('','Belum dievaluasi',window._recistLast||'')}${[['CR','CR (respons komplet)'],['PR','PR (respons parsial)'],['SD','SD (penyakit stabil)'],['PD','PD (penyakit progresif)']].map(([v,l])=>opt(v,l,window._recistLast||'')).join('')}</select></div></div>
-  <button type="button" class="mini-btn" onclick="openCustom('recist')">Hitung RECIST 1.1 dari ukuran lesi</button>
+  ${p==='rcP'?'':`<button type="button" class="mini-btn" onclick="openCustom('recist')">Hitung RECIST 1.1 dari ukuran lesi</button>`}
+  <div id="${p}Nx" class="clinical-grid nx-f" hidden></div>
   <div id="${p}Out" class="cyc-out"></div></div>`;
 }
+// Isian tambahan hanya muncul saat PD; di halaman staging, histologi, driver, PD-L1, dan PS dibaca dari isian yang sudah ada
+function nxFields(p){
+  const box=document.getElementById(p+'Nx'), pd=document.getElementById(p+'Re').value==='PD'; box.hidden=!pd; if(!pd) return;
+  const f=(id,l,o,v)=>`<div class="field"><label for="${p+id}">${l}</label><select id="${p+id}" data-plain onchange="updateChemoPlan('${p}')">${o.map(([a,b])=>`<option value="${a}"${a===v?' selected':''}>${b}</option>`).join('')}</select></div>`;
+  const grp=document.getElementById(p+'Grp').value, small=p==='cpT'?document.getElementById('lungHistology').value==='sclc':/^sclc/.test(grp), key=grp+small; if(box.dataset.k===key) return; box.dataset.k=key;
+  const hadIo=['io','sclcE','sclcL','maint'].includes(grp);
+  box.innerHTML=(p==='cpT'?'':(small?'':f('Hi','Histologi',[['nsq','Adenokarsinoma atau nonskuamosa'],['sq','Karsinoma sel skuamosa'],...(['line2','maint'].includes(grp)?[['sclc','KPKSK']]:[])],'nsq')+f('Dr','Penanda hayati',[['none','Tanpa driver atau belum diketahui'],['egfr','EGFR'],['alk','ALK'],['ros1','ROS1'],['braf','BRAF V600E'],['kras','KRAS G12C'],['met','MET ekson 14'],['ret','RET'],['ntrk','NTRK'],['her2','HER2'],['nrg1','NRG1']],'none')+f('Pl','PD-L1',[['unknown','Belum diperiksa'],['high','≥50%'],['mid','1–49%'],['zero','<1%']],'unknown'))+f('Ps','ECOG PS',[['1','0–2'],['3','3–4']],'1'))
+    +f('Ic','Imunoterapi (ICI) sebelumnya',[['no','Belum pernah'],['yes','Sudah'],['x','Kontraindikasi']],hadIo?'yes':'no')+f('Pa','Pola progresi',[['multi','Banyak lokasi atau bergejala'],['lim','Terbatas (≤3–5 lokasi)'],['cns','Hanya di otak']],'multi')+(small?f('Fr','Interval bebas penyakit',[['short','Pendek'],['long','Panjang']],'short'):'');
+}
+function pdHtml(p){
+  const v=(id,d)=>document.getElementById(p+id)?.value||d, tn=p==='cpT', g=id=>document.getElementById(id)?.value, grp=v('Grp','dbl');
+  const c=tn?{sclc:g('lungHistology')==='sclc',sq:g('lungHistology')==='squamous',drv:g('lungDriver')==='egfr'?'egfr':g('lungALK')==='pos'?'alk':g('lungOtherDriver'),pdl1:g('lungPdl1'),ps:g('lungPS')}:{sclc:/^sclc/.test(grp)||v('Hi')==='sclc',sq:v('Hi')==='sq',drv:v('Dr','none'),pdl1:v('Pl','unknown'),ps:v('Ps','1')};
+  const r=nextLine({...c,ici:v('Ic','no'),pat:v('Pa','multi'),free:v('Fr','short')}), one=v('Pa','multi')!=='multi';
+  const btn=tn?r.reg.filter(k=>LUNG_REGIMENS[k]).map(k=>`<button type="button" class="mini-btn" onclick="pickLine2('${k}')">Hitung dosis ${LUNG_REGIMENS[k].drugs[0][0].toLowerCase()}</button>`).join(''):'';
+  return `<b>Penyakit progresif: terapi lanjutan menurut NCCN</b><ul><li>${one?'Regimen saat ini dapat diteruskan bila semua lokasi progresif diterapi lokal.':'Hentikan regimen saat ini.'} Pastikan CT sebanding dengan CT dasar atau nadir.${v('Ic','no')==='yes'?' Bila klinis stabil pada ICI, konfirmasi ulang 4–8 minggu (iRECIST) untuk menyingkirkan pseudoprogresi.':''}</li>${r.list.map(x=>`<li>${x}</li>`).join('')}</ul>${btn?`<div class="nx-b">${btn}</div>`:''}<p class="tn-note">Sumber: ${c.sclc?'NCCN SCLC v1.2027, SCL-8 dan SCL-E.<sup>1</sup>':'NCCN NSCLC v2.2027, NSCL-21 sampai NSCL-39 dan NSCL-K.<sup>7</sup>'}</p>`;
+}
+function pickLine2(k){
+  const s=document.getElementById('lungRegimen'); if(![...s.options].some(o=>o.value===k)) s.add(new Option(LUNG_REGIMENS[k].label,k)); s.value=k;
+  document.getElementById('cpTRe').value=''; calcLungRegimen(); const g=document.getElementById('cpTGrp'); g.value='line2'; updateChemoPlan('cpT'); s.scrollIntoView({block:'center'});
+}
 function updateChemoPlan(p){
-  const $=id=>document.getElementById(p+id), out=$('Out'); if(!out) return;
+  const $=id=>document.getElementById(p+id), out=$('Out'); if(!out) return; nxFields(p);
   const g=CYC_GUIDE[$('Grp').value]||CYC_GUIDE.dbl;
   let n=parseInt($('N').value)||4; if(g.max&&n>g.max){ n=g.max; $('N').value=String(n); }
   $('N').disabled=!g.plan;
@@ -308,7 +372,7 @@ function updateChemoPlan(p){
   const left=Math.max(n-at,0), next=pts.find(i=>i>at);
   let act;
   if(!re) act=g.plan?`Jadwalkan CT toraks (beserta lokasi penyakit lain yang diketahui) setelah siklus 2 dengan protokol yang sama seperti CT dasar, lalu tiap 2–4 siklus; nilai dengan RECIST 1.1.<sup>7,10</sup>`:'Evaluasi CT tiap 6–12 minggu atau bila ada indikasi klinis; nilai dengan RECIST 1.1.<sup>7,10</sup>';
-  else if(re==='PD') act=`<b>Penyakit progresif.</b><ul><li>Hentikan regimen saat ini; pastikan progresi bukan artefak pengukuran (CT sebanding dengan CT dasar/nadir).</li><li>Pada regimen dengan ICI dan klinis stabil, pertimbangkan pseudoprogresi: konfirmasi dengan CT ulang 4–8 minggu (iRECIST).</li><li>Pertimbangkan biopsi ulang atau ctDNA untuk mekanisme resistansi dan transformasi KPKSK, lalu terapi lini berikutnya sesuai penanda hayati, PS, dan tim multidisiplin.<sup>7</sup></li><li>PS 3–4: perawatan paliatif terbaik.</li></ul>`;
+  else if(re==='PD') act=pdHtml(p);
   else if(!g.plan) act=re==='SD'||re==='PR'||re==='CR'?`<b>${re}: lanjutkan pemeliharaan/konsolidasi.</b> Evaluasi CT berikutnya 6–12 minggu lagi; pantau toksisitas imun dan PS.`:'';
   else if(left>0){
     const stopSd=re==='SD'&&g===CYC_GUIDE.dbl&&n>4;
@@ -318,12 +382,12 @@ function updateChemoPlan(p){
 }
 function lungDoseBox(regimens){
   if(!regimens.length) return '';
-  return `<div class="pathway-block"><h4>Kemoterapi berbasis platinum & dosis</h4><div class="mini-note"><b>Syarat kemoterapi (PDPI, Kanker Paru KPKBSK 2018):</b> Hb >10 g/dL, leukosit >4.000, trombosit >100.000, granulosit >1.500/µL, CCT >60 mL/menit, PS <2. Siklus tiap 21 hari (hari 1). Ganti sisplatin dengan karboplatin AUC 5 bila lansia atau gangguan ginjal. <b>Premedikasi pemetreksat:</b> asam folat 400 µg/hari, vitamin B12 IM, deksametason. Evaluasi CT (RECIST 1.1) setelah siklus 2, lalu tiap 2–4 siklus.<sup>7,10</sup> <span style="color:var(--accent)">⚠️ Protokol lokal memakai sisplatin 60 mg/m²; dosis NCCN 75 mg/m² juga tersedia di daftar.</span></div><div class="clinical-grid"><div class="field"><label>Pilih regimen contoh</label><select id="lungRegimen" onchange="calcLungRegimen()">${regimens.map(k=>`<option value="${k}">${LUNG_REGIMENS[k].label}</option>`).join('')}</select></div><div class="field"><label>AUC karboplatin</label><select id="lungAuc" onchange="calcLungRegimen()"><option value="3">AUC 3</option><option value="4">AUC 4</option><option value="5" selected>AUC 5</option><option value="6">AUC 6</option><option value="7">AUC 7</option><option value="8">AUC 8</option></select></div><div class="field"><label>Tinggi (cm)</label><input id="lungHeight" type="number" oninput="calcLungRegimen()"></div><div class="field"><label>Berat (kg)</label><input id="lungWeight" type="number" oninput="calcLungRegimen()"></div><div class="field"><label>CrCl/GFR (mL/menit)</label><input id="lungGfr" type="number" oninput="calcLungRegimen()"></div><div class="field"><label>Reduksi dosis (%)</label><input id="lungReduction" type="number" value="0" min="0" max="100" oninput="calcLungRegimen()"></div></div><div class="inline-result" id="lungDoseResult">Isi tinggi, berat, dan CrCl/GFR untuk menghitung.</div>${chemoPlanHtml('cpT',cycGroupOf(regimens[0]))}<div class="mini-note"><b>Syarat ringkas kemoterapi:</b> diagnosis patologi dan indikasi jelas; PS umumnya 0–2; fungsi sumsum, ginjal, hati, pendengaran/neuropati memadai; komorbid terkontrol; kehamilan/interaksi ditinjau; persetujuan pasien. Sisplatin biasanya memerlukan fungsi ginjal baik dan hidrasi. Verifikasi regimen, siklus, hari pemberian, batas GFR, premedikasi, dan protokol institusi.</div></div>`;
+  return `<div class="pathway-block"><h4>Kemoterapi berbasis platinum & dosis</h4><div class="mini-note"><b>Syarat kemoterapi (PDPI, Kanker Paru KPKBSK 2018):</b> Hb >10 g/dL, leukosit >4.000, trombosit >100.000, granulosit >1.500/µL, CCT >60 mL/menit, PS <2. Siklus tiap 21 hari (hari 1). Ganti sisplatin dengan karboplatin AUC 5 bila lansia atau gangguan ginjal. <b>Premedikasi pemetreksat:</b> asam folat 400 µg/hari, vitamin B12 IM, deksametason. Evaluasi CT (RECIST 1.1) setelah siklus 2, lalu tiap 2–4 siklus.<sup>7,10</sup> <span>Protokol lokal memakai sisplatin 60 mg/m²; dosis NCCN 75 mg/m² juga tersedia di daftar.</span></div><div class="clinical-grid"><div class="field tn-w2"><label>Pilih regimen contoh</label><select id="lungRegimen" onchange="calcLungRegimen()">${regimens.map(k=>`<option value="${k}">${LUNG_REGIMENS[k].label}</option>`).join('')}</select></div><div class="field"><label>AUC karboplatin</label><select id="lungAuc" onchange="calcLungRegimen()"><option value="3">AUC 3</option><option value="4">AUC 4</option><option value="5" selected>AUC 5</option><option value="6">AUC 6</option><option value="7">AUC 7</option><option value="8">AUC 8</option></select></div><div class="field"><label>Tinggi (cm)</label><input id="lungHeight" type="number" oninput="calcLungRegimen()"></div><div class="field"><label>Berat (kg)</label><input id="lungWeight" type="number" oninput="calcLungRegimen()"></div><div class="field"><label>CrCl/GFR (mL/menit)</label><input id="lungGfr" type="number" oninput="calcLungRegimen()"></div><div class="field"><label>Reduksi dosis (%)</label><input id="lungReduction" type="number" value="0" min="0" max="100" oninput="calcLungRegimen()"></div></div><div class="inline-result" id="lungDoseResult">Isi tinggi, berat, dan CrCl/GFR untuk menghitung.</div>${chemoPlanHtml('cpT',cycGroupOf(regimens[0]))}<div class="mini-note"><b>Syarat ringkas kemoterapi:</b> diagnosis patologi dan indikasi jelas; PS umumnya 0–2; fungsi sumsum, ginjal, hati, pendengaran/neuropati memadai; komorbid terkontrol; kehamilan/interaksi ditinjau; persetujuan pasien. Sisplatin biasanya memerlukan fungsi ginjal baik dan hidrasi. Verifikasi regimen, siklus, hari pemberian, batas GFR, premedikasi, dan protokol institusi.</div></div>`;
 }
 function calcLungRegimen(){
   const key=document.getElementById('lungRegimen')?.value,h=parseFloat(document.getElementById('lungHeight')?.value),w=parseFloat(document.getElementById('lungWeight')?.value),gfr=parseFloat(document.getElementById('lungGfr')?.value),red=parseFloat(document.getElementById('lungReduction')?.value)||0,auc=parseFloat(document.getElementById('lungAuc')?.value)||5,box=document.getElementById('lungDoseResult');
+  const gs=document.getElementById('cpTGrp');if(gs&&key&&gs.dataset.k!==key){gs.dataset.k=key;gs.value=cycGroupOf(key);updateChemoPlan('cpT');}
   if(!key||!h||!w||!box){if(box)box.innerHTML='Isi tinggi dan berat badan.';return;}
-  const gs=document.getElementById('cpTGrp');if(gs&&gs.dataset.k!==key){gs.dataset.k=key;gs.value=cycGroupOf(key);updateChemoPlan('cpT');}
   const bsa=Math.sqrt(h*w/3600),factor=(100-red)/100,lines=LUNG_REGIMENS[key].drugs.map(d=>d[2]==='flat'?`${d[0]}: ${d[1]} mg (dosis tetap)`:d[2]==='AUC'?(gfr?`${d[0]}: ${(auc*(gfr+25)*factor).toFixed(0)} mg (Calvert AUC ${auc})`:`${d[0]}: isi CrCl/GFR untuk rumus Calvert`):`${d[0]}: ${(d[1]*bsa*factor).toFixed(0)} mg (${d[1]} ${d[2]})`);
   box.innerHTML=`<b>BSA ${bsa.toFixed(2)} m²</b><br>${lines.join('<br>')}<br>Reduksi matematis: ${red}%.<br><span class="mini-note">Rumus Calvert: dosis karboplatin (mg) = target AUC × (GFR + 25). AUC 3–8 tersedia sebagai pilihan kalkulator; AUC aktual harus mengikuti regimen/pedoman.</span>`;
 }
@@ -342,111 +406,73 @@ function toggleDriverDetail(){const d=document.getElementById('lungDriver')?.val
 // Isian hanya tampil bila mengubah keputusan: bedah sampai IIIA, penanda hayati mulai IB (NCCN), pascareseksi hanya M0
 const BIO_STAGES=['IB','IIA','IIB','IIIA','IIIB','IIIC','IVA','IVB'];
 function surgicalPath(stage,hist,t,n){ return !!stage&&stageAllowsResection(stage)&&(hist!=='sclc'||(/^T[12]/.test(t||'')&&n==='N0')); }
+// NCCN SCLC: M0 = tahap terbatas, kecuali volume atau nodul multipel tidak dapat dicakup radioterapi definitif
+const sclcAsk=(hist,t,n,m)=>hist==='sclc'&&m==='M0'&&(/^T[34]/.test(t||'')||/^N[23]/.test(n||''));
+const sclcExtentOf=(hist,t,n,m)=>hist!=='sclc'||!m?'':/^M1/.test(m)?'extensive':sclcAsk(hist,t,n,m)&&document.getElementById('sclcExtent').value==='extensive'?'extensive':'limited';
 function toggleTnmFields(stage,hist,t,n,m,mode,resect){
   const show=(id,on)=>{const el=document.getElementById(id);if(el)el.style.display=on?'block':'none';};
   const nsclc=hist!=='sclc'&&hist!=='unknown', bio=nsclc&&BIO_STAGES.includes(stage), surg=surgicalPath(stage,hist,t,n), post=!!stage&&!/^M1/.test(m||'')&&['pathologic','yp'].includes(mode);
   ['driverField','alkField','pdl1Field'].forEach(id=>show(id,bio));
   show('resectWrap',surg); show('iiiaParams',stage==='IIIA'&&nsclc); show('opField',surg&&resect==='resektabel'); show('opWrap',surg&&resect==='resektabel'); show('postOpFields',post);
-  show('sclcExtentField',hist==='sclc'&&!/^M1/.test(m||''));
+  show('iciField',(nsclc&&bio)||(hist==='sclc'&&!!stage)); show('sclcExtentField',sclcAsk(hist,t,n,m));
+  document.getElementById('workupMolRow').hidden=!!stage&&!bio;
+  document.getElementById('workupMolTx').textContent=hist==='sclc'?'Penanda hayati tidak rutin':hist==='unknown'||!stage?'Penanda hayati sesuai histologi dan stage':/^IV/.test(stage)?(hist==='squamous'?'PD-L1; panel EGFR, ALK, dan lainnya dipertimbangkan':'PD-L1 dan panel luas (EGFR, ALK, ROS1, KRAS, dan lainnya)'):'EGFR, ALK, RET, dan PD-L1 dari jaringan';
+  const opt=nsclc&&hist==='squamous'?' (dipertimbangkan, tidak wajib)':''; ['egfrOpt','alkOpt'].forEach(id=>{ document.getElementById(id).textContent=opt; });
   const hint=document.getElementById('tnmStatusHint'); if(hint) hint.textContent=!stage?'Pilih T, N, M, dan histologi untuk menampilkan isian yang relevan.':/^IV/.test(stage)?'Stage IV: resektabilitas dan operabilitas tidak ditampilkan karena bukan kandidat bedah kuratif.':['IIIB','IIIC'].includes(stage)?`Stage ${stage}: jalur bedah tidak dibuka secara rutin.`:!surg?'Jalur bedah hanya untuk KPKSK T1–2 N0 M0.':nsclc&&!bio?'Penanda hayati belum diperlukan sebelum stage IB.':'';
   document.querySelectorAll('#view-tnm .seg-row[data-for=tnmMode] [data-val]').forEach(b=>{ b.hidden=b.dataset.val!=='clinical'&&/^M1/.test(m||''); });
 }
 function egfrSubNorm(){const v=document.getElementById('lungDriverDetail')?.value||'del19';return v==='major'?'rare':v==='rare'?'rare2':v;}
 function driverLabel(){const d=document.getElementById('lungDriver')?.value||'unknown',sub=document.getElementById('lungDriverDetail')?.value||'';if(d==='egfr'){const m={del19:'EGFR ex19del',l858r:'EGFR L858R',major:'EGFR mutasi tidak umum kelompok mayor (G719X/S768I/L861Q)',rare:'EGFR mutasi tidak umum kelompok jarang',ex20fqea:'EGFR ex20ins A763_Y764insFQEA',ex20:'EGFR ex20ins',compound:'EGFR mutasi majemuk',t790m:'EGFR T790M (resistensi didapat)',c797:'EGFR resistensi pasca-osimertinib (C797X)',struct:'EGFR perubahan struktural besar'};return m[sub]||'EGFR positif';}return d==='none'?'EGFR Wild type':'EGFR belum diperiksa';}
 function pdl1Label(){const v=document.getElementById('lungPdl1')?.value||'unknown';return ({unknown:'PD-L1 belum diperiksa',high:'PD-L1 ≥50%',mid:'PD-L1 1–49%',zero:'PD-L1 <1%'}[v]||'PD-L1 belum diperiksa');}
-function pdl1TreatmentBox(stage,hist,driver,pdl1){
-  if(hist==='sclc'||hist==='unknown'||!['IIIB','IIIC','IVA','IVB'].includes(stage)||driver!=='none')return '';
-  const alk=document.getElementById('lungALK')?.value||'unknown',od=document.getElementById('lungOtherDriver')?.value||'none';if(alk==='pos'||pdl1==='unknown'||(od!=='none'&&od!=='kras'&&od!=='her2'))return '';
-  let options=[];
-  if(pdl1==='high')options=['Imunoterapi tunggal: pembrolizumab, atezolizumab, atau cemiplimab pada kandidat yang sesuai','Platinum-based chemoimmunotherapy sesuai histologi dan kondisi klinis (lebih dipilih bila beban/tempo penyakit tinggi)'];
-  else options=['Platinum-based chemoimmunotherapy berbasis histologi merupakan kerangka lini pertama yang dapat dipertimbangkan pada kandidat yang sesuai.'];
-  options.push('Dosis imunoterapi: pembrolizumab 200 mg IV tiap 3 minggu; atezolizumab 1.200 mg IV tiap 3 minggu.','Bevasizumab dikontraindikasikan bila hemoptisis bermakna (≥2,5 mL) atau histologi skuamosa.','Evaluasi respons dengan CT (RECIST 1.1) setelah siklus 2, lalu tiap 2–4 siklus.');
-  return `<div class="pathway-block"><h4>Tata laksana berdasarkan PD-L1</h4><ul>${options.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
-}
-function stagingPathwayBox(){return "";}
 const LESION_SITE=PFD_DATA["onkologi"].LESION_SITE;
 function showLesionSite(){const v=document.getElementById('lesionSite')?.value,b=document.getElementById('lesionSiteBox');if(!b)return;const d=LESION_SITE[v];b.innerHTML=d?`<div class="mini-note" style="margin-top:8px;border-left:3px solid var(--accent);padding-left:10px"><b>${d[0]}</b><ul style="margin:6px 0 0;padding-left:18px">${d.slice(1).map(x=>`<li>${x}</li>`).join('')}</ul></div>`:'';}
 
-function egfrProgressionBox(stage,hist,driver){
-  if(hist==='sclc'||hist==='unknown'||!['IVA','IVB'].includes(stage)||driver!=='egfr') return '';
-  const sub=egfrSubNorm();
-  if(sub==='t790m') return '<div class="pathway-block"><h4>EGFR T790M — acquired resistance</h4><ul><li><b>Osimertinib 80 mg sekali sehari</b> merupakan terapi target utama bila T790M terkonfirmasi setelah EGFR-TKI generasi awal.</li><li>Bila terjadi progresi pada osimertinib, evaluasi mekanisme resistansi dengan jaringan/ctDNA bila feasible dan pertimbangkan terapi sistemik berikutnya sesuai pedoman.</li></ul></div>';
-  if(sub==='ex20') return '<div class="pathway-block"><h4>Setelah progresi — EGFR Exon 20 insertion</h4><ul><li>Setelah platinum-based therapy: pertimbangkan amivantamab sesuai indikasi.</li><li>Evaluasi progresi dengan pencitraan, status klinis, dan lokasi penyakit; terapi lokal dapat dipertimbangkan pada oligoprogresi terpilih.</li></ul></div>';
-  if(['del19','l858r'].includes(sub)) return '<div class="pathway-block"><h4>Sekuens setelah progresi — EGFR Exon 19/L858R</h4><ul><li><b>Oligoprogresi:</b> pada pasien terpilih, pertahankan TKI yang sama dan berikan terapi lokal ablatif (SBRT/SRS) pada lesi progresif setelah MDT.</li><li><b>Progresi sistemik pada osimertinib:</b> evaluasi jaringan/ctDNA untuk mekanisme resistensi bila feasible.</li><li><b>Setelah osimertinib:</b> platinum-based chemotherapy + amivantamab merupakan opsi penting pada pasien yang sesuai.</li><li><b>Setelah TKI dan platinum:</b> pertimbangkan terapi subsequent-line NCCN yang sesuai, termasuk antibody-drug conjugate (mis. datopotamab deruxtecan) yang tersedia/tercantum pada versi guideline terbaru.</li><li><b>T790M</b> harus diposisikan terutama sebagai <i>acquired resistance</i> setelah EGFR-TKI generasi awal; bukan pilihan “de novo T790M” rutin.</li></ul></div>';
-  return '';
-}
-function radiotherapyBox(stage,hist,driver,intent,mode){
-  if(hist==='unknown') return '';
-  const n=window._tnmN||'';
-  const def=(stage==='IIIA'&&n==='N2b')?'n2b':['IIIB','IIIC'].includes(stage)?'stage3':['IVA','IVB'].includes(stage)?'pall':['IA1','IA2','IA3','IB'].includes(stage)?'early':'none';
-  const opts=[['early','Stage awal, tidak operabel','SBRT/SABR'],['n2b','IIIA dengan N2b (T1N2b)','Terapi sistemik ± radioterapi (NCCN v2.2027)'],['stage3','Stage III unresektabel','Kemoradiasi konkuren definitif'],['oligo','Oligoprogresi / lesi terbatas','Radiasi stereotaktik'],['brain','Metastasis otak / SSP','SRS, FSRT, atau WBRT'],['pall','Paliatif toraks / tulang','Kontrol gejala'],['none','Tidak ada indikasi radioterapi','']];
-  return `<div class="pathway-block"><h4>Radioterapi sesuai kondisi klinis</h4><div class="rx-list" role="radiogroup">${opts.map(o=>`<label class="rx-opt"><input type="radio" name="rtCase" value="${o[0]}" ${o[0]===def?'checked':''} onchange="renderRadiotherapy()"><span><b>${o[1]}</b>${o[2]?`<small>${o[2]}</small>`:''}</span></label>`).join('')}</div><div class="rx-pick" id="rtBox">${RT_TEXT[def]}</div></div>`;
-}
 
-function renderRadiotherapy(){
-  const c=document.querySelector('input[name="rtCase"]:checked')?.value,b=document.getElementById('rtBox');if(!b)return;
-  b.innerHTML=RT_TEXT[c]||'Pilih kondisi klinis.';
-}
 const RT_TEXT=PFD_DATA["onkologi"].RT_TEXT;
 
-function survivalByStage(stage,hist){
-  if(hist==='sclc') return `<div class="pathway-block survival-box"><b>Ketahanan hidup KPKSK berdasarkan stage</b><div class="mini-note compact-note"><b>Ketahanan hidup 1 tahun</b><ul><li><b>Tahap terbatas (lokal/regional):</b> mayoritas pasien dapat mencapainya; harapan hidup rata-rata sekitar 1–2 tahun dengan pengobatan optimal.</li><li><b>Tahap luas (menyebar jauh):</b> harapan hidup rata-rata sekitar 8–13 bulan.</li></ul><b>Ketahanan hidup 5 tahun</b><ul><li>Tahap terbatas — lokal: <b>34%</b></li><li>Tahap terbatas — regional: <b>20%</b></li><li>Tahap luas — metastasis jauh: <b>3–4%</b></li><li><b>Rata-rata keseluruhan semua stage: 9%</b></li></ul></div></div>`;
-  const map={
-    '0':null,'IA1':{g:'I',y1:92.8,y5:68.4},'IA2':{g:'I',y1:92.8,y5:68.4},'IA3':{g:'I',y1:92.8,y5:68.4},'IB':{g:'I',y1:92.8,y5:68.4},
-    'IIA':{g:'II',y1:78.7,y5:45.1},'IIB':{g:'II',y1:78.7,y5:45.1},
-    'IIIA':{g:'IIIA',y1:66.5,y5:26.2},'IIIB':{g:'IIIB',y1:54.3,y5:17.3},'IIIC':null,
-    'IVA':{g:'IV',y1:31.3,y5:5.8},'IVB':{g:'IV',y1:31.3,y5:5.8}
-  };
-  const d=map[stage];
-  if(!d) return '<div class="mini-note"><b>Ketahanan hidup 1 & 5 tahun:</b> tidak tersedia untuk subkelompok ini pada tabel sumber.</div>';
-  return `<div class="pathway-block survival-box"><b>Ketahanan hidup KPKBSK berdasarkan stage</b><div class="clinical-grid"><div class="score-total survival-number"><b>1 tahun</b><br>${d.y1}%</div><div class="score-total survival-number"><b>5 tahun</b><br>${d.y5}%</div></div><div class="mini-note">Estimasi historis: kohort SEER-18 Amerika Serikat (JAMA Oncology 2021), stadium menurut AJCC edisi sebelumnya. Bukan kesintasan TNM 9 yang tervalidasi; hanya sebagai gambaran kasar.</div></div>`;
-}
 // NCCN: neoadjuvan untuk tumor ≥4 cm atau N positif yang resektabel, operabel, dan belum dioperasi
-function neoEligible(stage,resect,mode,op){ return mode==='clinical'&&resect==='resektabel'&&op==='fit'&&['IIA','IIB','IIIA'].includes(stage); }
-function therapyIntentOptions(stage,hist,resect,mode,op){
+function neoEligible(stage,resect,mode,op,ge4){ return mode==='clinical'&&resect==='resektabel'&&op==='fit'&&(['IIA','IIB','IIIA'].includes(stage)||stage==='IB'&&!!ge4); }
+const tumorGe4=t=>{ const v=parseFloat(document.getElementById('tSize')?.value); return v>0?v>=4:['T2b','T3','T4'].includes(t); };
+function therapyIntentOptions(stage,hist,resect,mode,op,ge4){
   if(hist==='sclc'||hist==='unknown')return '';
   const opts=[];
-  if(neoEligible(stage,resect,mode,op))opts.push('<option value="neoadjuvant">Neoadjuvan / perioperatif</option>');
-  if(['pathologic','yp'].includes(mode)&&adjEligible(stage,window._tnmT,window._tnmN))opts.push('<option value="adjuvant">Adjuvan pascareseksi</option>');
+  if(neoEligible(stage,resect,mode,op,ge4))opts.push('<option value="neoadjuvant">Neoadjuvan / perioperatif</option>');
+  if(['pathologic','yp'].includes(mode)&&adjEligible(stage,sel.t,sel.n))opts.push('<option value="adjuvant">Adjuvan pascareseksi</option>');
   if(!opts.length)return '';
   return `<div class="pathway-block therapy-intent-box"><h4>Fase terapi</h4><div class="field"><label>Pilih fase terapi sebelum kalkulator regimen</label><select id="lungTherapyIntent" onchange="renderTNM()"><option value="standard">Definitif / sesuai kondisi</option>${opts.join('')}</select></div><div class="mini-note">Pilihan fase dibatasi oleh stage dan konteks resektabilitas/operabilitas. Adjuvan tidak ditampilkan bila staging/kondisi tidak mendukung.</div></div>`;
 }
 function renderTNM(){
+  const $=(id,d)=>document.getElementById(id)?.value||d;
   const t=sel.t,n=sel.n,m=sel.m,stageObj=stageOf(t,n,m),stage=stageObj?.stage; window._dxBase='';
-  const side=document.getElementById('lungSide')?.value==='left'?'kiri':'kanan',hist=document.getElementById('lungHistology')?.value||'unknown';
+  const side=$('lungSide')==='left'?'kiri':'kanan',hist=$('lungHistology','unknown');
   const histLabel={unknown:'jenis ?',adeno:'adenokarsinoma',squamous:'karsinoma sel skuamosa',othernsclc:'KPKBSK tipe lain/NOS',sclc:'KPKSK'}[hist];
   const modeEl=document.getElementById('tnmMode'); if(modeEl&&/^M1/.test(m||'')) modeEl.value='clinical'; // pTNM/ycTNM/ypTNM berarti pascareseksi atau pascaneoadjuvan, tidak berlaku pada M1
-  const ps=document.getElementById('lungPS')?.value||'0', mode=modeEl?.value||'clinical';
-  let resect=document.getElementById('lungResect')?.value||'resektabel';const op=document.getElementById('lungOperability')?.value||'fit';if(['IIIB','IIIC'].includes(stage)||(stage==='IIIA'&&iiiaReasons(n).length))resect='unresektabel';
+  const ps=$('lungPS','0'), mode=$('tnmMode','clinical'), op=$('lungOperability','fit'), ge4=tumorGe4(t);
+  let resect=$('lungResect','resektabel'); if(['IIIB','IIIC'].includes(stage)||(stage==='IIIA'&&iiiaReasons(n).length))resect='unresektabel';
   toggleTnmFields(stage,hist,t,n,m,mode,resect);
-  const requestedIntent=document.getElementById('lungTherapyIntent')?.value||'standard';
-  const intentSupported=(hist!=='sclc'&&hist!=='unknown')&&((requestedIntent==='neoadjuvant'&&neoEligible(stage,resect,mode,op))||(requestedIntent==='adjuvant'&&['pathologic','yp'].includes(mode)&&adjEligible(stage,t,n)));
-  const intent=intentSupported?requestedIntent:'standard';
-  const margin=document.getElementById('lungMargin')?.value||'r0',highRisk=document.getElementById('lungHighRisk')?.value||'no';
-  const driver=document.getElementById('lungDriver')?.value||'unknown',pdl1=document.getElementById('lungPdl1')?.value||'unknown',alk=document.getElementById('lungALK')?.value||'unknown',sclcExtent0=document.getElementById('sclcExtent')?.value||'unknown';
-  let sclcExtent=sclcExtent0; window._sclcAuto=false; if(hist==='sclc'&&m&&(sclcExtent0==='unknown'||/^M1/.test(m))){ sclcExtent=/^M1/.test(m)?'extensive':'limited'; window._sclcAuto=true; }
-  const result=document.getElementById('tnmResult'),stageSummary=document.getElementById('tnmStageSummary');
-  if(stageSummary)stageSummary.innerHTML=stageCardHtml(stage,t,n,m,mode,hist); syncSegRows(); const dx=document.getElementById('finalDx'), dose=document.getElementById('tnmDose'); if(dose){dose.innerHTML='';dose.hidden=true;}
-  const bw=document.getElementById('penandaHayatiWarning');if(bw)bw.innerHTML=(hist!=='sclc'&&hist!=='unknown'&&driver==='unknown'&&BIO_STAGES.includes(stage))?'⚠️ <b>EGFR belum diperiksa.</b> Pada konteks aplikasi ini, pemeriksaan EGFR diprioritaskan sebelum menetapkan terapi sistemik definitif bila kondisi klinis memungkinkan.':'';
-  if(!result)return;if(!stageObj){if(dx)dx.value=(t&&n&&m)?`${t}${n}${m}: tidak memiliki stage pada matriks TNM-9.`:'Pilih T, N, dan M.';result.innerHTML=(t&&n&&m)?`<div class="mini-note"><b>${t}${n}${m}</b> tidak memiliki stage pada matriks TNM-9. Lengkapi evaluasi tumor primer (pencitraan, bronkoskopi) dan konfirmasi patologis.</div>`:'<div class="mini-note">Pilih T, N, dan M untuk menentukan stage.</div>';result.insertAdjacentHTML('beforeend',`<div class="tn-sub">${oncEmPanel()}</div>`);return;}
-  if(stage==='Okult'){if(dx)dx.value='Karsinoma okult paru (TX N0 M0).';result.innerHTML='<h3 class="tn-ch">3. Kerangka Tata laksana NCCN v2.2027 &amp; Terapi</h3><div class="pathway-block"><b>Karsinoma okult</b><ul><li>Sel ganas ditemukan pada dahak atau bilasan bronkus tanpa tumor tampak pada pencitraan maupun bronkoskopi; TNM-9 tidak memberi stage berangka.<sup>2</sup></li><li>Lanjutkan lokalisasi tumor: CT toraks resolusi tinggi, bronkoskopi (autofluoresens/NBI bila tersedia), dan pemantauan ketat. Terapi ditentukan setelah lesi terlokalisasi.</li></ul></div>';return;}
-  const modeLabel=mode==='pathologic'?'pTNM':mode==='yc'?'ycTNM':mode==='yp'?'ypTNM':'cTNM';
-  const alkText=alk==='pos'?'ALK positif':alk==='neg'?'ALK negatif':'ALK belum diperiksa';
+  const want=$('lungTherapyIntent','standard'), nsclc=hist!=='sclc'&&hist!=='unknown';
+  const intent=nsclc&&((want==='neoadjuvant'&&neoEligible(stage,resect,mode,op,ge4))||(want==='adjuvant'&&['pathologic','yp'].includes(mode)&&adjEligible(stage,t,n)))?want:'standard';
+  const driver=$('lungDriver','unknown'), pdl1=$('lungPdl1','unknown'), alk=$('lungALK','unknown'), extent=sclcExtentOf(hist,t,n,m), bio=nsclc&&BIO_STAGES.includes(stage), sq=hist==='squamous';
+  const result=document.getElementById('tnmResult'), dx=document.getElementById('finalDx'), dose=document.getElementById('tnmDose');
+  document.getElementById('tnmStageSummary').innerHTML=stageCardHtml(stage,t,n,m,mode,hist,extent); syncSegRows(); if(dose){dose.innerHTML='';dose.hidden=true;}
+  // NCCN: panel dianjurkan pada nonskuamosa/NOS, hanya dipertimbangkan pada skuamosa
+  document.getElementById('penandaHayatiWarning').innerHTML=bio&&!sq&&driver==='unknown'?(/^IV/.test(stage)?'<b>Panel penanda hayati belum lengkap.</b> NCCN menganjurkan EGFR, ALK, driver lain, dan PD-L1 sebelum terapi lini pertama.':'<b>EGFR belum diperiksa.</b> Periksa EGFR, ALK, RET, dan PD-L1 sebelum terapi perioperatif atau konsolidasi.'):'';
+  const stop=(txt,html)=>{ if(dx) dx.value=window._dxHint=txt; result.innerHTML=html; emRun(); };
+  if(!stageObj) return t&&n&&m?stop(`${t}${n}${m}: tidak memiliki stage pada matriks TNM-9.`,`<div class="mini-note"><b>${t}${n}${m}</b> tidak memiliki stage pada matriks TNM-9. Lengkapi evaluasi tumor primer (pencitraan, bronkoskopi) dan konfirmasi patologis.</div>`):stop('Pilih T, N, dan M.','<div class="mini-note">Pilih T, N, dan M untuk menentukan stage dan alur NCCN.</div>');
+  if(stage==='Okult') return stop('Karsinoma okult paru (TX N0 M0).','<h3 class="tn-ch">4. Alur Tata Laksana NCCN</h3><div class="pathway-block"><b>Karsinoma okult</b><ul><li>Sel ganas ditemukan pada dahak atau bilasan bronkus tanpa tumor tampak pada pencitraan maupun bronkoskopi; TNM-9 tidak memberi stage berangka.<sup>2</sup></li><li>Lanjutkan lokalisasi tumor: CT toraks resolusi tinggi, bronkoskopi (autofluoresens/NBI bila tersedia), dan pemantauan ketat. Terapi ditentukan setelah lesi terlokalisasi.</li></ul></div>');
+  const modeLabel={pathologic:'pTNM',yc:'ycTNM',yp:'ypTNM'}[mode]||'cTNM';
   let diagnosis=hist==='unknown'?`Kanker paru ${side} jenis ? ${t}${n}${m} stage ${stage} PS ${ps}`:`${histLabel} paru ${side} ${t}${n}${m} stage ${stage} PS ${ps}`;
-  if(hist==='sclc'&&sclcExtent!=='unknown')diagnosis+=`, ${sclcExtent==='limited'?'tahap terbatas':'tahap luas'}`;
-  if(hist!=='unknown'&&hist!=='sclc'&&BIO_STAGES.includes(stage))diagnosis+=`, ${driverLabel()}, ${alkText}, ${pdl1Label()}`;
-  window._tnmN=n;window._tnmT=t;const plan=lungTreatmentPlan(stage,hist,mode,resect,driver,pdl1,ps,margin,highRisk,intent,op,sclcExtent);
+  if(extent) diagnosis+=`, ${extent==='limited'?'tahap terbatas':'tahap luas'}`;
+  if(bio) diagnosis+=[!sq||driver!=='unknown'?driverLabel():'',!sq||alk!=='unknown'?{pos:'ALK positif',neg:'ALK negatif'}[alk]||'ALK belum diperiksa':'',pdl1Label()].filter(Boolean).map(x=>', '+x).join('');
+  const plan=lungTreatmentPlan({stage,hist,mode,resect,driver,pdl1,ps,margin:$('lungMargin','r0'),highRisk:$('lungHighRisk','no'),intent,op,extent,t,n,m,ge4,alk,od:$('lungOtherDriver','none'),ici:$('lungIci','yes'),size:parseFloat($('tSize'))});
   if(dx)dx.value=diagnosis; window._dxBase=diagnosis;
-  const rtDef=(stage==='IIIA'&&n==='N2b')?'n2b':['IIIB','IIIC'].includes(stage)||(stage==='IIIA'&&resect!=='resektabel')?'stage3':['IVA','IVB'].includes(stage)?'pall':['IA1','IA2','IA3','IB'].includes(stage)&&(resect!=='resektabel'||op!=='fit')?'early':'';
-  const rt=(hist==='unknown'||hist==='sclc')?[]:[rtDef&&RT_TEXT[rtDef]].filter(Boolean);
-  const egSub=document.getElementById('lungDriverDetail')?.value;
-  const sub=(h,x)=>x?`<div class="tn-sub"><h4>${h}</h4>${x}</div>`:'';
-  const strip=x=>x.replace(/^<div class="pathway-block"[^>]*>/,'').replace(/<\/div>$/,'').replace(/<h4>[^<]*<\/h4>/,'').replace(/^<b style=[^>]*>[^<]*<\/b>/,'');
-  result.innerHTML=`<h3 class="tn-ch">3. Kerangka Tata laksana NCCN v2.2027 &amp; Terapi</h3><p class="tn-note">${modeLabel} · paru ${side} · stage ${stage}</p>${therapyIntentOptions(stage,hist,resect,mode,op)}<div class="tn-sub"><h4>Kerangka tata laksana</h4><ul>${plan.plan.filter(Boolean).map(x=>`<li>${x}</li>`).join('')}${driver==='egfr'&&EGFR_SUB_TX[egSub]&&['IVA','IVB'].includes(stage)?`<li>${EGFR_SUB_TX[egSub]}</li>`:''}</ul>${oncEmPanel()}</div>${rt.length?`<div class="tn-sub"><h4>Radioterapi sesuai kondisi klinis</h4><ul>${rt.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}${plan.driverInfo?sub('Terapi target sesuai mutasi EGFR',strip(plan.driverInfo)):''}${(x=>x?sub('Tata laksana berdasarkan PD-L1',strip(x)):'')(pdl1TreatmentBox(stage,hist,driver,pdl1))}${(x=>x?sub('Pilihan terapi target EGFR',strip(x)):'')(lungTargetBox(stage,hist,driver,intent,mode))}${(x=>x?sub('Alur progresi terapi',strip(x)):'')(egfrProgressionBox(stage,hist,driver))}${driver==='egfr'&&hist!=='sclc'&&BIO_STAGES.includes(stage)&&hist!=='unknown'?egfrClassBox():''}${hist==='sclc'?oncRefsHtml():''}`;
-  const doseHtml=lungDoseBox(filterRegimensForTargetOnly(plan.regimens,stage,hist,driver));
-  if(dose&&doseHtml){dose.hidden=false;dose.innerHTML=`<div class="tn-h"><h3 class="tn-ch">4. Kalkulator Dosis Kemoterapi (BSA Mosteller &amp; Calvert AUC Karboplatin)</h3><span class="pill badge-prussian">Terintegrasi</span></div>${strip(doseHtml)}`;updateChemoPlan('cpT');if(document.getElementById('lungRegimen'))calcLungRegimen();}
+  const sub=(h,x)=>x?`<div class="tn-sub"><h4>${h}</h4>${x}</div>`:'', strip=x=>x.replace(/^<div class="pathway-block"[^>]*>/,'').replace(/<\/div>$/,'').replace(/<h4>[^<]*<\/h4>/,'');
+  const target=lungTargetBox(stage,hist,driver,intent,mode);
+  result.innerHTML=`<h3 class="tn-ch">4. Alur Tata Laksana NCCN</h3><p class="tn-note">${modeLabel} · paru ${side} · stage ${stage}${extent?` · ${extent==='limited'?'tahap terbatas':'tahap luas'}`:''}. Hanya cabang yang berlaku untuk pasien ini yang ditampilkan.</p>${therapyIntentOptions(stage,hist,resect,mode,op,ge4)}<ol class="nc-flow">${phasesHtml(plan)}</ol>${sub('Dosis terapi target EGFR',target&&strip(target))}${driver==='egfr'&&bio?egfrClassBox():''}${hist==='sclc'?oncRefsHtml():''}${plan.ref?`<p class="tn-note">Rujukan: ${plan.ref}</p>`:''}`;
+  const doseHtml=lungDoseBox(plan.regimens);
+  if(dose&&doseHtml){dose.hidden=false;dose.innerHTML=`<div class="tn-h"><h3 class="tn-ch">5. Kalkulator Dosis dan Rencana Siklus (CT-RECIST)</h3><span class="pill badge-prussian">Terintegrasi</span></div>${strip(doseHtml)}`;updateChemoPlan('cpT');calcLungRegimen();}
   const ti=document.getElementById('lungTherapyIntent');if(ti&&intent!=='standard')ti.value=intent;if(document.getElementById('targetDrug'))calcTargetDose();
-  emRestore();
+  emRun();
 }
 
 // ---------- Kegawatan onkologi toraks (terintegrasi di Kerangka Tata laksana) ----------
@@ -471,9 +497,9 @@ const EM_GRADE={
     c(v){ const k=v.kps==='lo'?'III':v.kps==='hi'&&v.age<65&&v.ctl==='yes'&&v.ext==='no'?'I':v.kps==='hi'&&(v.age>=65||v.ctl==='no'||v.ext==='yes')?'II':''; if(!k&&!v.ede) return null;
       const m={I:'7,1',II:'4,2',III:'2,3'}[k], e={0:'edema tanpa gejala',1:'edema dengan gejala ringan–sedang',2:'edema berat'}[v.ede];
       return {g:k?`RPA kelas ${k}`:'Kelas RPA belum lengkap',t:(k?`Median kesintasan historis sekitar ${m} bulan. `:'')+(e||''),p:[v.ede==='2'?'Deksametason hingga 16 mg/hari terbagi, elevasi kepala, dan konsultasi bedah saraf segera.':v.ede==='1'?'Deksametason 4–8 mg/hari, lalu diturunkan bertahap.':v.ede==='0'?'Tanpa gejala: deksametason tidak rutin.':'',k==='III'?'Kelas III: utamakan kontrol gejala; WBRT atau SRS hanya pada pasien terpilih.':k?'Lesi terbatas: SRS lebih diutamakan daripada WBRT.':''],dx:`metastasis otak${e?' dengan '+e:''}${k?`, RPA kelas ${k}`:''}`}; }},
-  mg:{h:'Kelas MGFA dan ancaman krisis',f:[['s','sev','Kelemahan',[['','Belum dinilai'],['1','Okular saja'],['2','Ringan'],['3','Sedang'],['4','Berat']]],['s','dom','Otot yang dominan',[['','Belum dinilai'],['a','Ekstremitas atau aksial'],['b','Bulbar atau pernapasan']]],['n','fvc','FVC (mL/kg)'],['c','tube','Terintubasi atau memerlukan ventilasi']],
+  mg:{h:'Kelas MGFA dan ancaman krisis',f:[['s','sev','Kelemahan',[['','Belum dinilai'],['1','Okular saja'],['2','Ringan'],['3','Sedang'],['4','Berat']]],['s','dom','Otot yang dominan',[['','Belum dinilai'],['a','Ekstremitas atau aksial'],['b','Bulbar atau pernapasan']]],['n','fvc','KVP (mL/kg)'],['c','tube','Terintubasi atau memerlukan ventilasi']],
     c(v){ if(!v.sev&&!v.tube) return null; const R={1:'I',2:'II',3:'III',4:'IV'}, k=v.tube?'V':v.sev==='1'?'I':R[v.sev]+(v.dom||''), cr=k==='V', near=!cr&&(k==='IVb'||v.fvc<20);
-      return {g:`MGFA kelas ${k}`,t:cr?'Krisis miastenia.':near?'Krisis mengancam (kelas IVb atau FVC <20 mL/kg).':'Belum memenuhi krisis; pantau FVC serial.',p:[cr||near?'Rawat ICU, amankan jalan napas sejak dini, lalu IVIG atau plasmaferesis.':'Pantau FVC tiap 4–6 jam dan nilai kemampuan menelan.',v.fvc<15?'FVC <15 mL/kg: siapkan intubasi elektif.':''],dx:`${cr?'krisis miastenia':near?'miastenia gravis dengan krisis mengancam':'miastenia gravis'} (MGFA ${k})`}; }},
+      return {g:`MGFA kelas ${k}`,t:cr?'Krisis miastenia.':near?'Krisis mengancam (kelas IVb atau KVP <20 mL/kg).':'Belum memenuhi krisis; pantau KVP serial.',p:[cr||near?'Rawat ICU, amankan jalan napas sejak dini, lalu IVIG atau plasmaferesis.':'Pantau KVP tiap 4–6 jam dan nilai kemampuan menelan.',v.fvc<15?'KVP <15 mL/kg: siapkan intubasi elektif.':''],dx:`${cr?'krisis miastenia':near?'miastenia gravis dengan krisis mengancam':'miastenia gravis'} (MGFA ${k})`}; }},
   svc:{h:'Derajat Yu',f:[['c','a','Hanya temuan radiologis, tanpa gejala'],['c','b','Edema kepala atau leher, sianosis, pletora'],['c','c','Gangguan fungsi: disfagia, batuk, gangguan gerak kepala atau penglihatan'],['c','d','Edema serebral atau laring ringan–sedang (sakit kepala, pusing), atau sinkop saat membungkuk'],['c','e','Edema serebral berat (bingung, penurunan kesadaran)'],['c','f','Stridor akibat edema laring berat'],['c','g','Gangguan hemodinamik: sinkop tanpa pencetus, hipotensi']],
     c(v){ const n=v.e||v.f||v.g?4:v.d?3:v.c?2:v.b?1:v.a?0:-1; if(n<0) return null; const t=['Asimtomatik.','Ringan.','Sedang.','Berat.','Mengancam jiwa.'][n];
       return {g:`Derajat ${n}`,t,p:[n>=4?'Amankan jalan napas dan pasang sten endovaskular segera; histopatologi menyusul.':n===3?'Sten endovaskular dalam waktu dekat; ambil jaringan bila aman.':'Tegakkan histopatologi lebih dahulu, lalu terapi sesuai jenis tumor.','Derajat 5 berarti kematian akibat SVKS.'].slice(0,n>=3?1:2),dx:`sindrom vena kava superior derajat ${n} (Yu)`}; }},
@@ -515,18 +541,19 @@ function emRun(){
   const r=e&&out?e.c(v):null; if(e) window._emV[k]=v;
   if(out) out.innerHTML=r?`<b>${r.g}</b>${r.t}${r.p.filter(Boolean).length?liHtml(r.p.filter(Boolean)):''}`:'Isi data untuk menentukan derajat.';
   const dx=document.getElementById('finalDx'), tail=r&&r.dx||(k&&k!=='none'&&ONC_EM[k]?ONC_EM[k].t[0].toLowerCase()+ONC_EM[k].t.slice(1).replace(/<[^>]+>/g,''):'');
-  if(dx&&window._dxBase) dx.value=window._dxBase+(tail?`\nKegawatan onkologi: ${tail}`:'');
+  if(dx) dx.value=[window._dxBase||(tail?'':window._dxHint),tail&&`Kegawatan onkologi: ${tail}`].filter(Boolean).join('\n');
 }
 function emRestore(){ const v=window._emV[window._oncEm]; if(v) Object.entries(v).forEach(([id,x])=>{ const e=document.getElementById('em_'+id); if(!e) return; if(e.type==='checkbox') e.checked=!!x; else e.value=Number.isNaN(x)?'':x; }); emRun(); }
 function oncEmHtml(v){
   if(!v||v==='none') return '<p class="tn-note">Tidak ada kegawatan onkologi. Bila muncul, tata laksana kegawatan didahulukan; stabilkan ABC sebelum melanjutkan terapi kanker definitif.</p>';
   const e=ONC_EM[v]; if(!e) return '';
-  return `<div class="pathway-block onc-em-box"><b>${e.t}</b> <span class="pill badge-carmine">${e.k}</span>${e.risk?`<p>${e.risk}</p>`:''}${emGradeHtml(v)}<div class="em-2"><div><p><b>Tata laksana akut</b></p><ul>${e.a.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><p><b>Tata laksana definitif</b></p><ul>${e.d.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>${e.alg?`<button type="button" class="mini-btn" onclick="openCustom('${e.alg==='efusi'?'pleura':e.alg}')">Buka kalkulator terkait</button>`:''}<p class="tn-note">Setelah stabil, kembali ke kerangka tata laksana stage di atas. Libatkan onkologi, paru, bedah, radiasi, dan ICU sesuai kebutuhan.</p></div>`;
+  return `<div class="pathway-block onc-em-box"><b>${e.t}</b> <span class="pill badge-carmine">${e.k}</span>${e.risk?`<p>${e.risk}</p>`:''}${emGradeHtml(v)}<div class="em-2"><div><p><b>Tata laksana akut</b></p><ul>${e.a.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><p><b>Tata laksana definitif</b></p><ul>${e.d.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>${e.alg?`<button type="button" class="mini-btn" onclick="openCustom('${e.alg==='efusi'?'pleura':e.alg}')">Buka kalkulator terkait</button>`:''}<p class="tn-note">Setelah stabil, lanjutkan ke penentuan stage dan alur NCCN di bawah. Libatkan onkologi, paru, bedah, radiasi, dan ICU sesuai kebutuhan.</p></div>`;
 }
 function oncEmPanel(){
   const v=window._oncEm||'none';
-  return `<div class="onc-em" id="oncEmWrap"><h4 style="margin-top:12px">Kegawatan onkologi</h4><div class="field"><label for="oncEmSel">Apakah terdapat kegawatan onkologi?</label><select id="oncEmSel" class="clin-select" onchange="window._oncEm=this.value;renderOncEm()"><option value="none"${v==='none'?' selected':''}>Tidak ada</option>${ONC_EM_ORDER.map((k,i)=>`<option value="${k}"${k===v?' selected':''}>${i+1}. ${ONC_EM[k].t}</option>`).join('')}</select></div><div id="oncEmBox">${oncEmHtml(v)}</div></div>`;
+  return `<div class="onc-em" id="oncEmWrap"><div class="field"><label for="oncEmSel">Apakah terdapat kegawatan onkologi? (urutan kepala ke kaudal, lalu sistemik)</label><select id="oncEmSel" class="clin-select" onchange="window._oncEm=this.value;renderOncEm()"><option value="none"${v==='none'?' selected':''}>Tidak ada</option>${ONC_EM_ORDER.map((k,i)=>`<option value="${k}"${k===v?' selected':''}>${i+1}. ${ONC_EM[k].t}</option>`).join('')}</select></div><div id="oncEmBox">${oncEmHtml(v)}</div></div>`;
 }
+document.getElementById('tnmEm').insertAdjacentHTML('beforeend',oncEmPanel());
 function renderOncEm(){ const b=document.getElementById('oncEmBox'); if(b) b.innerHTML=oncEmHtml(window._oncEm); emRestore(); }
 // ---------- Referensi onkologi terintegrasi (pengganti 5 alat terpisah) ----------
 const SCLC_REF=PFD_DATA["onkologi"].SCLC_REF;
@@ -543,12 +570,13 @@ function egfrClassBox(){
 }
 function syncSegRows(){ document.querySelectorAll('#view-tnm .seg-row[data-for]').forEach(r=>{ const v=document.getElementById(r.dataset.for).value; r.querySelectorAll('[data-val]').forEach(b=>b.classList.toggle('active',b.dataset.val===v)); }); }
 function survData(stage){ return ({'IA1':[92.8,68.4],'IA2':[92.8,68.4],'IA3':[92.8,68.4],'IB':[92.8,68.4],'IIA':[78.7,45.1],'IIB':[78.7,45.1],'IIIA':[66.5,26.2],'IIIB':[54.3,17.3],'IVA':[31.3,5.8],'IVB':[31.3,5.8]})[stage]||null; }
-function stageCardHtml(stage,t,n,m,mode,hist){
+function stageCardHtml(stage,t,n,m,mode,hist,extent){
   const pre={clinical:'c',pathologic:'p',yc:'yc',yp:'yp'}[mode]||'c';
   const f=(t&&n&&m)?`${pre}${t} ${n} ${m}`:'pilih T, N, M';
   const s=hist==='sclc'?null:survData(stage);
-  const big=!stage?'—':stage==='Okult'?'Karsinoma okult':'Stage '+stage;
-  return `<span class="tn-st-l">Stage IASLC Edisi 9</span><span class="tn-st-v${stage==='Okult'?' sm':''}">${big}</span><span class="tn-st-f mono">${f}</span>`+
+  const big=!stage?'Belum ada':stage==='Okult'?'Karsinoma okult':'Stage '+stage;
+  return `<span class="tn-st-l">Stage IASLC Edisi 9</span><span class="tn-st-v${!stage||stage==='Okult'?' sm':''}">${big}</span><span class="tn-st-f mono">${f}</span>`+
+    (extent?`<span class="tn-st-x${extent==='extensive'?' ext':''}">Tahap ${extent==='extensive'?'luas (<i>extensive stage</i>)':'terbatas (<i>limited stage</i>)'}</span><span class="tn-src">${extent==='limited'?'Stage I–III M0 yang dapat dicakup aman oleh radioterapi definitif.':/^M1/.test(m)?'M1a, M1b, atau M1c selalu tahap luas.':'Volume tumor/KGB atau nodul multipel terlalu luas untuk radioterapi definitif.'}</span>`:'')+
     (s?`<div class="tn-surv"><div><b class="c-pr">${s[0]}%</b><span>Kesintasan 1 tahun</span></div><div><b class="c-ok">${s[1]}%</b><span>Kesintasan 5 tahun</span></div></div><span class="tn-src">Estimasi historis KPKBSK: kohort SEER-18 AS (JAMA Oncology 2021), stadium AJCC edisi sebelumnya dipetakan ke grup stadium. Bukan kesintasan TNM 9 yang tervalidasi.</span>`:
      hist==='sclc'&&stage?`<p class="tn-src">KPKSK: tahap terbatas, median kesintasan ±1–2 tahun dengan terapi optimal; tahap luas, median ±1 tahun.</p>`:stage&&stage!=='Okult'?'<p class="tn-src">Kesintasan tidak tersedia untuk subkelompok ini pada tabel sumber.</p>':'');
 }
@@ -886,13 +914,13 @@ function refLine(t){ return `<div class="calc-ref"><b>Referensi:</b> ${t}</div>`
 // ================= HOME CATEGORIES (A-H) =================
 const TOOLS = PFD_DATA["alat"].TOOLS;
 const CATEGORIES = PFD_DATA["alat"].CATEGORIES;
-const CAT_ICON=PFD_DATA["alat"].CAT_ICON;
 const SVG_I=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const STAR_ON='<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
 const STAR_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
 const CHEV=SVG_I('<path d="m9 18 6-6-6-6"/>');
 let homeCat='Semua';
-const CAT_TAG=PFD_DATA["alat"].CAT_TAG;
+const dvOf=n=>{ const c=CATEGORIES.find(c=>c.name===n); return c?` data-dv="${c.dv}"`:''; }; // rona divisi
+const relBtn=id=>TOOLS[id]?`<button type="button" class="seg-btn" onclick="runTool('${id}')"${dvOf(CATEGORIES.find(c=>c.items.includes(id))?.name)}>${TOOLS[id].label}</button>`:'';
 function renderHome(){
   const el=document.getElementById('homeList'); if(!el) return;
   const nq=norm(document.getElementById('toolSearch')?.value||'');
@@ -904,14 +932,15 @@ function renderHome(){
   const all=[]; CATEGORIES.forEach(c=>c.items.forEach(id=>{ if(ok(id)&&!all.includes(id)) all.push(id); }));
   const count=n=>n==='Semua'?all.length:all.filter(id=>inCat(n,id)).length;
   const tabs=document.getElementById('catTabs');
-  if(tabs) tabs.innerHTML=['Semua',...CATEGORIES.map(c=>c.name)].map(n=>`<button type="button" class="seg-btn" data-c="${n}" aria-pressed="${n===homeCat}">${n==='Semua'?'Semua Alat':n}<small>(${count(n)})</small></button>`).join('');
+  if(tabs) tabs.innerHTML=['Semua',...CATEGORIES.map(c=>c.name)].map(n=>`<button type="button" class="seg-btn" data-c="${n}"${dvOf(n)} aria-pressed="${n===homeCat}">${n==='Semua'?'Semua Alat':n}<small>(${count(n)})</small></button>`).join('');
   let ids=homeCat==='Semua'?all:all.filter(id=>inCat(homeCat,id));
   if(nq) ids=ids.map((id,i)=>[id,toolRank(id,nq),i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(x=>x[0]);
-  el.innerHTML=ids.map(id=>{ const t=TOOLS[id], f=favs.includes(id), c=catOf[id]||'', tg=CAT_TAG[(CAT_ICON[c]||['--blue'])[0]];
-    return `<article class="plate-card hm-card" role="button" tabindex="0" data-id="${id}"><span class="tag ${tg}">${c}</span><h3>${t.label}</h3><p>${t.sub}</p><span class="go">Buka alat klinis <span aria-hidden="true">→</span></span><button type="button" class="fav${f?' on':''}" data-fav="${id}" aria-pressed="${f}" aria-label="${f?'Hapus':'Tambah'} ${t.label.replace(/"/g,'')} ${f?'dari':'ke'} favorit">${f?STAR_ON:STAR_OFF}</button></article>`; }).join('')
-    ||`<p class="hm-empty">${onlyFav?'Belum ada alat favorit. Tekan ikon bintang pada kartu.':'Alat tidak ditemukan. Coba singkatan lain, mis. CURB, P/F, Light, TNM.'}</p>`;
-  const st=document.getElementById('homeStats');
-  if(st) st.innerHTML=`<div><b class="c-pr">${Object.keys(TOOLS).length}</b><span>Alat klinis</span></div><div><b>${CATEGORIES.length}</b><span>Divisi</span></div><div><b class="c-cm">${favs.length}</b><span>Favorit</span></div>`;
+  const card=(id,tag)=>{ const t=TOOLS[id], f=favs.includes(id), c=catOf[id]||'';
+    return `<article class="plate-card hm-card" role="button" tabindex="0" data-id="${id}"${dvOf(c)}>${tag?`<span class="tag dv-t">${c}</span>`:''}<h4>${t.label}</h4><p>${t.sub}</p><button type="button" class="fav${f?' on':''}" data-fav="${id}" aria-pressed="${f}" aria-label="${f?'Hapus':'Tambah'} ${t.label.replace(/"/g,'')} ${f?'dari':'ke'} favorit">${f?STAR_ON:STAR_OFF}</button></article>`; };
+  // tanpa pencarian: kartu dikelompokkan menurut divisi; saat mencari: satu daftar menurut kecocokan
+  const flat=nq||onlyFav, cats=CATEGORIES.filter(c=>homeCat==='Semua'||c.name===homeCat);
+  el.innerHTML=!ids.length?`<p class="hm-empty">${onlyFav?'Belum ada alat favorit. Tekan ikon bintang pada kartu.':'Alat tidak ditemukan. Coba singkatan lain, mis. CURB, P/F, Light, TNM.'}</p>`:flat?`<div class="hm-grid">${ids.map(id=>card(id,1)).join('')}</div>`
+    :cats.map(c=>{ const it=ids.filter(id=>c.items.includes(id)); return `<section class="hm-sec" data-dv="${c.dv}"><h3>${c.name}<small>${it.length} alat</small></h3><div class="hm-grid">${it.map(id=>card(id)).join('')}</div>${homeCat!=='Semua'&&c.rel?`<div class="rel"><b>Alat terkait</b>${c.rel.map(relBtn).join('')}</div>`:''}</section>`; }).join('');
   const ft=document.getElementById('favToggle'); if(ft) ft.setAttribute('aria-pressed',onlyFav);
   const fs=document.getElementById('favStar'); if(fs) fs.textContent=onlyFav?'★':'☆';
   const fc=document.getElementById('favCount'); if(fc) fc.textContent=favs.length;
@@ -1292,7 +1321,7 @@ bsi:{title:'Bronchiectasis Severity Index (BSI)',sub:'Chalmers JD dkk. Am J Resp
   fields:[
     {id:'age',type:'radio',def:0,label:'Usia (tahun)',options:[{label:'<50',points:0},{label:'50–69',points:2},{label:'70–79',points:4},{label:'≥80',points:6}]},
     {id:'bmi',type:'radio',def:1,label:'IMT (kg/m²)',options:[{label:'<18,5',points:2},{label:'≥18,5',points:0}]},
-    {id:'fev',type:'radio',def:0,label:'FEV1 % prediksi',options:[{label:'>80%',points:0},{label:'50–80%',points:1},{label:'30–49%',points:2},{label:'<30%',points:3}]},
+    {id:'fev',type:'radio',def:0,label:'VEP1 % prediksi',options:[{label:'>80%',points:0},{label:'50–80%',points:1},{label:'30–49%',points:2},{label:'<30%',points:3}]},
     {id:'hosp',type:'checkbox',label:'Rawat inap karena eksaserbasi dalam 2 tahun terakhir',points:5},
     {id:'exac',type:'radio',def:0,label:'Eksaserbasi dalam 1 tahun terakhir',options:[{label:'0–2 kali',points:0},{label:'≥3 kali',points:2}]},
     {id:'mrc',type:'radio',def:0,label:'Skala sesak MRC',options:[{label:'1–3',points:0},{label:'4',points:2},{label:'5',points:3}]},
@@ -1333,7 +1362,7 @@ function updateScoreTotal(){
   const s = SCORES[currentScore];
   const total = Object.values(scoreState).reduce((a,b)=>a+b,0);
   const r = s.interpret(total);
-  let extra='';if(currentScore.startsWith('news2')&&Object.entries(scoreState).some(([k,v])=>k!=='o2'&&v===3))extra+='<div class="mini-note" style="margin-top:8px">⚠️ Ada satu parameter bernilai 3: reviu segera oleh klinisi dalam 30 menit walaupun skor total rendah.</div>';if(currentScore==='wells'){const unstable='<li><b>Bila tidak stabil:</b> resusitasi, oksigenasi sesuai kebutuhan, ekokardiografi bedside, dan pertimbangkan reperfusi emergensi bila sesuai.</li>'; const advice=total<=4?'<li><b>Wells ≤4:</b> lakukan D-dimer sensitivitas tinggi bila sesuai. Bila negatif, emboli paru dapat disingkirkan pada populasi yang sesuai; bila positif, lanjutkan pencitraan CTPA atau V/Q.</li>':'<li><b>Wells &gt;4:</b> lanjutkan pencitraan CTPA atau V/Q; D-dimer tidak digunakan untuk menyingkirkan emboli paru pada kelompok ini.</li>'; extra='<div class="pathway-block"><h4>Saran tata laksana</h4><ul>'+unstable+advice+'</ul></div>';}document.getElementById('scoreTotalBox').innerHTML = `<b>${total} poin</b>${r.cat}<br>${r.text}${extra}`;
+  let extra='';if(currentScore.startsWith('news2')&&Object.entries(scoreState).some(([k,v])=>k!=='o2'&&v===3))extra+='<div class="mini-note" style="margin-top:8px">Ada satu parameter bernilai 3: reviu segera oleh klinisi dalam 30 menit walaupun skor total rendah.</div>';if(currentScore==='wells'){const unstable='<li><b>Bila tidak stabil:</b> resusitasi, oksigenasi sesuai kebutuhan, ekokardiografi bedside, dan pertimbangkan reperfusi emergensi bila sesuai.</li>'; const advice=total<=4?'<li><b>Wells ≤4:</b> lakukan D-dimer sensitivitas tinggi bila sesuai. Bila negatif, emboli paru dapat disingkirkan pada populasi yang sesuai; bila positif, lanjutkan pencitraan CTPA atau V/Q.</li>':'<li><b>Wells &gt;4:</b> lanjutkan pencitraan CTPA atau V/Q; D-dimer tidak digunakan untuk menyingkirkan emboli paru pada kelompok ini.</li>'; extra='<div class="pathway-block"><h4>Saran tata laksana</h4><ul>'+unstable+advice+'</ul></div>';}document.getElementById('scoreTotalBox').innerHTML = `<b>${total} poin</b>${r.cat}<br>${r.text}${extra}`;
 }
 
 // ================= CUSTOM CALCULATORS =================
@@ -1355,7 +1384,7 @@ psiport:()=>tabsHtml('pna',[['cap','CAP: PSI/PORT dan CURB-65',capHtml()],
   ['vak','Vaksinasi pneumokokus',refPart('pcv')]]),
 peakflow:()=>`
   <div class="pathway-block"><h4>Data pasien (Pneumobile)</h4><div class="clinical-grid">${pnmFields('pf','calcPeakFlow',true)}</div></div>
-  <div class="pathway-block"><h4>Hasil pengukuran</h4><div class="clinical-grid"><div class="field"><label>Satuan APE</label><select id="pfUnit" onchange="calcPeakFlow()"><option value="lmin">L/menit</option><option value="ls">L/detik</option></select></div><div class="field"><label>APE aktual</label><input type="number" id="pfActual" oninput="calcPeakFlow()"></div><div class="field"><label>APE terbaik pribadi (opsional)</label><input type="number" id="pfBest" oninput="calcPeakFlow()"></div><div class="field"><label>Hasil FEV1 (mL, opsional)</label><input type="number" id="pfFev" oninput="calcPeakFlow()"></div><div class="field"><label>Hasil FVC (mL, opsional)</label><input type="number" id="pfFvc" oninput="calcPeakFlow()"></div></div></div>
+  <div class="pathway-block"><h4>Hasil pengukuran</h4><div class="clinical-grid"><div class="field"><label>Satuan APE</label><select id="pfUnit" onchange="calcPeakFlow()"><option value="lmin">L/menit</option><option value="ls">L/detik</option></select></div><div class="field"><label>APE aktual</label><input type="number" id="pfActual" oninput="calcPeakFlow()"></div><div class="field"><label>APE terbaik pribadi (opsional)</label><input type="number" id="pfBest" oninput="calcPeakFlow()"></div><div class="field"><label>Hasil VEP1 (mL, opsional)</label><input type="number" id="pfFev" oninput="calcPeakFlow()"></div><div class="field"><label>Hasil KVP (mL, opsional)</label><input type="number" id="pfFvc" oninput="calcPeakFlow()"></div></div></div>
   <div class="score-total" id="pfTotalBox">Pilih jenis kelamin, isi usia dan tinggi badan.</div>
   <div class="disclaimer">${PNM_NOTE} Zona: hijau ≥80%, kuning 50–79%, merah &lt;50% dari nilai terbaik pribadi (bila ada) atau prediksi.</div>`,
 o2calc:()=>`
@@ -1411,18 +1440,18 @@ infusion:()=>`
   <div class="disclaimer">Kalkulator ini hanya konversi matematis. Verifikasi obat, konsentrasi, dosis maksimum, satuan, kompatibilitas, serta laju pompa secara independen sebelum pemberian.</div>`,
 spirometry:()=>`
   <button type="button" class="mini-btn sp-link" onclick="openView('spiro')">Tonton tutorial dan animasi spirometri</button>
-  <div class="pathway-block"><h4>Prediksi Pneumobile (opsional)</h4><div class="clinical-grid">${pnmFields('spn','pnmFillSpiro',true)}</div><div class="mini-note" id="spPnmOut">Isi untuk mengisi FEV1/FVC prediksi otomatis bila kolom prediksi kosong.</div></div>
+  <div class="pathway-block"><h4>Prediksi Pneumobile (opsional)</h4><div class="clinical-grid">${pnmFields('spn','pnmFillSpiro',true)}</div><div class="mini-note" id="spPnmOut">Isi untuk mengisi VEP1/KVP prediksi otomatis bila kolom prediksi kosong.</div></div>
   <div class="pathway-block"><h4>Pre-BD</h4>
-  <div class="clinical-grid"><div class="field"><label>FEV1 pre-BD (L)</label><input type="number" step="0.01" id="spFevPre" oninput="calcSpirometry()"></div><div class="field"><label>FVC pre-BD (L)</label><input type="number" step="0.01" id="spFvcPre" oninput="calcSpirometry()"></div><div class="field"><label>FEV1 prediksi (L)</label><input type="number" step="0.01" id="spFevPred" oninput="calcSpirometry()"></div><div class="field"><label>FVC prediksi (L)</label><input type="number" step="0.01" id="spFvcPred" oninput="calcSpirometry()"></div></div></div>
+  <div class="clinical-grid"><div class="field"><label>VEP1 pre-BD (L)</label><input type="number" step="0.01" id="spFevPre" oninput="calcSpirometry()"></div><div class="field"><label>KVP pre-BD (L)</label><input type="number" step="0.01" id="spFvcPre" oninput="calcSpirometry()"></div><div class="field"><label>VEP1 prediksi (L)</label><input type="number" step="0.01" id="spFevPred" oninput="calcSpirometry()"></div><div class="field"><label>KVP prediksi (L)</label><input type="number" step="0.01" id="spFvcPred" oninput="calcSpirometry()"></div></div></div>
   <div class="pathway-block"><h4>Z-score / LLN (ERS/ATS 2022, persamaan GLI)</h4>
-  <div class="clinical-grid"><div class="field"><label>z-score FEV1/FVC</label><input type="number" step="0.01" id="spZRatio" oninput="calcSpirometry()"></div><div class="field"><label>z-score FEV1</label><input type="number" step="0.01" id="spZFev" oninput="calcSpirometry()"></div><div class="field"><label>z-score FVC</label><input type="number" step="0.01" id="spZFvc" oninput="calcSpirometry()"></div><div class="field"><label>LLN FEV1/FVC (mis. 0,68; bila z tidak ada)</label><input type="number" step="0.01" id="spLlnRatio" oninput="calcSpirometry()"></div><div class="field"><label>LLN FVC (L, bila z tidak ada)</label><input type="number" step="0.01" id="spLlnFvc" oninput="calcSpirometry()"></div></div>
+  <div class="clinical-grid"><div class="field"><label>z-score VEP1/KVP</label><input type="number" step="0.01" id="spZRatio" oninput="calcSpirometry()"></div><div class="field"><label>z-score VEP1</label><input type="number" step="0.01" id="spZFev" oninput="calcSpirometry()"></div><div class="field"><label>z-score KVP</label><input type="number" step="0.01" id="spZFvc" oninput="calcSpirometry()"></div><div class="field"><label>LLN VEP1/KVP (mis. 0,68; bila z tidak ada)</label><input type="number" step="0.01" id="spLlnRatio" oninput="calcSpirometry()"></div><div class="field"><label>LLN KVP (L, bila z tidak ada)</label><input type="number" step="0.01" id="spLlnFvc" oninput="calcSpirometry()"></div></div>
   <div class="mini-note">LLN = z-score −1,645 (persentil ke-5). Ambil z-score/LLN dari laporan alat spirometri (GLI 2012 atau GLI Global 2022).</div></div>
   <div class="pathway-block"><h4>Post-BD</h4>
-  <div class="clinical-grid"><div class="field"><label>FEV1 post-BD (L)</label><input type="number" step="0.01" id="spFevPost" oninput="calcSpirometry()"></div><div class="field"><label>FVC post-BD (L)</label><input type="number" step="0.01" id="spFvcPost" oninput="calcSpirometry()"></div></div></div>
+  <div class="clinical-grid"><div class="field"><label>VEP1 post-BD (L)</label><input type="number" step="0.01" id="spFevPost" oninput="calcSpirometry()"></div><div class="field"><label>KVP post-BD (L)</label><input type="number" step="0.01" id="spFvcPost" oninput="calcSpirometry()"></div></div></div>
   <div class="pathway-block"><h4>Parameter tambahan</h4><div class="clinical-grid"><div class="field"><label>KV (L, opsional untuk udara terperangkap)</label><input type="number" step="0.01" id="spVc" oninput="calcSpirometry()"></div><div class="field"><label>APE pre-BD (L/menit, opsional)</label><input type="number" id="spPefPre" oninput="calcSpirometry()"></div><div class="field"><label>APE post-BD (L/menit, opsional)</label><input type="number" id="spPefPost" oninput="calcSpirometry()"></div><div class="field"><label>KV % prediksi (opsional)</label><input type="number" id="spVcPct" oninput="calcSpirometry()"></div><div class="field"><label>DLCO % prediksi (opsional)</label><input type="number" id="spDlco" oninput="calcSpirometry()"></div></div></div>
-  <div class="score-total" id="spBox">Isi minimal FEV1 dan FVC pre-BD.</div>
+  <div class="score-total" id="spBox">Isi minimal VEP1 dan KVP pre-BD.</div>
   <div class="sp-mini" id="spCurve"></div>
-  <div class="disclaimer">Interpretasi fisiologis memakai ERS/ATS 2022 (LLN/z-score). Diagnosis klinis PPOK tetap memakai kriteria GOLD (FEV1/FVC post-BD <0,70) dalam konteks klinis yang sesuai; keduanya ditampilkan terpisah. Spirometri normal tidak menyingkirkan penyakit paru. Restriksi harus dikonfirmasi dengan TLC. Kriteria kualitas: 3 manuver acceptable, 2 reprodusibel (beda ≤150 mL), maksimal 8 kali.</div>`,
+  <div class="disclaimer">Interpretasi fisiologis memakai ERS/ATS 2022 (LLN/z-score). Diagnosis klinis PPOK tetap memakai kriteria GOLD (VEP1/KVP post-BD <0,70) dalam konteks klinis yang sesuai; keduanya ditampilkan terpisah. Spirometri normal tidak menyingkirkan penyakit paru. Restriksi harus dikonfirmasi dengan TLC. Kriteria kualitas: 3 manuver acceptable, 2 reprodusibel (beda ≤150 mL), maksimal 8 kali.</div>`,
 chemodose:()=>`
   <div class="formula-box">BSA Mosteller = √[(tinggi cm × berat kg)/3600]. Dosis = BSA × mg/m². Perhitungan AUC karboplatin: dosis (mg) = target AUC × (GFR/CrCl + 25). Verifikasi metode GFR/CrCl dan batas fungsi ginjal sesuai protokol.</div>
   <div class="field"><label>Tinggi badan (cm)</label><input type="number" id="chHeight" oninput="calcChemoDose()"></div>
@@ -1467,15 +1496,16 @@ mesothelioma:()=>`
   <div class="disclaimer">Diagnosis memerlukan histopatologi dan imunohistokimia. Reseksi hanya pada pasien sangat terpilih di pusat berpengalaman; keputusan wajib multidisiplin.</div>`,
 recist:()=>`
   <div class="pathway-block"><h4>Komponen RECIST 1.1</h4><ol><li><b>Subjektif:</b> keluhan stabil / perbaikan / perburukan.</li><li><b>Semisubjektif:</b> berat badan.</li><li><b>Objektif:</b> evaluasi Pindai tomografi terkomputasi, idealnya dengan protokol dan ketebalan slice yang konsisten (5 mm sesuai kerangka aplikasi).</li></ol></div>
-  <div class="pathway-block"><h4>Lesi target / measurable</h4><ul><li><b>Massa:</b> Pindai tomografi terkomputasi >1 cm; foto toraks >2 cm; pemeriksaan fisik >1 cm pada lesi yang dapat diukur secara klinis.</li><li><b>KGB:</b> ≥1,5 cm sumbu pendek.</li><li>Bila terdapat beberapa lesi target di beberapa organ: pilih lesi terbesar dan paling reproducible; maksimal 5 lesi total dan maksimal 2 lesi per organ.</li></ul></div>
+  <div class="pathway-block"><h4>Lesi target / measurable</h4><ul><li><b>Massa:</b> ≥10 mm pada CT (ketebalan irisan ≤5 mm) atau pemeriksaan fisis dengan jangka sorong; ≥20 mm pada foto toraks.</li><li><b>KGB:</b> ≥15 mm sumbu pendek pada CT.</li><li>Bila terdapat beberapa lesi target di beberapa organ: pilih lesi terbesar dan paling reproducible; maksimal 5 lesi total dan maksimal 2 lesi per organ.</li></ul></div>
   <div class="pathway-block"><h4>Istilah pengukuran</h4><ul><li><b>Sumbu panjang (long axis):</b> diameter terpanjang lesi non-nodal pada bidang aksial; dipakai untuk massa/lesi padat (target bila ≥10 mm).</li><li><b>Sumbu pendek (short axis):</b> diameter terpanjang yang tegak lurus terhadap sumbu panjang; dipakai untuk KGB (target bila ≥15 mm; normal &lt;10 mm).</li><li><b>Nadir:</b> jumlah diameter (SLD) terkecil yang pernah tercatat sejak baseline, termasuk baseline bila belum pernah mengecil. Nadir menjadi acuan PD (≥20% dan ≥5 mm dari nadir); baseline menjadi acuan PR (≥30%).</li></ul></div>
   <div id="recistLesions"></div>
-  <div class="pathway-block"><h4>Lesi non-target / non-measurable</h4><ul><li>Massa <1 cm, KGB 1–1,4 cm.</li><li>True unmeasurable: efusi pleura, efusi perikard, asites, lesi leptomeningeal.</li><li>Organomegali yang terukur secara fisik tetapi tidak terukur secara radiologis.</li></ul></div>
+  <div class="pathway-block"><h4>Lesi non-target / non-measurable</h4><ul><li>Massa &lt;10 mm; KGB ≥10 sampai &lt;15 mm sumbu pendek.</li><li>True unmeasurable: efusi pleura, efusi perikard, asites, lesi leptomeningeal.</li><li>Organomegali yang terukur secara fisik tetapi tidak terukur secara radiologis.</li></ul></div>
   <div class="score-group"><div class="qlabel"><b>Lesi baru</b></div><label class="score-check"><input type="checkbox" id="reNew" onchange="calcRECIST()"> Lesi baru teridentifikasi</label></div>
   <div class="result-panel"><div class="result-body"><h3 style="margin-top:0">Overall Response / Lesi target</h3><div class="score-total" id="reBox">Tambahkan lesi target.</div><div class="mini-note" id="reReason"></div></div></div>
-  <div class="tx-block"><h4>Evaluasi lesi target</h4><table class="ref-table"><tr><td>CR</td><td>Lesi target hilang 100% dan bertahan 4 minggu.</td></tr><tr><td>PR</td><td>Lesi target mengecil ≥30% dari baseline.</td></tr><tr><td>SD</td><td>Tidak masuk PR atau PD.</td></tr><tr><td>PD</td><td>Lesi target membesar ≥20% dari nadir atau terdapat lesi baru.</td></tr></table></div>
+  <div class="tx-block"><h4>Evaluasi lesi target</h4><table class="ref-table"><tr><td>CR</td><td>Semua lesi target non-nodal hilang dan semua KGB &lt;10 mm sumbu pendek.</td></tr><tr><td>PR</td><td>Lesi target mengecil ≥30% dari baseline.</td></tr><tr><td>SD</td><td>Tidak masuk PR atau PD.</td></tr><tr><td>PD</td><td>Jumlah diameter naik ≥20% dan ≥5 mm dari nadir, atau terdapat lesi baru.</td></tr></table></div>
   <div class="pathway-block"><h4>Evaluasi lesi non-target</h4><ul><li><b>CR:</b> semua lesi non-target hilang.</li><li><b>Non-CR/Non-PD:</b> lesi non-target persisten.</li><li><b>PD:</b> lesi non-target baru/progresi yang jelas sesuai evaluasi keseluruhan.</li></ul></div>
-  <div class="pathway-block"><h4>Overall Response</h4><div id="recistTx"></div></div>
+  ${chemoPlanHtml('rcP')}
+  <p class="tn-note">Rujukan: <sup>1</sup>NCCN SCLC v1.2027; <sup>7</sup>NCCN NSCLC v2.2027; <sup>9</sup>Azzoli CG, et al. J Clin Oncol. 2009;27(36):6251–66; <sup>10</sup>Eisenhauer EA, et al. Eur J Cancer. 2009;45(2):228–47.</p>
   <div class="disclaimer">RECIST 1.1 harus diterapkan sesuai protokol pencitraan dan penelitian/klinis yang digunakan. Ukuran baseline, nadir, dan current harus berasal dari pemeriksaan yang comparable.</div>`,
 egfrTox:()=>`<div class="field"><label>1. Pilihan efek samping kemoterapi</label><select id="toxType" onchange="refreshToxGrades()">${Object.entries(TOX).map(([k,x])=>`<option value="${k}">${x.n}</option>`).join('')}</select></div><div class="pathway-block"><h4>2. Grade CTCAE v5.0</h4><div id="toxNums" class="clinical-grid"></div><div class="field"><label>Grade (otomatis dari angka bila diisi; dapat diubah manual)</label><select id="toxGrade" onchange="calcEgfrTox()"></select></div><div id="toxDef" class="mini-note"></div></div><div class="pathway-block"><h4>3. Saran tata laksana</h4><div class="score-total" id="toxBox"></div></div><div class="disclaimer">Grade mengikuti CTCAE v5.0. Keputusan tunda, reduksi, atau penghentian disesuaikan dengan label obat, regimen, dan protokol institusi.</div>`,
 tpt:()=>`
@@ -1484,7 +1514,7 @@ tpt:()=>`
   <div class="field"><label>Regimen TPT</label><select id="tptReg" onchange="calcTPT()"><option value="6H">6H</option><option value="3RH">3RH</option><option value="3HP">3HP</option><option value="1HP">1HP</option><option value="4R">4R</option><option value="6Lfx">6Lfx (kontak TB MDR/RR)</option></select></div>
   <div class="score-total" id="tptBox"></div>
   <div class="disclaimer">Bila kemudian terbukti TB bakteriologis: hentikan TPT dan mulai regimen OAT. Selesai semua dosis disebut pengobatan lengkap, bukan “sembuh”. Periksa interaksi rifapentine/rifampisin.</div>`,
-  asthmaPeak:()=>`<div class="pathway-block"><h4>Data pasien (Pneumobile)</h4><div class="clinical-grid">${pnmFields('ap','calcAsthmaPeak',false)}</div></div><div class="pathway-block"><h4>Pengukuran APE</h4><div class="clinical-grid"><div class="field"><label>Satuan APE</label><select id="apUnit" onchange="calcAsthmaPeak()"><option value="lmin">L/menit</option><option value="ls">L/detik</option></select></div><div class="field"><label>APE pagi</label><input type="number" id="apMorning" oninput="calcAsthmaPeak()"></div><div class="field"><label>APE malam</label><input type="number" id="apNight" oninput="calcAsthmaPeak()"></div><div class="field"><label>APE terbaik pribadi (opsional)</label><input type="number" id="apBest" oninput="calcAsthmaPeak()"></div><div class="field"><label>Kenaikan FEV1/APE pasca-bronkodilator (%)</label><input type="number" id="apPostBD" oninput="calcAsthmaPeak()"></div></div></div><div class="score-group"><div class="qlabel"><b>Kontrol gejala GINA — dalam 4 minggu terakhir</b></div><label class="score-check"><input type="checkbox" id="gcDay" onchange="calcAsthmaPeak()"> Gejala siang &gt;2×/minggu</label><label class="score-check"><input type="checkbox" id="gcNight" onchange="calcAsthmaPeak()"> Terbangun malam karena asma</label><label class="score-check"><input type="checkbox" id="gcReliever" onchange="calcAsthmaPeak()"> Reliever SABA &gt;2×/minggu</label><label class="score-check"><input type="checkbox" id="gcActivity" onchange="calcAsthmaPeak()"> Aktivitas terbatas karena asma</label></div><div class="score-total" id="asthmaPeakBox">Isi APE pagi dan malam.</div><div class="disclaimer">${PNM_NOTE}</div>`,
+  asthmaPeak:()=>`<div class="pathway-block"><h4>Data pasien (Pneumobile)</h4><div class="clinical-grid">${pnmFields('ap','calcAsthmaPeak',false)}</div></div><div class="pathway-block"><h4>Pengukuran APE</h4><div class="clinical-grid"><div class="field"><label>Satuan APE</label><select id="apUnit" onchange="calcAsthmaPeak()"><option value="lmin">L/menit</option><option value="ls">L/detik</option></select></div><div class="field"><label>APE pagi</label><input type="number" id="apMorning" oninput="calcAsthmaPeak()"></div><div class="field"><label>APE malam</label><input type="number" id="apNight" oninput="calcAsthmaPeak()"></div><div class="field"><label>APE terbaik pribadi (opsional)</label><input type="number" id="apBest" oninput="calcAsthmaPeak()"></div><div class="field"><label>Kenaikan VEP1/APE pasca-bronkodilator (%)</label><input type="number" id="apPostBD" oninput="calcAsthmaPeak()"></div></div></div><div class="score-group"><div class="qlabel"><b>Kontrol gejala GINA — dalam 4 minggu terakhir</b></div><label class="score-check"><input type="checkbox" id="gcDay" onchange="calcAsthmaPeak()"> Gejala siang &gt;2×/minggu</label><label class="score-check"><input type="checkbox" id="gcNight" onchange="calcAsthmaPeak()"> Terbangun malam karena asma</label><label class="score-check"><input type="checkbox" id="gcReliever" onchange="calcAsthmaPeak()"> Reliever SABA &gt;2×/minggu</label><label class="score-check"><input type="checkbox" id="gcActivity" onchange="calcAsthmaPeak()"> Aktivitas terbatas karena asma</label></div><div class="score-total" id="asthmaPeakBox">Isi APE pagi dan malam.</div><div class="disclaimer">${PNM_NOTE}</div>`,
   cancerRisk:()=>cancerRiskHtml(),
   sofa2:()=>sofa2Html(),
   tbRoEso:()=>`<div class="calc-card"><div class="field"><label>1. Efek samping obat (ESO)</label><select id="tbEsoType" onchange="calcTBROESO()"><option value="qt">Pemanjangan QTcF</option><option value="aki">Gagal ginjal akut</option><option value="k">Hipokalemia</option><option value="liver">Peningkatan fungsi hati</option><option value="optic">Neuritis optik</option><option value="gi">Saluran pencernaan</option><option value="neuropathy">Neuropati perifer</option><option value="depression">Depresi</option><option value="sleep">Gangguan tidur</option><option value="suicide">Percobaan bunuh diri</option><option value="thyroid">Hipotiroidisme</option><option value="skin">Perubahan warna kulit</option><option value="mucocut">Gejala mukokutaneus</option><option value="arth">Atralgia/artritis</option><option value="tendon">Tendinopati</option><option value="heme">Hematologi</option></select></div><div class="field"><label>2. Derajat keparahan</label><select id="tbEsoGrade" onchange="calcTBROESO()"><option value="1">Derajat 1 (ringan)</option><option value="2">Derajat 2 (sedang)</option><option value="3">Derajat 3 (berat)</option><option value="4">Derajat 4 (mengancam nyawa)</option></select></div><div class="mini-note">3. Saran tata laksana ditampilkan setelah ESO dan derajat dipilih.</div></div><div class="score-total" id="tbEsoBox"></div>`,
@@ -1503,7 +1533,7 @@ function calcAsthmaPeak(){
   const m=toL(am), n=toL(an), v=Math.abs(n-m)/((n+m)/2)*100, ref=best>0?toL(best):(P?P.apeMin:null);
   const varTxt=v>10?'>10% → variabilitas berlebih (mendukung asma bila dirata-rata 1–2 minggu)':'≤10% → tidak berlebih pada pengukuran ini';
   const pc=x=>ref?` (${(x/ref*100).toFixed(0)}% ${best>0?'terbaik pribadi':'prediksi'})`:'';
-  b.innerHTML=`<b>Variabilitas diurnal APE: ${v.toFixed(1)}%</b>${varTxt}<br>APE pagi ${m.toFixed(0)} L/menit${pc(m)} · malam ${n.toFixed(0)} L/menit${pc(n)}<br>${predTxt}${ref?`<br>${apeZone(Math.min(m,n)/ref*100)[0]} berdasarkan APE terendah`:''}<br>Kontrol gejala GINA (4 minggu terakhir): <b style="display:inline;font-size:inherit">${ctrl}</b> (${q}/4 ya)${Number.isFinite(post)?`<br>Kenaikan pasca-bronkodilator ${post}%${post>=12?' (≥12%: reversibilitas bermakna bila juga ≥200 mL pada FEV1)':''}`:''}<br><span style="opacity:.85">Derajat berat asma menurut GINA ditentukan setelah beberapa bulan terapi.</span>`;
+  b.innerHTML=`<b>Variabilitas diurnal APE: ${v.toFixed(1)}%</b>${varTxt}<br>APE pagi ${m.toFixed(0)} L/menit${pc(m)} · malam ${n.toFixed(0)} L/menit${pc(n)}<br>${predTxt}${ref?`<br>${apeZone(Math.min(m,n)/ref*100)[0]} berdasarkan APE terendah`:''}<br>Kontrol gejala GINA (4 minggu terakhir): <b style="display:inline;font-size:inherit">${ctrl}</b> (${q}/4 ya)${Number.isFinite(post)?`<br>Kenaikan pasca-bronkodilator ${post}%${post>=12?' (≥12%: reversibilitas bermakna bila juga ≥200 mL pada VEP1)':''}`:''}<br><span style="opacity:.85">Derajat berat asma menurut GINA ditentukan setelah beberapa bulan terapi.</span>`;
 }
 
 // ---------- Kartu resume diagnosis yang dapat disalin (dipakai CAP, TB, mediastinum) ----------
@@ -1569,7 +1599,6 @@ function tbIntHtml(){
   ${selField('tbiOat','Status OAT',[['no','Belum mulai OAT'],['yes','Dalam pengobatan OAT']],f)}
   <div id="tbiStartW" class="field"><label for="tbiStart">Tanggal mulai terapi (TMT)</label><input type="date" id="tbiStart" onchange="${f}()"></div>
   <div id="tbiNowW" class="field"><label for="tbiNow">Tanggal penilaian</label><input type="date" id="tbiNow" value="${today}" onchange="${f}()"></div>
-  <div id="tbiPhaseW">${selField('tbiPhase','Fase pengobatan',[['auto','Otomatis (bulan 1–2 awal, lalu lanjutan)'],['A','A: fase awal (intensif)'],['L','L: fase lanjutan']],f)}</div>
   </div></div>
   <div class="pathway-block"><h4>4. Data untuk dosis dan penyulit</h4><div class="clinical-grid">${numField('tbiW','Berat badan (kg)',f,'mis. 50')}${numField('tbiCrcl','CrCl (mL/menit, opsional)',f)}${numField('tbiAlt','ALT/AST (kali batas atas normal, opsional)',f)}</div>
   ${chkField('tbiHd','Hemodialisis',f)}${chkField('tbiHep','Gejala hepatitis (mual, muntah, nyeri perut, ikterus)',f)}${chkField('tbiIris','Curiga TB-IRIS setelah mulai ARV',f)}</div>
@@ -1604,7 +1633,7 @@ const tglID=s=>{const [y,m,d]=s.split('-');return `${+d}/${+m}/${y}`;};
 function calcTBInt(){
   const g=id=>document.getElementById(id), v=id=>g(id).value; if(!g('tbiDx')) return;
   const site=v('tbiSite'),org=v('tbiOrgan'),ep=site==='ep'||site==='both',hiv=v('tbiHiv'),oat=v('tbiOat')==='yes',tcm=v('tbTcm'),kase=v('tbiCase');
-  g('tbiOrganW').hidden=!ep; g('tbiArtW').hidden=hiv!=='+'; ['tbiStartW','tbiNowW','tbiPhaseW'].forEach(i=>g(i).hidden=!oat);
+  g('tbiOrganW').hidden=!ep; g('tbiArtW').hidden=hiv!=='+'; ['tbiStartW','tbiNowW'].forEach(i=>g(i).hidden=!oat);
   g('tbiCaseDef').innerHTML=`<b>${TB_CASE[kase][0]}:</b> ${TB_CASE[kase][1]}`;
   // bukti bakteriologis
   const bta=v('tbiBta'),cult=v('tbiCult'),ev=[];
@@ -1613,8 +1642,8 @@ function calcTBInt(){
   if(cult==='pos') ev.push('biakan M. tuberculosis positif');
   calcMDR(); const inhR=tcm==='rs'&&vSel('tbInh')==='res', rr=tcm==='rr', ds=!rr&&!inhR;
   const organ=TB_ORGAN.find(o=>o[0]===org)[1], loc={paru:'TB paru',milier:'TB milier',ep:`TB ekstraparu (${organ})`,both:`TB paru dan ekstraparu (${organ})`}[site];
-  const month=oat&&v('tbiStart')?tbiMonth(v('tbiStart'),v('tbiNow')):null, phase=v('tbiPhase')==='auto'?(month&&month>2?'L':'A'):v('tbiPhase');
-  const oatTxt=!oat?'belum mulai OAT':!month?'dalam pengobatan OAT bulan ke-? (mulai ?)':`dalam pengobatan OAT bulan ke-${month}${phase} (mulai ${tglID(v('tbiStart'))})`;
+  const month=oat&&v('tbiStart')?tbiMonth(v('tbiStart'),v('tbiNow')):null;
+  const oatTxt=!oat?'belum mulai OAT':!month?'dalam pengobatan OAT bulan ke-? (mulai ?)':`dalam pengobatan OAT bulan ke-${month} (mulai ${tglID(v('tbiStart'))})`;
   g('tbiDx').value=`${loc}${rr?' resistan rifampisin':inhR?' monoresistan INH':''} ${ev.length?`terkonfirmasi bakteriologis (${ev.join('; ')})`:'terdiagnosis klinis'} ${TB_CASE_TXT[kase]}, HIV (${hiv})${hiv==='+'?(v('tbiArt')==='yes'?' dalam terapi ARV':' belum ARV'):''}, ${oatTxt}`;
   // sinkron ke modul
   const put=(id,x)=>{const e=g(id);if(e)e.value=x;}, w=v('tbiW'), cr=parseFloat(v('tbiCrcl')), hd=vChk('tbiHd');
@@ -1946,7 +1975,7 @@ function pnmFields(pre,fn,withW){
   return `<div class="field"><label>Jenis kelamin</label><select id="${pre}Sex" onchange="${fn}()"><option value="m">Laki-laki</option><option value="f">Perempuan</option></select></div><div class="field"><label>Usia (tahun)</label><input type="number" id="${pre}Age" min="5" max="100" oninput="${fn}()"></div><div class="field"><label>Tinggi badan (cm)</label><input type="number" id="${pre}Ht" min="100" max="220" oninput="${fn}()"></div>${withW?`<div class="field"><label>Berat badan (kg, opsional untuk IMT)</label><input type="number" id="${pre}Wt" oninput="${fn}()"></div>`:''}`;
 }
 function pnmRead(pre){ const v=id=>parseFloat(document.getElementById(pre+id)?.value); const sex=document.getElementById(pre+'Sex')?.value||'m', age=v('Age'), ht=v('Ht'), wt=v('Wt'); return {sex,age,ht,wt,pred:pnmPred(sex,age,ht),bmi:(wt>0&&ht>0)?wt/((ht/100)**2):null}; }
-const PNM_NOTE='Persamaan prediksi Pneumobile (workbook RSP, Sept–Okt 2014; usia ≥21 dan <21 tahun dibedakan pada FEV1/FVC). Belum ada publikasi atau validasi eksternal; gunakan bersama nilai terbaik pribadi dan konteks klinis.';
+const PNM_NOTE='Persamaan prediksi Pneumobile (workbook RSP, Sept–Okt 2014; usia ≥21 dan <21 tahun dibedakan pada VEP1/KVP). Belum ada publikasi atau validasi eksternal; gunakan bersama nilai terbaik pribadi dan konteks klinis.';
 function apeZone(pct){ return pct>=80?['Zona hijau','≥80%','var(--ok)']:pct>=50?['Zona kuning','50–79%','var(--amber)']:['Zona merah','<50%','var(--red)']; }
 function calcPeakFlow(){
   const box=document.getElementById('pfTotalBox'); if(!box) return;
@@ -1955,16 +1984,16 @@ function calcPeakFlow(){
   const act=parseFloat(document.getElementById('pfActual')?.value), best=parseFloat(document.getElementById('pfBest')?.value);
   const fev=parseFloat(document.getElementById('pfFev')?.value), fvc=parseFloat(document.getElementById('pfFvc')?.value);
   if(!r.pred){ box.innerHTML='Pilih jenis kelamin, isi usia dan tinggi badan.'; return; }
-  const P=r.pred, out=[`<b>APE prediksi: ${P.apeMin.toFixed(0)} L/menit</b>(${P.ape.toFixed(2)} L/detik) · FEV1 prediksi ${P.fev1.toFixed(0)} mL · FVC prediksi ${P.fvc.toFixed(0)} mL`];
+  const P=r.pred, out=[`<b>APE prediksi: ${P.apeMin.toFixed(0)} L/menit</b>(${P.ape.toFixed(2)} L/detik) · VEP1 prediksi ${P.fev1.toFixed(0)} mL · KVP prediksi ${P.fvc.toFixed(0)} mL`];
   if(r.bmi) out.push(`IMT ${r.bmi.toFixed(1)} kg/m²`);
   if(Number.isFinite(act)&&act>0){
     const a=toLmin(act), pct=a/P.apeMin*100, ref=Number.isFinite(best)&&best>0?toLmin(best):null, pctB=ref?a/ref*100:null, z=apeZone(pctB??pct);
     out.push(`APE aktual ${a.toFixed(0)} L/menit = <b style="display:inline;font-size:inherit">${pct.toFixed(0)}% prediksi</b>${ref?` · ${pctB.toFixed(0)}% nilai terbaik pribadi`:''}`);
     out.push(`<span style="color:${z[2]};font-weight:700">${z[0]} (${z[1]} ${ref?'nilai terbaik pribadi':'prediksi'})</span>`);
   }
-  if(Number.isFinite(fev)&&fev>0) out.push(`FEV1 ${fev.toFixed(0)} mL = ${(fev/P.fev1*100).toFixed(0)}% prediksi`);
-  if(Number.isFinite(fvc)&&fvc>0) out.push(`FVC ${fvc.toFixed(0)} mL = ${(fvc/P.fvc*100).toFixed(0)}% prediksi`);
-  if(fev>0&&fvc>0) out.push(`FEV1/FVC (hasil ukur) = ${(fev/fvc*100).toFixed(0)}%`);
+  if(Number.isFinite(fev)&&fev>0) out.push(`VEP1 ${fev.toFixed(0)} mL = ${(fev/P.fev1*100).toFixed(0)}% prediksi`);
+  if(Number.isFinite(fvc)&&fvc>0) out.push(`KVP ${fvc.toFixed(0)} mL = ${(fvc/P.fvc*100).toFixed(0)}% prediksi`);
+  if(fev>0&&fvc>0) out.push(`VEP1/KVP (hasil ukur) = ${(fev/fvc*100).toFixed(0)}%`);
   box.innerHTML=out.join('<br>');
 }
 function calcO2(){
@@ -2018,53 +2047,53 @@ function pnmFillSpiro(){
 function pnmSpiroInfo(){
   const r=pnmRead('spn'), o=document.getElementById('spPnmOut'); if(!o||!r.pred) return;
   const pef=parseFloat(document.getElementById('spPefPre')?.value);
-  o.innerHTML=`Prediksi Pneumobile: FEV1 ${(r.pred.fev1/1000).toFixed(2)} L · FVC ${(r.pred.fvc/1000).toFixed(2)} L · APE ${r.pred.apeMin.toFixed(0)} L/menit${pef>0?` · APE pre-BD = ${(pef/r.pred.apeMin*100).toFixed(0)}% prediksi`:''}${r.bmi?` · IMT ${r.bmi.toFixed(1)}`:''}. ${PNM_NOTE}`;
+  o.innerHTML=`Prediksi Pneumobile: VEP1 ${(r.pred.fev1/1000).toFixed(2)} L · KVP ${(r.pred.fvc/1000).toFixed(2)} L · APE ${r.pred.apeMin.toFixed(0)} L/menit${pef>0?` · APE pre-BD = ${(pef/r.pred.apeMin*100).toFixed(0)}% prediksi`:''}${r.bmi?` · IMT ${r.bmi.toFixed(1)}`:''}. ${PNM_NOTE}`;
 }
 function calcSpirometry(){
   const box=document.getElementById('spBox'), errs=[]; if(typeof pnmSpiroInfo==='function') pnmSpiroInfo();
   const g=(id,lo,hi,lb)=>{const r=vNum(id,lo,hi,lb); if(r.err) errs.push(r.err); return r.v;};
-  const fevPre=g('spFevPre',0.1,8,'FEV1 pre-BD'), fvcPre=g('spFvcPre',0.1,10,'FVC pre-BD'), fevPred=g('spFevPred',0.2,8,'FEV1 prediksi'), fvcPred=g('spFvcPred',0.2,10,'FVC prediksi');
-  const fevPost=g('spFevPost',0.1,8,'FEV1 post-BD'), fvcPost=g('spFvcPost',0.1,10,'FVC post-BD');
-  const zR=g('spZRatio',-8,5,'z FEV1/FVC'), zF=g('spZFev',-10,5,'z FEV1'), zV=g('spZFvc',-10,5,'z FVC'), llnR=g('spLlnRatio',0.3,1,'LLN FEV1/FVC'), llnF=g('spLlnFvc',0.2,10,'LLN FVC');
+  const fevPre=g('spFevPre',0.1,8,'VEP1 pre-BD'), fvcPre=g('spFvcPre',0.1,10,'KVP pre-BD'), fevPred=g('spFevPred',0.2,8,'VEP1 prediksi'), fvcPred=g('spFvcPred',0.2,10,'KVP prediksi');
+  const fevPost=g('spFevPost',0.1,8,'VEP1 post-BD'), fvcPost=g('spFvcPost',0.1,10,'KVP post-BD');
+  const zR=g('spZRatio',-8,5,'z VEP1/KVP'), zF=g('spZFev',-10,5,'z VEP1'), zV=g('spZFvc',-10,5,'z KVP'), llnR=g('spLlnRatio',0.3,1,'LLN VEP1/KVP'), llnF=g('spLlnFvc',0.2,10,'LLN KVP');
   const vc=g('spVc',0.1,10,'KV'), pefPre=g('spPefPre',30,1000,'APE pre'), pefPost=g('spPefPost',30,1000,'APE post'), vcPct=g('spVcPct',5,200,'KV %'), dl=g('spDlco',5,200,'DLCO %');
-  if(fevPre===null||fvcPre===null){ box.innerHTML=errBox(errs)+'Isi minimal FEV1 dan FVC pre-BD.'; drawSpiroMini(0,0); return; }
-  if(fevPre>fvcPre*1.05) errs.push('FEV1 lebih besar dari FVC: periksa input atau kualitas manuver.');
-  if(fevPost!==null&&fvcPost!==null&&fevPost>fvcPost*1.05) errs.push('FEV1 post-BD lebih besar dari FVC post-BD: periksa input.');
+  if(fevPre===null||fvcPre===null){ box.innerHTML=errBox(errs)+'Isi minimal VEP1 dan KVP pre-BD.'; drawSpiroMini(0,0); return; }
+  if(fevPre>fvcPre*1.05) errs.push('VEP1 lebih besar dari KVP: periksa input atau kualitas manuver.');
+  if(fevPost!==null&&fvcPost!==null&&fevPost>fvcPost*1.05) errs.push('VEP1 post-BD lebih besar dari KVP post-BD: periksa input.');
   const preRatio=fevPre/fvcPre, postRatio=(fevPost!==null&&fvcPost!==null)?fevPost/fvcPost:null;
   const phys=[], clin=[], other=[];
   // 1. ERS/ATS 2022
   let obs=null, lowF=null, basis='';
   if(zR!==null){ obs=zR<-1.645; basis='z-score'; } else if(llnR!==null){ obs=preRatio<llnR; basis='LLN'; }
   if(zV!==null) lowF=zV<-1.645; else if(llnF!==null) lowF=fvcPre<llnF;
-  if(obs===null){ phys.push('<b>Pola belum dapat ditentukan menurut ERS/ATS 2022</b>: isi z-score atau LLN FEV1/FVC. Rasio tetap <0,70 tidak dipakai sebagai pengganti LLN di sini.'); }
+  if(obs===null){ phys.push('<b>Pola belum dapat ditentukan menurut ERS/ATS 2022</b>: isi z-score atau LLN VEP1/KVP. Rasio tetap <0,70 tidak dipakai sebagai pengganti LLN di sini.'); }
   else {
     let pat;
-    if(obs&&lowF===true) pat='Kemungkinan gangguan campuran (obstruksi + FVC rendah); konfirmasi dengan TLC';
+    if(obs&&lowF===true) pat='Kemungkinan gangguan campuran (obstruksi + KVP rendah); konfirmasi dengan TLC';
     else if(obs) pat='Gangguan ventilasi obstruktif';
-    else if(lowF===true) pat='FVC di bawah LLN dengan rasio normal: kemungkinan restriksi atau pola nonspesifik (PRISm); konfirmasi TLC';
+    else if(lowF===true) pat='KVP di bawah LLN dengan rasio normal: kemungkinan restriksi atau pola nonspesifik (PRISm); konfirmasi TLC';
     else if(lowF===false) pat='Spirometri dalam batas normal (tidak menyingkirkan penyakit paru)';
-    else pat=obs?'Gangguan ventilasi obstruktif':'Rasio normal; status FVC belum dapat dinilai (isi z/LLN FVC)';
-    phys.push(`<b>${pat}</b> (berdasarkan ${basis}${zR!==null?`, z FEV1/FVC ${zR.toFixed(2)}`:`, rasio ${(preRatio*100).toFixed(1)}% vs LLN ${(llnR*100).toFixed(0)}%`}).`);
-    if(zF!==null&&(obs||lowF)){ const sev=zF>=-2.5?'ringan (z −1,65 s.d. −2,5)':zF>=-4?'sedang (z −2,5 s.d. −4)':'berat (z < −4)'; phys.push(`Derajat (z-score FEV1 ${zF.toFixed(2)}): ${sev}.`); }
-    else if(obs||lowF) phys.push('Derajat ERS/ATS 2022 memerlukan z-score FEV1.');
+    else pat=obs?'Gangguan ventilasi obstruktif':'Rasio normal; status KVP belum dapat dinilai (isi z/LLN KVP)';
+    phys.push(`<b>${pat}</b> (berdasarkan ${basis}${zR!==null?`, z VEP1/KVP ${zR.toFixed(2)}`:`, rasio ${(preRatio*100).toFixed(1)}% vs LLN ${(llnR*100).toFixed(0)}%`}).`);
+    if(zF!==null&&(obs||lowF)){ const sev=zF>=-2.5?'ringan (z −1,65 s.d. −2,5)':zF>=-4?'sedang (z −2,5 s.d. −4)':'berat (z < −4)'; phys.push(`Derajat (z-score VEP1 ${zF.toFixed(2)}): ${sev}.`); }
+    else if(obs||lowF) phys.push('Derajat ERS/ATS 2022 memerlukan z-score VEP1.');
   }
   // 2. BDR
   const bd=[];
-  if(fevPost!==null&&fevPred){ const b=(fevPost-fevPre)/fevPred*100; bd.push(['FEV1',b]); }
-  if(fvcPost!==null&&fvcPred){ const b=(fvcPost-fvcPre)/fvcPred*100; bd.push(['FVC',b]); }
+  if(fevPost!==null&&fevPred){ const b=(fevPost-fevPre)/fevPred*100; bd.push(['VEP1',b]); }
+  if(fvcPost!==null&&fvcPred){ const b=(fvcPost-fvcPre)/fvcPred*100; bd.push(['KVP',b]); }
   if(bd.length){ const pos=bd.some(x=>x[1]>10); phys.push(`Respons bronkodilator (ERS/ATS 2022, perubahan / nilai prediksi × 100): ${bd.map(x=>`${x[0]} ${x[1].toFixed(1)}%`).join(', ')} → <b>${pos?'positif (>10%)':'negatif (≤10%)'}</b>.`); }
-  else if(fevPost!==null) phys.push('Respons bronkodilator ERS/ATS 2022 memerlukan nilai prediksi FEV1/FVC.');
+  else if(fevPost!==null) phys.push('Respons bronkodilator ERS/ATS 2022 memerlukan nilai prediksi VEP1/KVP.');
   // 3. GOLD (diagnosis klinis PPOK)
   if(postRatio!==null){ const gold=postRatio<0.70; let gr='';
-    if(gold&&fevPred){ const pp=fevPost/fevPred*100; gr=pp>=80?'GOLD 1 (ringan)':pp>=50?'GOLD 2 (sedang)':pp>=30?'GOLD 3 (berat)':'GOLD 4 (sangat berat)'; gr=`, ${gr}, FEV1 post-BD ${pp.toFixed(0)}% prediksi`; }
-    clin.push(`FEV1/FVC post-BD ${(postRatio*100).toFixed(1)}%: ${gold?'<b>memenuhi kriteria spirometri GOLD untuk PPOK</b> (<0,70)'+gr:'tidak memenuhi kriteria GOLD (≥0,70)'}. Diagnosis PPOK memerlukan gejala dan pajanan yang sesuai.`);
+    if(gold&&fevPred){ const pp=fevPost/fevPred*100; gr=pp>=80?'GOLD 1 (ringan)':pp>=50?'GOLD 2 (sedang)':pp>=30?'GOLD 3 (berat)':'GOLD 4 (sangat berat)'; gr=`, ${gr}, VEP1 post-BD ${pp.toFixed(0)}% prediksi`; }
+    clin.push(`VEP1/KVP post-BD ${(postRatio*100).toFixed(1)}%: ${gold?'<b>memenuhi kriteria spirometri GOLD untuk PPOK</b> (<0,70)'+gr:'tidak memenuhi kriteria GOLD (≥0,70)'}. Diagnosis PPOK memerlukan gejala dan pajanan yang sesuai.`);
     if(obs!==null&&gold!==obs) clin.push('Catatan: hasil LLN (ERS/ATS) dan rasio tetap GOLD berbeda. Rasio tetap cenderung overdiagnosis pada lansia dan underdiagnosis pada usia muda; interpretasikan dengan klinis.'); }
-  else clin.push('Kriteria GOLD memakai nilai post-BD; isi FEV1 dan FVC post-BD.');
+  else clin.push('Kriteria GOLD memakai nilai post-BD; isi VEP1 dan KVP post-BD.');
   // 4. Lain-lain
-  if(vc&&vc>0) other.push(`Udara terperangkap ((KV−FVC)/KV): ${((vc-fvcPre)/vc*100).toFixed(1)}%.`);
+  if(vc&&vc>0) other.push(`Udara terperangkap ((KV−KVP)/KV): ${((vc-fvcPre)/vc*100).toFixed(1)}%.`);
   if(pefPre&&pefPost){ const pr=(pefPost-pefPre)/pefPre*100; other.push(`Kenaikan APE ${pr.toFixed(1)}%.`); }
   if(dl) other.push(`DLCO ${dl}% prediksi: ${dl>=80?'normal (nilai dengan LLN bila tersedia)':dl>60?'penurunan ringan':dl>=40?'penurunan sedang':'penurunan berat'}.`);
-  if(fevPred){ const pct=fevPre/fevPred*100; other.push(`Referensi lama (ATS/ERS 2005, PDPI): FEV1 pre-BD ${pct.toFixed(0)}% prediksi${fvcPred?`, FVC ${(fvcPre/fvcPred*100).toFixed(0)}% prediksi`:''}. Ambang persentase tetap (80%) tidak dipakai untuk interpretasi utama.`); }
+  if(fevPred){ const pct=fevPre/fevPred*100; other.push(`Referensi lama (ATS/ERS 2005, PDPI): VEP1 pre-BD ${pct.toFixed(0)}% prediksi${fvcPred?`, KVP ${(fvcPre/fvcPred*100).toFixed(0)}% prediksi`:''}. Ambang persentase tetap (80%) tidak dipakai untuk interpretasi utama.`); }
   if(fevPost!==null){ const dml=(fevPost-fevPre)*1000, dpc=(fevPost-fevPre)/fevPre*100; other.push(`Kriteria lama ATS/ERS 2005 (≥12% dan ≥200 mL dari baseline): ${dpc.toFixed(1)}%, ${dml.toFixed(0)} mL.`); }
   box.innerHTML=errBox(errs)+`<b>Interpretasi fisiologis (ERS/ATS 2022)</b>${phys.join('<br>')}<br><br><b>Kriteria klinis PPOK (GOLD 2027)</b><br>${clin.join('<br>')}${other.length?`<br><br><b>Informasi tambahan</b><br>${other.join('<br>')}`:''}`+refLine('Stanojevic dkk., ERS/ATS technical standard on interpretive strategies for routine lung function tests, Eur Respir J 2022;60:2101499. GOLD 2027 Report.');
   drawSpiroMini(fevPre,fvcPre,fevPred,fvcPred);
@@ -2136,6 +2165,7 @@ function initRECIST(){
   if(wrap) wrap.innerHTML='';
   for(let i=0;i<5;i++) addRecistLesion();
   calcRECIST();
+  updateChemoPlan('rcP');
 }
 function addRecistLesion(){
   if(recistCount>=5) return;
@@ -2167,12 +2197,11 @@ function calcRECIST(){
   let result='SD', why='Tidak memenuhi kriteria PR atau PD.';
   if(newLes){result='PD';why='Lesi baru teridentifikasi.';}
   else if(vals.every(x=>x.node?x.c<10:x.c===0)){result='CR';why='Semua lesi target non-nodal menghilang dan semua KGB target <10 mm sumbu pendek.';}
-  else if(fromBase<=-30){result='PR';why=`${Math.abs(fromBase).toFixed(1)}% penurunan dari baseline.`;}
   else if(fromNadir>=20 && abs>=5){result='PD';why=`${fromNadir.toFixed(1)}% kenaikan dari nadir dan kenaikan absolut ${abs.toFixed(1)} mm.`;}
+  else if(fromBase<=-30){result='PR';why=`${Math.abs(fromBase).toFixed(1)}% penurunan dari baseline.`;}
   box.innerHTML=`<b>${result}</b>JUMLAH DIAMETER LESI: ${cur.toFixed(0)} mm<br>Baseline: ${base.toFixed(0)} mm · Nadir: ${nadir.toFixed(0)} mm · Current: ${cur.toFixed(0)} mm<br>DARI BASELINE: ${fromBase.toFixed(1)}% · DARI NADIR: ${fromNadir.toFixed(1)}% · PERUBAHAN ABSOLUT: ${abs.toFixed(0)} mm`;
   if(reason) reason.textContent='ALASAN PENILAIAN: '+why;
-  window._recistLast=result; ['cpT','cpS'].forEach(p=>{const r=document.getElementById(p+'Re'); if(r){r.value=result; updateChemoPlan(p);}});
-  const tx=document.getElementById('recistTx'); if(tx) tx.innerHTML=result==='PD'?'<b>Saran tindak lanjut:</b> tinjau progresi bersama konteks klinis, penanda hayati, lini terapi, toksisitas, dan pedoman onkologi mutakhir. Hasil ini otomatis terbaca pada rencana siklus Kalkulator Dosis Kemoterapi.':(result==='PR'||result==='CR'?'<b>Saran tindak lanjut:</b> lanjutkan terapi bila sesuai rencana dan toleran; lakukan pencitraan serial sesuai protokol.':'<b>Saran tindak lanjut:</b> lanjutkan terapi dan pemantauan bila klinis stabil; nilai ulang bila gejala atau pencitraan berubah.');
+  window._recistLast=result; ['cpT','cpS','rcP'].forEach(p=>{const r=document.getElementById(p+'Re'); if(r){r.value=result; updateChemoPlan(p);}});
 }
 
 const TOX={
@@ -2579,8 +2608,8 @@ dic:{title:'Skor ISTH Overt DIC',sub:'Diagnosis DIC pada sepsis',cat:'Infeksi',k
 
 goldAbe:{title:'GOLD PPOK: derajat & grup ABE',sub:'Spirometri, gejala, eksaserbasi, terapi awal',cat:'Penyakit Saluran Napas Kecil',kw:'gold ppok copd abe mmrc cat eosinofil laba lama ics',
   fields:[
-    {id:'ratio',type:'num',label:'FEV1/FVC pasca-bronkodilator',units:U.ratio},
-    {id:'fev',type:'num',label:'FEV1 % prediksi',unit:'%'},
+    {id:'ratio',type:'num',label:'VEP1/KVP pasca-bronkodilator',units:U.ratio},
+    {id:'fev',type:'num',label:'VEP1 % prediksi',unit:'%'},
     {id:'mmrc',type:'seg',def:null,label:'Skala sesak mMRC',opts:[['0','0'],['1','1'],['2','2'],['3','3'],['4','4']]},
     {id:'cat',type:'num',label:'Skor CAT',unit:'0–40'},
     {id:'mod',type:'num',label:'Eksaserbasi sedang 12 bulan terakhir',unit:'kali'},
@@ -2592,11 +2621,11 @@ goldAbe:{title:'GOLD PPOK: derajat & grup ABE',sub:'Spirometri, gejala, eksaserb
     if(!Number.isFinite(v.ratio)&&!Number.isFinite(v.cat)&&v.mmrc==null) return null;
     const obs=v.ratio<.7, g=v.fev>=80?1:v.fev>=50?2:v.fev>=30?3:Number.isFinite(v.fev)?4:null;
     const E=(v.mod>=1)||(v.hosp>=1), sym=(+v.mmrc>=2)||(v.cat>=10), grp=E?'E':sym?'B':'A';
-    const warn=[]; if(Number.isFinite(v.ratio)&&!obs) warn.push('FEV1/FVC ≥0,70: diagnosis PPOK belum terkonfirmasi secara spirometri.');
+    const warn=[]; if(Number.isFinite(v.ratio)&&!obs) warn.push('VEP1/KVP ≥0,70: diagnosis PPOK belum terkonfirmasi secara spirometri.');
     const ics=grp==='E'&&v.eos>=300;
     return {score:grp,unit:g?`GOLD ${g}`:'',label:`Grup ${grp}${g?`, obstruksi GOLD ${g}`:''}`,level:grp==='A'?'low':grp==='B'?'moderate':g===4?'critical':'high',
-      met:[obs?`FEV1/FVC ${fmt(v.ratio,2)} (<0,70)`:null,g?`FEV1 ${fmt(v.fev,0)}% prediksi`:null,sym?`Gejala tinggi (mMRC ${v.mmrc??'–'}, CAT ${fmt(v.cat,0)})`:null,E?`Eksaserbasi: ${fmt(v.mod,0)} sedang, ${fmt(v.hosp,0)} rawat inap`:null,v.eos>=300?`Eosinofil ${fmt(v.eos,0)}/µL (≥300)`:null].filter(Boolean),warn,
-      tree:{pre:[T('Konfirmasi spirometri pasca-BD','FEV1/FVC <0,70; singkirkan TB, bronkiektasis, pneumokoniosis, keganasan dengan foto toraks.','test')],
+      met:[obs?`VEP1/KVP ${fmt(v.ratio,2)} (<0,70)`:null,g?`VEP1 ${fmt(v.fev,0)}% prediksi`:null,sym?`Gejala tinggi (mMRC ${v.mmrc??'–'}, CAT ${fmt(v.cat,0)})`:null,E?`Eksaserbasi: ${fmt(v.mod,0)} sedang, ${fmt(v.hosp,0)} rawat inap`:null,v.eos>=300?`Eosinofil ${fmt(v.eos,0)}/µL (≥300)`:null].filter(Boolean),warn,
+      tree:{pre:[T('Konfirmasi spirometri pasca-BD','VEP1/KVP <0,70; singkirkan TB, bronkiektasis, pneumokoniosis, keganasan dengan foto toraks.','test')],
         branches:[{k:'Grup A',on:grp==='A',steps:[T('LAMA','Mis. tiotropium; bronkodilator kerja singkat bila LAMA tidak tersedia.')]},
           {k:'Grup B',on:grp==='B',steps:[T('LABA + LAMA','Mis. indakaterol/glikopironium, tiotropium/olodaterol, umeklidinium/vilanterol.')]},
           {k:'Grup E',on:grp==='E',steps:[T('LABA + LAMA'),T(ics?'Tambahkan ICS (terapi tripel)':'Pertimbangkan ICS bila eosinofil ≥300/µL',ics?'Eosinofil ≥300/µL.':'ICS tidak rutin pada eosinofil rendah.')]}],
@@ -2823,25 +2852,25 @@ const guptaRespScore=o=>(o.age>=65)+(o.age>=75)+(o.asa===3?1:o.asa>=4?2:0)+o.fn+
 const guptaPneuScore=o=>(o.age>=80?4:o.age>=70?3:o.age>=60?2:o.age>=50?1:0)+Math.max(0,o.asa-1)+(o.copd?2:0)+o.fn*2+({none:0,sirs:2,sepsis:3,septic_shock:5}[o.sep])+(o.smoke?1:0)+({anorectal:0,breast:0,endocrine:0,plastic:0,neurosurgery:2,thoracic:4,vascular:2}[o.surg]??1);
 const stepTxt=(v,a)=>(a.find(z=>v<=z[0])||a[a.length-1])[1];
 const guptaRespRisk=s=>stepTxt(s,[[2,'~0,1%'],[4,'~0,3%'],[6,'~0,7%'],[8,'~1,4%'],[10,'~2,8%'],[12,'~5,4%'],[14,'~9,9%'],[1e9,'~17% atau lebih']]), guptaPneuRisk=s=>stepTxt(s,[[2,'<0,5%'],[5,'0,5–1,5%'],[8,'1,5–3,0%'],[11,'3,0–5,5%'],[14,'5,5–9,0%'],[17,'9,0–15,0%'],[1e9,'>15,0%']]);
-// kategori faal paru praoperasi dari [FEV1/FVC ringan, KV ringan, FEV1/FVC sedang, KV sedang]
+// kategori faal paru praoperasi dari [VEP1/KVP ringan, KV ringan, VEP1/KVP sedang, KV sedang]
 const PREOP_OP={extra:['di luar abdomen dan toraks',60,60,30,30],lower:['abdomen bawah',60,60,60,35],upper:['abdomen atas atau toraks tanpa reseksi paru',60,60,60,40],uni:['reseksi paru unilateral',60,60,40,60],bi:['reseksi paru bilateral',60,75,50,60],pneum:['pneumonektomi',60,45,60,35]};
 const preopOp=(s,r,vc)=>{const a=PREOP_OP[s]; return r>a[1]&&vc>a[2]?'ringan':r>a[3]&&vc>a[4]?'sedang':'berat';};
 HUBS.periop={p:'po',
   intake:f=>blk('1. Pasien',grid(numField('poAge','Usia (tahun)',f),selField('poAsa','Kelas ASA',[1,2,3,4,5].map(i=>[i,i]),f),selField('poFn','Status fungsional',[[0,'Mandiri'],[1,'Ketergantungan sebagian'],[2,'Ketergantungan total']],f),selField('poSep','Sepsis praoperasi',[['none','Tidak ada'],['sirs','SIRS'],['sepsis','Sepsis'],['septic_shock','Syok septik']],f),numField('poSp','SpO2 udara ruang (%)',f),numField('poHb','Hemoglobin (g/dL)',f))+chkField('poCopd','PPOK',f)+chkField('poSmoke','Merokok dalam 12 bulan terakhir',f)+chkField('poInf','Infeksi respirasi dalam 1 bulan terakhir',f))+
     blk('2. Operasi',grid(selField('poSurg','Jenis operasi',[['general','Bedah umum'],['anorectal','Anorektal'],['breast','Payudara'],['endocrine','Endokrin'],['ent','THT'],['gynecologic','Ginekologi'],['neurosurgery','Bedah saraf'],['orthopedic','Ortopedi'],['plastic','Bedah plastik'],['thoracic','Toraks'],['urologic','Urologi'],['vascular','Vaskular'],['other','Lainnya']],f),selField('poInc','Lokasi insisi',[['','Belum diisi'],[0,'Perifer'],[15,'Abdomen atas'],[24,'Intratoraks']],f),selField('poDur','Perkiraan durasi',[['','Belum diisi'],[0,'≤2 jam'],[16,'>2–3 jam'],[23,'>3 jam']],f),selField('poOp','Kelompok untuk penilaian faal paru',Object.entries(PREOP_OP).map(([k,a])=>[k,a[0][0].toUpperCase()+a[0].slice(1)]),f))+chkField('poEm','Prosedur emergensi',f))+
-    blk('3. Uji faal paru dan AGD (bila ada)',grid(numField('poR','FEV1/FVC (%)',f),numField('poVc','Kapasitas vital (% prediksi)',f),numField('poCo2','PaCO2 (mmHg)',f),numField('poO2','PaO2 (mmHg)',f))),
+    blk('3. Uji faal paru dan AGD (bila ada)',grid(numField('poR','VEP1/KVP (%)',f),numField('poVc','Kapasitas vital (% prediksi)',f),numField('poCo2','PaCO2 (mmHg)',f),numField('poO2','PaO2 (mmHg)',f))),
   mods:()=>[['ar','Skor ARISCAT','<div id="poAr"></div>'],['pf','Risiko operasi berdasarkan faal paru','<div id="poPf"></div>'],['gu','Gagal napas dan pneumonia pascaoperasi (Gupta, versi sederhana)','<div id="poGu"></div>'+refPart('guptapneu')],['op','Optimalisasi perioperatif',liHtml(['Berhenti merokok sesegera mungkin; makin lama jeda sebelum operasi makin baik.','Optimalkan bronkodilator pada asma dan PPOK; tunda operasi elektif bila ada infeksi respirasi atau eksaserbasi.','Latihan otot inspirasi, latihan napas dalam, dan edukasi batuk efektif.','Intraoperasi: volume tidal 6–8 mL/kg berat badan prediksi, PEEP, dan pulihkan blokade neuromuskular sepenuhnya.','Pascaoperasi: analgesia hemat opioid, mobilisasi dini, higiene mulut, dan posisi kepala 30–45°.'])]],
   calc(x){
     const o={age:x.n('poAge',18,110,'Usia'),asa:+x.s('poAsa'),fn:+x.s('poFn'),sep:x.s('poSep'),surg:x.s('poSurg'),copd:x.c('poCopd'),smoke:x.c('poSmoke'),em:x.c('poEm')}, sp=x.n('poSp',40,100,'SpO2'), hb=x.n('poHb',3,25,'Hemoglobin'), inc=x.s('poInc'), dur=x.s('poDur');
     const A=scRead('','ariscat',{age:ok(o.age)?(o.age>80?16:o.age>50?3:0):undefined,spo2:ok(sp)?(sp<=90?24:sp<=95?8:0):undefined,infeksi:x.c('poInf'),anemia:ok(hb)?hb<=10:undefined,insisi:inc===''?undefined:+inc,durasi:dur===''?undefined:+dur,emergensi:o.em}), full=!A.miss.length;
-    const r=x.n('poR',10,100,'FEV1/FVC'), vc=x.n('poVc',5,160,'Kapasitas vital'), co=x.n('poCo2',10,150,'PaCO2'), o2=x.n('poO2',20,300,'PaO2'), sv=[r,vc].every(ok), pf=[];
+    const r=x.n('poR',10,100,'VEP1/KVP'), vc=x.n('poVc',5,160,'Kapasitas vital'), co=x.n('poCo2',10,150,'PaCO2'), o2=x.n('poO2',20,300,'PaO2'), sv=[r,vc].every(ok), pf=[];
     const agd=ok(co)&&ok(o2)?(co<45&&o2>60?'ringan':co<=50&&o2>=40?'sedang':'berat'):'', spi=sv?(r>55&&vc>60?'ringan':r>=40&&vc>=40?'sedang':'berat'):'', op=sv?preopOp(x.s('poOp'),r,vc):''; if(agd) pf.push(`AGD: risiko ${agd}`); if(sv) pf.push(`Spirometri: risiko ${spi}`,`Pembedahan ${PREOP_OP[x.s('poOp')][0]}: risiko ${op}`);
     const g1=ok(o.age)?guptaRespScore(o):NaN, g2=ok(o.age)?guptaPneuScore(o):NaN, lung=['uni','bi','pneum'].includes(x.s('poOp')), warn=[], plan=[];
     if(ok(o.age)){ plan.push(A.r.text); if(!full) warn.push(`ARISCAT sementara: ${A.miss.join(', ')} belum diisi.`); if([agd,spi,op].includes('berat')) plan.push('Faal paru risiko berat: diskusikan tujuan, pilihan teknik, dan rencana ICU bersama bedah dan anestesi.'); if(x.c('poInf')&&!o.em) plan.push('Infeksi respirasi baru: tunda operasi elektif bila memungkinkan.'); }
-    if(lung) warn.push('Reseksi paru: tentukan kelayakan dengan FEV1 dan DLCO prediksi pascaoperasi (ppo) serta uji latih, tidak hanya dengan tabel ini.');
+    if(lung) warn.push('Reseksi paru: tentukan kelayakan dengan VEP1 dan DLCO prediksi pascaoperasi (ppo) serta uji latih, tidak hanya dengan tabel ini.');
     const kat=A.r.cat.replace('Risiko ','').replace(/ \(.*/,'');
     return {box:ok(o.age)?`<b>ARISCAT ${A.t}${full?'':' (sementara)'}: risiko ${kat}</b>${pf.join(' · ')}`:'Isi usia untuk mulai menilai.',dx:ok(o.age)?`Risiko komplikasi paru pascaoperasi ${kat} (ARISCAT ${A.t}${full?'':', data belum lengkap'})${op?`, risiko berdasarkan faal paru ${op} untuk ${PREOP_OP[x.s('poOp')][0]}`:''}, ASA ${o.asa}`:'Isi usia untuk menyusun kesimpulan.',plan,warn,
-      out:{poAr:scOut(A),poPf:pf.length?liHtml(pf):'<p>Isi FEV1/FVC dan kapasitas vital, atau PaCO2 dan PaO2.</p>',poGu:ok(g1)?`<div class="calc-out"><b>Gagal napas:</b> skor ${g1}, estimasi ${guptaRespRisk(g1)}<br><b>Pneumonia:</b> skor ${g2}, estimasi ${guptaPneuRisk(g2)}<div class="calc-warn">Versi sederhana untuk edukasi, bukan model regresi asli Gupta. Jangan dipakai sebagai angka risiko individual.</div></div>`:'<p>Isi usia.</p>'},open:{ar:ok(o.age),pf:!!pf.length||lung,gu:o.sep!=='none'||o.asa>=4,op:A.t>=26}};
+      out:{poAr:scOut(A),poPf:pf.length?liHtml(pf):'<p>Isi VEP1/KVP dan kapasitas vital, atau PaCO2 dan PaO2.</p>',poGu:ok(g1)?`<div class="calc-out"><b>Gagal napas:</b> skor ${g1}, estimasi ${guptaRespRisk(g1)}<br><b>Pneumonia:</b> skor ${g2}, estimasi ${guptaPneuRisk(g2)}<div class="calc-warn">Versi sederhana untuk edukasi, bukan model regresi asli Gupta. Jangan dipakai sebagai angka risiko individual.</div></div>`:'<p>Isi usia.</p>'},open:{ar:ok(o.age),pf:!!pf.length||lung,gu:o.sep!=='none'||o.asa>=4,op:A.t>=26}};
   },
   note:'ARISCAT dikembangkan pada bedah nonjantung. Skor membantu perencanaan, bukan alasan tunggal untuk membatalkan operasi.',
   refs:'Canet J, dkk. Prediction of postoperative pulmonary complications in a population-based surgical cohort. Anesthesiology. 2010;113:1338–50. Gupta H, dkk. Chest. 2011;140:1207–15 (gagal napas). Gupta H, dkk. Mayo Clin Proc. 2013;88:1241–9 (pneumonia).'};
@@ -2880,8 +2909,8 @@ HUBS.ppok={p:'pp2',tabs:1,
     if(G&&!grp&&!no) warn.push('Isi gejala (mMRC atau CAT) dan jumlah eksaserbasi agar grup dapat ditentukan.');
     if(grp==='A') plan.push('Grup A: LAMA; bronkodilator kerja singkat bila LAMA tidak tersedia.'); if(grp==='B') plan.push('Grup B: LABA + LAMA.'); if(grp==='E') plan.push(v.eos>=300?'Grup E dengan eosinofil ≥300/µL: LABA + LAMA + ICS.':'Grup E: LABA + LAMA; pertimbangkan ICS bila eosinofil ≥300/µL.');
     if(akut) plan.unshift(sevK?`Eksaserbasi ${sev.toLowerCase()}: ikuti tindakan pada tab Tata laksana eksaserbasi.`:'Isi penilaian eksaserbasi untuk menentukan derajat Rome.','Singkirkan pneumonia, emboli paru, gagal jantung, dan pneumotoraks.'); if(G) plan.push('Berhenti merokok, vaksinasi, rehabilitasi paru, dan periksa teknik inhaler pada setiap kunjungan.');
-    const id=`PPOK${gd?` ${gd}`:''}${grp?` grup ${grp}`:''}`, det=[ok(v.fev)?`FEV1 ${fmt(v.fev,0)}% prediksi`:'',m?`mMRC ${m}`:'',ok(cat)?`CAT ${cat}`:'',ok(v.eos)?`eosinofil ${fmt(v.eos,0)}/µL`:''].filter(Boolean).join(', ');
-    return {box:G||akut?`<b>${no?'Kriteria spirometri PPOK belum terpenuhi':akut?`Eksaserbasi PPOK${sevK?` ${sev.toLowerCase()}`:''}`:id}</b>${det}`:'Isi spirometri pascabronkodilator dan gejala.',dx:no?'Sesak kronik, FEV1/FVC pascabronkodilator ≥0,70: PPOK belum terkonfirmasi':G||akut?`${akut?`PPOK eksaserbasi${sevK?` derajat ${sev.toLowerCase()}`:''}${gd||grp?` pada ${id}`:''}${tr?`, pencetus ${tr}`:''}`:`${id}, stabil`}${det?` (${det})`:''}`:'Isi data untuk menyusun diagnosis.',plan,warn,
+    const id=`PPOK${gd?` ${gd}`:''}${grp?` grup ${grp}`:''}`, det=[ok(v.fev)?`VEP1 ${fmt(v.fev,0)}% prediksi`:'',m?`mMRC ${m}`:'',ok(cat)?`CAT ${cat}`:'',ok(v.eos)?`eosinofil ${fmt(v.eos,0)}/µL`:''].filter(Boolean).join(', ');
+    return {box:G||akut?`<b>${no?'Kriteria spirometri PPOK belum terpenuhi':akut?`Eksaserbasi PPOK${sevK?` ${sev.toLowerCase()}`:''}`:id}</b>${det}`:'Isi spirometri pascabronkodilator dan gejala.',dx:no?'Sesak kronik, VEP1/KVP pascabronkodilator ≥0,70: PPOK belum terkonfirmasi':G||akut?`${akut?`PPOK eksaserbasi${sevK?` derajat ${sev.toLowerCase()}`:''}${gd||grp?` pada ${id}`:''}${tr?`, pencetus ${tr}`:''}`:`${id}, stabil`}${det?` (${det})`:''}`:'Isi data untuk menyusun diagnosis.',plan,warn,
       out:{pp2Cat:C.miss.length===8?'<div class="calc-out">Isi kedelapan butir CAT.</div>':scOut(C),pp2Abe:cvOut(G)},open:{st:!akut,tx:akut,dos:tr==='infeksi bakteri'}};
   },
   init:calcCopdExac,
@@ -2913,7 +2942,7 @@ HUBS.sepsis={p:'sep',hide:['s2Gcs','s2Pao2','s2Fio2','s2Spo2','s2Map','s2Bili','
   refs:'Surviving Sepsis Campaign 2026. Singer M, dkk. JAMA. 2016;315:801–10 (Sepsis-3). Ranzani OT, dkk. JAMA. 2025 (SOFA-2). Shapiro NI, dkk. Crit Care Med. 2003;31:670–5 (MEDS). Taylor FB Jr, dkk. Thromb Haemost. 2001;86:1327–30 (ISTH).'};
 // ---------- Kalkulator umum: IMT, ALC, CrCl, QTc ----------
 const gaugeHtml=(v,min,max,cuts,labs)=>`<div class="cr-g" aria-hidden="true" style="background:linear-gradient(90deg,${cuts.map(([to,c],i)=>`${c} ${i?((cuts[i-1][0]-min)/(max-min)*100).toFixed(1):0}% ${((to-min)/(max-min)*100).toFixed(1)}%`).join(',')})"><i style="left:${Math.max(0,Math.min(100,(v-min)/(max-min)*100))}%"></i></div><div class="cr-gl" aria-hidden="true">${labs.map(x=>`<span>${x}</span>`).join('')}</div>`;
-const G_OK='#2f9e5b',G_MID='#e8a317',G_BAD='#e5484d',G_LOW='#3b82c4', SEXS=[['m','Laki-laki'],['f','Perempuan']];
+const G_OK='#5b8a3c',G_MID='#c68b17',G_BAD='#6d28d9',G_LOW='#00a3af', SEXS=[['m','Laki-laki'],['f','Perempuan']];
 const cgCrCl=(age,w,cr,sex)=>(140-age)*w/(72*cr)*(sex==='f'?0.85:1);
 HUBS.bmi={p:'im',intake:f=>blk('Data tubuh',grid(numField('imW','Berat badan (kg)',f,'mis. 62'),numField('imH','Tinggi badan (cm)',f,'mis. 165'))),mods:()=>[],
   calc(x){ const w=x.n('imW',20,300,'Berat badan'), h=x.n('imH',100,230,'Tinggi badan')/100, b=w/(h*h); if(!ok(b)) return {box:'Isi berat dan tinggi badan.',dx:'Isi data untuk menyusun ringkasan.',open:{}};
@@ -2928,7 +2957,7 @@ HUBS.alc={p:'al',intake:f=>blk('Hitung jenis leukosit',grid(numField('alW','Leuk
 HUBS.egfr={p:'cg',intake:f=>blk('Data pasien',grid(numField('cgAge','Usia (tahun)',f,'mis. 58'),numField('cgW','Berat badan (kg)',f,'mis. 60'),numField('cgCr','Kreatinin serum (mg/dL)',f,'mis. 0,9'),selField('cgSex','Jenis kelamin',SEXS,f),numField('cgMe','CrCl terukur, urine 24 jam (mL/menit, opsional)',f))+chkField('cgAki','Gagal ginjal akut atau kreatinin belum stabil',f)),mods:()=>[],
   calc(x){ const c=cgCrCl(x.n('cgAge',15,110,'Usia'),x.n('cgW',20,300,'Berat badan'),x.n('cgCr',0.1,25,'Kreatinin'),x.s('cgSex')), m=x.n('cgMe',0,250,'CrCl terukur'); if(!ok(c)) return {box:'Isi usia, berat badan, dan kreatinin.',dx:'Isi data untuk menyusun ringkasan.',open:{}};
     const k=c>=90?'normal':c>=60?'menurun ringan':c>=30?'menurun sedang':c>=15?'menurun berat':'gagal ginjal', warn=[]; if(x.c('cgAki')) warn.push('Estimasi tidak valid saat kreatinin belum stabil; dosis mengikuti kondisi klinis dan pemantauan kadar.'); if(ok(m)) warn.push(`CrCl terukur ${fmt(m)} mL/menit, selisih ${fmt(m-c)} mL/menit dari estimasi.`);
-    return {box:`<b>${c.toFixed(1)} mL/menit: ${k}</b>${gaugeHtml(c,0,120,[[15,G_BAD],[30,'#f07f3c'],[60,G_MID],[120,G_OK]],['<15','15–29','30–59','≥60'])}`,dx:`CrCl ${c.toFixed(1)} mL/menit (Cockcroft–Gault), fungsi ginjal ${k}`,plan:[c<=60?'Periksa kebutuhan penyesuaian dosis atau interval obat.':'Umumnya tidak perlu penyesuaian dosis.','Sisplatin umumnya memerlukan CrCl >60 mL/menit.'],warn,open:{}}; },
+    return {box:`<b>${c.toFixed(1)} mL/menit: ${k}</b>${gaugeHtml(c,0,120,[[15,G_BAD],[30,'#a7418f'],[60,G_MID],[120,G_OK]],['<15','15–29','30–59','≥60'])}`,dx:`CrCl ${c.toFixed(1)} mL/menit (Cockcroft–Gault), fungsi ginjal ${k}`,plan:[c<=60?'Periksa kebutuhan penyesuaian dosis atau interval obat.':'Umumnya tidak perlu penyesuaian dosis.','Sisplatin umumnya memerlukan CrCl >60 mL/menit.'],warn,open:{}}; },
   after(){ hubEl('cgPlan').insertAdjacentHTML('beforeend','<button type="button" class="mini-btn" onclick="openCustom(\'dosis\')">Hitung penyesuaian dosis antimikroba</button>'); },
   refs:'Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. Nephron. 1976;16(1):31–41.'};
 const QTC_F={bazett:['Bazett',(q,r)=>q/Math.sqrt(r)],fridericia:['Fridericia',(q,r)=>q/Math.cbrt(r)],framingham:['Framingham',(q,r)=>q+154*(1-r)],hodges:['Hodges',(q,r)=>q+1.75*(60/r-60)],rautaharju:['Rautaharju',(q,r)=>q*(120+60/r)/180]};
@@ -3061,7 +3090,7 @@ HUBS.dosis={p:'dsx',dxT:'Ringkasan Dosis',
     if(P.rt==='hd') plan.push('Berikan dosis setelah HD pada hari dialisis; dosis HD mengasumsikan jadwal 3×/minggu.'); if(P.rt==='crrt') plan.push('Dosis CRRT berlaku untuk CVVHD dan CVVHDF; CVVH umumnya memerlukan dosis lebih rendah.');
     if(k&&S.length) plan.push('Dosis pertama pada sepsis umumnya tidak dikurangi; penyesuaian berlaku mulai dosis berikutnya.','Nilai ulang dosis saat fungsi ginjal berubah.'); if(S.some(([,i])=>i<0)) plan.push('Pilih indikasi pada tiap obat agar teks salinan hanya memuat satu dosis.');
     if(P.rt==='no'&&P.crcl>130) warn.push('CrCl >130 mL/menit: risiko kadar obat kurang pada pasien kritis; pertimbangkan infus diperpanjang dan pemantauan kadar.');
-    return {box:k?`<b>${k}</b>${P.rt==='no'?gaugeHtml(P.crcl,0,120,[[10,G_BAD],[30,'#f07f3c'],[50,G_MID],[120,G_OK]],['<10','10–29','30–50','>50']):''}${ok(P.bmi)?`IMT ${fmt(P.bmi)} kg/m²${P.ob?', obesitas: berat terkoreksi dipakai':''}.`:''}`:'Isi usia, berat badan, dan kreatinin, atau CrCl yang sudah diketahui.',
+    return {box:k?`<b>${k}</b>${P.rt==='no'?gaugeHtml(P.crcl,0,120,[[10,G_BAD],[30,'#a7418f'],[50,G_MID],[120,G_OK]],['<10','10–29','30–50','>50']):''}${ok(P.bmi)?`IMT ${fmt(P.bmi)} kg/m²${P.ob?', obesitas: berat terkoreksi dipakai':''}.`:''}`:'Isi usia, berat badan, dan kreatinin, atau CrCl yang sudah diketahui.',
       dx:k&&S.length?`${k}\n${S.map(line).join('\n')}`:'Isi data pasien dan pilih obat untuk menyusun dosis.',plan,warn,
       out:{dsOut:S.length?S.map(([d,i])=>`<div>${d.ind.length>1?`<div class="field"><label for="dsI_${d.id}">Indikasi ${d.n}</label><select id="dsI_${d.id}" data-plain onchange="dsSel.set('${d.id}',+this.value);hubRun()"><option value="-1">Semua indikasi</option>${d.ind.map((t,j)=>`<option value="${j}"${j===i?' selected':''}>${t.replace(/<[^>]+>/g,'')}</option>`).join('')}</select></div>`:''}${dsCard(d,P,i)}</div>`).join(''):'<p class="tn-note">Pilih satu obat atau lebih pada bagian 2.</p>',
         dsWt:liHtml([`Berat ideal (IBW): ${fmt(P.ibw)} kg. Laki-laki 50 kg, perempuan 45 kg, ditambah 2,3 kg tiap inci di atas 60 inci.`,`Berat terkoreksi (AdjBW): ${fmt(P.adj)} kg = IBW + 0,4 × (berat aktual − IBW); dipakai bila IMT ≥30.`,`Berat tanpa lemak (LBW): ${fmt(P.lbw)} kg; dipakai untuk etambutol dan pirazinamid pada obesitas.`,`Luas permukaan tubuh (Mosteller): ${fmt(P.bsa,2)} m².`,'CrCl dihitung dengan rumus Cockcroft–Gault memakai berat aktual, atau berat terkoreksi bila IMT ≥30.'])},open:{wt:P.ob}};
@@ -3157,15 +3186,15 @@ const BX_SX=[['bxCo','Batuk bertambah'],['bxVo','Volume atau kekentalan dahak be
 const BX_ET=[['','Belum diketahui'],['pasca-TB','Pasca-TB'],['pascainfeksi','Pascainfeksi lain'],['ABPA','ABPA'],['NTM','NTM'],['imunodefisiensi','Imunodefisiensi'],['PPOK atau asma','PPOK atau asma'],['penyakit jaringan ikat','Penyakit jaringan ikat'],['diskinesia silia primer atau fibrosis kistik','Diskinesia silia primer atau fibrosis kistik'],['aspirasi atau obstruksi','Aspirasi atau obstruksi bronkus'],['idiopatik','Idiopatik']];
 const bxFaced=o=>(o.fev<50?2:0)+(o.age>=70?2:0)+(o.pa?1:0)+(o.lob>=3?1:0)+(o.mm>=3?1:0);
 HUBS.bronkiektasis={p:'bx',
-  intake:f=>blk('1. Data dasar',grid(numField('bxAge','Usia (tahun)',f,'mis. 62'),numField('bxBmi','IMT (kg/m²)',f,'mis. 19'),numField('bxFev','FEV1 (% prediksi)',f,'mis. 55'),numField('bxLob','Jumlah lobus terkena pada CT',f,'mis. 3'),selField('bxMm','Skala sesak mMRC',mMRC,f))+chkField('bxCys','Bronkiektasis kistik pada CT',f)+chkField('bxHos','Rawat inap karena eksaserbasi dalam 2 tahun',f))+
+  intake:f=>blk('1. Data dasar',grid(numField('bxAge','Usia (tahun)',f,'mis. 62'),numField('bxBmi','IMT (kg/m²)',f,'mis. 19'),numField('bxFev','VEP1 (% prediksi)',f,'mis. 55'),numField('bxLob','Jumlah lobus terkena pada CT',f,'mis. 3'),selField('bxMm','Skala sesak mMRC',mMRC,f))+chkField('bxCys','Bronkiektasis kistik pada CT',f)+chkField('bxHos','Rawat inap karena eksaserbasi dalam 2 tahun',f))+
     blk('2. Eksaserbasi dan kuman',grid(numField('bxEx','Eksaserbasi dalam 1 tahun terakhir (kali)',f,'mis. 2'),selField('bxBug','Biakan dahak',[['','Belum ada'],['none','Tidak tumbuh patogen'],['paNew','Pseudomonas: baru pertama kali ditemukan'],['paChr','Pseudomonas kronik: ≥2 biakan berjarak ≥3 bulan dalam 1 tahun'],['oth','Kuman lain: H. influenzae, S. aureus, Klebsiella']],f),selField('bxEt','Penyebab',BX_ET,f)))+
     blk('3. Kondisi saat ini: gejala memburuk ≥48 jam',BX_SX.map(a=>chkField(a[0],a[1],f)).join('')+chkField('bxTx','Dokter menilai perlu perubahan terapi',f)+`<div id="bxWSev">${chkField('bxSev','Berat: hipoksemia, frekuensi napas ≥25/menit, bingung, hipotensi, demam ≥38 °C, atau tidak dapat minum obat',f)}</div>`)+
     blk('4. Pemeriksaan penyebab yang sudah dilakukan',[['bxDl','Darah lengkap dan hitung jenis'],['bxIg','IgG, IgA, dan IgM serum'],['bxAb','IgE total dan IgE spesifik <i>Aspergillus</i>'],['bxAf','BTA, TCM, dan biakan mikobakteri (termasuk NTM)'],['bxSp','Spirometri']].map(a=>chkField(a[0],a[1],f)).join('')),
   mods:()=>[['bsi','BSI dan FACED','<div id="bxBsi"></div><div id="bxFac"></div>'],['cln','Bersihan saluran napas',liHtml(['Ajarkan teknik oleh fisioterapis, 10–30 menit, 1–2×/hari: teknik siklus aktif pernapasan, drainase autogenik, atau ELTGOL.','Alat getar tekanan positif ekspirasi bila teknik manual kurang efektif.','NaCl hipertonik inhalasi (3–7%) bila dahak sulit keluar; berikan bronkodilator sebelumnya dan pantau bronkospasme.','Rehabilitasi paru pada pasien dengan toleransi aktivitas menurun.','rhDNase tidak dianjurkan pada bronkiektasis nonfibrosis kistik.'])],['ex','Antibiotik eksaserbasi',liHtml(['Ambil biakan dahak sebelum antibiotik, lalu sesuaikan dengan hasil biakan sebelumnya.','Tanpa Pseudomonas: amoksisilin/klavulanat 875 mg 2×/hari, doksisiklin 100 mg 2×/hari, atau fluorokuinolon respirasi bila alergi.','Pseudomonas: siprofloksasin 500–750 mg 2×/hari; bila berat, seftazidim, sefepim, piperasilin/tazobaktam, atau meropenem IV.','Lama terapi umumnya 14 hari. CHEST 2026 memperbolehkan <10 atau ≥10 hari sesuai respons dan kuman.'])],['lt','Terapi jangka panjang',liHtml(['Makrolid (azitromisin 250 mg/hari atau 500 mg 3×/minggu) selama 6–12 bulan bila eksaserbasi ≥2×/tahun; singkirkan NTM dan periksa EKG lebih dahulu.','Antibiotik inhalasi (kolistin, tobramisin, atau gentamisin) pada kolonisasi Pseudomonas kronik dengan risiko eksaserbasi tinggi.','Brensokatib 10 atau 25 mg/hari dapat dipertimbangkan bila eksaserbasi ≥2×/tahun (CHEST 2026); periksa ketersediaannya di Indonesia.','ICS tidak rutin, kecuali ada asma, ABPA, atau PPOK dengan eosinofilia.','Reseksi bedah pada penyakit terlokalisasi yang refrakter.'])],['dose','Dosis antibiotik menurut fungsi ginjal',doseBox('amoxclav,doxy,azi,cipro,levo,ceftaz,cefepime,piptaz,mero,tobra')]],
   calc(x){
-    const age=x.n('bxAge',15,110,'Usia'), bmi=x.n('bxBmi',8,70,'IMT'), fev=x.n('bxFev',5,150,'FEV1'), lob=x.n('bxLob',0,6,'Jumlah lobus'), ex=x.n('bxEx',0,20,'Eksaserbasi'), mm=x.s('bxMm'), bug=x.s('bxBug'), pa=bug==='paChr', c=x.c, et=x.s('bxEt'), hos=c('bxHos');
+    const age=x.n('bxAge',15,110,'Usia'), bmi=x.n('bxBmi',8,70,'IMT'), fev=x.n('bxFev',5,150,'VEP1'), lob=x.n('bxLob',0,6,'Jumlah lobus'), ex=x.n('bxEx',0,20,'Eksaserbasi'), mm=x.s('bxMm'), bug=x.s('bxBug'), pa=bug==='paChr', c=x.c, et=x.s('bxEt'), hos=c('bxHos');
     const b=scRead('bx','bsi',{age:ok(age)?(age<50?0:age<70?2:age<80?4:6):undefined,bmi:ok(bmi)?(bmi<18.5?2:0):undefined,fev:ok(fev)?(fev>80?0:fev>=50?1:fev>=30?2:3):undefined,hosp:hos,exac:ok(ex)?(ex>=3?2:0):undefined,mrc:mm===''?undefined:+mm>=4?3:+mm===3?2:0,pseudo:pa,other:bug==='oth',rad:lob>=3||c('bxCys')});
-    const fmiss=[[age,'usia'],[fev,'FEV1'],[lob,'lobus'],[mm===''?NaN:+mm,'mMRC']].filter(a=>!ok(a[0])).map(a=>a[1]), F=bxFaced({fev,age,pa,lob,mm:+mm}), fc=F<=2?'ringan':F<=4?'sedang':'berat', bc=b.r.cat.split(' (')[0].toLowerCase();
+    const fmiss=[[age,'usia'],[fev,'VEP1'],[lob,'lobus'],[mm===''?NaN:+mm,'mMRC']].filter(a=>!ok(a[0])).map(a=>a[1]), F=bxFaced({fev,age,pa,lob,mm:+mm}), fc=F<=2?'ringan':F<=4?'sedang':'berat', bc=b.r.cat.split(' (')[0].toLowerCase();
     const sx=BX_SX.filter(a=>c(a[0])).length, exa=sx>=3&&c('bxTx'), sev=exa&&c('bxSev'), hi=ex>=2||hos, plan=[], warn=[]; x.show('bxWSev',sx>=3);
     if(![age,bmi,fev,lob,ex].some(ok)&&!sx&&!bug&&!et&&!mm&&!hos) return {box:'Isi data dasar pasien.',dx:'Isi data untuk menyusun diagnosis.',open:{}};
     if(exa){ plan.push('Ambil biakan dahak dan BTA, lalu mulai antibiotik empiris sesuai biakan sebelumnya.',sev?'Rawat inap dengan antibiotik IV; periksa AGD dan foto toraks.':`Antibiotik oral 14 hari: ${pa||bug==='paNew'?'siprofloksasin 500–750 mg 2×/hari':'amoksisilin/klavulanat 875 mg 2×/hari atau doksisiklin 100 mg 2×/hari'}.`,'Tingkatkan frekuensi bersihan saluran napas.'); if(c('bxHe')) plan.push('Hemoptisis: asam traneksamat; bila volumenya bermakna, buka modul hemoptisis.'); }
@@ -3177,7 +3206,7 @@ HUBS.bronkiektasis={p:'bx',
     if(et==='imunodefisiensi') plan.push('Rujuk ke imunologi untuk imunoglobulin pengganti.'); if(et==='ABPA') plan.push('Buka modul mikosis untuk terapi ABPA.'); plan.push('Vaksinasi influenza, pneumokokus, dan COVID-19; berhenti merokok.');
     return {box:`<b>${exa?`Eksaserbasi${sev?' berat':''}`:'Stabil'} · BSI ${b.t} (${bc})</b>${gaugeHtml(b.t,0,26,[[5,G_OK],[9,G_MID],[26,G_BAD]],['Ringan 0–4','Sedang 5–8','Berat ≥9'])}FACED ${F} (${fc}).`,
       dx:`Bronkiektasis ${exa?`terinfeksi, eksaserbasi${sev?' berat':''}`:'stabil'}${et?`, penyebab ${et}`:''}, BSI ${b.t} (${bc}), FACED ${F} (${fc})${pa?', kolonisasi Pseudomonas aeruginosa kronik':bug==='paNew'?', Pseudomonas aeruginosa baru ditemukan':''}${c('bxHe')?', hemoptisis':''}`,plan,warn:[...warn,...(b.miss.length?['BSI belum lengkap; butir kosong dihitung 0.']:[])],
-      out:{bxBsi:'<h4>BSI</h4>'+scOut(b),bxFac:`<h4>FACED</h4><div class="calc-out"><span class="cat">${F} poin: ${fc}</span>${fmiss.length?`<div class="calc-warn">Belum diisi: ${fmiss.join(', ')}.</div>`:''}<div>FEV1 <50% (2), usia ≥70 tahun (2), kolonisasi Pseudomonas (1), >2 lobus (1), mMRC 3–4 (1).</div></div>`},open:{bsi:false,cln:!exa,ex:exa,lt:hi,dose:exa}};
+      out:{bxBsi:'<h4>BSI</h4>'+scOut(b),bxFac:`<h4>FACED</h4><div class="calc-out"><span class="cat">${F} poin: ${fc}</span>${fmiss.length?`<div class="calc-warn">Belum diisi: ${fmiss.join(', ')}.</div>`:''}<div>VEP1 <50% (2), usia ≥70 tahun (2), kolonisasi Pseudomonas (1), >2 lobus (1), mMRC 3–4 (1).</div></div>`},open:{bsi:false,cln:!exa,ex:exa,lt:hi,dose:exa}};
   },
   after(){ dsBoxRun(); },
   note:'BSI memakai skala MRC 1–5; nilai mMRC dikonversi otomatis (mMRC 3 = MRC 4, mMRC 4 = MRC 5). Berlaku untuk bronkiektasis dewasa di luar fibrosis kistik.',
@@ -3287,18 +3316,21 @@ function afPlan(o){ // o: drug, alt, sx, diar, cp, gfr, preg, bleed, mo, ind, in
   if(o.diar) W.push(D==='pir'?'Diare: singkirkan infeksi, pastikan obat diminum bersama makanan, dan pertimbangkan penurunan dosis.':'Diare: rehidrasi, loperamid, dan penyesuaian dosis bila menetap.');
   return {L,W,stop};
 }
+const HR_GUIDE=['<b>Retikular:</b> penebalan septum halus mengarah ke edema; noduler ke limfangitik atau sarkoidosis; ireguler ke fibrosis.','<b>Mikronodul:</b> sentrilobular tidak menyentuh pleura; perilimfatik menyentuh pleura, fisura, dan berkas bronkovaskular; acak tersebar merata.','<b>Atas:</b> pneumokoniosis, penyakit terkait rokok, histiositosis sel Langerhans, HP, dan sarkoidosis.','<b>Bawah:</b> UIP, aspirasi, dan edema.','<b>Sentral:</b> sarkoidosis dan edema. <b>Perifer:</b> UIP, <i>organizing pneumonia</i>, dan pneumoni eosinofilik kronik.','<b>Sarang tawon</b> adalah kista subpleura berdinding tebal yang bertumpuk; bedakan dari emfisema paraseptal dan bronkiektasis traksi.','Ulangi posisi telungkup bila opasitas basal mungkin hanya atelektasis dependen, dan ekspirasi bila HP dipertimbangkan.'];
+const hrForm=f=>`<p class="tn-note">Urutan baca: kualitas gambar, pola dominan, letak dalam lobulus, sebaran paru, tanda fibrosis, lalu cocokkan dengan klinis.</p>`+grid(selField('hrQ','Langkah 1. Kualitas HRCT',[['ok','Irisan ≤1,5 mm, inspirasi penuh, terlentang'],['pr','Memadai, tetapi tanpa telungkup atau ekspirasi'],['bad','Tidak memadai']],f),selField('hrDom','Langkah 2. Pola dominan',[['','Belum dinilai'],['ret','Retikular'],['nod','Mikronodular'],['hi','Atenuasi tinggi: kaca asahan atau konsolidasi'],['lo','Atenuasi rendah: kista, emfisema, sarang tawon']],f),selField('hrCc','Langkah 3a. Sebaran atas-bawah',[['','Belum dinilai'],['atas','Dominan atas'],['tengah','Dominan tengah'],['bawah','Dominan bawah'],['difus','Difus']],f),selField('hrAx','Langkah 3b. Sebaran aksial',[['','Belum dinilai'],['perifer','Perifer atau subpleura'],['sentral','Sentral atau peribronkovaskular'],['difus','Difus']],f))+'<p class="calc-sub">Langkah 4. Temuan yang terlihat</p>'+HR_F.map(a=>chkField(a[0],a[1],f)).join('');
+const hrOutHtml=(H,seen,cc,ax)=>`<div class="calc-out">${!seen?'Centang temuan untuk melihat pola.':`<span class="cat">${H.fib?'Ada tanda fibrosis':'Tanpa tanda fibrosis'}${H.uip?`; kategori UIP: ${H.uip}`:''}</span>${H.list.length?`<b>Pola yang sesuai</b><ul>${H.list.map(a=>`<li>${a[0]}: ${a[1]}.</li>`).join('')}</ul>`:'<div>Temuan tidak khas; bahas dengan radiolog.</div>'}${!cc||!ax?'<div class="calc-warn">Isi sebaran paru agar kategori lebih tepat.</div>':''}`}</div>`;
 HUBS.ild={p:'il',tabs:1,
   intake:f=>blk('1. Klinis',grid(selField('ilSex','Jenis kelamin',[['m','Laki-laki'],['f','Perempuan']],f),numField('ilAge','Usia (tahun)',f),selField('ilOn','Awitan',[['kr','Kronik (>3 bulan)'],['sub','Subakut (4–12 minggu)'],['ak','Akut (<4 minggu)']],f),selField('ilM','Skala sesak mMRC',mMRC,f))+chkField('ilExp','Pajanan antigen organik (burung, jamur, jerami, pelembap udara) atau IgG spesifik positif',f)+chkField('ilDust','Pajanan debu anorganik (silika, asbes, batu bara, logam)',f)+chkField('ilCtd','Tanda penyakit jaringan ikat atau autoantibodi bermakna',f)+chkField('ilDrug','Obat atau radiasi yang berpotensi menyebabkan ILD',f)+chkField('ilSmk','Perokok atau bekas perokok',f)+chkField('ilFam','Riwayat fibrosis paru dalam keluarga',f))+
-    blk('2. Faal paru',grid(numField('ilF','FVC (% prediksi)',f),numField('ilD','DLCO (% prediksi)',f)))+chkField('ilDn','DLCO tidak dapat dilakukan karena sesak berat',f),
-  mods:f=>[['hr','Baca HRCT',`<p class="tn-note">Urutan baca: kualitas gambar, pola dominan, letak dalam lobulus, sebaran paru, tanda fibrosis, lalu cocokkan dengan klinis.</p>`+grid(selField('hrQ','Langkah 1. Kualitas HRCT',[['ok','Irisan ≤1,5 mm, inspirasi penuh, terlentang'],['pr','Memadai, tetapi tanpa telungkup atau ekspirasi'],['bad','Tidak memadai']],f),selField('hrDom','Langkah 2. Pola dominan',[['','Belum dinilai'],['ret','Retikular'],['nod','Mikronodular'],['hi','Atenuasi tinggi: kaca asahan atau konsolidasi'],['lo','Atenuasi rendah: kista, emfisema, sarang tawon']],f),selField('hrCc','Langkah 3a. Sebaran atas-bawah',[['','Belum dinilai'],['atas','Dominan atas'],['tengah','Dominan tengah'],['bawah','Dominan bawah'],['difus','Difus']],f),selField('hrAx','Langkah 3b. Sebaran aksial',[['','Belum dinilai'],['perifer','Perifer atau subpleura'],['sentral','Sentral atau peribronkovaskular'],['difus','Difus']],f))+'<p class="calc-sub">Langkah 4. Temuan yang terlihat</p>'+HR_F.map(a=>chkField(a[0],a[1],f)).join('')+'<div id="hrOut"></div><details><summary>Panduan pola dan letak</summary>'+liHtml(['<b>Retikular:</b> penebalan septum halus mengarah ke edema; noduler ke limfangitik atau sarkoidosis; ireguler ke fibrosis.','<b>Mikronodul:</b> sentrilobular tidak menyentuh pleura; perilimfatik menyentuh pleura, fisura, dan berkas bronkovaskular; acak tersebar merata.','<b>Atas:</b> pneumokoniosis, penyakit terkait rokok, histiositosis sel Langerhans, HP, dan sarkoidosis.','<b>Bawah:</b> UIP, aspirasi, dan edema.','<b>Sentral:</b> sarkoidosis dan edema. <b>Perifer:</b> UIP, <i>organizing pneumonia</i>, dan pneumoni eosinofilik kronik.','<b>Sarang tawon</b> adalah kista subpleura berdinding tebal yang bertumpuk; bedakan dari emfisema paraseptal dan bronkiektasis traksi.','Ulangi posisi telungkup bila opasitas basal mungkin hanya atelektasis dependen, dan ekspirasi bila HP dipertimbangkan.'])+'</details>'],
+    blk('2. Faal paru',grid(numField('ilF','KVP (% prediksi)',f),numField('ilD','DLCO (% prediksi)',f)))+chkField('ilDn','DLCO tidak dapat dilakukan karena sesak berat',f),
+  mods:f=>[['hr','Baca HRCT',hrForm(f)+'<div id="hrOut"></div><details><summary>Panduan pola dan letak</summary>'+liHtml(HR_GUIDE)+'</details>'],
     ['dx','Alur diagnosis',grid(selField('ilAlt','Penyebab yang diketahui',[['','Belum lengkap dinilai'],['no','Sudah dicari, tidak ditemukan'],['yes','Ditemukan']],f),selField('ilHp','Pemeriksaan untuk HP',[['none','Tanpa limfositosis BAL dan tanpa histopatologi'],['bal','Limfositosis BAL tanpa histopatologi'],['balind','Limfositosis BAL dan histopatologi indeterminate'],['prob','Histopatologi probable HP'],['typ','Histopatologi khas HP']],f),selField('ilMdd','Diagnosis kerja hasil diskusi multidisiplin',[['','Belum ada'],['ipf','Fibrosis paru idiopatik (IPF)'],['hp','HP fibrotik'],['hpn','HP nonfibrotik'],['ctd','ILD terkait penyakit jaringan ikat'],['nsip','NSIP idiopatik'],['sar','Sarkoidosis fibrotik'],['pno','Pneumokoniosis'],['drug','ILD lantar obat'],['un','ILD fibrotik tak terklasifikasi']],f))+'<div id="ilDxOut"></div>'],
     ['gap','GAP untuk IPF','<div id="ilGap"></div>'],
-    ['ppf','Fibrosis paru progresif',grid(numField('ppMo','Jarak kedua pemeriksaan (bulan)',f),numField('ppF0','FVC awal (% prediksi)',f),numField('ppD0','DLCO awal terkoreksi Hb (% prediksi)',f))+'<p class="tn-note">FVC dan DLCO sekarang diambil dari data di atas.</p>'+chkField('ppSym','Gejala respirasi memburuk',f)+chkField('ppRad','Fibrosis bertambah pada HRCT: traksi, kaca asahan baru dengan traksi, retikulasi, sarang tawon, atau kehilangan volume',f)+chkField('ppRul','Penyebab lain sudah disingkirkan (infeksi, gagal jantung, emboli paru, obat)',f)+'<div id="ppOut"></div>'],
+    ['ppf','Fibrosis paru progresif',grid(numField('ppMo','Jarak kedua pemeriksaan (bulan)',f),numField('ppF0','KVP awal (% prediksi)',f),numField('ppD0','DLCO awal terkoreksi Hb (% prediksi)',f))+'<p class="tn-note">KVP dan DLCO sekarang diambil dari data di atas.</p>'+chkField('ppSym','Gejala respirasi memburuk',f)+chkField('ppRad','Fibrosis bertambah pada HRCT: traksi, kaca asahan baru dengan traksi, retikulasi, sarang tawon, atau kehilangan volume',f)+chkField('ppRul','Penyebab lain sudah disingkirkan (infeksi, gagal jantung, emboli paru, obat)',f)+'<div id="ppOut"></div>'],
     ['af','Antifibrotik',grid(selField('afD','Obat',[['','Belum dipilih'],['nin','Nintedanib'],['pir','Pirfenidon'],['ner','Nerandomilast']],f),numField('afAlt','ALT/AST tertinggi (kali batas atas normal)',f),selField('afCp','Fungsi hati',[['n','Tanpa sirosis'],['a','Child-Pugh A'],['b','Child-Pugh B'],['c','Child-Pugh C']],f),numField('afGfr','eGFR (mL/menit)',f))+chkField('afSx','Gejala hepatitis atau hiperbilirubinemia',f)+chkField('afDi','Diare',f)+chkField('afPr','Hamil atau mungkin hamil',f)+chkField('afBl','Antikoagulan atau risiko perdarahan',f)+chkField('afIn','Penghambat kuat CYP (ketokonazol, klaritromisin, fluvoksamin, siprofloksasin)',f)+chkField('afRi','Penginduksi enzim (rifampisin, karbamazepin, fenitoin)',f)+'<div id="afOut"></div>'],
     ['ae','Eksaserbasi dan perawatan penunjang','<h4>Kriteria eksaserbasi IPF (2016)</h4>'+liHtml(['Diagnosis IPF sudah ada atau ditegakkan bersamaan.','Sesak memburuk akut, umumnya <1 bulan.','CT: opasitas kaca asahan atau konsolidasi bilateral baru di atas pola UIP.','Tidak sepenuhnya dijelaskan oleh gagal jantung atau kelebihan cairan.'])+'<h4>Penunjang</h4>'+liHtml(['Rehabilitasi paru, vaksinasi, berhenti merokok, dan oksigen bila hipoksemia saat istirahat.','Nilai hipertensi pulmoner, OSA, kanker paru, dan refluks yang bergejala. Obat antasam dan bedah antirefluks tidak dianjurkan hanya untuk memperbaiki luaran IPF.','Rujuk dini untuk transplantasi paru dan perawatan paliatif sesuai kebutuhan.'])]],
   calc(x){
-    const age=x.n('ilAge',10,110,'Usia'), fvc=x.n('ilF',10,160,'FVC'), dl=x.n('ilD',5,160,'DLCO'), no=x.c('ilDn'), sex=x.s('ilSex'), cc=x.s('hrCc'), ax=x.s('hrAx'), o=Object.fromEntries(HR_F.map(a=>[a[0],x.c(a[0])])), seen=Object.values(o).some(Boolean), bad=x.s('hrQ')==='bad', H=hrctRead(o,cc,ax), m=x.s('ilMdd'), alt=x.s('ilAlt'), c=x.c;
-    const G=gapScore(sex,age,fvc,dl,no), P=ppfCrit({f0:x.n('ppF0',10,160,'FVC awal'),f1:fvc,d0:x.n('ppD0',5,160,'DLCO awal'),d1:dl,sym:c('ppSym'),rad:c('ppRad'),ruled:c('ppRul'),mo:x.n('ppMo',0,120,'Jarak pemeriksaan')}), hp=seen&&!bad?hpConf(H.hp,c('ilExp'),x.s('ilHp')):'';
+    const age=x.n('ilAge',10,110,'Usia'), fvc=x.n('ilF',10,160,'KVP'), dl=x.n('ilD',5,160,'DLCO'), no=x.c('ilDn'), sex=x.s('ilSex'), cc=x.s('hrCc'), ax=x.s('hrAx'), o=Object.fromEntries(HR_F.map(a=>[a[0],x.c(a[0])])), seen=Object.values(o).some(Boolean), bad=x.s('hrQ')==='bad', H=hrctRead(o,cc,ax), m=x.s('ilMdd'), alt=x.s('ilAlt'), c=x.c;
+    const G=gapScore(sex,age,fvc,dl,no), P=ppfCrit({f0:x.n('ppF0',10,160,'KVP awal'),f1:fvc,d0:x.n('ppD0',5,160,'DLCO awal'),d1:dl,sym:c('ppSym'),rad:c('ppRad'),ruled:c('ppRul'),mo:x.n('ppMo',0,120,'Jarak pemeriksaan')}), hp=seen&&!bad?hpConf(H.hp,c('ilExp'),x.s('ilHp')):'';
     const A=afPlan({drug:x.s('afD'),alt:x.n('afAlt',0,200,'ALT/AST'),sx:c('afSx'),diar:c('afDi'),cp:x.s('afCp'),gfr:x.n('afGfr',0,200,'eGFR'),preg:c('afPr'),bleed:c('afBl'),ind:c('afRi'),inh:c('afIn')});
     const NM={ipf:'fibrosis paru idiopatik (IPF)',hp:'pneumonitis hipersensitif fibrotik',hpn:'pneumonitis hipersensitif nonfibrotik',ctd:'ILD terkait penyakit jaringan ikat',nsip:'NSIP idiopatik',sar:'sarkoidosis fibrotik',pno:'pneumokoniosis',drug:'ILD lantar obat',un:'ILD fibrotik tak terklasifikasi'}, uipT={UIP:'pola UIP','probable UIP':'pola probable UIP',indeterminate:'pola indeterminate for UIP',alternatif:'pola mengarah ke diagnosis selain IPF'}[H.uip]||'', cue=[c('ilExp')&&'HP',c('ilDust')&&'pneumokoniosis',c('ilCtd')&&'ILD terkait penyakit jaringan ikat',c('ilDrug')&&'ILD lantar obat atau radiasi'].filter(Boolean);
     const plan=[], warn=[], ipfOk=['UIP','probable UIP'].includes(H.uip)&&alt==='no'&&!cue.length;
@@ -3309,17 +3341,35 @@ HUBS.ild={p:'il',tabs:1,
     const ppf=P.met&&m!=='ipf'; if(ppf) plan.push('PPF: optimalkan terapi penyebab, lalu pertimbangkan nintedanib (saran bersyarat ATS/ERS/JRS/ALAT 2022). Nerandomilast menunjukkan manfaat pada uji 2025; sesuaikan dengan ketersediaan.'); else if(P.n>=2&&m!=='ipf') warn.push(!P.inYr?'Kriteria PPF harus terpenuhi dalam 1 tahun.':'Dua domain PPF terpenuhi: singkirkan penyebab lain sebelum menetapkan PPF.');
     if(m==='hp'||m==='hpn') plan.push('HP: hentikan pajanan. Pertimbangkan kortikosteroid atau imunosupresan pada penyakit bergejala dengan inflamasi.'); if(m==='ctd') plan.push('ILD terkait penyakit jaringan ikat: tata laksana bersama reumatologi.'); if(m==='pno'||c('ilDust')) plan.push('Pajanan debu: lengkapi penilaian pada modul Paru Kerja.');
     if(x.s('ilOn')==='ak') warn.push('Awitan akut: singkirkan infeksi, edema, perdarahan alveolar, dan eksaserbasi.'); if(A.stop) warn.push(...A.W);
-    const D=[m?cap1(NM[m]):seen?`Penyakit paru interstisial (ILD) ${H.fib?'fibrotik':'nonfibrotik'}, penyebab belum ditegakkan`:'Dugaan ILD', seen&&uipT?`HRCT ${uipT}`:'', ppf?'memenuhi kriteria PPF':'', ok(fvc)?`FVC ${fmt(fvc,0)}% prediksi`:'', ok(dl)?`DLCO ${fmt(dl,0)}% prediksi`:no?'DLCO tidak dapat dilakukan':'', m==='ipf'&&G?`GAP ${G.s} stadium ${G.st}`:'', x.s('ilM')?`mMRC ${x.s('ilM')}`:'', x.s('afD')?`dalam rencana terapi ${AF_NAME[x.s('afD')]}`:''].filter(Boolean), any=seen||m||ok(fvc)||cue.length;
+    const D=[m?cap1(NM[m]):seen?`Penyakit paru interstisial (ILD) ${H.fib?'fibrotik':'nonfibrotik'}, penyebab belum ditegakkan`:'Dugaan ILD', seen&&uipT?`HRCT ${uipT}`:'', ppf?'memenuhi kriteria PPF':'', ok(fvc)?`KVP ${fmt(fvc,0)}% prediksi`:'', ok(dl)?`DLCO ${fmt(dl,0)}% prediksi`:no?'DLCO tidak dapat dilakukan':'', m==='ipf'&&G?`GAP ${G.s} stadium ${G.st}`:'', x.s('ilM')?`mMRC ${x.s('ilM')}`:'', x.s('afD')?`dalam rencana terapi ${AF_NAME[x.s('afD')]}`:''].filter(Boolean), any=seen||m||ok(fvc)||cue.length;
     return {box:any?`<b>${D[0]}</b>${D.slice(1).join(' · ')}`:'Isi data klinis, lalu buka tab Baca HRCT.',dx:any?D.join(', '):'Isi data untuk menyusun diagnosis.',plan,warn,
-      out:{hrOut:`<div class="calc-out">${!seen?'Centang temuan untuk melihat pola.':`<span class="cat">${H.fib?'Ada tanda fibrosis':'Tanpa tanda fibrosis'}${H.uip?`; kategori UIP: ${H.uip}`:''}</span>${H.list.length?`<b>Pola yang sesuai</b><ul>${H.list.map(a=>`<li>${a[0]}: ${a[1]}.</li>`).join('')}</ul>`:'<div>Temuan tidak khas; bahas dengan radiolog.</div>'}${!cc||!ax?'<div class="calc-warn">Isi sebaran paru agar kategori lebih tepat.</div>':''}`}</div>`,
-        ilDxOut:liHtml([`Langkah 1. Pastikan ILD: singkirkan gagal jantung, infeksi, dan keganasan. ${seen?'HRCT sudah dinilai.':'HRCT belum dinilai.'}`,`Langkah 2. Cari penyebab. ${cue.length?'Petunjuk: '+cue.join(', ')+'.':'Belum ada petunjuk yang ditandai.'}`,`Langkah 3. Cocokkan pola HRCT. ${uipT?cap1(uipT)+'.':'Belum ada pola fibrotik.'}`,`Langkah 4. Keyakinan HP: ${hp?hp.toLowerCase()+' (pola HRCT '+H.hp+')':'isi HRCT'}.`,'Langkah 5. Diskusi multidisiplin; pertimbangkan BAL atau biopsi bila diagnosis belum meyakinkan.','Langkah 6. Pantau gejala, FVC, dan DLCO tiap 3–6 bulan; ulangi HRCT bila memburuk.'])+'<p class="tn-note">Klasifikasi ERS/ATS 2025 membagi pola menjadi interstisial (fibrotik atau nonfibrotik) dan pengisian alveol, memasukkan penyebab sekunder, menambah <i>bronchiolocentric interstitial pneumonia</i>, serta mengganti istilah AIP menjadi DAD idiopatik dan DIP menjadi <i>alveolar macrophage pneumonia</i>.</p>',
-        ilGap:G?`<div class="calc-out"><span class="cat">GAP ${G.s} dari 8: stadium ${G.st}</span><div>Perkiraan mortalitas 1, 2, dan 3 tahun: ${G.m.map(v=>fmt(v)+'%').join(', ')}.</div>${m&&m!=='ipf'?'<div class="calc-warn">Skor GAP dikembangkan untuk IPF. Untuk ILD lain gunakan ILD-GAP.</div>':''}</div>`:'<div class="calc-out">Isi usia, FVC, dan DLCO pada data di atas.</div>',
-        ppOut:`<div class="calc-out"><span class="cat">${m==='ipf'?'Tidak berlaku untuk IPF':ppf?'Memenuhi kriteria PPF':'Kriteria PPF belum terpenuhi'} (${P.n}/3 domain)</span>${liHtml([`Gejala memburuk: ${c('ppSym')?'ya':'tidak'}`,`Fisiologis: ${P.fis?'ya':'tidak'}${ok(P.dF)?`; FVC turun ${fmt(P.dF)} poin (ambang ≥5)`:''}${ok(P.dD)?`; DLCO turun ${fmt(P.dD)} poin (ambang ≥10)`:''}`,`Radiologis: ${c('ppRad')?'ya':'tidak'}`])}</div>`,
+      out:{hrOut:hrOutHtml(H,seen,cc,ax),
+        ilDxOut:liHtml([`Langkah 1. Pastikan ILD: singkirkan gagal jantung, infeksi, dan keganasan. ${seen?'HRCT sudah dinilai.':'HRCT belum dinilai.'}`,`Langkah 2. Cari penyebab. ${cue.length?'Petunjuk: '+cue.join(', ')+'.':'Belum ada petunjuk yang ditandai.'}`,`Langkah 3. Cocokkan pola HRCT. ${uipT?cap1(uipT)+'.':'Belum ada pola fibrotik.'}`,`Langkah 4. Keyakinan HP: ${hp?hp.toLowerCase()+' (pola HRCT '+H.hp+')':'isi HRCT'}.`,'Langkah 5. Diskusi multidisiplin; pertimbangkan BAL atau biopsi bila diagnosis belum meyakinkan.','Langkah 6. Pantau gejala, KVP, dan DLCO tiap 3–6 bulan; ulangi HRCT bila memburuk.'])+'<p class="tn-note">Klasifikasi ERS/ATS 2025 membagi pola menjadi interstisial (fibrotik atau nonfibrotik) dan pengisian alveol, memasukkan penyebab sekunder, menambah <i>bronchiolocentric interstitial pneumonia</i>, serta mengganti istilah AIP menjadi DAD idiopatik dan DIP menjadi <i>alveolar macrophage pneumonia</i>.</p>',
+        ilGap:G?`<div class="calc-out"><span class="cat">GAP ${G.s} dari 8: stadium ${G.st}</span><div>Perkiraan mortalitas 1, 2, dan 3 tahun: ${G.m.map(v=>fmt(v)+'%').join(', ')}.</div>${m&&m!=='ipf'?'<div class="calc-warn">Skor GAP dikembangkan untuk IPF. Untuk ILD lain gunakan ILD-GAP.</div>':''}</div>`:'<div class="calc-out">Isi usia, KVP, dan DLCO pada data di atas.</div>',
+        ppOut:`<div class="calc-out"><span class="cat">${m==='ipf'?'Tidak berlaku untuk IPF':ppf?'Memenuhi kriteria PPF':'Kriteria PPF belum terpenuhi'} (${P.n}/3 domain)</span>${liHtml([`Gejala memburuk: ${c('ppSym')?'ya':'tidak'}`,`Fisiologis: ${P.fis?'ya':'tidak'}${ok(P.dF)?`; KVP turun ${fmt(P.dF)} poin (ambang ≥5)`:''}${ok(P.dD)?`; DLCO turun ${fmt(P.dD)} poin (ambang ≥10)`:''}`,`Radiologis: ${c('ppRad')?'ya':'tidak'}`])}</div>`,
         afOut:x.s('afD')?`<div class="calc-out"><span class="cat">${A.stop?'Hentikan atau jangan mulai':A.W.length?'Perlu penyesuaian':'Dapat dilanjutkan dengan pemantauan'}: ${AF_NAME[x.s('afD')]}</span>${liHtml(A.L)}${A.W.length?`<div class="calc-warn">${liHtml(A.W)}</div>`:''}</div>`:'<div class="calc-out">Pilih obat untuk melihat dosis dan pemantauan.</div>'},
       open:{hr:seen,dx:!!cue.length||alt!=='',gap:m==='ipf',ppf:P.n>0&&m!=='ipf',af:m==='ipf'||ppf||!!x.s('afD'),ae:x.s('ilOn')==='ak'}};
   },
   note:'Diagnosis ILD ditetapkan melalui diskusi multidisiplin. Pola yang ditampilkan adalah kemungkinan berdasarkan temuan yang dicentang, bukan hasil pembacaan radiolog.',
   refs:'Raghu G, dkk. Am J Respir Crit Care Med. 2022;205:e18–47 (IPF dan PPF). Raghu G, dkk. Am J Respir Crit Care Med. 2020;202:e36–69 (HP). Ryerson CJ, dkk. Eur Respir J. 2025;66(6) (klasifikasi ERS/ATS). Ley B, dkk. Ann Intern Med. 2012;156:684–91 (GAP). Collard HR, dkk. Am J Respir Crit Care Med. 2016;194:265–75. Informasi produk nintedanib, pirfenidon, dan nerandomilast (FDA). Panduan lengkap ILD dan HRCT; Imunologi dan Interstitial Lung Disease.'};
+
+// ---------- Pembacaan HRCT (Alat Umum) ----------
+HUBS.hrct={p:'hc',tabs:1,dxT:'Laporan HRCT Siap Salin',
+  intake:f=>blk('1. Pembacaan',hrForm(f)),
+  mods:()=>[['pola','Pola yang sesuai','<div id="hrOut"></div>'],['pandu','Panduan pola dan letak',liHtml(HR_GUIDE)],['uip','Kategori UIP','<div id="hrUip"></div>'+liHtml(['<b>UIP:</b> sarang tawon, dengan atau tanpa bronkiektasis traksi, dominan subpleura dan basal.','<b><i>Probable UIP</i>:</b> retikulasi dengan bronkiektasis traksi, dominan subpleura dan basal, tanpa sarang tawon.','<b><i>Indeterminate for UIP</i>:</b> fibrosis tanpa distribusi atau ciri yang khas.','<b>Mengarah ke diagnosis lain:</b> kista, atenuasi mosaik, kaca asahan dominan, mikronodul banyak, konsolidasi, atau dominan atas dan peribronkovaskular.'])]],
+  calc(x){
+    const o=Object.fromEntries(HR_F.map(a=>[a[0],x.c(a[0])])), seen=Object.values(o).some(Boolean), cc=x.s('hrCc'), ax=x.s('hrAx'), q=x.s('hrQ'), dom=x.s('hrDom'), H=hrctRead(o,cc,ax), T=t=>t.replace(/<[^>]+>/g,''), low=t=>/^[A-Z][a-z]/.test(t)?t[0].toLowerCase()+t.slice(1):t;
+    const Q={ok:'irisan ≤1,5 mm, inspirasi penuh, terlentang',pr:'memadai, tanpa posisi telungkup atau ekspirasi',bad:'tidak memadai'}[q], DM={ret:'retikular',nod:'mikronodular',hi:'atenuasi tinggi',lo:'atenuasi rendah'}[dom], CC={atas:'dominan atas',tengah:'dominan tengah',bawah:'dominan bawah',difus:'difus atas-bawah'}[cc], AX={perifer:'perifer atau subpleura',sentral:'sentral atau peribronkovaskular',difus:'difus aksial'}[ax];
+    const U={UIP:'pola UIP','probable UIP':'pola probable UIP',indeterminate:'pola indeterminate for UIP',alternatif:'pola mengarah ke diagnosis selain IPF'}[H.uip], K=[H.fib?'tampak tanda fibrosis':'tanpa tanda fibrosis',U,H.list.length&&!(H.list.length===1&&/UIP/.test(H.list[0][0]))?'pertimbangkan '+H.list.filter(a=>!/UIP/.test(a[0])).map(a=>low(T(a[0]))).join('; '):''].filter(Boolean);
+    const plan=[], warn=[];
+    if(q==='bad') warn.push('Kualitas HRCT tidak memadai: ulangi sebelum menetapkan pola.'); if(seen&&(!cc||!ax)) warn.push('Isi sebaran atas-bawah dan aksial agar kategori lebih tepat.');
+    if(seen){ if(H.fib) plan.push('Lanjutkan ke modul ILD Terintegrasi untuk riwayat pajanan, keyakinan HP, dan diskusi multidisiplin.'); if(o.hrTib||o.hrRan) plan.push('Kirim TCM dan biakan dahak karena infeksi termasuk TB perlu disingkirkan.'); if(o.hrCons) plan.push('Konsolidasi yang menetap setelah terapi memerlukan evaluasi keganasan dan <i>organizing pneumonia</i>.'); if(q==='pr'&&(o.hrGgo||o.hrRet)) plan.push('Pertimbangkan posisi telungkup bila kelainan basal mungkin atelektasis dependen, dan ekspirasi bila dicurigai udara terperangkap.'); plan.push('Bandingkan dengan pencitraan sebelumnya dan tetapkan kesan akhir bersama radiolog.'); }
+    return {box:seen?`<b>${cap1(U||(H.fib?'tampak tanda fibrosis':'tanpa tanda fibrosis'))}</b>${H.list.filter(a=>!/UIP/.test(a[0])).map(a=>a[0]).join(' · ')||'Lengkapi temuan dan sebaran.'}`:'Isi pembacaan untuk melihat pola.',
+      dx:seen?`HRCT toraks. Kualitas: ${Q}. ${DM?`Pola dominan: ${DM}. `:''}Temuan: ${HR_F.filter(a=>o[a[0]]).map(a=>T(a[1]).toLowerCase()).join(', ')}. ${CC||AX?`Sebaran: ${[CC,AX].filter(Boolean).join(', ')}. `:''}Kesan: ${K.join(', ')}.`:'Isi pembacaan untuk menyusun laporan.',plan,warn,
+      out:{hrOut:hrOutHtml(H,seen,cc,ax),hrUip:`<div class="calc-out"><span class="cat">${U?cap1(U):seen?'Kategori UIP tidak berlaku tanpa tanda fibrosis':'Belum dinilai'}</span></div>`},open:{pola:seen}};
+  },
+  note:'Alat ini membantu urutan membaca dan menyusun laporan. Pola yang ditampilkan berasal dari temuan yang Anda centang, bukan dari pembacaan gambar otomatis.',
+  refs:'Raghu G, dkk. Am J Respir Crit Care Med. 2022;205:e18–47 (kategori UIP). Raghu G, dkk. Am J Respir Crit Care Med. 2020;202:e36–69 (HP). Panduan lengkap ILD dan HRCT.'};
 
 // ---------- Paru kerja ----------
 const PK_AGEN=[['','Belum diisi'],['silika','Silika: tambang, pemecah batu, keramik, <i>sandblasting</i>'],['batubara','Batu bara: tambang bawah tanah atau terbuka'],['asbes','Asbes: semen atap, insulasi, galangan kapal, rem'],['logam','Logam: las, berilium, kobalt, aluminium, besi'],['hmw','Alergen berat molekul tinggi: tepung, lateks, hewan, enzim'],['lmw','Bahan kimia berat molekul rendah: isosianat, resin, solder, garam platina'],['iritan','Gas atau asap iritan: klorin, amonia, sulfur dioksida'],['organik','Debu organik: kapas, jerami, jamur, unggas'],['lain','Lainnya']].map(a=>[a[0],a[1].replace(/<\/?i>/g,'')]);
@@ -3335,14 +3385,14 @@ function iloRead(q,z,s1,s2,big){ // z: subkategori 6 zona atau null; zona ≥3 s
 function pakConclude(a){ if(a[0]==='n') return 'Diagnosis klinis belum tegak'; if(a.slice(1,4).includes('n')) return 'Bukan penyakit akibat kerja'; if(a.every(x=>x==='y')) return 'Penyakit akibat kerja'; if(a.slice(0,4).every(x=>x==='y')&&a.slice(4).includes('n')) return 'Penyakit diperberat pekerjaan atau penyebab campuran'; return 'Belum dapat disimpulkan'; }
 HUBS.pakerja={p:'pk',tabs:1,
   intake:f=>blk('1. Riwayat pekerjaan dan pajanan',grid(...[['pkJob','Pekerjaan dan tugas utama'],['pkOrg','Perusahaan atau jenis industri'],['pkAg','Agen lain atau rincian pajanan'],['pkPast','Pekerjaan sebelumnya (jenis dan tahun)'],['pkOut','Pajanan di luar kerja (hobi, rumah, sampingan)']].map(a=>`<div class="field"><label for="${a[0]}">${a[1]}</label><input type="text" id="${a[0]}" oninput="${f}()"></div>`),selField('pkAgen','Kelompok pajanan utama',PK_AGEN,f),numField('pkYr','Lama kerja dengan pajanan (tahun)',f),numField('pkHr','Lama pajanan per hari (jam)',f),numField('pkLat','Jarak sejak pajanan pertama (tahun)',f),selField('pkApd','Pemakaian respirator',[['','Belum diisi'],['no','Tidak pernah'],['some','Kadang atau tidak sesuai'],['yes','Selalu dan sesuai']],f),selField('pkVent','Ventilasi tempat kerja',[['','Belum diisi'],['buruk','Buruk'],['cukup','Cukup'],['baik','Baik, ada penghisap lokal']],f),numField('pkPy','Merokok (bungkus-tahun)',f))+chkField('pkCo','Rekan kerja mengalami keluhan serupa',f)+chkField('pkMeas','Ada pengukuran pajanan yang melewati nilai ambang batas',f))+
-    blk('2. Diagnosis klinis',grid(selField('pkDis','Diagnosis penyakit paru',[['','Belum ditegakkan'],['asma','Asma'],['pneumo','Pneumokoniosis'],['ppok','PPOK'],['hp','Pneumonitis hipersensitif'],['ca','Kanker paru'],['meso','Mesotelioma'],['tb','TB paru (silikotuberkulosis bila ada silikosis)'],['lain','Penyakit paru lain']],f),selField('pkM','Skala sesak mMRC',mMRC,f),numField('pkF','FVC (% prediksi)',f),numField('pkV','FEV1 (% prediksi)',f))),
+    blk('2. Diagnosis klinis',grid(selField('pkDis','Diagnosis penyakit paru',[['','Belum ditegakkan'],['asma','Asma'],['pneumo','Pneumokoniosis'],['ppok','PPOK'],['hp','Pneumonitis hipersensitif'],['ca','Kanker paru'],['meso','Mesotelioma'],['tb','TB paru (silikotuberkulosis bila ada silikosis)'],['lain','Penyakit paru lain']],f),selField('pkM','Skala sesak mMRC',mMRC,f),numField('pkF','KVP (% prediksi)',f),numField('pkV','VEP1 (% prediksi)',f))),
   mods:f=>[['al','7 langkah diagnosis',PK_L.map((l,i)=>selField('pk'+(i+1),`${i+1}. ${l}`,[['','Belum dinilai'],['y','Ya'],['n','Tidak']],f)).join('')+'<div id="pkAl"></div>'+`<details><summary>Rincian tiap langkah</summary>${guidePart('ppak')}</details>`],
-    ['oa','Asma kerja','<p class="calc-sub">Lima pertanyaan kunci</p>'+chkField('oaNew','Asma baru, kambuh, atau memburuk setelah mulai bekerja',f)+chkField('oaOff','Gejala membaik pada hari libur atau cuti',f)+chkField('oaPre','Sudah menderita asma sebelum bekerja di tempat ini',f)+chkField('oaRin','Rinitis atau konjungtivitis saat bekerja',f)+chkField('oaSens','Ada bahan penyensitisasi yang dikenal di tempat kerja',f)+chkField('oaAcc','Satu kali pajanan iritan kadar tinggi, gejala muncul ≤24 jam dan menetap ≥3 bulan, tanpa penyakit paru sebelumnya',f)+grid(selField('oaPef','APE serial ≥4 kali/hari selama ±4 minggu (2 minggu kerja, 2 minggu libur)',[['','Belum dilakukan'],['pos','Pola memburuk saat kerja'],['neg','Tidak ada perbedaan']],f),selField('oaIgE','Uji tusuk kulit atau IgE spesifik',[['','Belum dilakukan'],['pos','Positif'],['neg','Negatif']],f),selField('oaSic','Uji provokasi spesifik',[['','Tidak dilakukan'],['pos','Positif (FEV1 turun ≥15%)'],['neg','Negatif']],f),selField('oaBhr','Reversibilitas atau hiperresponsivitas bronkus',[['','Belum dilakukan'],['pos','Positif'],['neg','Negatif saat masih bekerja']],f))+'<div id="oaOut"></div>'],
+    ['oa','Asma kerja','<p class="calc-sub">Lima pertanyaan kunci</p>'+chkField('oaNew','Asma baru, kambuh, atau memburuk setelah mulai bekerja',f)+chkField('oaOff','Gejala membaik pada hari libur atau cuti',f)+chkField('oaPre','Sudah menderita asma sebelum bekerja di tempat ini',f)+chkField('oaRin','Rinitis atau konjungtivitis saat bekerja',f)+chkField('oaSens','Ada bahan penyensitisasi yang dikenal di tempat kerja',f)+chkField('oaAcc','Satu kali pajanan iritan kadar tinggi, gejala muncul ≤24 jam dan menetap ≥3 bulan, tanpa penyakit paru sebelumnya',f)+grid(selField('oaPef','APE serial ≥4 kali/hari selama ±4 minggu (2 minggu kerja, 2 minggu libur)',[['','Belum dilakukan'],['pos','Pola memburuk saat kerja'],['neg','Tidak ada perbedaan']],f),selField('oaIgE','Uji tusuk kulit atau IgE spesifik',[['','Belum dilakukan'],['pos','Positif'],['neg','Negatif']],f),selField('oaSic','Uji provokasi spesifik',[['','Tidak dilakukan'],['pos','Positif (VEP1 turun ≥15%)'],['neg','Negatif']],f),selField('oaBhr','Reversibilitas atau hiperresponsivitas bronkus',[['','Belum dilakukan'],['pos','Positif'],['neg','Negatif saat masih bekerja']],f))+'<div id="oaOut"></div>'],
     ['ilo','Pneumokoniosis dan ILO',grid(selField('ilQ','Kualitas foto',[['1','1: baik'],['2','2: dapat diterima, tanpa cacat teknis yang mengganggu'],['3','3: ada cacat teknis, masih dapat diklasifikasi'],['4','4: tidak dapat diklasifikasi']],f),selField('ilS1','Bentuk utama',ILO_SH,f),selField('ilS2','Bentuk kedua',ILO_SH,f),selField('ilBig','Opasitas besar',[['','0: tidak ada'],['A','A: total >10–50 mm'],['B','B: total >50 mm, tidak melebihi luas zona kanan atas'],['C','C: melebihi luas zona kanan atas']],f))+'<p class="calc-sub">Kerapatan (<i>profusion</i>) tiap zona</p>'+grid(...['Kanan atas','Kanan tengah','Kanan bawah','Kiri atas','Kiri tengah','Kiri bawah'].map((l,i)=>selField('ilZ'+i,l,[['','Belum dinilai'],...ILO_PF.map((p,k)=>[k,p])],f)))+'<p class="calc-sub">Pleura</p>'+grid(selField('ilPq','Plakat pleura',[['','Tidak ada'],['tanpa kalsifikasi','Ada, tanpa kalsifikasi'],['dengan kalsifikasi','Ada, dengan kalsifikasi']],f),selField('ilPs','Sisi',[['kanan','Kanan'],['kiri','Kiri'],['bilateral','Bilateral']],f),selField('ilPw','Lebar pada proyeksi tepi',[['','Tidak dinilai'],['a','a: 3–5 mm'],['b','b: >5–10 mm'],['c','c: >10 mm']],f),selField('ilPe','Panjang',[['','Tidak dinilai'],['1','1: sampai 1/4 dinding lateral'],['2','2: >1/4 sampai 1/2'],['3','3: >1/2']],f))+chkField('ilDpt','Penebalan pleura difus dengan sudut kostofrenikus tumpul',f)+`<details><summary>Simbol ILO</summary>${Object.entries(ILO_SY).map(([k,l])=>chkField('sy_'+k,`<b>${k}</b>: ${l}`,f)).join('')}</details><div id="ilOut"></div>`],
     ['rw','Riwayat pajanan siap salin',dxCard('pkRw').replace('Resume Diagnosis Klinis','Riwayat Pajanan')],
-    ['pv','Tindak lanjut dan pencegahan',guidePart('ppakPrev',[1,2,3,4])+'<h4>Dasar penilaian gangguan</h4>'+liHtml(['Nilai mMRC, FVC, FEV1, DLCO, dan uji latih (VO2max) setelah terapi optimal.','Bedakan gangguan fungsi (dinilai dokter) dari kecacatan (kemampuan memenuhi tuntutan pekerjaan).','Ikuti ketentuan pelaporan dan jaminan kecelakaan kerja yang berlaku.'])]],
+    ['pv','Tindak lanjut dan pencegahan',guidePart('ppakPrev',[1,2,3,4])+'<h4>Dasar penilaian gangguan</h4>'+liHtml(['Nilai mMRC, KVP, VEP1, DLCO, dan uji latih (VO2max) setelah terapi optimal.','Bedakan gangguan fungsi (dinilai dokter) dari kecacatan (kemampuan memenuhi tuntutan pekerjaan).','Ikuti ketentuan pelaporan dan jaminan kecelakaan kerja yang berlaku.'])]],
   calc(x){
-    const c=x.c, d=x.s('pkDis'), ag=x.s('pkAgen'), agT=ag?PK_AGEN.find(a=>a[0]===ag)[1].split(':')[0].toLowerCase():'', yr=x.n('pkYr',0,70,'Lama kerja'), hr=x.n('pkHr',0,24,'Jam pajanan'), lat=x.n('pkLat',0,80,'Jarak sejak pajanan'), py=x.n('pkPy',0,300,'Bungkus-tahun'), fvc=x.n('pkF',10,160,'FVC'), fev=x.n('pkV',10,160,'FEV1'), S=[1,2,3,4,5,6].map(i=>x.s('pk'+i)), done=S.some(Boolean), K=done?pakConclude(S):'', plan=[], warn=[];
+    const c=x.c, d=x.s('pkDis'), ag=x.s('pkAgen'), agT=ag?PK_AGEN.find(a=>a[0]===ag)[1].split(':')[0].toLowerCase():'', yr=x.n('pkYr',0,70,'Lama kerja'), hr=x.n('pkHr',0,24,'Jam pajanan'), lat=x.n('pkLat',0,80,'Jarak sejak pajanan'), py=x.n('pkPy',0,300,'Bungkus-tahun'), fvc=x.n('pkF',10,160,'KVP'), fev=x.n('pkV',10,160,'VEP1'), S=[1,2,3,4,5,6].map(i=>x.s('pk'+i)), done=S.some(Boolean), K=done?pakConclude(S):'', plan=[], warn=[];
     const rads=c('oaAcc'), ev=[x.s('oaPef')==='pos'&&'APE serial mendukung',x.s('oaIgE')==='pos'&&'sensitisasi terbukti',x.s('oaSic')==='pos'&&'uji provokasi spesifik positif'].filter(Boolean), q=c('oaNew')||c('oaOff'), dxA=x.s('oaBhr')==='pos'||d==='asma';
     let oa=''; if(rads) oa=dxA?'Asma kerja lantar iritan (RADS)':'Dugaan RADS, perlu bukti hiperresponsivitas bronkus'; else if(x.s('oaSic')==='pos'||(dxA&&q&&!c('oaPre')&&ev.length)) oa=`Asma kerja akibat sensitisasi${ag==='hmw'?' (berat molekul tinggi)':ag==='lmw'?' (berat molekul rendah)':''}`; else if(c('oaPre')&&(q||x.s('oaPef')==='pos')) oa='Asma diperberat pekerjaan (work-exacerbated asthma)'; else if(q) oa='Dugaan asma kerja, belum terkonfirmasi';
     const z=[0,1,2,3,4,5].map(i=>{const v=x.s('ilZ'+i);return v===''?null:+v;}), I=iloRead(x.s('ilQ'),z,x.s('ilS1'),x.s('ilS2'),x.s('ilBig')), sy=Object.keys(ILO_SY).filter(k=>c('sy_'+k)), pq=x.s('ilPq'), pl=pq?`plakat pleura ${x.s('ilPs')} ${pq}${x.s('ilPw')||x.s('ilPe')?` (${[x.s('ilPw')&&'lebar '+x.s('ilPw'),x.s('ilPe')&&'panjang '+x.s('ilPe')].filter(Boolean).join(', ')})`:''}`:'';
@@ -3355,38 +3405,207 @@ HUBS.pakerja={p:'pk',tabs:1,
     const dn={asma:'asma',pneumo:'pneumokoniosis',ppok:'PPOK',hp:'pneumonitis hipersensitif',ca:'kanker paru',meso:'mesotelioma',tb:'TB paru',lain:'penyakit paru'}[d]||'', name=d==='asma'&&oa&&!/^Dugaan asma/.test(oa)?oa:(d==='pneumo'||!d)&&pn?cap1(pn):dn?cap1(dn):oa||'', agS=agT?`pajanan ${agT}${ok(yr)?` ${fmt(yr)} tahun`:''}`:'', any=name||done||ag;
     const t=i=>vSel(i,'').trim(), txt=(l,v)=>v?`${l}: ${v}`:'', sel=i=>x.s(i)?hubEl(i).selectedOptions[0].textContent:'';
     const rw=['RIWAYAT PAJANAN KERJA',txt('Pekerjaan dan tugas',t('pkJob')),txt('Industri',t('pkOrg')),txt('Pajanan utama',sel('pkAgen')),txt('Rincian pajanan',t('pkAg')),ok(yr)?`Lama kerja terpajan: ${fmt(yr)} tahun${ok(hr)?`, ${fmt(hr)} jam/hari`:''}`:'',ok(lat)?`Jarak sejak pajanan pertama: ${fmt(lat)} tahun`:'',txt('Respirator',sel('pkApd').toLowerCase()),txt('Ventilasi',sel('pkVent').toLowerCase()),c('pkMeas')?'Pengukuran pajanan melewati nilai ambang batas':'',c('pkCo')?'Rekan kerja mengalami keluhan serupa':'',txt('Pekerjaan sebelumnya',t('pkPast')),txt('Pajanan di luar kerja',t('pkOut')),ok(py)?`Merokok: ${fmt(py)} bungkus-tahun`:'',c('oaOff')?'Gejala membaik pada hari libur':''].filter(Boolean);
-    return {box:any?`<b>${K||name||'Riwayat pajanan tercatat'}</b>${[K?name:'',agS,ilo].filter(Boolean).join(' · ')}`:'Isi riwayat pajanan dan diagnosis klinis.',dx:any?[name||'Diagnosis klinis belum ditegakkan',agS,K?K.toLowerCase():'atribusi pekerjaan belum dinilai',ilo,ok(fvc)?`FVC ${fmt(fvc,0)}% prediksi`:'',ok(fev)?`FEV1 ${fmt(fev,0)}% prediksi`:'',x.s('pkM')?`mMRC ${x.s('pkM')}`:''].filter(Boolean).join(', '):'Isi data untuk menyusun diagnosis.',plan,warn,
+    return {box:any?`<b>${K||name||'Riwayat pajanan tercatat'}</b>${[K?name:'',agS,ilo].filter(Boolean).join(' · ')}`:'Isi riwayat pajanan dan diagnosis klinis.',dx:any?[name||'Diagnosis klinis belum ditegakkan',agS,K?K.toLowerCase():'atribusi pekerjaan belum dinilai',ilo,ok(fvc)?`KVP ${fmt(fvc,0)}% prediksi`:'',ok(fev)?`VEP1 ${fmt(fev,0)}% prediksi`:'',x.s('pkM')?`mMRC ${x.s('pkM')}`:''].filter(Boolean).join(', '):'Isi data untuk menyusun diagnosis.',plan,warn,
       out:{pkAl:`<div class="calc-out"><span class="cat">7. Kesimpulan: ${K||'isi langkah 1 sampai 6'}</span></div>`,oaOut:`<div class="calc-out"><span class="cat">${oa||'Belum ada petunjuk asma kerja'}</span>${ev.length?liHtml(ev.map(cap1)):''}</div>`,ilOut:`<div class="calc-out"><span class="cat">${I&&I.bad?'Foto tidak dapat diklasifikasi':ilo||'Isi kerapatan zona paru'}</span>${I&&!I.bad?`<div>Kategori ${I.cat}${I.cat?'':' (negatif)'}${I.skip?`; ${I.skip} zona diabaikan karena ≥3 subkategori lebih rendah`:''}. ${pn?cap1(pn)+' bila sesuai dengan pajanan.':''}</div>`:''}</div>`},open:{al:done||!!d,oa:d==='asma'||!!oa||['hmw','lmw','iritan'].includes(ag),ilo:d==='pneumo'||['silika','batubara','asbes','logam'].includes(ag),rw:false,pv:K==='Penyakit akibat kerja'},rw};
   },
   after(r){ hubEl('pkRw').value=r.rw.length>1?r.rw.join('\n'):'Isi riwayat pekerjaan dan pajanan.'; },
   note:'Klasifikasi ILO dibuat untuk epidemiologi dan surveilans dengan membandingkan foto standar ILO; hasil di sini tidak menggantikan pembaca terlatih. Kerapatan akhir dihitung sebagai rerata zona yang dipakai; sesuaikan dengan foto standar.',
   refs:'International Labour Organization. Guidelines for the use of the ILO International Classification of Radiographs of Pneumoconioses. Revised edition 2022. Geneva: ILO; 2022. Tarlo SM, dkk. Chest. 2008;134(3 Suppl):1S–41S (asma kerja). Imunologi dan Interstitial Lung Disease (tujuh langkah, asma kerja, pneumokoniosis).'};
-['ild','pakerja'].forEach(k=>{CUSTOM_BUILDERS[k]=()=>hubHtml(k);});
+['ild','hrct','pakerja'].forEach(k=>{CUSTOM_BUILDERS[k]=()=>hubHtml(k);});
 
 // ---------- Latihan kasus ----------
 const KASUS=PFD_DATA["kasus"].KASUS;
-let ks=null; // {k, i, ans:[indeks], ord:[urutan pilihan tiap langkah]}
+let ks=null, ksKat=''; // ks: {k, i, ans:[indeks], ord:[urutan pilihan tiap langkah], ex:{titik diperiksa}}
 const ksBest=()=>LS.get('pfdKasus',{}), ksMax=k=>k.st.length*2, ksPts=()=>ks.ans.reduce((a,x,i)=>a+ks.k.st[i].opts[x][1],0);
+const KS_DV=Object.fromEntries(CATEGORIES.map(c=>[c.name,c.dv]));
 CUSTOM_BUILDERS.kasus=()=>'<div id="ksBox"></div>';
+let ksPak=null; // paket kasus acak: {ids, n, p, m}
+const acak=a=>{ a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const ksPool=ac=>KASUS.filter(k=>(!ksKat||k.kat===ksKat)&&(!ac||k.ac));
 function ksMenu(){
-  ks=null; const b=ksBest(), n=KASUS.filter(k=>k.id in b).length;
-  hubEl('ksBox').innerHTML=`<p class="tn-note">Pilih pasien, tentukan langkah, lalu lihat umpan baliknya. Langkah terbaik bernilai 2, langkah yang masih dapat diterima bernilai 1. ${n} dari ${KASUS.length} kasus sudah dikerjakan; skor terbaik hanya tersimpan di perangkat ini.</p><div class="ks-list">${KASUS.map(k=>`<button type="button" class="ks-card" onclick="ksOpen('${k.id}')"><span class="pill badge-prussian">${k.kat}</span><b>${k.t}</b><span>${k.id in b?`Skor terbaik ${b[k.id]}/${ksMax(k)}`:'Belum dikerjakan'}</span></button>`).join('')}</div><div class="disclaimer">Pasien pada latihan ini rekaan untuk belajar, bukan data pasien nyata.</div>`;
+  ks=dr=ksPak=null; ksSn.stop(); const b=ksBest(), d=LS.get('pfdDrill',{}), n=KASUS.filter(k=>k.id in b).length, kats=CATEGORIES.map(c=>c.name).filter(c=>KASUS.some(k=>k.kat===c)), L=ksPool().sort((a,b)=>kats.indexOf(a.kat)-kats.indexOf(b.kat)), dl=ksKat?`divisi ${ksKat}`:'semua divisi';
+  const q=(f,t,x,p)=>`<button type="button" class="ks-q${p?' pr':''}" onclick="${f}"><b>${t}</b><span>${x}</span></button>`;
+  hubEl('ksBox').innerHTML=`<p class="tn-note">Dengarkan suara napas, lakukan perkusi dan USG toraks, baca monitor, lalu tentukan langkah. Tanda vital berubah mengikuti keputusan Anda. Langkah terbaik bernilai 2, langkah yang masih dapat diterima bernilai 1.</p>
+  <div class="ks-top"><div class="ks-pg"><b>${n} dari ${KASUS.length} kasus sudah dikerjakan</b><div class="ctt-prog" aria-hidden="true"><i style="width:${n/KASUS.length*100}%"></i></div></div></div>
+  <div class="ks-qs">${q('ksRandom()','Kasus acak',`Satu pasien dari ${dl}`,1)}${q('ksPack()','Paket 5 kasus acak',`Skor total dari ${dl}`)}${ksPool(1).length?q('ksRandom(1)','Gawat darurat acak','Pasien dengan kondisi yang dapat memburuk'):''}${q("ksDrill('au')",'Uji suara napas',d.au!=null?`Terbaik ${d.au} dari 8`:'Dengar, lalu tebak 8 suara')}${q("ksDrill('us')",'Uji USG emergensi',d.us!=null?`Terbaik ${d.us} dari 8`:'Lihat, lalu tebak 8 citra')}</div>
+  <div class="hm-cats ks-f" role="group" aria-label="Saring kasus">${['',...kats].map(c=>`<button type="button" class="seg-btn"${c?` data-dv="${KS_DV[c]}"`:''} aria-pressed="${c===ksKat}" onclick="ksKat='${c}';ksMenu()">${c||'Semua'}<small>(${c?KASUS.filter(k=>k.kat===c).length:KASUS.length})</small></button>`).join('')}</div>
+  <div class="ks-list">${L.map(k=>`<button type="button" class="ks-card" data-dv="${KS_DV[k.kat]}" onclick="ksOpen('${k.id}')"><span class="pill dv-t">${k.kat}</span><b>${k.t}</b><span>${k.id in b?`Skor terbaik ${b[k.id]}/${ksMax(k)}`:`${k.st.length} langkah, belum dikerjakan`}</span></button>`).join('')}</div><div class="disclaimer">Pasien pada latihan ini rekaan untuk belajar, bukan data pasien nyata. Suara napas dan citra USG dibuat dengan simulasi, bukan rekaman. Skor terbaik hanya tersimpan di perangkat ini.</div>`;
 }
+function ksRandom(ac){ const b=ksBest(), now=ks&&ks.k.id, P=ksPool(ac).filter(k=>k.id!==now), A=P.length?P:ksPool(ac), L=A.filter(k=>!(k.id in b)); ksPak=null; ksOpen(acak(L.length?L:A)[0].id); } // yang belum dikerjakan didahulukan
+function ksPack(){ const ids=acak(ksPool()).slice(0,5).map(k=>k.id); ksPak={ids,n:0,p:0,m:0}; ksOpen(ids[0]); }
+function ksPackNext(){ ksOpen(ksPak.ids[++ksPak.n]); }
+// Gambar kelainan: "jenis:letak". Letak ka, kb, ia, ib (kanan/kiri, atas/bawah), k atau i (satu sisi), hi (hilus kiri)
+const KS_AT={ka:[112,116],kb:[100,184],ia:[208,116],ib:[220,184],hi:[186,152]};
+const KS_BRO='<path d="M160,60V118M160,118L112,158M160,118L208,158M112,158L92,196M112,158L98,140M208,158L228,196M208,158L222,140"/>';
+function ksDz(z){
+  const [k,at,x]=z.split(':'), [cx,cy]=KS_AT[at]||[0,0], R=at==='k', c=(r,cl,dx=0,dy=0)=>`<circle class="${cl}" cx="${cx+dx}" cy="${cy+dy}" r="${r}"/>`, mir=g=>R?g:`<g transform="translate(320 0) scale(-1 1)">${g}</g>`;
+  if(k==='kon') return `<ellipse class="us-kon" cx="${cx}" cy="${cy}" rx="27" ry="20"/>`;
+  if(k==='mas') return `<path class="kz-mas" d="M${cx-17},${cy-4} l5,-12 l12,-4 l13,5 l6,13 l-4,13 l-13,6 l-13,-5 Z"/>`;
+  if(k==='nod') return at==='ka'&&ks.k.dz.length===1?c(6,'kz-mas'):[[0,0],[-13,9],[11,-12],[12,10],[-8,-13]].map(([a,b])=>c(3.6,'kz-mas',a,b)).join('');
+  if(k==='kav') return c(17,'kz-kav')+(x==='jamur'?c(8,'kz-mas',0,5):x==='cair'?`<path class="kz-fl" d="M${cx-15.5},${cy+5} A17,17 0 0 0 ${cx+15.5},${cy+5} Z"/>`:'');
+  if(k==='hem') return `<ellipse class="kz-hem" cx="${cx}" cy="${cy}" rx="26" ry="22"/>`;
+  if(k==='bx') return [[-14,-10],[2,-4],[-6,10],[12,8]].map(([a,b])=>c(6,'kz-kav',a,b)).join('');
+  if(k==='svc') return '<path class="kz-mas" d="M128,84 l16,-8 l12,10 l0,26 l-14,10 l-16,-10 Z"/><path class="kz-vn" d="M140,40C132,60 112,64 92,78M150,40C150,56 146,64 144,74M92,78C82,96 88,120 80,140M232,82C244,104 234,122 246,146"/>';
+  if(k==='emb') return '<path class="kz-pa" d="M160,170V132M160,132C148,122 128,130 110,146M160,132C172,122 192,130 210,146"/><path class="kz-cl" d="M140,127C132,128 124,134 116,140M180,127C188,128 196,134 204,140"/>';
+  if(k==='obs') return `<g class="kz-br nar">${KS_BRO}</g><g class="kz-mk"><circle cx="126" cy="146" r="3"/><circle cx="196" cy="148" r="3"/><circle cx="98" cy="184" r="3"/><circle cx="222" cy="184" r="3"/></g>`;
+  if(k==='bil') return '<path class="us-b" d="M84,140V228M100,120V222M118,112V222M134,116V226M186,118V206M204,112V222M222,120V226M238,140V230"/>';
+  if(k==='ptx') return mir('<path class="us-air" d="M140,104 C112,92 84,112 72,150 C62,186 58,220 60,250 C90,236 118,232 142,240 C146,200 146,140 140,104Z"/><path class="us-lg" d="M141,136 C126,132 116,150 114,176 C112,200 120,214 142,214 C146,190 146,160 141,136Z"/>');
+  if(k==='ef') return mir('<path class="us-ef" d="M60,250 C90,236 118,232 142,240 L143,214 C116,214 82,198 64,176 Z"/>');
+  return '';
+}
+const KS_PT=[['ka','Dada kanan atas',92,152],['kb','Dada kanan bawah',84,222],['ia','Dada kiri atas',228,152],['ib','Dada kiri bawah',236,222]];
+// ---------- Suara napas dan perkusi sintetis (bukan rekaman) ----------
+const SR=22050, SV=[[330,.5,1,0,.42],[260,.5,.45,.45,.68]], SA=[[420,14,1,0,.4],[430,14,1,.46,.92],[905,18,.4,.02,.38],[915,18,.4,.48,.88]], SB=[[720,.8,1,0,.36],[780,.8,1.1,.44,.94]], SC=[[330,1,8,.03,.3],[290,.8,4,.5,.68]];
+// d: derau [pusat Hz, Q, kuat, mulai, selesai]; t: nada [Hz, kuat, mulai, selesai]; c: letupan [Hz, kuat, jumlah, mulai, selesai]; waktu sebagai bagian siklus napas; p: puncak volume
+const SNP={
+  v:{n:'Vesikuler',x:'Lembut; inspirasi lebih panjang dan lebih jelas daripada ekspirasi.',d:SV,p:.5},
+  m:{n:'Mengi',x:'Bernada tinggi seperti siulan, terutama saat ekspirasi yang memanjang.',d:[[330,.5,.3,0,.3]],t:[[430,.6,.36,.95],[590,.4,.42,.9],[395,.15,.05,.28]],p:.6},
+  r:{n:'Ronki basah kasar',x:'Letupan bernada rendah pada awal sampai tengah inspirasi, dapat terdengar saat ekspirasi.',d:SV,c:SC,p:.7},
+  rh:{n:'Ronki basah halus',x:'Letupan pendek bernada tinggi di akhir inspirasi, seperti membuka perekat.',d:SV,c:[[900,1,20,.2,.42]],p:.6},
+  b:{n:'Bronkial',x:'Keras dan bernada tinggi; ekspirasi sama panjang atau lebih panjang daripada inspirasi, dengan jeda di antaranya.',d:SB,p:.7},
+  a:{n:'Amforik',x:'Bergema seperti meniup mulut botol; pikirkan kavitas besar.',d:SA,p:.7},
+  sq:{n:'<i>Squawk</i>',x:'Mencicit pendek di akhir inspirasi, sering disertai ronki basah halus.',d:SV,t:[[620,.8,.27,.38]],c:[[900,.6,8,.22,.42]],p:.6},
+  0:{n:'Menghilang',x:'Hampir tidak terdengar; pikirkan udara atau cairan di rongga pleura, atau paru yang tidak berventilasi.',d:[[200,.5,1,0,.42]],p:.02},
+  d:{n:'Menurun',d:SV,p:.15}, br:{n:'Bronkial dengan ronki basah',d:SB,c:SC,p:.7}, ar:{n:'Amforik dengan ronki basah',d:SA,c:SC,p:.7}
+};
+// perkusi: nada dasar Hz, lama luruh detik, puncak volume
+const PRK={s:['Sonor, sesuai paru berisi udara normal',140,.13,.6],d:['Redup, sesuai cairan atau paru yang padat',230,.045,.35],h:['Hipersonor, sesuai udara berlebih',100,.3,.9]};
+function snRnd(){ let s=11; return ()=>(s=s*16807%2147483647)/2147483647; }
+function snScale(o,p){ let m=0; for(const x of o) m=Math.max(m,Math.abs(x)); for(let i=0;i<o.length;i++) o[i]*=p/m; return o; }
+function snWave(k,T){ // satu siklus napas berdurasi T detik
+  const S=SNP[k], n=Math.round(T*SR), o=new Float32Array(n), r=snRnd(), P2=2*Math.PI;
+  S.d.forEach(([f,q,g,a,b])=>{ // derau melewati dua tapis lolos pita berurutan agar desis nada tinggi teredam
+    const w=P2*f/SR, al=Math.sin(w)/(2*q), a0=1+al, b0=al/a0, a1=-2*Math.cos(w)/a0, a2=(1-al)/a0, m=(b-a)*n|0, z=a*n|0, G=g*Math.sqrt(q*SR/f)*.12, X=[0,0,0,0,0,0,0,0];
+    const bp=(x,k)=>{ const y=b0*(x-X[k+1])-a1*X[k+2]-a2*X[k+3]; X[k+1]=X[k]; X[k]=x; X[k+3]=X[k+2]; X[k+2]=y; return y; };
+    for(let i=0;i<m;i++) o[z+i]+=bp(bp(r()*2-1,0),4)*G*Math.pow(Math.sin(Math.PI*i/m),.7);
+  });
+  (S.t||[]).forEach(([f,g,a,b])=>{ const m=(b-a)*n|0, z=a*n|0; let h=0; for(let i=0;i<m;i++){ h+=P2*f*(1+.012*Math.sin(P2*4.5*i/SR)-.05*i/m)/SR; o[z+i]+=g*Math.pow(Math.sin(Math.PI*i/m),.5)*(Math.sin(h)+.35*Math.sin(2*h)+.15*Math.sin(3*h)); } });
+  (S.c||[]).forEach(([f,g,k,a,b])=>{ for(let j=0;j<k;j++){ const z=(a+(b-a)*(j+r()*.9)/k)*n|0, F=f*(.8+.4*r()), G=g*(1+r()), L=Math.min(n-z,SR/F*7|0); for(let i=0;i<L;i++) o[z+i]+=G*Math.sin(P2*F*i/SR)*Math.exp(-i*F/SR/1.3); } });
+  return snScale(o,S.p);
+}
+function pkWave(k){ // tiga ketukan
+  const [,f,l,p]=PRK[k], n=Math.round(1.5*SR), o=new Float32Array(n), r=snRnd();
+  for(let j=0;j<3;j++){ const z=j*.48*SR|0; for(let i=0;i<.46*SR;i++){ const t=i/SR, e=Math.exp(-t/l), w=2*Math.PI*f*t; o[z+i]=e*(Math.sin(w)+.5*Math.sin(2.1*w)*e+.3*Math.sin(3.3*w)*e*e)+(t<.006?(r()-.5)*.7:0); } }
+  return snScale(o,p);
+}
+const ksSn=(()=>{ // pemutar: berhenti sendiri setelah beberapa siklus atau saat halaman ditinggalkan
+  let ac, src, gn, tm, op; const opt=()=>op||(op=LS.get('pfdSuara',{on:true,vol:.8}));
+  const stop=()=>{ clearInterval(tm); if(src){ try{ src.stop(); }catch(e){} src=null; } };
+  return {opt,stop,set(o){ op={...opt(),...o}; LS.set('pfdSuara',op); if(gn) gn.gain.value=op.vol; if(!op.on) stop(); },
+    play(w,n){ stop(); if(!opt().on) return true; try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); ac.resume(); gn=ac.createGain(); gn.gain.value=op.vol; gn.connect(ac.destination); const b=ac.createBuffer(1,w.length,SR); b.copyToChannel(w,0); src=ac.createBufferSource(); src.buffer=b; src.loop=n>1; src.connect(gn); src.start(); src.stop(ac.currentTime+w.length/SR*n); tm=setInterval(()=>{ const e=document.getElementById('ksBox'); if(!e||!e.offsetParent) stop(); },300); return true; }catch(e){ return false; } }};
+})();
+// Fonogram dan pemutaran; el diisi gambar gelombang dengan garis jalan
+function ksPlay(el,md,c,T){
+  const w=md==='pk'?pkWave(c):snWave(c,T), n=md==='pk'?1:4, ok=ksSn.play(w,n);
+  el.innerHTML=`<div class="ks-fo"><canvas width="640" height="96" aria-hidden="true"></canvas><i class="ks-ph" style="animation-duration:${w.length/SR}s;animation-iteration-count:${n}"></i></div>${md==='pk'?'':'<div class="ks-fl" aria-hidden="true"><span>Inspirasi</span><span>Ekspirasi</span></div>'}${ok?'':'<p class="mini-note">Perangkat ini tidak dapat memutar suara; lihat gambar gelombangnya.</p>'}`;
+  const cv=el.querySelector('canvas'), x=cv.getContext('2d'), s=w.length/cv.width; x.strokeStyle=getComputedStyle(cv).color; x.lineWidth=1.2; x.beginPath();
+  for(let i=0;i<cv.width;i++){ let m=0; for(let j=i*s|0;j<(i+1)*s;j+=4) m=Math.max(m,Math.abs(w[j]||0)); const h=Math.max(.7,m*46); x.moveTo(i+.5,48-h); x.lineTo(i+.5,48+h); } x.stroke();
+}
+let usg; // diisi blok tutorial USG toraks: {PAT, draw}
+function ksUsg(cv,k,z,lab){ const id=cv._id=(cv._id||0)+1, t0=performance.now(), rm=matchMedia('(prefers-reduced-motion: reduce)').matches; let l=-99; const f=now=>{ if(cv._id!==id||!cv.isConnected||!cv.offsetParent) return; if(now-l>=45){ l=now; usg.draw(cv,k,z,1+(now-t0)/1000,lab); } if(!rm) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+const KS_MD=[['au','Auskultasi'],['pk','Perkusi'],['us','USG toraks']], KS_UZ=['r1','r4','l1','l4'];
+let ksMd='au';
+const ksAt=f=>{ for(let j=Math.min(ks.i,ks.k.st.length-1);j>=0;j--) if(ks.k.st[j][f]) return ks.k.st[j][f]; return ks.k[f]; }; // temuan dapat berubah mulai langkah tertentu
+function ksFind(i,md){ // temuan di titik i: [kode, teks, tidak normal]
+  const z=KS_PT[i][0], s=z[0], dz=ks.k.dz, h=x=>dz.includes(x), e=ksAt('ex')[i], U=ksAt('us'), P=ksAt('pk');
+  const u=U?U[i]:h('ptx:'+s)?'ptx':h('ef:'+s)&&z[1]==='b'?'ef':h('kon:'+z)?'kon':h('hem:'+z)||h('bil')?'b':'n';
+  if(md==='us') return [u,`${usg.PAT[u].n}. ${usg.PAT[u].x}`,u!=='n'];
+  if(md==='pk'){ const c=P?P[i]:u==='ptx'?'h':/^(ef|emp|kon)$/.test(u)?'d':'s'; return [c,PRK[c][0],c!=='s']; }
+  return e?[e[1],e[0],true]:['v','Vesikuler normal',false];
+}
+function ksMark(){ document.querySelectorAll('#ksFig .uz').forEach((g,i)=>{ const on=i===ks.pt, sn=!!ks.ex[ksMd+i]; g.classList.toggle('on',on); g.classList.toggle('sn',sn); g.classList.toggle('ab',sn&&ksFind(i,ksMd)[2]); g.setAttribute('aria-pressed',on); }); }
+function ksExam(i){
+  const [c,t]=ksFind(i,ksMd), o=hubEl('ksOut'); ks.pt=i; ks.ex[ksMd+i]=1; ksMark(); hubEl('ksEx').innerHTML=`<b>${KS_PT[i][1]}:</b> ${t}`;
+  if(ksMd==='us'){ ksSn.stop(); o.innerHTML='<canvas class="ks-us" width="320" height="260" role="img" aria-label="Simulasi citra USG toraks"></canvas>'; ksUsg(o.firstChild,c,KS_UZ[i],true); }
+  else { ksPlay(o,ksMd,c,Math.max(1.7,Math.min(4,60/ksVital(ks.k,Math.min(ks.i,ks.k.st.length-1),null)[1]))); ksMon.sync(); }
+  if(innerWidth<960) ksTo(o);
+}
+function ksTo(e,top){ // menggulir isi alat saja; scrollIntoView ikut menggeser kepala alat di ponsel
+  const b=e.closest('.tm-body'), r=e.getBoundingClientRect(), B=b.getBoundingClientRect(), m=document.querySelector('.ks-mon'), st=getComputedStyle(m).position==='sticky'?m.offsetHeight:0;
+  const d=top?r.top-B.top-st-10:Math.max(0,r.bottom-B.bottom+12); if(d) b.scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+function ksMode(m,go){
+  ksMd=m; ks.pt=-1; ksSn.stop(); hubEl('ksOut').innerHTML=''; hubEl('ksAu').hidden=m==='us'; ksMark();
+  document.querySelectorAll('#ksMd button').forEach(b=>{ const on=b.dataset.m===m; b.classList.toggle('selected',on); b.setAttribute('aria-pressed',on); });
+  hubEl('ksEx').textContent={au:'Klik titik di dada untuk mendengar suara napas.',pk:'Klik titik di dada untuk mendengar bunyi perkusi.',us:'Klik titik di dada untuk melihat citra USG.'}[m];
+  if(go) ksTo(document.querySelector('.ks-fg'),1);
+}
+const ksAudio=()=>{ const o=ksSn.opt(); return `<div class="ks-au" id="ksAu"><button type="button" class="mini-btn" aria-pressed="${o.on}" onclick="ksSn.set({on:!ksSn.opt().on});this.setAttribute('aria-pressed',ksSn.opt().on);this.textContent='Suara: '+(ksSn.opt().on?'nyala':'mati')">Suara: ${o.on?'nyala':'mati'}</button><label>Volume <input type="range" min="0" max="1" step="0.05" value="${o.vol}" oninput="ksSn.set({vol:+this.value})"></label></div>`; };
+// ---------- Uji cepat: suara napas dan USG emergensi ----------
+let dr=null; // {md, q:[kode], i, ok, o:[pilihan], a:jawaban}
+const DR={au:['Uji suara napas','Suara apa yang Anda dengar?',['v','m','r','rh','b','a','sq','0'],c=>SNP[c]],us:['Uji USG emergensi','Pola apa yang tampak?',['n','ptx','lp','pul','b','kon','ef','emp'],c=>usg.PAT[c]]};
+function ksDrill(md){ ks=ksPak=null; dr={md,q:acak(DR[md][2]),i:-1,ok:0}; drNext(); }
+function drNext(){ if(++dr.i>=dr.q.length) return drEnd(); const c=dr.q[dr.i]; dr.a=null; dr.o=acak([c,...acak(DR[dr.md][2].filter(x=>x!==c)).slice(0,3)]); drShow(); drPlay(); hubEl('drQ').focus({preventScroll:true}); }
+function drPlay(){ const c=dr.q[dr.i], o=hubEl('drOut'); if(dr.md==='us') ksUsg(o.firstChild,c,'r1',dr.a!=null); else { ksPlay(o,'au',c,2.8); o.classList.toggle('hid',dr.a==null); } } // gelombang disembunyikan sebelum dijawab agar dinilai dengan pendengaran
+function drShow(){
+  const [t,q,,F]=DR[dr.md], c=dr.q[dr.i], done=dr.a!=null, us=dr.md==='us';
+  hubEl('ksBox').innerHTML=`<button type="button" class="algo-prev" onclick="ksMenu()">‹ Semua kasus</button><div class="dr-g"><div class="pathway-block"><div class="ks-sh"><p class="algo-stepnum">${t} · soal ${dr.i+1} dari ${dr.q.length} · benar ${dr.ok}</p></div><div id="drOut">${us?'<canvas class="ks-us" width="320" height="260" role="img" aria-label="Simulasi citra USG toraks"></canvas>':''}</div>${us?'':`<button type="button" class="btn-primary dr-p" onclick="drPlay()">Putar suara lagi</button>${ksAudio()}<p class="mini-note">Bila tidak terdengar, naikkan volume dan matikan mode senyap ponsel. Penyuara telinga membantu.</p>`}</div>
+  <div class="pathway-block"><h4 id="drQ" tabindex="-1">${q}</h4><div class="ks-opts">${dr.o.map((x,n)=>`<button type="button" class="ks-opt${done?x===c?' ok':x===dr.a?' no':'':''}"${done?' disabled':''} onclick="drPick('${x}')"><i aria-hidden="true">${'ABCD'[n]}</i><span>${F(x).n}${done&&(x===c||x===dr.a)?`<small>${F(x).x}</small>`:''}</span></button>`).join('')}</div>${done?`<p class="ks-fx ${dr.a===c?'ok':'no'}" role="status">${dr.a===c?'Benar.':`Belum tepat. Jawabannya: ${F(c).n}.`}</p><button type="button" class="btn-primary" id="drNx" onclick="drNext()">${dr.i+1<dr.q.length?'Soal berikutnya':'Lihat hasil'}</button>`:''}</div></div>`;
+}
+function drPick(x){ if(dr.a!=null) return; dr.a=x; if(x===dr.q[dr.i]) dr.ok++; drShow(); drPlay(); hubEl('drNx').focus({preventScroll:true}); }
+function drEnd(){
+  const {md,ok,q}=dr, b=LS.get('pfdDrill',{}); ksSn.stop(); if(!(b[md]>=ok)){ b[md]=ok; LS.set('pfdDrill',b); }
+  hubEl('ksBox').innerHTML=`<button type="button" class="algo-prev" onclick="ksMenu()">‹ Semua kasus</button><div class="score-total" id="drEnd" tabindex="-1"><b>${ok} dari ${q.length} benar</b>${ok>=7?'Sangat baik.':ok>=5?'Cukup baik; ulangi yang masih tertukar.':'Dengarkan atau lihat kembali contohnya, lalu ulangi.'}</div><div class="pathway-block"><h4>Rangkuman</h4><ul>${DR[md][2].map(c=>`<li><b>${DR[md][3](c).n}:</b> ${DR[md][3](c).x}</li>`).join('')}</ul></div><div class="calc-actions"><button type="button" class="btn-primary" onclick="ksDrill('${md}')">Ulangi</button><button type="button" class="mini-btn" onclick="ksDrill('${md==='us'?'au':'us'}')">${md==='us'?'Uji suara napas':'Uji USG emergensi'}</button><button type="button" class="mini-btn" onclick="${md==='us'?"runTool('usgTut')":'ksMenu()'}">${md==='us'?'Buka Tutorial USG Toraks':'Pilih kasus'}</button></div>`;
+  hubEl('drEnd').focus();
+}
+const KS_VT=[['Nadi','/menit','hr'],['SpO2','%','sp'],['Frekuensi napas','/menit','rr'],['Tekanan darah','mmHg','bp'],['Suhu','°C','tp']];
+// Salah langkah pada kasus akut memperburuk tanda vital sementara; langkah terbaik memakai nilai langkah berikutnya
+function ksVital(k,i,pts){
+  const at=j=>k.v[Math.min(j,k.v.length-1)], v=at(i);
+  if(pts===2) return at(i+1);
+  return pts===0&&k.ac?[v[0]+12,v[1]+4,Math.max(70,v[2]-4),v[3]-(v[3]>90?10:4),v[4]-4,v[5]]:v;
+}
+const ksState=v=>v[2]<88||v[3]<90||v[0]>=130||v[1]>30?['Kritis','crit']:v[2]<92||v[3]<100||v[0]>110||v[1]>24||v[5]>=38.3?['Waspada','warn']:['Stabil','ok'];
+const ksMon=(()=>{
+  const W=640,H=210,g=(x,m,w)=>Math.exp(-(((x-m)/w)**2)), rm=matchMedia('(prefers-reduced-motion: reduce)');
+  const ecg=p=>.13*g(p,.18,.03)-.13*g(p,.262,.01)+g(p,.285,.013)-.27*g(p,.312,.012)+.27*g(p,.52,.05), ple=p=>g(p,.28,.1)+.38*g(p,.52,.12);
+  let cv,c,cur,to,x,last,raf=0,hb,br,Y,pause=false;
+  const step=(dt,draw)=>{ // dt detik; 110 piksel per detik
+    cur=cur.map((a,i)=>a+(to[i]-a)*Math.min(1,dt*1.6)); hb=(hb+dt*cur[0]/60)%1; br=(br+dt*cur[1]/60)%1;
+    const nx=x+dt*110, y=[62-46*ecg(hb),132-34*ple((hb+.72)%1)*Math.min(1,cur[2]/92),182-18*Math.sin(br*6.283)];
+    if(draw&&Y){ c.fillStyle='#0b1622'; c.fillRect(x+1,0,nx-x+22,H); ['#6ee7b7','#2dd4bf','#fbbf24'].forEach((s,i)=>{ c.strokeStyle=s; c.lineWidth=2.2; c.beginPath(); c.moveTo(x,Y[i]); c.lineTo(nx,y[i]); c.stroke(); }); }
+    x=nx; Y=y; if(x>=W){ x=0; c.fillStyle='#0b1622'; c.fillRect(0,0,22,H); }
+  };
+  const nums=()=>{ const q=i=>Math.round(cur[i]), d={hr:q(0),sp:q(2),rr:q(1),bp:q(3)+'/'+q(4),tp:cur[5].toFixed(1).replace('.',',')}; for(const k in d){ const e=document.querySelector(`#ksVit [data-v=${k}]`); if(e&&e.textContent!==String(d[k])) e.textContent=d[k]; } const s=ksState(cur), e=hubEl('ksSt'); if(e&&e.className!=='ks-st '+s[1]){ e.className='ks-st '+s[1]; e.textContent=s[0]; } };
+  const lung=()=>{ const l=hubEl('ksLung'), b=Math.sin(br*6.283); if(l) l.style.transform=`scale(${1+.014*b},${1+.034*b})`; };
+  const still=()=>{ cur=[...to]; x=0; Y=null; c.fillStyle='#0b1622'; c.fillRect(0,0,W,H); while(x<W-4) step(.02,true); nums(); };
+  const loop=t=>{ raf=0; if(!cv.isConnected||!cv.offsetParent) return; if(pause) return; const dt=Math.min(.1,last?(t-last)/1000:.016); last=t; for(let a=dt;a>0;a-=.012) step(Math.min(a,.012),true); nums(); lung(); raf=requestAnimationFrame(loop); };
+  const run=()=>{ last=0; if(rm.matches||pause) still(); else if(!raf) raf=requestAnimationFrame(loop); };
+  return {start(v){ cv=hubEl('ksMon'); c=cv.getContext('2d'); cur=[...v]; to=[...v]; x=0; hb=br=0; Y=null; pause=false; c.fillStyle='#0b1622'; c.fillRect(0,0,W,H); run(); },
+    set(v){ to=[...v]; run(); }, sync(){ br=.75; }, // .75 = awal inspirasi, agar gerak dada seiring suara
+    toggle(b){ pause=!pause; b.textContent=pause?'Putar':'Jeda'; b.setAttribute('aria-pressed',pause); run(); }};
+})();
 function ksOpen(id){
   const k=KASUS.find(x=>x.id===id);
-  ks={k,i:0,ans:[],ord:k.st.map(s=>{const a=s.opts.map((_,i)=>i); for(let i=a.length-1;i;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a;})}; ksShow();
+  dr=null; ks={k,i:0,ans:[],ex:{},pt:-1,ord:k.st.map(s=>acak(s.opts.map((_,i)=>i)))};
+  hubEl('ksBox').innerHTML=`<button type="button" class="algo-prev" onclick="ksMenu()">‹ Semua kasus</button>${ksPak?`<p class="ks-pk"><b>Paket acak:</b> kasus ${ksPak.n+1} dari ${ksPak.ids.length}${ksPak.m?`, skor sementara ${ksPak.p} dari ${ksPak.m}`:''}</p>`:''}<div class="ks-play" data-dv="${KS_DV[k.kat]}">
+  <aside class="ks-scene" aria-label="Pasien simulasi">
+    <div class="ks-mon"><div class="ks-mh"><b>Monitor pasien</b><span id="ksSt" class="ks-st"></span><button type="button" onclick="ksMon.toggle(this)" aria-pressed="false">Jeda</button></div><canvas id="ksMon" width="640" height="210" role="img" aria-label="Simulasi gelombang EKG, pletismografi, dan napas"></canvas>
+      <div class="ks-vit" id="ksVit">${KS_VT.map(([n,u,k])=>`<div class="kv-${k}"><span>${n}</span><b data-v="${k}"></b><small>${u}</small></div>`).join('')}</div></div>
+    <figure class="plate-card ks-fg"><figcaption><b>Periksa pasien</b><span id="ksDzT"></span></figcaption><div class="seg-group" id="ksMd" role="group" aria-label="Cara pemeriksaan">${KS_MD.map(([m,n])=>`<button type="button" class="seg-btn" data-m="${m}" onclick="ksMode('${m}')">${n}</button>`).join('')}</div>
+      <div class="ks-fb"><svg id="ksFig" viewBox="20 30 280 226" role="group" aria-label="Pilih titik pemeriksaan di dada"><path d="M126,34 C126,56 120,66 96,74 C62,84 44,96 40,132 L34,292 H286 L280,132 C276,96 258,84 224,74 C200,66 194,56 194,34 Z" fill="var(--skin)" stroke="var(--skin-d)" stroke-width="2"/>
+      <g id="ksLung"><path class="us-lg rt" d="M140,104 C112,92 84,112 72,150 C62,186 58,220 60,250 C90,236 118,232 142,240 C146,200 146,140 140,104Z"/><path class="us-lg lt" d="M180,104 C208,92 236,112 248,150 C258,186 262,220 260,250 C236,238 214,234 194,240 C184,226 182,208 190,194 C180,170 178,140 180,104Z"/><g class="kz-br">${KS_BRO}</g><g id="ksDz"></g></g>
+      ${KS_PT.map(([z,n,x,y],i)=>`<g class="uz" data-z="${z}" role="button" tabindex="0" aria-pressed="false" aria-label="${n}" onclick="ksExam(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();ksExam(${i})}"><circle class="uh" cx="${x}" cy="${y}" r="24"/><circle class="ud" cx="${x}" cy="${y}" r="13"/><path class="ks-ste" d="M${x-5},${y-6}v4a4,4 0 0 0 8,0v-4M${x-1},${y+2}v2a3,3 0 0 0 6,0v-2"/></g>`).join('')}</svg>
+      <div><p id="ksEx" class="ks-ex" aria-live="polite"></p><div id="ksOut"></div>${ksAudio()}</div></div></figure>
+  </aside><div class="ks-main" id="ksStep"></div></div>`;
+  ksMon.start(k.v[0]); ksMode('au'); ksShow();
 }
 function ksShow(){
-  const {k,i,ans,ord}=ks, s=k.st[i], done=ans.length>i;
-  hubEl('ksBox').innerHTML=`<button type="button" class="algo-prev" onclick="ksMenu()">‹ Semua kasus</button><div class="pathway-block"><h4>${k.t}</h4><p>${k.intro}</p>${k.st.slice(0,i+1).filter(x=>x.info).map(x=>`<p class="ks-info">${x.info}</p>`).join('')}</div>
-  <div class="pathway-block"><p class="algo-stepnum">Langkah ${i+1} dari ${k.st.length} · skor ${ksPts()}</p><h4 id="ksQ" tabindex="-1">${s.q}</h4><div class="ks-opts">${ord[i].map(j=>{const o=s.opts[j], cls=!done?'':o[1]===2?' ok':ans[i]===j?(o[1]?' mid':' no'):''; return `<button type="button" class="ks-opt${cls}"${done?' disabled':''} onclick="ksPick(${j})">${o[0]}${done?`<small>${o[1]===2?'Langkah terbaik. ':ans[i]===j?(o[1]?'Dapat diterima, bukan yang terbaik. ':'Kurang tepat. '):''}${o[2]}</small>`:''}</button>`;}).join('')}</div>${done?`<button type="button" class="btn-primary" id="ksNext" onclick="ksNext()">${i+1<k.st.length?'Langkah berikutnya':'Lihat hasil'}</button>`:''}</div><p class="ks-sr" role="status">${done?`${s.opts[ans[i]][1]} poin. ${s.opts[ans[i]][2]}`:''}</p>`;
-  hubEl(done?'ksNext':'ksQ').focus({preventScroll:done});
+  const {k,i,ans,ord}=ks, s=k.st[i], done=ans.length>i, pts=done?s.opts[ans[i]][1]:null, v=ksVital(k,i,pts), see=i>=k.ds&&(done||!s.m); // langkah USG: kelainan baru ditampilkan setelah dijawab
+  if(!done&&(s.us||s.ex)){ ks.ex={}; ksMode(ksMd); } if(!done&&s.m) ksMode(s.m);
+  ksMon.set(v); hubEl('ksDz').innerHTML=see?k.dz.map(ksDz).join(''):''; hubEl('ksDzT').textContent=see?'Kelainan ditampilkan':'Kelainan belum diketahui';
+  hubEl('ksLung').classList.toggle('pxr',see&&k.dz.includes('ptx:k')); hubEl('ksLung').classList.toggle('pxl',see&&k.dz.includes('ptx:i')); hubEl('ksLung').classList.toggle('nobr',see&&k.dz.some(z=>/^(obs|emb)/.test(z)));
+  hubEl('ksStep').innerHTML=`<div class="pathway-block"><h4>${k.t}</h4><p>${k.intro}</p>${k.st.slice(0,i+1).filter(x=>x.info).map(x=>`<p class="ks-info">${x.info}</p>`).join('')}</div>
+  <div class="pathway-block"><div class="ks-sh"><p class="algo-stepnum">Langkah ${i+1} dari ${k.st.length} · skor ${ksPts()}</p><ol class="ks-dots" aria-hidden="true">${k.st.map((q,j)=>`<li class="${j<ans.length?['no','mid','ok'][q.opts[ans[j]][1]]:j===i?'now':''}"></li>`).join('')}</ol></div><h4 id="ksQ" tabindex="-1">${s.q}</h4>${s.m&&!done?`<button type="button" class="mini-btn" onclick="ksMode('us',1)">Periksa dengan USG toraks</button>`:''}<div class="ks-opts">${ord[i].map((j,n)=>{const o=s.opts[j], cls=!done?'':o[1]===2?' ok':ans[i]===j?(o[1]?' mid':' no'):''; return `<button type="button" class="ks-opt${cls}"${done?' disabled':''} onclick="ksPick(${j})"><i aria-hidden="true">${'ABCD'[n]}</i><span>${o[0]}${done?`<small>${o[1]===2?'Langkah terbaik. ':ans[i]===j?(o[1]?'Dapat diterima, bukan yang terbaik. ':'Kurang tepat. '):''}${o[2]}</small>`:''}</span></button>`;}).join('')}</div>${done?`${k.ac&&pts!==1?`<p class="ks-fx ${pts?'ok':'no'}">${pts?'Kondisi pasien mengikuti langkah terbaik; lihat monitor.':'Kondisi pasien memburuk sementara; lihat monitor.'}</p>`:''}<button type="button" class="btn-primary" id="ksNext" onclick="ksNext()">${i+1<k.st.length?'Langkah berikutnya':'Lihat hasil'}</button>`:''}</div><p class="ks-sr" role="status">${done?`${s.opts[ans[i]][1]} poin. ${s.opts[ans[i]][2]}`:''}</p>`;
+  hubEl('ksStep').insertAdjacentHTML('beforeend',singkatanHtml(hubEl('ksStep').textContent)); // hanya teks yang sudah tampil, agar diagnosis tidak bocor
+  hubEl(done?'ksNext':'ksQ').focus({preventScroll:done||i===0});
 }
 function ksPick(j){ if(ks.ans.length===ks.i){ ks.ans.push(j); ksShow(); } }
 function ksNext(){
   if(++ks.i<ks.k.st.length) return ksShow();
   const {k,ans}=ks, p=ksPts(), m=ksMax(k), b=ksBest(); if(!(b[k.id]>=p)){ b[k.id]=p; LS.set('pfdKasus',b); }
-  hubEl('ksBox').innerHTML=`<div class="score-total" id="ksEnd" tabindex="-1"><b>Skor ${p} dari ${m}</b>${p/m>=.8?'Sangat baik.':p/m>=.6?'Cukup baik; tinjau langkah yang terlewat.':'Perlu diulang; baca kembali materi terkait.'}</div><div class="pathway-block"><h4>Ringkasan langkah</h4><ol>${k.st.map((s,i)=>`<li>${s.q}<br><b>${s.opts[ans[i]][1]}/2</b>: ${s.opts[ans[i]][0]}${s.opts[ans[i]][1]<2?`<br>Langkah terbaik: ${s.opts.find(o=>o[1]===2)[0]}`:''}</li>`).join('')}</ol><p><b>Pesan utama:</b> ${k.pearl}</p></div><div class="calc-actions"><button type="button" class="btn-primary" onclick="ksOpen('${k.id}')">Ulangi kasus</button><button type="button" class="mini-btn" onclick="ksMenu()">Pilih kasus lain</button><button type="button" class="mini-btn" onclick="runTool('${k.tool}')">Buka ${TOOLS[k.tool].label}</button></div>`;
+  ksMon.set(k.v[k.v.length-1]); ksSn.stop(); if(ksPak){ ksPak.p+=p; ksPak.m+=m; } const pn=ksPak&&ksPak.n+1<ksPak.ids.length;
+  hubEl('ksStep').innerHTML=`<div class="score-total" id="ksEnd" tabindex="-1"><b>Skor ${p} dari ${m}</b>${p/m>=.8?'Sangat baik.':p/m>=.6?'Cukup baik; tinjau langkah yang terlewat.':'Perlu diulang; baca kembali materi terkait.'}</div><div class="pathway-block"><h4>Ringkasan langkah</h4><ol>${k.st.map((s,i)=>`<li>${s.q}<br><b>${s.opts[ans[i]][1]}/2</b>: ${s.opts[ans[i]][0]}${s.opts[ans[i]][1]<2?`<br>Langkah terbaik: ${s.opts.find(o=>o[1]===2)[0]}`:''}</li>`).join('')}</ol><p><b>Pesan utama:</b> ${k.pearl}</p></div>${ksPak?`<div class="${pn?'formula-box':'score-total'}" id="ksPkT"><b>Skor paket ${ksPak.p} dari ${ksPak.m}</b> ${pn?`Kasus ${ksPak.n+1} dari ${ksPak.ids.length} selesai.`:'Paket selesai.'}</div>`:''}<div class="calc-actions">${ksPak?`<button type="button" class="btn-primary" onclick="${pn?'ksPackNext()':'ksPack()'}">${pn?'Kasus berikutnya dalam paket':'Paket acak baru'}</button>`:`<button type="button" class="btn-primary" onclick="ksRandom()">Kasus acak berikutnya</button><button type="button" class="mini-btn" onclick="ksOpen('${k.id}')">Ulangi kasus</button>`}<button type="button" class="mini-btn" onclick="ksMenu()">Pilih kasus lain</button><button type="button" class="mini-btn" onclick="runTool('${k.tool}')">Buka ${TOOLS[k.tool].label}</button></div>`;
   hubEl('ksEnd').focus();
 }
 
@@ -3421,6 +3640,7 @@ function toolRank(id,q){
 }
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
 function runTool(id){
+  LS.set('pfdRecent',[id,...LS.get('pfdRecent',[]).filter(x=>x!==id)].slice(0,6));
   const u=LS.get('pfdUse',{}); u[id]=(u[id]||0)+1; LS.set('pfdUse',u);
   const r=LS.get('pfdRecent',[]).filter(x=>x!==id); r.unshift(id); LS.set('pfdRecent',r.slice(0,8));
   document.body.dataset.tool=id;
@@ -3545,7 +3765,7 @@ const ICO={...CR_IC,
 // Kata kunci pertama yang cocok menentukan ikon; urutan dari yang khusus ke yang umum
 const ICO_KEY=[[/laki-laki/,'male'],[/perempuan|wanita/,'female'],[/hamil|menyusui/,'preg'],[/bilateral|kedua paru|\bkanan\b|\bkiri\b|lobus|multilobar|kavitas|paru dasar|ppok|bronkiektasis|penyakit paru|infiltrat|konsolidasi|fibrosis/,'lungs'],
   [/berhenti merokok|bekas perokok/,'quit'],[/perokok|merokok|asap/,'smoke'],[/batuk darah|hemoptisis|perdarahan|hemato|trombosit|hemoglobin|\bhb\b|anemia|transfus|bekuan/,'blood'],[/batuk|dahak|sputum/,'cough'],
-  [/oksigen/,'wind'],[/tanda bulan sabit|tanda halo/,'scan'],[/konfusi|kesadaran|\bmental|gcs|\botak|delirium|kejang|neurolog|serebral|bingung|mengantuk|\bssp\b/,'brain'],[/ginjal|kreatinin|ureum|urine|dialisis/,'kidney'],[/hati\b|hepat|bilirubin|sirosis|ikterik/,'liver'],[/syok|tekanan darah|sistolik|diastolik|hipotensi|hipertensi|vasopresor/,'bp'],[/aritmia|ekg|\bqt|nadi|takikardia|laju jantung/,'ekg'],[/jantung|koroner|perikard|kardio|infark/,'heart'],
+  [/oksigen/,'wind'],[/tanda bulan sabit|tanda halo/,'scan'],[/pelega|saba\b/,'pill'],[/konfusi|serebro|kesadaran|\bmental|gcs|\botak|delirium|kejang|neurolog|serebral|bingung|mengantuk|\bssp\b/,'brain'],[/ginjal|kreatinin|ureum|urine|dialisis/,'kidney'],[/hati\b|hepat|bilirubin|sirosis|ikterik/,'liver'],[/syok|tekanan darah|sistolik|diastolik|hipotensi|hipertensi|vasopresor/,'bp'],[/aritmia|ekg|\bqt|nadi|takikardia|laju jantung/,'ekg'],[/jantung|koroner|perikard|kardio|infark/,'heart'],
   [/suhu|demam|hipotermia/,'thermo'],[/saturasi|spo2|spo₂|oksigen|\bo2\b|hipoks|pao2|fio2/,'mask'],[/sesak|napas|mengi|dispne|frekuensi napas|takipnea/,'wind'],[/hiv|imunokomp|imunosup|steroid|neutropen|transplantasi|imun/,'shieldx'],[/jamur|aspergil|mikosis|kandida|spora/,'fungus'],[/bakter|pseudomonas|mrsa|infeksi|kuman|kolonisasi|gram|sepsis|\btb\b|tuberkulosis|ntm|mikobakter/,'bug'],
   [/kanker|keganasan|tumor|metastas|neoplas/,'ribbon'],[/keluarga|kontak serumah/,'family'],[/ct\b|hrct|foto toraks|radiolog|pencitraan|pet|mri|opasitas/,'scan'],[/usg|ultrason|ekokard/,'usg'],[/biopsi|patolog|sitolog|mikroskop|histolog|bronkoskop|\bbal\b/,'scope'],[/mutasi|genetik|ngs|egfr|alk\b|driver|hla/,'dna'],
   [/operasi|bedah|reseksi|pneumonektomi|insisi|torakotomi/,'knife'],[/intubasi|ventilator|ventilasi|selang dada|\bett\b|drain/,'tube'],[/icu|intensif/,'icu'],[/rawat inap|rumah sakit|imobilisasi|tirah baring|panti|bed/,'bed'],[/rawat jalan|di rumah|mandiri/,'home'],[/infus|\biv\b|intravena/,'iv'],[/suntik|injeksi|vaksin/,'syringe'],[/antibiotik|obat|terapi|oral|kortikosteroid|antikoagulan|tablet/,'pill'],
@@ -3553,6 +3773,8 @@ const ICO_KEY=[[/laki-laki/,'male'],[/perempuan|wanita/,'female'],[/hamil|menyus
   [/leher|ukuran|diameter|\bcm\b|\bmm\b/,'ruler'],[/\bimt\b|bmi|berat badan|obes/,'weight'],[/usia|umur|tahun/,'old'],[/hari|minggu|bulan|jam|durasi|riwayat|sebelumnya|pernah/,'cal'],[/laboratorium|\blab\b|ige|igg|eosinofil|leukosit|albumin|laktat|ldh|protein|\bph\b|glukosa|natrium|kalium|galaktomanan|serolog/,'lab'],[/tulang|vertebra|\biga\b|sendi/,'bone'],[/mata|penglihatan/,'eye'],
   [/ragu/,'maybe']];
 const icoFor=t=>{ const s=t.trim().toLowerCase(); if(/^(ya|ada|positif|terbukti|sudah|mungkin|layak|resektabel|mandiri)\b/.test(s)) return 'ok'; if(/^belum/.test(s)) return 'maybe'; if(/^(tidak|tanpa|negatif|normal|bukan)\b/.test(s)&&s.length<32) return 'x'; const k=ICO_KEY.find(x=>x[0].test(s)); return k?k[1]:''; };
+// Ikon hanya dipakai bila setiap pilihan punya ikon sendiri; berulang, kurang, atau terlalu banyak berarti kembali ke daftar teks
+const icoSet=ts=>{ const k=ts.map(icoFor); return ts.length>1&&ts.length<=8&&k.every(x=>x&&!['ok','x','maybe'].includes(x))&&new Set(k).size===k.length?k:null; };
 const svgI=k=>crI(ICO[k]||ICO.form).replace('<svg','<svg class="tl-i"');
 // Pilihan pendek ditampilkan sebagai kartu; <select> asli tetap menjadi sumber nilai sehingga rumus tidak berubah
 function tileOk(s){
@@ -3567,7 +3789,8 @@ function tileSelect(s){
   const lab=s.labels&&s.labels[0]?s.labels[0].textContent.trim():s.getAttribute('aria-label')||'Pilihan';
   if(!g){ g=document.createElement('div'); g.className='tl-s'; g.setAttribute('role','group'); s.after(g); g.addEventListener('click',e=>{ const b=e.target.closest('[data-tv]'); if(!b||s.disabled) return; const off=s.value===b.dataset.tv&&[...s.options].some(o=>o.value===''); s.value=off?'':b.dataset.tv; s.dispatchEvent(new Event('input',{bubbles:true})); s.dispatchEvent(new Event('change',{bubbles:true})); syncTiles(); const nb=document.getElementById(s.id)?.nextElementSibling?.querySelector(`[data-tv="${b.dataset.tv}"]`); if(nb&&nb!==document.activeElement) nb.focus({preventScroll:true}); }); }
   g.setAttribute('aria-label',lab); s.classList.add('tl-src');
-  g.innerHTML=[...s.options].filter(o=>o.value!==''&&!o.hidden&&!o.disabled).map(o=>{ const m=/^([^:]{1,28}): (.+)$/.exec(o.text), t=m?m[1]:o.text, sub=o.dataset.s||(m?m[2]:''), k=icoFor(o.text), b=document.createElement('b'), sm=document.createElement('small'); b.textContent=t; sm.textContent=sub; return `<button type="button" class="tl-b" data-tv="${o.value.replace(/"/g,'&quot;')}" aria-pressed="false">${k?svgI(k):''}${b.outerHTML}${sub?sm.outerHTML:''}</button>`; }).join('');
+  const vis=[...s.options].filter(o=>o.value!==''&&!o.hidden&&!o.disabled), ic=icoSet(vis.map(o=>o.text));
+  g.innerHTML=vis.map((o,i)=>{ const m=/^([^:]{1,28}): (.+)$/.exec(o.text), t=m?m[1]:o.text, sub=o.dataset.s||(m?m[2]:''), k=ic&&ic[i], b=document.createElement('b'), sm=document.createElement('small'); b.textContent=t; sm.textContent=sub; return `<button type="button" class="tl-b" data-tv="${o.value.replace(/"/g,'&quot;')}" aria-pressed="false">${k?svgI(k):''}${b.outerHTML}${sub?sm.outerHTML:''}</button>`; }).join('');
   // kata terpanjang menentukan lebar minimal kartu supaya kata tidak terpotong
   g.style.setProperty('--tm',Math.max(72,...[...s.options].flatMap(o=>o.text.split(/[\s/–]+/)).map(w=>w.length*7.4+22))+'px');
   g.classList.toggle('long',!!g.querySelector('small')||[...s.options].some(o=>o.text.length>24));
@@ -3588,8 +3811,10 @@ function wrapRuns(root,sel,cls,skip,min){
 function decorate(root){
   root.querySelectorAll('input[type=number]:not([inputmode])').forEach(i=>{ if(!(i.min<0)) i.inputMode='decimal'; });
   root.querySelectorAll('select').forEach(tileSelect);
-  root.querySelectorAll('.score-check:not(.tl),.score-opt:not(.tl),.calc-checks label:not(.tl),.cx-bool:not(.tl)').forEach(l=>{ const i=l.querySelector('input[type=checkbox]'); if(!i) return; l.classList.add('tl'); if(l.textContent.length>95) l.classList.add('wide'); if(l.querySelector('i,b,sub,sup')){ const t=document.createElement('span'); t.append(...[...l.childNodes].filter(n=>n!==i)); l.append(t); } i.insertAdjacentHTML('afterend',svgI(icoFor(l.textContent)||'form')); });
+  root.querySelectorAll('.score-check:not(.tl),.score-opt:not(.tl),.calc-checks label:not(.tl),.cx-bool:not(.tl)').forEach(l=>{ const i=l.querySelector('input[type=checkbox]'); if(!i) return; l.classList.add('tl'); if(l.textContent.length>95) l.classList.add('wide'); if(l.querySelector('i,b,sub,sup')){ const t=document.createElement('span'); t.append(...[...l.childNodes].filter(n=>n!==i)); l.append(t); } });
   wrapRuns(root,'.score-check,.cx-bool','tl-g','.tl-g',1);
+  const grp=new Map(); root.querySelectorAll('label.tl').forEach(l=>grp.set(l.parentElement,[...(grp.get(l.parentElement)||[]),l]));
+  grp.forEach(ls=>{ if(ls.every(l=>l.dataset.ig)) return; const ic=icoSet(ls.map(l=>l.textContent)); ls.forEach((l,i)=>{ l.dataset.ig=1; l.classList.toggle('ls',!ic); l.querySelector('.tl-i')?.remove(); if(ic) l.querySelector('input').insertAdjacentHTML('afterend',svgI(ic[i])); }); });
   wrapRuns(root,'.field','clinical-grid','.clinical-grid,.tn-stat,.cx-form',2);
   syncTiles();
 }
@@ -3604,7 +3829,7 @@ function decorate(root){
 const ALUR=PFD_DATA["alat"].ALUR;
 const ALUR_DEF={score:[['form','Pilih kriteria','Tekan kartu yang sesuai'],['chart','Baca skor','Total dihitung langsung'],['flow','Ikuti saran','Sesuai kategori risiko']],calc:[['form','Isi data','Periksa satuan'],['chart','Baca hasil','Kategori dan kriteria'],['flow','Tata laksana','Cabang sesuai hasil'],['copy','Salin ringkasan','Untuk rekam medis']]};
 const flowHtml=(id,def)=>{ const a=ALUR[id]||ALUR_DEF[def]; return a?`<ol class="flow" aria-label="Alur penggunaan">${a.map(([k,t,s])=>`<li>${svgI(k)}<div><b>${t}</b><span>${s}</span></div></li>`).join('')}</ol>`:''; };
-document.getElementById('tnmFlow').innerHTML=flowHtml('tnm');
+document.getElementById('tnmFlow').innerHTML=flowHtml('tnm')+singkatanHtml(document.getElementById('view-tnm').textContent+' ICI SABR EGFR'); document.getElementById('tnmStageSummary').innerHTML=stageCardHtml();
 // ---------- v4 shell: top views, tool modal, theme ----------
 const TOP_VIEWS=['home','tnm','ctt','spiro','bronko','usg'];
 const ROUTE_LABEL={algo:'Algoritma interaktif',score:'Kalkulator skor',guide:'Panduan & referensi',ref:'Panduan & referensi',custom:'Kalkulator klinis',calc:'Kalkulator klinis',view:'Kalkulator klinis'};
@@ -3621,9 +3846,10 @@ function syncModalFav(){
   const on=LS.get('pfdFavorites',[]).includes(id); b.setAttribute('aria-pressed',on); b.firstChild.firstChild.textContent=on?'★':'☆';
 }
 function toggleModalFav(){ const id=document.body.dataset.tool; if(id) toggleFavorite(id); }
+const isTool=r=>!!r&&r!=='home'&&r!=='view';
 function closeTool(){
   const st=history.state;
-  if(st&&st.pfd&&st.route&&st.route!=='home'&&st.route!=='view') history.back(); else navTop(lastTop);
+  if(st&&st.pfd&&isTool(st.route)) history.go(-(st.depth||1)); else navTop(lastTop); // depth: jumlah alat yang dibuka berurutan
 }
 function toggleTheme(){
   const r=document.documentElement, dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
@@ -3643,7 +3869,9 @@ function toggleTheme(){
     const was=!modal.hidden; modal.hidden=!inModal; document.body.classList.toggle('tm-open',inModal);
     if(inModal){
       const id=document.body.dataset.tool, cat=id&&CATEGORIES.find(c=>c.items.includes(id));
-      document.getElementById('tmBadge').textContent=cat?cat.name:(ROUTE_LABEL[(history.state||{}).route]||'Alat klinis');
+      modal.toggleAttribute('data-dv',!!cat); if(cat) modal.dataset.dv=cat.dv;
+      const bd=document.getElementById('tmBadge'); bd.textContent=cat?cat.name:(ROUTE_LABEL[(history.state||{}).route]||'Alat klinis'); bd.dataset.c=cat?cat.name:'Semua'; bd.title='Lihat semua alat di divisi ini';
+      const near=cat?[...cat.items,...(cat.rel||[])].filter(x=>x!==id):[]; document.getElementById('tmRel').innerHTML=near.length?`<b>Lanjut ke alat lain</b>${near.map(relBtn).join('')}`:'';
       document.getElementById('tmBody').scrollTop=0; syncModalFav();
       if(!was){ lastFocus=document.activeElement; document.getElementById('headerTitle').focus({preventScroll:true}); }
     } else if(was&&lastFocus&&document.contains(lastFocus)){ lastFocus.focus({preventScroll:true}); lastFocus=null; }
@@ -3651,6 +3879,8 @@ function toggleTheme(){
   const vo=new MutationObserver(()=>queueMicrotask(sync)); document.querySelectorAll('.view').forEach(s=>vo.observe(s,{attributes:true,attributeFilter:['class']}));
   sync();
   document.addEventListener('keydown',e=>{
+    if(document.getElementById('navDlg').open) return;
+    if((e.key==='k'&&(e.ctrlKey||e.metaKey))||(e.key==='/'&&!(modal.hidden&&document.body.dataset.v==='home')&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))){ e.preventDefault(); navOpen(); return; }
     if(e.key==='Escape'&&!modal.hidden){ e.preventDefault(); closeTool(); return; }
     if(e.key==='Tab'&&!modal.hidden){ const f=[...modal.querySelectorAll('button,[href],input,select,textarea,summary,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.offsetParent!==null); if(!f.length) return;
       if(e.shiftKey&&document.activeElement===f[0]){ e.preventDefault(); f[f.length-1].focus(); } else if(!e.shiftKey&&document.activeElement===f[f.length-1]){ e.preventDefault(); f[0].focus(); } }
@@ -3667,7 +3897,53 @@ function toggleTheme(){
 function homeJump(k){
   if(document.body.dataset.v!=='home') goHome();
   resetHomeFilters(); if(k==='fav') toggleFavoritesFilter();
-  window.scrollTo(0,0); if(k==='cari') document.getElementById('toolSearch').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function goCat(n){ // dari dalam alat ke daftar divisi di beranda
+  goHome(); resetHomeFilters(); homeCat=n; renderHome();
+  const y=document.querySelector('.hm-stick'); window.scrollTo(0,Math.max(0,y.offsetTop-document.querySelector('.app-hd').offsetHeight));
+}
+new ResizeObserver(([e])=>document.documentElement.style.setProperty('--hdh',Math.round(e.target.offsetHeight)+'px')).observe(document.querySelector('.app-hd')); // bilah lekat berada tepat di bawah kepala halaman
+// ---------- Semua Alat: cari dan pindah alat dari halaman mana pun ----------
+const navDlg=document.getElementById('navDlg'), navQ=document.getElementById('navQ');
+function navRender(){
+  const q=norm(navQ.value), cur=document.body.dataset.tool, wide=matchMedia('(min-width:701px)').matches, all=[...new Set(CATEGORIES.flatMap(c=>c.items))], cat=id=>CATEGORIES.find(c=>c.items.includes(id));
+  const it=(id,sub)=>TOOLS[id]?`<button type="button" class="nv-i${id===cur?' on':''}" data-id="${id}"${id===cur?' aria-current="true"':''}${dvOf(cat(id)?.name)}><b>${TOOLS[id].label}</b>${sub?`<small>${cat(id)?.name||''}</small>`:''}</button>`:'';
+  const row=(t,a)=>a.length?`<section class="nv-r"><h3>${t}</h3><div>${a.map(id=>it(id)).join('')}</div></section>`:'';
+  const hit=q?all.map((id,i)=>[id,toolRank(id,q),i]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(x=>x[0]):[];
+  document.getElementById('navList').innerHTML=q?(hit.length?`<div class="nv-s">${hit.map(id=>it(id,1)).join('')}</div>`:'<p class="hm-empty">Alat tidak ditemukan. Coba singkatan lain.</p>')
+    :row('Terakhir dibuka',LS.get('pfdRecent',[]).filter(x=>TOOLS[x]&&x!==cur).slice(0,5))+row('Favorit',LS.get('pfdFavorites',[]))
+    +`<div class="nv-g">${CATEGORIES.map(c=>`<details data-dv="${c.dv}"${wide||c.items.includes(cur)?' open':''}><summary>${c.name}<small>${c.items.length}</small></summary>${c.items.map(id=>it(id)).join('')}</details>`).join('')}</div>`;
+}
+function navOpen(){ navQ.value=''; navRender(); if(!navDlg.open) navDlg.showModal(); if(matchMedia('(hover:hover)').matches) navQ.focus(); }
+navQ.addEventListener('input',navRender);
+navDlg.addEventListener('click',e=>{ const b=e.target.closest('.nv-i'); if(b){ navDlg.close(); runTool(b.dataset.id); } else if(e.target===navDlg) navDlg.close(); });
+navDlg.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target===navQ){ const b=navDlg.querySelector('.nv-i'); if(b&&navQ.value.trim()){ e.preventDefault(); b.click(); } return; }
+  if(!/^Arrow(Up|Down)$/.test(e.key)) return;
+  const a=[navQ,...navDlg.querySelectorAll('.nv-i')].filter(x=>x.offsetParent), i=a.indexOf(document.activeElement); e.preventDefault(); a[(i+(e.key==='ArrowDown'?1:-1)+a.length)%a.length].focus();
+});
+document.getElementById('tutSheet').addEventListener('beforetoggle',e=>{ // di layar lebar menu tutorial muncul di bawah tombolnya
+  const b=[...document.querySelectorAll('[data-tut]')].find(x=>x.offsetParent), r=e.newState==='open'&&b&&b.getBoundingClientRect(); if(r){ e.target.style.setProperty('--tx',Math.min(r.left,innerWidth-300)+'px'); e.target.style.setProperty('--ty',r.bottom+8+'px'); }
+});
+// ---------- Lompat ke bagian: dibuat dari judul yang sedang tampil ----------
+{
+  const lab=e=>[...(e.matches('summary')?e.firstElementChild||e:e).childNodes].filter(n=>n.nodeType===3||/^(I|SUB)$/.test(n.tagName)).map(n=>n.textContent).join('').replace(/^\s*\d+\.\s*/,'').replace(/\s*\(.*$/,'').trim(); let list=[], sig='', q=0;
+  const find=()=>{
+    if(document.body.dataset.v==='tnm') return [...document.querySelectorAll('#view-tnm h3,#view-tnm h4')].filter(e=>e.offsetParent&&(/^\d+\. /.test(e.textContent)||/^Kategori T/.test(e.textContent)));
+    const v=document.body.dataset.v==='tool'&&document.getElementById('toolContainer'); if(!v||document.body.dataset.tool==='kasus') return [];
+    return [...v.querySelectorAll('h3.tn-ch,h4,h5,details.tbi-sec>summary,.hub-tabs [role=tab]')].filter(e=>e.offsetParent&&!e.closest('aside,[role=tabpanel]')&&(e.matches('summary,[role=tab]')||!e.closest('details'))&&lab(e)&&!/^(Modul terkait|Resume|Langkah)/.test(lab(e)));
+  };
+  const box=()=>document.getElementById(document.body.dataset.v==='tnm'?'tnmToc':'tmToc');
+  const mark=()=>{ if(!list.length) return; const top=box().getBoundingClientRect().bottom+60; let k=0; list.forEach((e,i)=>{ if(!e.matches('[role=tab]')&&e.getBoundingClientRect().top<top) k=i; });
+    [...box().children].forEach((b,i)=>{ const on=list[i].matches('[role=tab]')?false:i===k; if(b.classList.contains('on')!==on){ b.classList.toggle('on',on); if(on) box().scrollTo({left:b.offsetLeft-box().offsetWidth/3}); } }); };
+  const sync=()=>{ q=0; const a=find(), n=a.length>=3?a:[], g=document.body.dataset.v+n.map(lab).join('|'); list=n; if(g!==sig){ sig=g; ['tnmToc','tmToc'].forEach(i=>{ document.getElementById(i).hidden=true; }); const b=box(); b.hidden=!n.length; b.innerHTML=n.map((e,i)=>`<button type="button" data-i="${i}">${/^Kategori T/.test(e.textContent)?'T, N, dan M':lab(e)}</button>`).join(''); } mark(); };
+  const ask=()=>{ if(!q) q=requestAnimationFrame(sync); };
+  ['tnmToc','tmToc'].forEach(i=>document.getElementById(i).addEventListener('click',e=>{ const b=e.target.closest('[data-i]'), t=b&&list[+b.dataset.i]; if(!t) return;
+    if(t.matches('[role=tab]')) t.click(); else if(t.matches('summary')) t.parentElement.open=true;
+    t.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}); }));
+  ['change','click'].forEach(e=>document.addEventListener(e,ask)); document.addEventListener('scroll',()=>requestAnimationFrame(mark),{capture:true,passive:true});
+  const mo=new MutationObserver(ask); mo.observe(document.getElementById('toolContainer'),{childList:true,subtree:true}); mo.observe(document.body,{attributes:true,attributeFilter:['data-v','data-tool']}); ask();
 }
 {
   const $=id=>document.getElementById(id), mq=matchMedia('(max-width:700px)'), res=$('resBar'), step=$('stepBar'); let q=0;
@@ -3698,8 +3974,8 @@ function homeJump(k){
   };
   function saveScroll(){ if(history.state?.pfd) history.replaceState({...history.state,scrollY:window.scrollY},'',location.href); }
   function push(route,id){
-    saveScroll();
-    history.pushState({pfd:true,route,id,scrollY:0},'',location.pathname+location.search+'#'+route+(id?'-'+id:''));
+    saveScroll(); const c=history.state||{}, depth=isTool(route)?(isTool(c.route)?(c.depth||1)+1:1):0;
+    history.pushState({pfd:true,route,id,depth,scrollY:0},'',location.pathname+location.search+'#'+route+(id?'-'+id:''));
   }
   window.openView=function(id){ originals.openView(id); push('view',id); };
   window.openCustom=function(id){ originals.openCustom(id); push('custom',id); };
@@ -3875,11 +4151,11 @@ function spiroResult(P){ const fev1=spVexp(P,1),fvc=spVexp(P,6),pef=P.fvc*(P.a/P
     {t:'Antropometri dan input data',d:'Ukur tinggi badan tanpa topi, alas kaki, dan jaket, menghadap pemeriksa; ukur berat badan menghadap tembok. Cek tanda vital/SpO2 bila alat tersedia. Masukkan nama, usia, jenis kelamin, tinggi badan, dan ras ke mesin.',k:'Tinggi badan menentukan nilai prediksi, sehingga salah ukur beberapa cm mengubah persen prediksi.',m:'rest',f:'anthro'},
     {t:'Posisi pasien dan pemasangan alat',d:'Pasien duduk tegak bersandar, kaki menapak lantai, dagu sedikit terangkat. Mouthpiece di antara gigi dengan bibir mencucu rapat, lalu pasang nose clip. Mulai dengan napas biasa.',k:'Posisi duduk lebih aman karena manuver paksa dapat memicu sinkop (ATS/ERS 2019).',m:'tidal',f:'pose'},
     {t:'Manuver 1: lambat (SVC)',d:'Demonstrasikan dulu dengan mouthpiece operator, lalu ganti mouthpiece probandus dan pandu: napas biasa 3 kali, tarik napas sedalam-dalamnya, hembuskan perlahan sampai habis.',k:'Saat inspirasi maksimal diafragma turun dan mendatar, paru mencapai TLC; lalu kembali perlahan menuju RV.',m:'svc',f:'breath'},
-    {t:'Manuver 2: paksa (FVC)',d:'Jelaskan bedanya: hembusan dihentakkan. Demonstrasikan ulang dengan mouthpiece operator, ganti ke mouthpiece probandus, lalu pandu dengan suara keras dan gestur penuh semangat.',say:'Siap-siap Pak, tarik napas panjang, buang HENTAKKAN... terus... terus... terus... ya cukup!',k:'Semangat dan instruksi operator menentukan usaha maksimal pasien; hentakan yang ragu menurunkan FEV1 dan APE.',m:'fvc',f:'breath'},
-    {t:'Nilai akseptabilitas dan repeatabilitas',d:'Kumpulkan minimal 3 manuver yang dapat diterima (akseptabel): mulai tegas dengan BEV ≤5% FVC atau ≤0,100 L, tanpa batuk di detik pertama, tanpa penutupan glotis atau kebocoran, dan akhir ekspirasi berupa plateau <0,025 L selama ≥1 detik. Repeatabilitas: selisih dua nilai FVC tertinggi dan dua nilai FEV1 tertinggi ≤0,150 L.',k:'Pada kurva arus–volume, puncak APE tajam di awal dan kurva turun sampai menyentuh sumbu volume.',m:'fvc',f:'breath'},
-    {t:'Batas pengulangan dan penutup',d:'Umumnya tidak lebih dari 8 manuver paksa pada dewasa; bila kriteria belum terpenuhi, ulangi di hari lain. Tentukan perlu tidaknya uji bronkodilator sesuai indikasi klinis. Buang mouthpiece, cuci tangan 6 langkah, buat dan cetak laporan, lalu sampaikan hasil ke pasien.',k:'Uji bronkodilator: ulang spirometri 10–15 menit setelah salbutamol 400 µg (IDT + spacer); ERS/ATS 2022: positif bila FEV1 atau FVC naik >10% dari nilai prediksi.',m:'rest',f:'none'},    {t:'Interpretasi hasil',d:'Pilih pola contoh di atas, perhatikan bentuk kedua kurva, lalu kirim nilainya ke kalkulator untuk interpretasi lengkap.',m:'fvc',f:'breath',interp:1}
+    {t:'Manuver 2: paksa (KVP)',d:'Jelaskan bedanya: hembusan dihentakkan. Demonstrasikan ulang dengan mouthpiece operator, ganti ke mouthpiece probandus, lalu pandu dengan suara keras dan gestur penuh semangat.',say:'Siap-siap Pak, tarik napas panjang, buang HENTAKKAN... terus... terus... terus... ya cukup!',k:'Semangat dan instruksi operator menentukan usaha maksimal pasien; hentakan yang ragu menurunkan VEP1 dan APE.',m:'fvc',f:'breath'},
+    {t:'Nilai akseptabilitas dan repeatabilitas',d:'Kumpulkan minimal 3 manuver yang dapat diterima (akseptabel): mulai tegas dengan BEV ≤5% KVP atau ≤0,100 L, tanpa batuk di detik pertama, tanpa penutupan glotis atau kebocoran, dan akhir ekspirasi berupa plateau <0,025 L selama ≥1 detik. Repeatabilitas: selisih dua nilai KVP tertinggi dan dua nilai VEP1 tertinggi ≤0,150 L.',k:'Pada kurva arus–volume, puncak APE tajam di awal dan kurva turun sampai menyentuh sumbu volume.',m:'fvc',f:'breath'},
+    {t:'Batas pengulangan dan penutup',d:'Umumnya tidak lebih dari 8 manuver paksa pada dewasa; bila kriteria belum terpenuhi, ulangi di hari lain. Tentukan perlu tidaknya uji bronkodilator sesuai indikasi klinis. Buang mouthpiece, cuci tangan 6 langkah, buat dan cetak laporan, lalu sampaikan hasil ke pasien.',k:'Uji bronkodilator: ulang spirometri 10–15 menit setelah salbutamol 400 µg (IDT + spacer); ERS/ATS 2022: positif bila VEP1 atau KVP naik >10% dari nilai prediksi.',m:'rest',f:'none'},    {t:'Interpretasi hasil',d:'Pilih pola contoh di atas, perhatikan bentuk kedua kurva, lalu kirim nilainya ke kalkulator untuk interpretasi lengkap.',m:'fvc',f:'breath',interp:1}
   ];
-  const INTERP={n:'Normal: FEV1/FVC ≥0,70, FVC dan FEV1 ≥80% prediksi; kurva arus–volume berbentuk segitiga.',o:'Obstruktif: FEV1/FVC <0,70 dan kurva arus–volume cekung (scooping) setelah puncak.',r:'Restriktif: FVC kecil dengan rasio normal atau tinggi; kurva sempit namun bentuknya terjaga. Konfirmasi dengan TLC.'};
+  const INTERP={n:'Normal: VEP1/KVP ≥0,70, KVP dan VEP1 ≥80% prediksi; kurva arus–volume berbentuk segitiga.',o:'Obstruktif: VEP1/KVP <0,70 dan kurva arus–volume cekung (scooping) setelah puncak.',r:'Restriktif: KVP kecil dengan rasio normal atau tinggi; kurva sempit namun bentuknya terjaga. Konfirmasi dengan TLC.'};
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   let i=0,pk='n',quiz=null,t0=performance.now(),raf=0;
   const P=()=>SPIRO_PRESETS[pk];
@@ -3927,8 +4203,8 @@ function spiroResult(P){ const fev1=spVexp(P,1),fvc=spVexp(P,6),pef=P.fvc*(P.a/P
      if(mode!=='rest'){let d='';for(let s=0;s<=t;s+=.04){d+=(d?'L':'M')+X(s).toFixed(1)+','+Y(state(mode,s).v).toFixed(1);}
        g+=`<path d="${d}" fill="none" stroke="var(--blue)" stroke-width="2.6" stroke-linejoin="round"/>`;
        const c=state(mode,Math.min(t,D));g+=`<circle cx="${X(Math.min(t,D))}" cy="${Y(c.v)}" r="5" fill="var(--red)"/>`;
-       if(mode==='fvc'&&t>=11){g+=`<path d="M${X(11)},${Y(tlc)}V${Y(tlc-r.fev1)}" stroke="var(--red)" stroke-width="2"/><text x="${X(11)+6}" y="${Y(tlc-r.fev1/2)}" class="red b">FEV1</text>`;}
-       if(mode==='fvc'&&t>=16){g+=`<path d="M${X(16.2)},${Y(tlc)}V${Y(tlc-r.fvc)}" stroke="var(--ink)" stroke-width="2"/><text x="${X(16.2)+6}" y="${Y(tlc-r.fvc/2)}" class="b">FVC</text>`;}
+       if(mode==='fvc'&&t>=11){g+=`<path d="M${X(11)},${Y(tlc)}V${Y(tlc-r.fev1)}" stroke="var(--red)" stroke-width="2"/><text x="${X(11)+6}" y="${Y(tlc-r.fev1/2)}" class="red b">VEP1</text>`;}
+       if(mode==='fvc'&&t>=16){g+=`<path d="M${X(16.2)},${Y(tlc)}V${Y(tlc-r.fvc)}" stroke="var(--ink)" stroke-width="2"/><text x="${X(16.2)+6}" y="${Y(tlc-r.fvc/2)}" class="b">KVP</text>`;}
      } else g+=`<text x="${W/2}" y="${H/2}" text-anchor="middle">Kurva muncul saat napas dimulai</text>`;
      vt.innerHTML=g;}
     // flow-volume
@@ -3954,8 +4230,8 @@ function spiroResult(P){ const fev1=spVexp(P,1),fvc=spVexp(P,6),pef=P.fvc*(P.a/P
   }
   const kick=()=>{t0=performance.now(); if(!raf) raf=requestAnimationFrame(frame);};
   function vals(){const r=spiroResult(P());
-    $('spVals').innerHTML=`<div><span>FEV1</span><b>${r.fev1.toFixed(2)} L</b><small>${(r.fev1/SPIRO_PRED.fev1*100).toFixed(0)}% prediksi</small></div><div><span>FVC</span><b>${r.fvc.toFixed(2)} L</b><small>${(r.fvc/SPIRO_PRED.fvc*100).toFixed(0)}% prediksi</small></div><div><span>FEV1/FVC</span><b>${(r.ratio*100).toFixed(0)}%</b><small>${r.ratio<.7?'&lt;70%':'≥70%'}</small></div><div><span>APE</span><b>${r.pef.toFixed(1)} L/dtk</b><small>aliran puncak</small></div>`;
-    $('spPat').textContent=P().name+', prediksi FEV1 3,40 L, FVC 4,20 L';}
+    $('spVals').innerHTML=`<div><span>VEP1</span><b>${r.fev1.toFixed(2)} L</b><small>${(r.fev1/SPIRO_PRED.fev1*100).toFixed(0)}% prediksi</small></div><div><span>KVP</span><b>${r.fvc.toFixed(2)} L</b><small>${(r.fvc/SPIRO_PRED.fvc*100).toFixed(0)}% prediksi</small></div><div><span>VEP1/KVP</span><b>${(r.ratio*100).toFixed(0)}%</b><small>${r.ratio<.7?'&lt;70%':'≥70%'}</small></div><div><span>APE</span><b>${r.pef.toFixed(1)} L/dtk</b><small>aliran puncak</small></div>`;
+    $('spPat').textContent=P().name+', prediksi VEP1 3,40 L, KVP 4,20 L';}
   function render(){
     const s=STEPS[i];
     $('spFig').dataset.f=s.f;
@@ -4015,14 +4291,25 @@ function spiroResult(P){ const fev1=spVexp(P,1),fvc=spVexp(P,6),pef=P.fvc*(P.a/P
     ef:{n:'Efusi sederhana',m:'Tanda sinusoid',c:'pleura',v:[['Isi','Anekoik','homogen, tanpa sekat'],['Batas','Tanda segi empat','pleura, iga, dan garis paru'],['Mode M','Tanda sinusoid','garis paru mendekat saat inspirasi'],['Arti','Transudat atau eksudat','perlu analisis cairan']],x:'Ruang anekoik antara pleura parietal dan garis paru; garis paru mendekat saat inspirasi (tanda sinusoid).'},
     emp:{n:'Efusi bersepta',m:'Garis paru hampir diam',c:'pleura',v:[['Isi','Ekogenik','gema halus melayang'],['Sekat','Ada','fibrin membentuk kantong'],['Mode M','Sinusoid lemah','cairan kental atau terlokulasi'],['Arti','Eksudat','curiga infeksi pleura atau empiem']],x:'Cairan ekogenik bersekat menunjukkan eksudat. Curigai infeksi pleura, lalu ambil cairan untuk pH dan biakan.'}
   };
-  const Z={r1:[96,124,'Zona 1 kanan','Anterior atas, garis midklavikula. Tempat udara terkumpul pada pasien telentang.'],r2:[104,196,'Zona 2 kanan','Anterior bawah. Nilai garis A dan garis B.'],r3:[62,150,'Zona 3 kanan','Lateral atas, garis aksilaris.'],l3:[258,150,'Zona 3 kiri','Lateral atas; geser dari anterior untuk mencari titik paru.'],r4:[62,214,'Zona 4 kanan','Lateral bawah, dekat diafragma.'],pl:[50,264,'Posterolateral kanan','Di belakang garis aksilaris posterior, tepat di atas diafragma. Tempat cairan dan konsolidasi terkumpul.']};
+  PAT.cur={n:'Batas paru dan diafragma',m:'Paru dan organ bergantian',c:'',v:[['Tanda tirai','Ada','paru menutupi organ saat inspirasi'],['Diafragma','Bergerak','garis terang di atas hati atau limpa'],['Cairan','Tidak ada','tanpa ruang gelap'],['Arti','Tanpa efusi','di titik yang diperiksa']],x:'Tepi paru turun menutupi hati atau limpa saat inspirasi (tanda tirai). Tidak ada cairan di atas diafragma.'};
+  // Kasus menentukan pola di tiap titik; titik yang tidak disebut tampak normal
+  const SC={
+    n:{n:'Paru normal',x:'Geseran paru dan garis A di semua titik, tanda tirai di posterolateral.'},
+    ptx:{n:'Pneumotoraks kanan',at:{r1:'ptx',r2:'ptx',r3:'lp'},x:'Udara terkumpul di anterior pada pasien telentang, titik paru di lateral, dan paru masih menempel di zona 4.'},
+    b:{n:'Sindrom interstisial difus',x:'Garis B di kedua sisi, misalnya pada edema paru atau ILD.'},
+    kon:{n:'Pneumonia lobus bawah kanan',at:{r3:'b',r4:'kon',pl:'kon'},x:'Konsolidasi di zona 4 dan posterolateral kanan, dengan garis B setempat di zona 3.'},
+    ef:{n:'Efusi sederhana kanan',at:{r4:'ef',pl:'ef'},x:'Cairan anekoik di bagian bawah; bagian anterior normal.'},
+    emp:{n:'Efusi bersepta kanan',at:{r4:'emp',pl:'emp'},x:'Cairan ekogenik bersekat di bagian bawah; bagian anterior normal.'}
+  };
+  const patAt=(c,z)=>c==='b'?'b':(SC[c].at||{})[z]||(z==='pl'||z==='pk'?'cur':'n');
+  const Z={r1:[96,124,'Zona 1 kanan','Anterior atas, garis midklavikula. Tempat udara terkumpul pada pasien telentang.'],r2:[104,196,'Zona 2 kanan','Anterior bawah. Nilai garis A dan garis B.'],r3:[62,150,'Zona 3 kanan','Lateral atas, garis aksilaris. Geser dari anterior untuk mencari titik paru.'],l3:[258,150,'Zona 3 kiri','Lateral atas, garis aksilaris.'],r4:[62,214,'Zona 4 kanan','Lateral bawah, dekat diafragma.'],l1:[224,124,'Zona 1 kiri','Anterior atas, garis midklavikula.'],l2:[216,196,'Zona 2 kiri','Anterior bawah, dekat jantung. Denyut jantung ikut menggerakkan garis pleura (denyut paru).'],l4:[258,214,'Zona 4 kiri','Lateral bawah, dekat diafragma dan limpa.'],pk:[270,264,'Posterolateral kiri','Di belakang garis aksilaris posterior, tepat di atas diafragma. Kenali limpa sebagai patokan.'],pl:[50,264,'Posterolateral kanan','Di belakang garis aksilaris posterior, tepat di atas diafragma. Tempat cairan dan konsolidasi terkumpul.']};
   const STEPS=[
     {t:'Indikasi dan persiapan',p:'n',z:'r1',d:'Indikasi: sesak napas akut, trauma toraks, dugaan efusi pleura atau pneumotoraks, serta panduan torakosentesis dan pemasangan selang dada. Perkenalkan diri, jelaskan tujuan, minta persetujuan, dan cuci tangan. Posisi pasien telentang atau setengah duduk; untuk efusi, pasien duduk membungkuk.',k:'Pada pasien tidak stabil, USG dikerjakan di tempat tidur tanpa menunda resusitasi.'},
     {t:'Pilih probe dan atur alat',p:'n',z:'r1',d:'Probe linear frekuensi tinggi untuk garis pleura dan pneumotoraks; probe konveks frekuensi rendah untuk efusi, konsolidasi, dan diafragma. Atur kedalaman, letakkan fokus pada garis pleura, lalu matikan penghalus citra (<i>compound</i> dan <i>harmonic imaging</i>) agar artefak terlihat.',k:'Artefak adalah informasi diagnostik pada USG paru. Penghalus citra dapat menghapus garis B.'},
     {t:'Kenali tanda kelelawar',p:'n',z:'r1',d:'Letakkan <i>probe</i> tegak lurus kulit, sejajar sumbu tubuh, penanda ke arah kepala. Cari dua iga dengan bayangan gelap di bawahnya. Garis terang di antara dan sedikit di bawah kedua iga adalah garis pleura.',k:'Tanda kelelawar (<i>bat sign</i>): dua iga sebagai sayap dan garis pleura sebagai badan. Temukan pola ini sebelum menilai yang lain.'},
     {t:'Nilai geseran paru',p:'n',z:'r1',d:'Perhatikan garis pleura selama 2–3 siklus napas. Pada paru normal, pleura viseral bergeser terhadap pleura parietal sehingga garis pleura tampak berkilau dan bergerak. Tanda ini disebut geseran paru (<i>lung sliding</i>).',k:'Geseran paru menyingkirkan pneumotoraks hanya pada titik yang diperiksa; ulangi pada beberapa sela iga.'},
-    {t:'Konfirmasi dengan mode M',p:'ptx',z:'r1',d:'Letakkan garis mode M pada pleura di antara dua iga. Paru yang bergeser memberi tanda pantai (<i>seashore sign</i>): garis sejajar di atas pleura dan butiran pasir di bawahnya. Bila tidak ada geseran, seluruh layar menjadi garis sejajar seperti kode batang (<i>barcode sign</i>).',k:'Bandingkan dengan pola Paru Normal melalui tombol di atas.'},
-    {t:'Cari titik paru',p:'lp',z:'l3',d:'Bila geseran paru hilang dan tidak ada garis B, geser probe ke lateral dan posterior sepanjang sela iga sampai tampak batas antara paru yang bergeser dan yang diam.',k:'Titik paru (<i>lung point</i>) memastikan pneumotoraks. Letaknya makin lateral pada pneumotoraks yang makin luas, dan tidak ditemukan bila paru kolaps total.'},
+    {t:'Konfirmasi dengan mode M',p:'ptx',z:'r1',d:'Letakkan garis mode M pada pleura di antara dua iga. Paru yang bergeser memberi tanda pantai (<i>seashore sign</i>): garis sejajar di atas pleura dan butiran pasir di bawahnya. Bila tidak ada geseran, seluruh layar menjadi garis sejajar seperti kode batang (<i>barcode sign</i>).',k:'Klik zona 1 kiri pada gambar untuk membandingkan dengan sisi yang normal.'},
+    {t:'Cari titik paru',p:'ptx',z:'r3',d:'Bila geseran paru hilang dan tidak ada garis B, geser probe ke lateral dan posterior sepanjang sela iga sampai tampak batas antara paru yang bergeser dan yang diam.',k:'Titik paru (<i>lung point</i>) memastikan pneumotoraks. Letaknya makin lateral pada pneumotoraks yang makin luas, dan tidak ditemukan bila paru kolaps total.'},
     {t:'Bedakan garis A dan garis B',p:'b',z:'r2',d:'Garis A mendatar dan berulang dengan jarak sama dari kulit ke pleura. Garis B tegak, berasal dari pleura, mencapai dasar layar tanpa memudar, bergerak bersama geseran paru, dan menghapus garis A. Positif bila ≥3 garis B pada satu sela iga.',k:'Garis B di kedua sisi pada ≥2 zona mendukung sindrom interstisial difus. Pleura tidak rata lebih mendukung ILD atau pneumonia daripada edema kardiogenik.'},
     {t:'Periksa titik posterolateral: efusi',p:'ef',z:'pl',d:'Letakkan probe di posterolateral, lalu kenali diafragma serta hati atau limpa sebelum menilai cairan. Efusi tampak sebagai ruang gelap di atas diafragma, dibatasi pleura parietal, bayangan dua iga, dan garis paru (tanda segi empat, <i>quad sign</i>). Ukur jarak terlebar antara kedua pleura pada akhir ekspirasi.',k:'Selalu tandai diafragma lebih dulu agar jarum tidak ditusukkan di bawahnya.'},
     {t:'Nilai isi cairan dan sekat',p:'emp',z:'pl',d:'Bedakan cairan anekoik, ekogenik homogen, dan kompleks dengan sekat. Cairan ekogenik atau bersekat menunjukkan eksudat. Cairan anekoik dapat berupa transudat maupun eksudat.',k:'Demam dengan cairan bersekat: lakukan torakosentesis segera untuk pH, glukosa, LDH, dan biakan.'},
@@ -4032,16 +4319,20 @@ function spiroResult(P){ const fev1=spVexp(P,1),fvc=spVexp(P,6),pef=P.fvc*(P.a/P
   // Derau berulang dibuat sekali; tekstur digeser untuk meniru gerak paru
   const N=512, noise=new Float32Array(N*N), row=new Float32Array(H); { let s=7; const r=()=>(s=(s*16807)%2147483647)/2147483647; for(let i=0;i<N*N;i++) noise[i]=r(); for(let y=0;y<N;y++) for(let x=0;x<N;x++) noise[y*N+x]=(noise[y*N+x]*2+noise[y*N+(x+1)%N]+noise[y*N+(x+2)%N])/4; for(let y=0;y<H;y++) row[y]=r(); }
   const nz=(x,y)=>noise[((y|0)&511)*N+((x|0)&511)], sp=(x,y)=>.35+1.3*nz(x,y);
-  const BX=[92,128,170,214], shred=x=>172+10*Math.sin(x/11)+7*Math.sin(x/4.3+1), breath=t=>Math.sin(t*Math.PI/2);
+  const BX=[92,128,170,214], shred=x=>172+10*Math.sin(x/11)+7*Math.sin(x/4.3+1), breath=t=>Math.sin(t*Math.PI/2), curX=b=>178+48*b;
   const lungY=(k,b)=>k==='ef'?176-20*b:182-4*b, lpX=b=>160+52*b, SEP=[[78,20],[132,-26],[186,24],[232,-18]];
   // Kecerahan 0–255 pada titik mode B; b = fase napas −1 sampai 1
   function px(k,x,y,b,t){
     const dl=Math.abs(x-32), dr=Math.abs(x-288), rib=Math.min(dl,dr), rh=60+rib*rib/70;
     if(rib<44&&y>=rh-2){ return y<rh+5?215*sp(x,y):Math.max(4,24-(y-rh)*.4)*sp(x,y*3); }
     if(y<14) return 120*sp(x,y*2); if(y<34) return (58+26*Math.sin(y*1.3+nz(x/9,y)*3))*sp(x*.6,y*2); if(y<PL-3) return (72+34*Math.sin(y*.95+nz(x/14,3)*4))*sp(x*.5,y*2);
-    const slide=k==='ptx'?0:k==='lp'?(x<lpX(b)?9*b:0):(k==='ef'||k==='emp')?0:10*b, u=x-slide+200;
+    const slide=k==='ptx'?0:k==='pul'?2.4*Math.sin(t*7.5):k==='lp'?(x<lpX(b)?9*b:0):(k==='ef'||k==='emp'||(k==='cur'&&x>=curX(b)))?0:10*b+(zn==='l2'&&k==='n'?2.6*Math.sin(t*7.5):0), u=x-slide+200;
     if(y<PL+3) return 236*(.62+.6*nz(u*1.5,4));
     const dep=y-PL;
+    if(k==='cur'&&x>=curX(b)-3){ // tirai: di kaudal tepi paru tampak diafragma lalu hati atau limpa
+      if(x<curX(b)) return 150*Math.exp(-dep/90)*sp(x,y); if(dep<13) return 46*sp(x*.5,y*2); if(dep<16) return 215*(.6+.6*nz(x*1.5,y));
+      const v=zn==='pk'?9:Math.min(Math.hypot((x-238-8*b)/15,(dep-66)/7),Math.hypot((x-206-8*b)/8,(dep-118)/5)); return v<1?10:(v<1.25?120:66*Math.exp(-dep/260))*sp(x-8*b,y);
+    }
     if(k==='ef'||k==='emp'){
       const L=lungY(k,b)+(k==='emp'?4*Math.sin(x/17):3*Math.sin(x/30));
       if(Math.abs(y-L)<2.6) return 225*(.6+.6*nz(x*1.5,y));
@@ -4066,22 +4357,24 @@ function spiroResult(P){ const fev1=spVexp(P,1),fvc=spVexp(P,6),pef=P.fvc*(P.a/P
   function mpx(k,y,t,c){
     const st=(40+130*row[y]*row[y])*(y<14?1.1:.8), b=breath(t), sand=e=>(120*Math.exp(-(y-PL)/110)+14)*(.15+1.7*nz(c*7+y*3+e,y*5+c*13));
     if(y<PL-2) return st; if(y<PL+3) return 230;
-    if(k==='ptx') return st*.9*Math.exp(-(y-PL)/190); if(k==='lp') return lpX(b)>160?sand(0):st*.9*Math.exp(-(y-PL)/190);
+    if(k==='cur'&&curX(b)<160) return y-PL<13?st*.6:y-PL<16?215:62*sp(c*.4+y*.7,y); if(k==='ptx') return st*.9*Math.exp(-(y-PL)/190); if(k==='lp') return lpX(b)>160?sand(0):st*.9*Math.exp(-(y-PL)/190);
     if(k==='ef'||k==='emp'){ const L=lungY(k,b); return Math.abs(y-L)<2.6?225:y<L?(k==='ef'?7:34*sp(c*3,y)):sand(5)*.6; }
     if(k==='kon') return y<172?88*sp(c*2,y):sand(9)*.8; if(k==='b') return sand(3)*(.6+.9*(b>0?1:.35)); return sand(0);
   }
-  const cb=$('usB').getContext('2d'), cm=$('usM').getContext('2d'), ib=cb.createImageData(W,H), im=cm.createImageData(W,H);
+  const cb=$('usB').getContext('2d'), cm=$('usM').getContext('2d'), ib=cb.createImageData(W,H), im=cm.createImageData(W,H), ix=cb.createImageData(W,H);
   const put=(I,x,y,v)=>{ const o=(y*W+x)*4, q=v>255?255:v; I.data[o]=q; I.data[o+1]=q; I.data[o+2]=Math.min(255,q*1.04+3); I.data[o+3]=255; };
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  let i=0, pk='n', quiz=null, raf=0, last=0, t=1, pause=reduce.matches, col=0;
+  let i=0, sc='n', zn='r1', pk='n', seen={}, quiz=null, raf=0, last=0, t=1, pause=reduce.matches, col=0;
   const tag=(c,s,x,y,a)=>{ c.font='600 11.5px Figtree,system-ui,sans-serif'; c.textAlign=a||'left'; c.lineWidth=3.5; c.lineJoin='round'; c.strokeStyle='rgba(0,0,0,.85)'; c.strokeText(s,x,y); c.fillStyle='#ffe08a'; c.fillText(s,x,y); };
-  function labels(b){
-    if(quiz&&!quiz.ans) return; tag(cb,'Iga',12,54); tag(cb,'Bayangan iga',6,238);
-    if(pk==='ef'||pk==='emp'){ const L=lungY(pk,b); tag(cb,'Pleura parietal',160,PL-7,'center'); tag(cb,pk==='ef'?'Cairan anekoik':'Cairan bersekat',160,PL+34,'center'); tag(cb,'Garis paru',160,L+18,'center'); return; }
-    tag(cb,'Garis pleura',160,PL-7,'center'); if(pk==='b') tag(cb,'Garis B',160,232,'center'); else if(pk==='kon'){ tag(cb,'Bronkogram udara',160,PL+26,'center'); tag(cb,'Batas tidak rata',160,206,'center'); } else tag(cb,'Garis A',160,AL-7,'center');
-    if(pk==='lp'){ const x=lpX(b); cb.strokeStyle='#ff8a8a'; cb.setLineDash([4,4]); cb.lineWidth=1.5; cb.beginPath(); cb.moveTo(x,PL+4); cb.lineTo(x,H); cb.stroke(); cb.setLineDash([]); tag(cb,'Titik paru',x,PL+22,'center'); }
+  function labels(b,cx){
+    if(!cx&&quiz&&!quiz.ans) return; cx=cx||cb; tag(cx,'Iga',12,54); tag(cx,'Bayangan iga',6,238);
+    if(pk==='ef'||pk==='emp'){ const L=lungY(pk,b); tag(cx,'Pleura parietal',160,PL-7,'center'); tag(cx,pk==='ef'?'Cairan anekoik':'Cairan bersekat',160,PL+34,'center'); tag(cx,'Garis paru',160,L+18,'center'); return; }
+    tag(cx,'Garis pleura',160,PL-7,'center'); if(pk==='b') tag(cx,'Garis B',160,232,'center'); else if(pk==='cur'){ const x=curX(b); tag(cx,'Paru',x/2+22,PL+40,'center'); tag(cx,'Diafragma',Math.min(262,x+48),PL+34,'center'); tag(cx,zn==='pk'?'Limpa':'Hati',Math.min(262,x+48),PL+98,'center'); } else if(pk==='kon'){ tag(cx,'Bronkogram udara',160,PL+26,'center'); tag(cx,'Batas tidak rata',160,206,'center'); } else tag(cx,'Garis A',160,AL-7,'center');
+    if(pk==='lp'){ const x=lpX(b); cx.strokeStyle='#ff8a8a'; cx.setLineDash([4,4]); cx.lineWidth=1.5; cx.beginPath(); cx.moveTo(x,PL+4); cx.lineTo(x,H); cx.stroke(); cx.setLineDash([]); tag(cx,'Titik paru',x,PL+22,'center'); }
   }
-  function drawB(){ const b=breath(t); for(let y=0;y<H;y++) for(let x=0;x<W;x++) put(ib,x,y,px(pk,x,y,b,t)); cb.putImageData(ib,0,0); labels(b); }
+  usg={PAT:{...PAT,pul:{n:'Denyut paru tanpa geseran',x:'Garis pleura tidak bergeser, tetapi berdenyut mengikuti jantung. Pleura masih menempel sehingga pneumotoraks tersingkir di titik ini; pikirkan paru yang tidak berventilasi, misalnya intubasi satu paru.'}},
+    draw(cv,k,z,tt,lab){ const p0=pk, z0=zn, b=breath(tt), c=cv.getContext('2d'); pk=k; zn=z; for(let y=0;y<H;y++) for(let x=0;x<W;x++) put(ix,x,y,px(k,x,y,b,tt)); c.putImageData(ix,0,0); if(lab) labels(b,c); pk=p0; zn=z0; }};
+  function drawB(){ const b=breath(t); for(let y=0;y<H;y++) for(let x=0;x<W;x++) put(ib,x,y,px(pk,x,y,b,t)); cb.putImageData(ib,0,0); labels(b); $('usLung').style.transform=`scale(${1+.012*b},${1+.03*b})`; }
   const mCol=(x,tt)=>{ col++; for(let y=0;y<H;y++) put(im,x,y,mpx(pk,y,tt,col)); };
   function drawM(){ cm.putImageData(im,0,0); if(quiz&&!quiz.ans) return; tag(cm,'Pleura',6,PL-7); tag(cm,PAT[pk].m,160,H-12,'center'); }
   const DT=.045; // detik per kolom mode M; lebar layar sekitar 14 detik
@@ -4094,33 +4387,50 @@ function spiroResult(P){ const fev1=spVexp(P,1),fvc=spVexp(P,6),pef=P.fvc*(P.a/P
     raf=requestAnimationFrame(frame);
   }
   const kick=()=>{ if(!active()) return; fillM(); drawB(); drawM(); last=0; if(!raf&&!pause) raf=requestAnimationFrame(frame); };
-  const btns=()=>V.querySelectorAll('.ctt-sc button');
+  const btns=()=>V.querySelectorAll('.ctt-sc button'), PTS=['r1','r2','r3','r4','pl','l1','l2','l3','l4','pk'];
+  // Gambar penyakit di atas paru; disembunyikan selama uji diri belum dijawab
+  const DZ={n:'',ptx:'<path class="us-air" d="M140,104 C112,92 84,112 72,150 C62,186 58,220 60,250 C90,236 118,232 142,240 C146,200 146,140 140,104Z"/><path class="us-lg" d="M141,120 C122,116 106,132 98,158 C86,190 68,212 62,248 C90,236 118,232 142,240 C146,205 146,150 141,120Z"/>',
+    b:'<path class="us-b" d="M84,140V228M100,120V222M118,112V222M134,116V226M186,118V206M204,112V222M222,120V226M238,140V230"/>',
+    kon:'<path class="us-kon" d="M64,216 C80,196 108,200 118,214 C122,224 118,230 112,232 C92,234 74,240 60,250Z"/>',
+    ef:'<path class="us-ef" d="M60,250 C90,236 118,232 142,240 L143,226 C116,226 82,212 64,190 Z"/>',
+    emp:'<path class="us-ef emp" d="M60,250 C90,236 118,232 142,240 L143,222 C116,222 82,206 64,184 Z"/><path class="us-sep" d="M76,206 L72,242M94,216 L96,234M114,222 L110,232"/>'};
   function show(){
-    const P=PAT[pk], hid=quiz&&!quiz.ans;
-    btns().forEach(x=>{ const on=!quiz&&x.dataset.p===pk; x.classList.toggle('active',on); x.setAttribute('aria-pressed',on); });
-    $('usTagB').textContent=hid?'Temuan ?':P.n; $('usTagM').textContent=hid?'?':P.m; $('usFT').textContent=hid?'Tebak temuan pada kedua citra':P.n;
+    pk=patAt(sc,zn); seen[zn]=pk;
+    const P=PAT[pk], S=SC[sc], z=Z[zn], hid=quiz&&!quiz.ans, ab=x=>x!=='n'&&x!=='cur', done=PTS.filter(x=>seen[x]);
+    btns().forEach(x=>{ const on=!quiz&&(x.dataset.p==='lp'?pk==='lp':x.dataset.p===sc&&pk!=='lp'); x.classList.toggle('active',on); x.setAttribute('aria-pressed',on); });
+    V.querySelectorAll('.uz').forEach(g=>{ const k=g.dataset.z, f=seen[k]; g.classList.toggle('on',k===zn); g.classList.toggle('sn',!!f); g.classList.toggle('ab',!hid&&!!f&&ab(f)); g.setAttribute('aria-pressed',k===zn); });
+    $('usProbe').style.transform=`translate(${z[0]}px,${z[1]}px) rotate(${zn[0]==='r'||zn==='pl'?(z[0]<70?-52:0):(z[0]>250?52:0)}deg)`;
+    $('usZone').textContent=z[2]; $('usZoneTx').textContent=z[3];
+    $('usDz').innerHTML=hid?'':DZ[sc]; $('usLung').classList.toggle('ptx',!hid&&sc==='ptx');
+    $('usSeen').innerHTML=`<b>${done.length} dari ${PTS.length} titik diperiksa.</b> `+(hid?'Klik titik lain untuk membandingkan sisi kanan dan kiri.':`${S.n}: ${S.x}`+(ab(pk)||sc==='n'?'':' Titik ini normal; klik titik lain untuk menemukan kelainannya.'));
+    $('usTagB').textContent=hid?'Temuan ?':P.n; $('usTagM').textContent=hid?'?':P.m; $('usFT').textContent=hid?'Klik titik pemeriksaan, lalu tentukan diagnosisnya':z[2]+': '+P.n;
     $('usB').setAttribute('aria-label',hid?'Citra mode B tanpa label':'Mode B: '+P.x); $('usM').setAttribute('aria-label',hid?'Citra mode M tanpa label':'Mode M: '+P.m);
     $('usVals').hidden=hid; $('usVals').innerHTML=P.v.map(([a,b,c])=>`<div><span>${a}</span><b>${b}</b><small>${c}</small></div>`).join('');
-    const q=$('usQuiz'); q.hidden=!quiz; $('usQuizBtn').setAttribute('aria-pressed',!!quiz); $('usQuizBtn').textContent=quiz?'Keluar Uji Diri':'Uji Diri: Tebak Temuan'; $('usSend').disabled=hid||!P.c;
-    if(quiz) q.innerHTML=`<div class="seg-row" role="group" aria-label="Jawaban">${Object.keys(PAT).map(k=>`<button type="button" class="seg-btn" data-a="${k}">${PAT[k].n}</button>`).join('')}</div>`+(quiz.ans?`<div class="ctt-key${quiz.ans===pk?'':' warn'}" role="status"><span><b>${quiz.ans===pk?'Benar':'Belum tepat, jawabannya '+P.n.toLowerCase()}.</b> ${P.x}</span></div><button type="button" class="btn-primary" data-a="next">Citra Berikutnya</button>`:'');
+    const q=$('usQuiz'); q.hidden=!quiz; $('usQuizBtn').setAttribute('aria-pressed',!!quiz); $('usQuizBtn').textContent=quiz?'Keluar Uji Diri':'Uji Diri: Tebak Kasus'; $('usSend').disabled=hid||!P.c;
+    if(quiz) q.innerHTML=`<div class="seg-row" role="group" aria-label="Jawaban">${Object.keys(SC).map(k=>`<button type="button" class="seg-btn" data-a="${k}">${SC[k].n}</button>`).join('')}</div>`+(quiz.ans?`<div class="ctt-key${quiz.ans===sc?'':' warn'}" role="status"><span><b>${quiz.ans===sc?'Benar':'Belum tepat, jawabannya '+S.n.toLowerCase()}.</b> ${S.x}</span></div><button type="button" class="btn-primary" data-a="next">Kasus Berikutnya</button>`:'');
     kick();
   }
+  const setCase=(c,z)=>{ if(c!==sc) seen={}; sc=c; if(z) zn=z; };
   function render(){
-    const s=STEPS[i], z=Z[s.z];
-    V.querySelectorAll('.uz').forEach(g=>g.classList.toggle('on',g.dataset.z===s.z)); $('usProbe').setAttribute('transform',`translate(${z[0]} ${z[1]})`); $('usZone').textContent=z[2]; $('usZoneTx').textContent=z[3];
+    const s=STEPS[i];
     $('usStep').innerHTML=`<div class="st-top"><span class="pill badge-prussian up">Langkah ${i+1}</span></div><h3>${s.t}</h3><p>${s.d}</p><div class="ctt-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>${s.k}</span></div>`;
     $('usCount').textContent=`Langkah ${i+1} / ${STEPS.length}`; $('usBar').style.width=((i+1)/STEPS.length*100)+'%'; $('usPrev').disabled=i===0; $('usNext').disabled=i===STEPS.length-1;
     $('usList').innerHTML=STEPS.map((x,j)=>`<li><button type="button" data-j="${j}" class="${j<i?'done':''}"${j===i?' aria-current="step"':''}><b>${j+1}</b><span>${x.t}</span></button></li>`).join('');
     show();
   }
-  const go=n=>{ i=Math.max(0,Math.min(STEPS.length-1,n)); quiz=null; pk=STEPS[i].p; render(); };
-  const startQuiz=()=>{ const ks=Object.keys(PAT).filter(k=>k!==pk); quiz={}; pk=ks[Math.floor(Math.random()*ks.length)]; show(); };
+  const go=n=>{ i=Math.max(0,Math.min(STEPS.length-1,n)); quiz=null; setCase(STEPS[i].p,STEPS[i].z); render(); };
+  const startQuiz=()=>{ const ks=Object.keys(SC).filter(k=>k!==sc); quiz={}; seen={}; sc=ks[Math.floor(Math.random()*ks.length)]; zn='r1'; show(); };
   const setPause=v=>{ pause=v; $('usPlay').textContent=v?'Putar':'Jeda'; $('usPlay').setAttribute('aria-pressed',v); if(!v) kick(); };
-  btns().forEach(b=>b.addEventListener('click',()=>{ quiz=null; pk=b.dataset.p; show(); }));
+  // Tombol kasus memindahkan probe ke titik dengan kelainan utama
+  const BEST={n:'r1',ptx:'r1',lp:'r3',b:'r2',kon:'r4',ef:'pl',emp:'pl'};
+  btns().forEach(b=>b.addEventListener('click',()=>{ const p=b.dataset.p; quiz=null; setCase(p==='lp'?'ptx':p,BEST[p]); show(); }));
+  const pickZ=e=>{ const g=e.target.closest('.uz'); if(!g||(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')) return; e.preventDefault(); zn=g.dataset.z; show();
+    if(matchMedia('(max-width:1099px)').matches) $('usB').scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'}); }; // di ponsel citra berada di bawah gambar toraks
+  $('usFig').addEventListener('click',pickZ); $('usFig').addEventListener('keydown',pickZ);
   $('usPrev').addEventListener('click',()=>go(i-1)); $('usNext').addEventListener('click',()=>go(i+1));
   $('usList').addEventListener('click',e=>{ const b=e.target.closest('button[data-j]'); if(b) go(+b.dataset.j); });
   $('usPlay').addEventListener('click',()=>setPause(!pause));
-  $('usQuizBtn').addEventListener('click',()=>{ if(quiz){ quiz=null; show(); } else startQuiz(); });
+  $('usQuizBtn').addEventListener('click',()=>{ if(quiz){ quiz=null; seen={}; show(); } else startQuiz(); });
   $('usQuiz').addEventListener('click',e=>{ const b=e.target.closest('button[data-a]'); if(!b) return; if(b.dataset.a==='next') return startQuiz(); if(quiz.ans) return; quiz.ans=b.dataset.a; show(); });
   $('usSend').addEventListener('click',()=>{ const c=PAT[pk].c; if(c==='pneumonia') openCustom('psiport'); else if(c) openCustom(c); });
   document.addEventListener('keydown',e=>{ if(!active()||!$('toolModal').hidden||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; if(e.key==='ArrowRight') go(i+1); else if(e.key==='ArrowLeft') go(i-1); });
@@ -4131,7 +4441,7 @@ function spiroResult(P){ const fev1=spVexp(P,1),fvc=spVexp(P,6),pef=P.fvc*(P.a/P
 function drawSpiroMini(fev1,fvc,fevPred,fvcPred){
   const box=document.getElementById('spCurve'); if(!box) return;
   if(!(fev1>0&&fvc>0&&fev1<fvc)){box.innerHTML='';return;}
-  box.innerHTML='<div class="sp-gt">Kurva volume–waktu ilustratif dari FEV1/FVC</div><div class="spg"><svg></svg></div>';
+  box.innerHTML='<div class="sp-gt">Kurva volume–waktu ilustratif dari VEP1/KVP</div><div class="spg"><svg></svg></div>';
   const svg=box.querySelector('svg'),W=svg.clientWidth||600,H=svg.clientHeight||200,m={l:34,r:12,t:18,b:30};
   const tau=r=>-1/Math.log(1-r),xmax=6,ymax=Math.ceil(Math.max(fvc,fvcPred||0)+.5);
   const X=x=>m.l+x/xmax*(W-m.l-m.r),Y=y=>H-m.b-y/ymax*(H-m.t-m.b);
@@ -4140,7 +4450,7 @@ function drawSpiroMini(fev1,fvc,fevPred,fvcPred){
   for(let x=0;x<=6;x++){g+=`<path d="M${X(x)},${H-m.b}V${m.t}" stroke="var(--line)"/><text x="${X(x)}" y="${H-m.b+16}" text-anchor="middle">${x}</text>`;}
   for(let y=0;y<=ymax;y++){g+=`<path d="M${m.l},${Y(y)}H${W-m.r}" stroke="var(--line)"/><text x="${m.l-6}" y="${Y(y)+4}" text-anchor="end">${y}</text>`;}
   if(fevPred>0&&fvcPred>fevPred) g+=`<path d="${path(fvcPred,fevPred/fvcPred)}" fill="none" stroke="var(--muted)" stroke-dasharray="5 4" stroke-width="1.6"/><text x="${X(5.9)}" y="${Y(fvcPred)-6}" text-anchor="end">Prediksi</text>`;
-  g+=`<path d="${path(fvc,fev1/fvc)}" fill="none" stroke="var(--red)" stroke-width="2.6"/><circle cx="${X(1)}" cy="${Y(fev1)}" r="5" fill="var(--red)"/><text x="${X(1)+8}" y="${Y(fev1)+16}" class="red b">FEV1 ${fev1.toFixed(2)} L</text><text x="${X(5.9)}" y="${Y(fvc)+16}" text-anchor="end" class="b">FVC ${fvc.toFixed(2)} L</text>`;
+  g+=`<path d="${path(fvc,fev1/fvc)}" fill="none" stroke="var(--red)" stroke-width="2.6"/><circle cx="${X(1)}" cy="${Y(fev1)}" r="5" fill="var(--red)"/><text x="${X(1)+8}" y="${Y(fev1)+16}" class="red b">VEP1 ${fev1.toFixed(2)} L</text><text x="${X(5.9)}" y="${Y(fvc)+16}" text-anchor="end" class="b">KVP ${fvc.toFixed(2)} L</text>`;
   g+=`<text x="${W-m.r}" y="${H-4}" text-anchor="end">detik</text><text x="${m.l}" y="${m.t-6}">L</text>`;
   svg.innerHTML=g;
 }
@@ -4302,15 +4612,7 @@ try{renderHome();}catch(e){console.error(e);}
   render();
 })();
 
-// ---------- Fig. I: pohon bronkus interaktif ----------
-const BR_LOBES={
-  tr:['Trakea dan karina','Trakea bercabang menjadi bronkus utama kanan dan kiri di karina.','Bronkus utama kanan lebih lebar, pendek, dan tegak: benda asing dan intubasi terlalu dalam lebih sering ke kanan. Karina yang melebar: curigai pembesaran KGB subkarina atau atrium kiri.'],
-  rul:['Lobus superior kanan','B1 apikal, B2 posterior, B3 anterior','Predileksi TB pascaprimer pada segmen apikal dan posterior. Aspirasi saat telentang sering mengenai segmen posterior.'],
-  rml:['Lobus medius kanan','B4 lateral, B5 medial','Batas jantung kanan hilang pada foto toraks: curigai konsolidasi atau atelektasis lobus medius.'],
-  rll:['Lobus inferior kanan','B6 superior, B7 mediobasal, B8 anterobasal, B9 laterobasal, B10 posterobasal','Aspirasi: B6 saat telentang, segmen basal saat duduk atau berdiri. Kontur diafragma kanan hilang.'],
-  lul:['Lobus superior kiri dan lingula','B1+2 apikoposterior, B3 anterior, B4 lingula superior, B5 lingula inferior','Batas jantung kiri hilang pada foto toraks: curigai kelainan lingula atau lobus superior kiri.'],
-  lll:['Lobus inferior kiri','B6 superior, B7+8 anteromediobasal, B9 laterobasal, B10 posterobasal','Kolaps tampak sebagai bayangan segitiga di belakang jantung dan mudah terlewat.']
-};
+// ---------- Fig. I: pohon bronkus kecil di samping judul ----------
 const BR_PATHS={
   rul:['M120 22V80L98 94L80 82L64 70','M120 22V80L98 94L80 82L58 98','M120 22V80L98 94L80 82L86 62'],
   rml:['M120 22V80L98 94L92 118L82 134L68 140','M120 22V80L98 94L92 118L82 134L92 152'],
@@ -4318,33 +4620,18 @@ const BR_PATHS={
   lul:['M120 22V80L150 98L166 84L160 64','M120 22V80L150 98L166 84L184 96','M120 22V80L150 98L166 108L160 128','M120 22V80L150 98L166 108L148 122'],
   lll:['M120 22V80L150 98L172 130L192 146','M120 22V80L150 98L172 130L182 164','M120 22V80L150 98L172 130L164 160']
 };
-function brSelect(id,byUser){
-  const f=document.getElementById('brFig'); if(!f) return; f.dataset.l=id; if(byUser) brTour.next=performance.now()+20000;
-  const [n,s,k]=BR_LOBES[id];
-  document.getElementById('brInfo').innerHTML=`<b>${n}</b><span>${s}</span><p>${k}</p>`;
-  f.querySelectorAll('[data-br]').forEach(e=>{ const on=e.dataset.br===id; e.classList.toggle('on',on); if(e.tagName==='BUTTON') e.setAttribute('aria-pressed',on); });
-}
-const brTour={on:!matchMedia('(prefers-reduced-motion:reduce)').matches,next:0,t:0,last:0};
-function brToggle(){ brTour.on=!brTour.on; brTour.next=performance.now()+6000; brPauseLabel(); }
-function brPauseLabel(){ const b=document.getElementById('brPause'); if(b) b.textContent=brTour.on?'Jeda animasi':'Putar animasi'; }
 {
-  const g=document.getElementById('brTree'), NS='http://www.w3.org/2000/svg', dots=[];
-  const mk=(t,a,p)=>{ const e=document.createElementNS(NS,t); Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v)); p.appendChild(e); return e; };
-  Object.entries(BR_PATHS).forEach(([id,ps])=>{ const grp=mk('g',{class:'br-b','data-br':id},g);
-    ps.forEach(d=>{ const p=mk('path',{d},grp), len=p.getTotalLength(); [0,.12,.24].forEach(o=>dots.push({p,len,o,c:mk('circle',{r:1.9,class:'br-dot'},grp)})); }); });
-  const f=document.getElementById('brFig'), lung=document.getElementById('brLung'), dia=document.getElementById('brDia'), ph=document.getElementById('brPhase');
-  f.addEventListener('click',e=>{ const b=e.target.closest('[data-br]'); if(b) brSelect(b.dataset.br,true); });
+  const f=document.getElementById('brFig'), g=document.getElementById('brTree'), lung=document.getElementById('brLung'), dia=document.getElementById('brDia'), dots=[]; let on=!matchMedia('(prefers-reduced-motion:reduce)').matches, t=1000, last=0;
+  const mk=(n,a)=>{ const e=document.createElementNS('http://www.w3.org/2000/svg',n); Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v)); return g.appendChild(e); };
+  Object.values(BR_PATHS).flat().forEach(d=>{ const p=mk('path',{d}), len=p.getTotalLength(); [0,.12,.24].forEach(o=>dots.push({p,len,o,c:mk('circle',{r:2.4,class:'br-dot'})})); });
   const draw=()=>{ // siklus 4 detik (15 kali/menit), inspirasi 1/3 dan ekspirasi 2/3
-    const x=(brTour.t/4000)%1, ins=x<1/3, v=ins?Math.sin(x*3*Math.PI/2):Math.cos((x-1/3)*1.5*Math.PI/2);
+    const x=(t/4000)%1, v=x<1/3?Math.sin(x*3*Math.PI/2):Math.cos((x-1/3)*1.5*Math.PI/2);
     lung.setAttribute('transform',`translate(120 105) scale(${1+.035*v} ${1+.05*v}) translate(-120 -105)`); dia.setAttribute('transform',`translate(0 ${9*v})`);
-    dots.forEach(d=>{ const q=Math.max(0,Math.min(1,v*1.24-d.o)), pt=d.p.getPointAtLength(q*d.len); d.c.setAttribute('cx',pt.x); d.c.setAttribute('cy',pt.y); });
-    const s=ins?'Inspirasi: udara masuk':'Ekspirasi: udara keluar'; if(ph.textContent!==s) ph.textContent=s;
+    dots.forEach(d=>{ const pt=d.p.getPointAtLength(Math.max(0,Math.min(1,v*1.24-d.o))*d.len); d.c.setAttribute('cx',pt.x); d.c.setAttribute('cy',pt.y); });
   };
-  const keys=Object.keys(BR_LOBES);
-  const tick=now=>{ const dt=Math.min(now-brTour.last,60); brTour.last=now;
-    if(brTour.on&&f.offsetParent){ brTour.t+=dt; draw(); if(now>brTour.next){ if(brTour.next) brSelect(keys[(keys.indexOf(f.dataset.l)+1)%keys.length]); brTour.next=now+7000; } }
-    requestAnimationFrame(tick); };
-  brSelect('tr'); brTour.t=1000; draw(); brPauseLabel(); requestAnimationFrame(tick);
+  const tick=now=>{ const dt=Math.min(now-last,60); last=now; if(!on) return; if(f.offsetParent){ t+=dt; draw(); } requestAnimationFrame(tick); };
+  f.addEventListener('click',()=>{ on=!on; f.setAttribute('aria-pressed',!on); if(on) requestAnimationFrame(tick); });
+  draw(); if(on) requestAnimationFrame(tick);
 }
 
 // ---------- Masukan dan saran ----------
